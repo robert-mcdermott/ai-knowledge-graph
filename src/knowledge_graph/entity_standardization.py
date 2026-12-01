@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import logging
 import re
+import unicodedata
 from collections import Counter, defaultdict, deque
 from difflib import SequenceMatcher
 
@@ -253,7 +254,7 @@ def standardize_entities(triples, config):
     if len(filtered) < len(standardized):
         log.info(f"Removed {len(standardized) - len(filtered)} self-referencing triples")
     normalize_predicates(filtered)
-    filtered = merge_reworded_claims(filtered)
+    filtered = merge_split_claims(merge_reworded_claims(filtered))
 
     log.info(f"Standardized {len(all_entities)} entities into {len(set(mapping.values()))} standard forms")
     return filtered
@@ -342,6 +343,67 @@ def merge_reworded_claims(triples):
         log.info(f"Merged {merged} claims that repeated another claim in different words")
         return merge_claims(result)
     return triples
+
+
+# Words that may fall on either side of the split between a predicate and its object, or be dropped,
+# without changing what is said: "was one of | first humans" and "was among first humans to leave |".
+_SPLIT_FILLERS = _FILLER_WORDS | {"one", "of", "among", "about", "around", "approximately", "yet"}
+
+
+def merge_split_claims(triples):
+    """Merge claims that say the same thing but divide it differently between predicate and object.
+
+    Two chunks that overlap can read one sentence as "Frank Borman | was one of | first humans to
+    leave Earth orbit" and as "Frank Borman | was among first humans to leave | Earth orbit". That
+    draws the same statement twice and adds an entity that is only a longer phrase. Claims are
+    merged when they have the same subject, cite the same passage, and their predicate and object
+    read as the same words in the same order once auxiliaries and articles are removed. A different
+    word anywhere ("supplies of uranium" / "supplies of thorium") keeps them apart. The claim whose
+    object is used more elsewhere is kept (the shorter object on a tie), with the evidence of both.
+    """
+    def words(t):
+        text = unicodedata.normalize("NFKD", f"{t['predicate']} {t['object']}").casefold()
+        return tuple(w for w in re.findall(r"[^\W_]+", text) if w not in _SPLIT_FILLERS)
+
+    def passages(t):
+        return {e.get("id") or e.get("text") for e in t.get("evidence") or [] if isinstance(e, dict)} - {None, ""}
+
+    groups = defaultdict(list)
+    for t in triples:
+        if not t.get("inferred"):
+            groups[(t["subject"], t.get("polarity", "positive") or "positive",
+                    (t.get("attribution") or "").casefold(), words(t))].append(t)
+    uses = Counter()
+    for t in triples:
+        uses[t["subject"]] += 1
+        uses[t["object"]] += 1
+    replace = {}
+    for key, members in groups.items():
+        if not key[3] or len({t["object"] for t in members}) < 2:
+            continue
+        own = Counter(t["object"] for t in members)
+        ranked = sorted(members, key=lambda t: (-(uses[t["object"]] - own[t["object"]]), len(t["object"]), t["object"]))
+        best = ranked[0]
+        for t in ranked[1:]:
+            times = {(x.get("time") or "").casefold() for x in (best, t)} - {""}
+            if t["object"] != best["object"] and len(times) < 2 and passages(t) & passages(best):
+                replace[id(t)] = best
+    if not replace:
+        return triples
+    result = []
+    for t in triples:
+        best = replace.get(id(t))
+        if best is None:
+            result.append(t)
+        else:
+            log.debug(f"Same claim, split differently: {t['subject']} | {t['predicate']} | {t['object']} -> {best['predicate']} | {best['object']}")
+            kept = {k: v for k, v in t.items() if k not in ("object_type", "object_aliases")}
+            for field in ("object_type", "object_aliases"):
+                if field in best:
+                    kept[field] = best[field]
+            result.append(dict(kept, predicate=best["predicate"], object=best["object"]))
+    log.info(f"Merged {len(replace)} claims that split the same statement differently")
+    return merge_claims(result)
 
 
 def _singularize(word):

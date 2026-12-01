@@ -11,6 +11,10 @@
 - **Timeline.** When at least five relationships carry a year, the explorer offers a Timeline button (or press `t`): a slider shows the graph as it stood up to a chosen year, and Play steps through the years in which something happened. Relationships with no year are left out unless "with undated" is ticked. A saved view remembers the year.
 - **Source reader.** In the explorer's Sources panel, **Read** opens a document's full text with every passage that a claim cites highlighted. Clicking a passage lists the claims drawn from it, and clicking a claim selects it in the graph. From a claim's evidence, **Show in the document** jumps to its passage. The text is stored in the page, so this works in the offline HTML too.
 
+### Fixed
+
+- **One statement read two ways is one claim.** Overlapping chunks could extract "Frank Borman | was one of | first humans to leave Earth orbit" and "Frank Borman | was among first humans to leave | Earth orbit" from the same sentence, drawing the statement twice and adding an entity that was only a longer phrase. Claims with the same subject and the same cited passage whose predicate and object read as the same words in the same order are now merged, keeping the object that other claims use. A different word anywhere ("supplies of uranium" / "supplies of thorium") keeps them apart.
+
 ## 0.11.0 — accuracy, a clearer explorer and a larger example
 
 ### Evaluation

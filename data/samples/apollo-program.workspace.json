@@ -1848,10 +1848,9 @@
     },
     {
       "subject": "Frank Borman",
-      "predicate": "was one of",
-      "object": "first humans to leave Earth orbit",
+      "predicate": "was among first humans to leave",
+      "object": "Earth orbit",
       "subject_type": "person",
-      "object_type": "group",
       "time": "December 1968",
       "evidence": [
         {
@@ -1869,14 +1868,20 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_f385e273c3fba1054952",
-      "document": "apollo-program.txt"
+      "document": "apollo-program.txt",
+      "object_type": "place",
+      "origins": [
+        {
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt"
+        }
+      ]
     },
     {
       "subject": "Jim Lovell",
-      "predicate": "was one of",
-      "object": "first humans to leave Earth orbit",
+      "predicate": "was among first humans to leave",
+      "object": "Earth orbit",
       "subject_type": "person",
-      "object_type": "group",
       "time": "December 1968",
       "evidence": [
         {
@@ -1894,14 +1899,20 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_f385e273c3fba1054952",
-      "document": "apollo-program.txt"
+      "document": "apollo-program.txt",
+      "object_type": "place",
+      "origins": [
+        {
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt"
+        }
+      ]
     },
     {
       "subject": "William Anders",
-      "predicate": "was one of",
-      "object": "first humans to leave Earth orbit",
+      "predicate": "was among first humans to leave",
+      "object": "Earth orbit",
       "subject_type": "person",
-      "object_type": "group",
       "time": "December 1968",
       "evidence": [
         {
@@ -1919,7 +1930,14 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_f385e273c3fba1054952",
-      "document": "apollo-program.txt"
+      "document": "apollo-program.txt",
+      "object_type": "place",
+      "origins": [
+        {
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt"
+        }
+      ]
     },
     {
       "subject": "Frank Borman",
@@ -2032,81 +2050,6 @@
       "predicate": "flew around",
       "object": "Moon",
       "subject_type": "event",
-      "object_type": "place",
-      "time": "December 1968",
-      "evidence": [
-        {
-          "id": "passage_8d5b2976b66c2a657167",
-          "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-          "start": 2115,
-          "end": 2344,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_f385e273c3fba1054952",
-      "document": "apollo-program.txt"
-    },
-    {
-      "subject": "Frank Borman",
-      "predicate": "was among first humans to leave",
-      "object": "Earth orbit",
-      "subject_type": "person",
-      "object_type": "place",
-      "time": "December 1968",
-      "evidence": [
-        {
-          "id": "passage_8d5b2976b66c2a657167",
-          "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-          "start": 2115,
-          "end": 2344,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_f385e273c3fba1054952",
-      "document": "apollo-program.txt"
-    },
-    {
-      "subject": "Jim Lovell",
-      "predicate": "was among first humans to leave",
-      "object": "Earth orbit",
-      "subject_type": "person",
-      "object_type": "place",
-      "time": "December 1968",
-      "evidence": [
-        {
-          "id": "passage_8d5b2976b66c2a657167",
-          "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-          "start": 2115,
-          "end": 2344,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_f385e273c3fba1054952",
-      "document": "apollo-program.txt"
-    },
-    {
-      "subject": "William Anders",
-      "predicate": "was among first humans to leave",
-      "object": "Earth orbit",
-      "subject_type": "person",
       "object_type": "place",
       "time": "December 1968",
       "evidence": [
@@ -4037,69 +3980,6 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Apollo 11 crew",
-      "predicate": "included",
-      "object": "Neil Armstrong",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1a56bcb4faf3a1968526",
-          "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-          "start": 2465,
-          "end": 2553,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Apollo 11 crew",
-      "predicate": "included",
-      "object": "Buzz Aldrin",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1a56bcb4faf3a1968526",
-          "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-          "start": 2465,
-          "end": 2553,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Apollo program",
-      "predicate": "included",
-      "object": "Apollo 11",
-      "inferred": true,
-      "method": "llm_hub",
-      "evidence": [
-        {
-          "id": "passage_faf5cbd0f0a1e4980657",
-          "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
-          "start": 0,
-          "end": 108,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
-      "evidence_status": "source-linked"
-    },
-    {
       "subject": "Apollo 11",
       "predicate": "landed on",
       "object": "Moon",
@@ -4142,30 +4022,9 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "lunar module",
-      "predicate": "separated from",
-      "object": "command module",
-      "inferred": true,
-      "method": "llm_hub",
-      "evidence": [
-        {
-          "id": "passage_ae0dbcad1cf2da7df58d",
-          "text": "Under this plan a Saturn V rocket would launch a command and service module together with a separate lunar module; the lunar module would descend to the surface while the command module remained in lunar orbit.",
-          "start": 697,
-          "end": 907,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Under this plan a Saturn V rocket would launch a command and service module together with a separate lunar module; the lunar module would descend to the surface while the command module remained in lunar orbit.",
-      "evidence_status": "source-linked"
-    },
-    {
       "subject": "Apollo 11",
-      "predicate": "used",
-      "object": "command module",
+      "predicate": "carried",
+      "object": "Eagle (lunar module)",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
@@ -4178,18 +4037,100 @@
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
+        },
+        {
+          "id": "passage_c6f670158d87dee6bb00",
+          "text": "On 20 July the lunar module Eagle, flown by Armstrong and Aldrin, landed in the Sea of Tranquility while Collins orbited in the command module Columbia.",
+          "start": 2554,
+          "end": 2706,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
         }
       ],
       "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Apollo 13",
-      "predicate": "failed to land",
-      "object": "Moon",
+      "subject": "Apollo 7",
+      "predicate": "preceded",
+      "object": "Apollo 8",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
+        {
+          "id": "passage_8d5b2976b66c2a657167",
+          "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+          "start": 2115,
+          "end": 2344,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_321600bb2ecb2c7c3866",
+          "text": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
+          "start": 1987,
+          "end": 2114,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Apollo 8",
+      "predicate": "preceded",
+      "object": "Apollo 11",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_8d5b2976b66c2a657167",
+          "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+          "start": 2115,
+          "end": 2344,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_1a56bcb4faf3a1968526",
+          "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+          "start": 2465,
+          "end": 2553,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Apollo 11",
+      "predicate": "preceded",
+      "object": "Apollo 13",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_1a56bcb4faf3a1968526",
+          "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+          "start": 2465,
+          "end": 2553,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
         {
           "id": "passage_43ad210d0374a450adc3",
           "text": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
@@ -4201,55 +4142,54 @@
           "status": "source-linked"
         }
       ],
-      "source": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Buzz Aldrin",
-      "predicate": "walked on",
-      "object": "Moon",
-      "inferred": true,
-      "method": "llm_hub",
-      "evidence": [
-        {
-          "id": "passage_97f9cededf449e0c8fb2",
-          "text": "Armstrong became the first person to walk on the Moon, followed by Aldrin; they spent about two and a half hours outside, collected 21.5 kilograms of samples and deployed experiments including a seismometer and a laser reflector.",
-          "start": 2707,
-          "end": 2936,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Armstrong became the first person to walk on the Moon, followed by Aldrin; they spent about two and a half hours outside, collected 21.5 kilograms of samples and deployed experiments including a seismometer and a laser reflector.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Gene Cernan",
-      "predicate": "walked on",
-      "object": "Moon",
-      "inferred": true,
-      "method": "llm_hub",
-      "evidence": [
-        {
-          "id": "passage_5b1ecf5551e6fee78770",
-          "text": "Cernan was the last person to leave the lunar surface.",
-          "start": 4039,
-          "end": 4093,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Cernan was the last person to leave the lunar surface.",
+      "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
       "evidence_status": "source-linked"
     },
     {
       "subject": "Apollo 1 fire investigation",
-      "predicate": "examined",
+      "predicate": "investigated",
       "object": "command module fire",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_61bffec74163d9d03d10",
+          "text": "The program suffered its worst setback on 27 January 1967, when a fire in the command module during a launch rehearsal killed astronauts Gus Grissom, Ed White and Roger Chaffee.",
+          "start": 1636,
+          "end": 1813,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_a80895d7d2cc9ce17b15",
+          "text": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+          "start": 1857,
+          "end": 1986,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_1c1448935e18425ebc17",
+          "text": "The mission was later designated Apollo 1.",
+          "start": 1814,
+          "end": 1856,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The program suffered its worst setback on 27 January 1967, when a fire in the command module during a launch rehearsal killed astronauts Gus Grissom, Ed White and Roger Chaffee.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Apollo 1 fire investigation",
+      "predicate": "changed",
+      "object": "command module",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
@@ -4272,50 +4212,30 @@
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
-        },
-        {
-          "id": "passage_1c1448935e18425ebc17",
-          "text": "The mission was later designated Apollo 1.",
-          "start": 1814,
-          "end": 1856,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
         }
       ],
       "source": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Apollo 7",
-      "predicate": "preceded",
-      "object": "Apollo 8",
+      "subject": "Taurus-Littrow valley",
+      "predicate": "located on",
+      "object": "Moon",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
         {
-          "id": "passage_321600bb2ecb2c7c3866",
-          "text": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
-          "start": 1987,
-          "end": 2114,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_8d5b2976b66c2a657167",
-          "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
-          "start": 2115,
-          "end": 2344,
+          "id": "passage_2787cf0712ba00bb888e",
+          "text": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
+          "start": 3852,
+          "end": 4038,
           "page": 1,
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
+      "source": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
       "evidence_status": "source-linked"
     },
     {
@@ -4474,8 +4394,8 @@
       "chunks_done": 3,
       "usage": {},
       "cache_hits": 3,
-      "elapsed_seconds": 268.33
+      "elapsed_seconds": 145.57
     }
   ],
-  "updated": "2026-12-01T08:47:53.097117+00:00"
+  "updated": "2026-12-01T15:25:22.723978+00:00"
 }

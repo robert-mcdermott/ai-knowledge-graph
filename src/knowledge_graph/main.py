@@ -17,6 +17,7 @@ from knowledge_graph.entity_standardization import (
     PRONOUNS,
     infer_relationships,
     merge_reworded_claims,
+    merge_split_claims,
     standardize_entities,
 )
 from knowledge_graph.exports import export_graph, parse_formats
@@ -275,7 +276,7 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
         return []
 
     run.check()
-    all_results = merge_reworded_claims(merge_claims(all_results))
+    all_results = merge_split_claims(merge_reworded_claims(merge_claims(all_results)))
     # When every document is in the same detected language, the later phases (name merging,
     # inference, the name rule's wording) use it too.
     languages = {c.get("extraction", {}).get("language") for c in chunk_configs}

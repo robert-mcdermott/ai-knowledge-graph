@@ -49,8 +49,10 @@ application shows is right and reads well.
       their neighbours, then checked (Manhattan Project 40 groups to 20, Apollo 8 to 5)
 - [ ] The groups still separate: coffee has 13 and the Industrial Revolutions 14, mostly pairs the
       text never ties to anything else; run the passage step again after the taxonomy rule
-- [ ] Merge claims that say the same thing with different objects across a chunk boundary
-      ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit")
+- [x] Merge claims that say the same thing with different objects across a chunk boundary
+      ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit"),
+      when they cite the same passage
+- [ ] The same, when the two readings cite different passages ("about 75,000 residents" / "75,000 residents")
 - [x] Library and review flow of `graph-serve` checked on the 640-entity collection: reject,
       restore and merge each save in well under a second and keep nearly all theme names
 - [x] Browser flow tested against a live model: paste, preview, build, update, review and apply
