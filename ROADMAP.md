@@ -52,7 +52,7 @@ application shows is right and reads well.
 - [x] Merge claims that say the same thing with different objects across a chunk boundary
       ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit"),
       when they cite the same passage
-- [ ] The same, when the two readings cite different passages ("about 75,000 residents" / "75,000 residents")
+- [x] The same, when the two readings cite different passages ("about 75,000 residents" / "75,000 residents")
 - [x] Library and review flow of `graph-serve` checked on the 640-entity collection: reject,
       restore and merge each save in well under a second and keep nearly all theme names
 - [x] Browser flow tested against a live model: paste, preview, build, update, review and apply
@@ -85,7 +85,9 @@ Most claims in the new samples carry a date (57 of 98 for Marie Curie). Use them
 - [x] Read a starting year from `time` values ("July 1895", "before 1894", "late 18th century"),
       keeping the original text
 - [x] Time slider in the explorer that shows the graph up to a year, with play and pause
-- [ ] Finer than a year: months and days, and ranges with an end ("1965–1966" ends in 1966)
+- [x] Finer than a year: months and days are read from dates, and the timeline steps by month when
+      enough claims name one
+- [ ] Steps by day for a collection that covers only weeks; ranges with an end ("1965–1966" ends in 1966)
 - [x] Source reader: the full document with each claim's passage highlighted, using the stored
       character offsets; clicking a passage lists its claims and selects them in the graph
 - [x] Both work in the offline HTML page
@@ -98,7 +100,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] Optional embeddings from the configured endpoint's `/v1/embeddings`, stored in a sidecar,
       used for candidates when available
 - [x] Review queue in the browser: merge or "keep separate"
-- [ ] Keyboard shortcuts for the queue
+- [x] Keyboard shortcuts for the queue
 - [x] "Keep separate" decisions stored so a pair is not suggested again
 - [ ] Reuse the embeddings for semantic entity search and chat retrieval
 

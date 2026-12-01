@@ -160,7 +160,7 @@ def test_one_statement_split_two_ways_between_predicate_and_object_is_one_claim(
         dict(T("Frank Borman", "was one of", "first humans to leave Earth orbit"), evidence=[crew]),
         dict(T("Frank Borman", "was among first humans to leave", "Earth orbit"), evidence=[crew]),
         dict(T("command module", "returned to", "Earth orbit"), evidence=[later]),
-        # Not the same statement: a different word, a different passage, a denial.
+        # Not the same statement: a different word, a denial.
         dict(T("Trust", "worked to buy up", "world's known supplies of uranium"), evidence=[trust]),
         dict(T("Trust", "worked to buy up", "world's known supplies of thorium"), evidence=[trust]),
         dict(T("Oak Ridge", "grew to", "about 75,000 residents"), evidence=[crew]),
@@ -172,8 +172,12 @@ def test_one_statement_split_two_ways_between_predicate_and_object_is_one_claim(
     said = [(t["subject"], t["predicate"], t["object"]) for t in out]
     # The object other claims use is kept, so no entity exists only as a longer phrase.
     assert [c for c in said if c[0] == "Frank Borman"] == [("Frank Borman", "was among first humans to leave", "Earth orbit")]
-    assert len([c for c in said if c[0] == "Trust"]) == 2 and len([c for c in said if c[0] == "Oak Ridge"]) == 2
-    assert len([c for c in said if c[0] == "Hopper"]) == 2
+    assert len([c for c in said if c[0] == "Trust"]) == 2 and len([c for c in said if c[0] == "Hopper"]) == 2
+    # From different passages only articles, auxiliaries and "about" before a number may differ.
+    assert [c for c in said if c[0] == "Oak Ridge"] == [("Oak Ridge", "grew to", "75,000 residents")]
+    apart = [dict(T("Borman", "was among", "the critics"), evidence=[crew]), dict(T("Borman", "was", "critics"), evidence=[later]),
+             dict(T("Curie", "wrote about", "radium"), evidence=[crew]), dict(T("Curie", "wrote", "radium"), evidence=[later])]
+    assert merge_split_claims(apart) is apart
     assert merge_split_claims(out) is out  # nothing left to merge
     # With nothing else to choose between them, the shorter object wins and both passages are kept.
     same = merge_split_claims([dict(T("Oak Ridge", "grew to", "about 75,000 residents"), evidence=[crew, later]),

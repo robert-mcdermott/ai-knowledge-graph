@@ -347,7 +347,8 @@ def merge_reworded_claims(triples):
 
 # Words that may fall on either side of the split between a predicate and its object, or be dropped,
 # without changing what is said: "was one of | first humans" and "was among first humans to leave |".
-_SPLIT_FILLERS = _FILLER_WORDS | {"one", "of", "among", "about", "around", "approximately", "yet"}
+_ROUGHLY = {"about", "around", "approximately", "roughly", "nearly", "some"}
+_SPLIT_FILLERS = _FILLER_WORDS | _ROUGHLY | {"one", "of", "among", "yet"}
 
 
 def merge_split_claims(triples):
@@ -360,7 +361,17 @@ def merge_split_claims(triples):
     read as the same words in the same order once auxiliaries and articles are removed. A different
     word anywhere ("supplies of uranium" / "supplies of thorium") keeps them apart. The claim whose
     object is used more elsewhere is kept (the shorter object on a tie), with the evidence of both.
+
+    Claims from different passages are merged only on a stricter reading, where nothing but
+    auxiliaries, articles and "about" before a number is ignored: "grew to | about 75,000 residents"
+    and "grew to | 75,000 residents" are one claim, while "was among | the critics" and
+    "was | the critics" need a shared passage.
     """
+    def strict(t):
+        found = re.findall(r"[^\W_]+", unicodedata.normalize("NFKD", f"{t['predicate']} {t['object']}").casefold())
+        return tuple(w for i, w in enumerate(found) if w not in _FILLER_WORDS and not (
+            w in _ROUGHLY and i + 1 < len(found) and found[i + 1][0].isdigit()))
+
     def words(t):
         text = unicodedata.normalize("NFKD", f"{t['predicate']} {t['object']}").casefold()
         return tuple(w for w in re.findall(r"[^\W_]+", text) if w not in _SPLIT_FILLERS)
@@ -386,7 +397,7 @@ def merge_split_claims(triples):
         best = ranked[0]
         for t in ranked[1:]:
             times = {(x.get("time") or "").casefold() for x in (best, t)} - {""}
-            if t["object"] != best["object"] and len(times) < 2 and passages(t) & passages(best):
+            if t["object"] != best["object"] and len(times) < 2 and (passages(t) & passages(best) or strict(t) == strict(best)):
                 replace[id(t)] = best
     if not replace:
         return triples

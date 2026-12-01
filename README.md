@@ -114,7 +114,7 @@ Then ask, for example, "What does my research collection say about radium, and w
 
 **Share view** copies a link with the current view in its URL. Recipients need access to the same graph URL; a localhost link only works on your machine. For a portable result, export the HTML story instead.
 
-**Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow year by year. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. **Communities** filters by community, entity type, relationship, and minimum connections. **Display** contains physics, labels, inferred-edge visibility, fitting, and statistics. **Export** writes visible triples as JSON/CSV or an image as PNG. Dark mode is remembered in the browser.
+**Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow, by month when the dates name months and by year otherwise, with a line saying what each step adds. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. **Communities** filters by community, entity type, relationship, and minimum connections. **Display** contains physics, labels, inferred-edge visibility, fitting, and statistics. **Export** writes visible triples as JSON/CSV or an image as PNG. Dark mode is remembered in the browser.
 
 Static pages can save views in browser storage and export stories. Persistent claim corrections, collection changes, and model-backed chat require `graph-serve`.
 

@@ -226,9 +226,12 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
         edge = {"id": f"e{index}", "claim_id": triple.get("id") or claim_id(triple),
                 "triple": triple, "evidence": evidence_for(triple), "from": triple["subject"], "to": triple["object"], "label": triple["predicate"],
                 "title": title, "inferred": is_inferred, "arrows": "to"}
-        year = claim_year(triple.get("time"))
-        if year is not None:
-            edge["year"] = year
+        date = claim_date(triple.get("time"))
+        if date is not None:
+            edge["year"] = date[0]
+            edge["when"] = claim_when(triple.get("time"))
+            if date[1]:
+                edge["month"] = date[1]
         display_label = triple["predicate"]
         if triple.get("polarity") and triple["polarity"] != "positive":
             display_label = f"[{triple['polarity']}] " + display_label
@@ -361,6 +364,72 @@ def claim_year(time):
     return (int(century.group(1)) - 1) * 100 if century else None
 
 
+_MONTHS = {}
+for _number, _names in enumerate((
+        "january jan enero janvier januar janeiro gennaio", "february feb febrero février fevrier februar fevereiro febbraio",
+        "march mar marzo mars märz marz março marco", "april apr abril avril aprile", "may mayo mai maio maggio",
+        "june jun junio juin juni junho giugno", "july jul julio juillet juli julho luglio",
+        "august aug agosto août aout", "september sept sep septiembre setiembre septembre setembro settembre",
+        "october oct octubre octobre oktober outubro ottobre", "november nov noviembre novembre",
+        "december dec diciembre décembre decembre dezember dezembro dicembre"), start=1):
+    for _name in _names.split():
+        _MONTHS[_name] = _number
+_MONTH_NAMES = "|".join(sorted(_MONTHS, key=len, reverse=True))
+# "7 November 1867", "6 and 9 August 1945", "November 7, 1867", "2 de enero de 1492", "July 1895", "between July and August 1945"
+_WRITTEN_DATE = re.compile(
+    rf"(?:\b(\d{{1,2}})(?:st|nd|rd|th|º|\.)?\s+(?:(?:and|to|or|y|et|und|e|–|-)\s+\d{{1,2}}(?:st|nd|rd|th|º|\.)?\s+)?(?:de\s+|of\s+)?)?"
+    rf"\b({_MONTH_NAMES})\b\.?"
+    rf"(?:\s+(\d{{1,2}})(?:st|nd|rd|th)?(?=,|\s+(?:1\d{{3}}|20\d{{2}})))?", re.IGNORECASE)
+_ISO_DATE = re.compile(r"(?<!\d)(1\d{3}|20\d{2})-(\d{2})(?:-(\d{2}))?(?!\d)")
+# A part of a year, when no month is named: "early 1945", "spring of 1945", "by the end of 1944".
+_PART_OF_YEAR = (("early", 1), ("spring", 3), ("summer", 6), ("mid", 6), ("autumn", 9), ("fall of", 9), ("late", 10), ("end of", 12),
+                 ("principios", 1), ("primavera", 3), ("verano", 6), ("mediados", 6), ("otoño", 9), ("finales", 10))
+
+
+def claim_date(time):
+    """``(year, month, day)`` where a claim's ``time`` starts; month and day are ``None`` when not given.
+
+    "6 August 1945" gives (1945, 8, 6), "July 1895" (1895, 7, None), "1965–1966" (1965, None, None),
+    "between July and August 1945" (1945, 7, None), "spring of 1945" (1945, 3, None). A month is read
+    only for the earliest year named, so "1939 to August 1945" starts in 1939 with no month. A time
+    without a year ("24 July", "during the war") gives ``None``.
+    """
+    year = claim_year(time)
+    if year is None or not _YEAR.search(time):
+        return (year, None, None) if year is not None else None
+    found = []
+    for match in _ISO_DATE.finditer(time):
+        if int(match.group(1)) == year and 1 <= int(match.group(2)) <= 12:
+            found.append((int(match.group(2)), int(match.group(3)) if match.group(3) else None))
+    for match in _WRITTEN_DATE.finditer(time):
+        after = _YEAR.search(time, match.end())  # a month belongs to the next year written after it
+        if after and int(after.group(1)) == year:
+            day = match.group(1) or match.group(3)
+            found.append((_MONTHS[match.group(2).lower()], int(day) if day and 1 <= int(day) <= 31 else None))
+    if found:
+        month, day = min(found, key=lambda d: (d[0], d[1] or 0))
+        return (year, month, day)
+    lowered = time.lower()
+    position = lowered.find(str(year))
+    for word, month in _PART_OF_YEAR:
+        if re.search(rf"\b{word}\b", lowered[:position]):
+            return (year, month, None)
+    return (year, None, None)
+
+
+def claim_when(time):
+    """A claim's starting date as a number of years, for ordering on the timeline: 1945.5 is July 1945.
+
+    Months are twelfths of a year and days are thirty-firsts of a month, so equal dates give equal
+    numbers and the page can recover the month and day from the value.
+    """
+    date = claim_date(time)
+    if date is None:
+        return None
+    year, month, day = date
+    return round(year + ((month or 1) - 1) / 12 + ((day or 1) - 1) / 372, 5)
+
+
 MAX_EMBEDDED_TEXT = 2_000_000  # characters of source text a page may carry for the reader
 
 
@@ -372,10 +441,13 @@ def source_texts(workspace):
 
 
 def _timeline(edges):
-    """First and last year among dated relationships, and how many there are; the page offers a
-    timeline when enough of the graph is dated to make one worthwhile."""
+    """First and last year among dated relationships, how many are dated and how many name a month;
+    the page offers a timeline when enough of the graph is dated, and steps by month when the span
+    is short and the months are known."""
     years = [e["year"] for e in edges if "year" in e]
-    return {"first": min(years), "last": max(years), "dated": len(years)} if years else {"dated": 0}
+    if not years:
+        return {"dated": 0}
+    return {"first": min(years), "last": max(years), "dated": len(years), "months": sum(1 for e in edges if e.get("month"))}
 
 
 def attach_workspace(graph_data, workspace):

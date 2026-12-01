@@ -39,7 +39,7 @@
   function renderCorrections() {
     const rejected=meta.reviewClaims||[], merges=(meta.corrections||{}).merges||{}, retyped=(meta.corrections||{}).types||{}, suggested=meta.mergeSuggestions||[];
     const count=$('review-count'); if(count){count.textContent=suggested.length||'';count.classList.toggle('hidden',!suggested.length);}
-    $('corrections-list').innerHTML=(suggested.length?'<h4>Possible duplicates</h4><p class="muted">Names that may be the same thing. Merging can be undone below.</p>'+
+    $('corrections-list').innerHTML=(suggested.length?'<h4>Possible duplicates</h4><p class="muted">Names that may be the same thing. Merging can be undone below.<br>Keys for the outlined pair: <kbd>m</kbd> merge · <kbd>k</kbd> keep separate · <kbd>n</kbd> next</p>'+
       suggested.map((s,i)=>`<div class="evidence-card suggestion"><p><button class="evidence-link pair-name" data-show="${esc(s.source)}">${esc(labelOf(s.source))}</button> <span class="muted">and</span> <button class="evidence-link pair-name" data-show="${esc(s.target)}">${esc(labelOf(s.target))}</button></p><small class="muted">${esc(s.reason)}${s.shared.length?' · both linked to '+esc(s.shared.map(labelOf).join(', ')):''}</small><div class="compact-row"><button class="btn small on" data-accept="${i}">Merge</button><button class="btn small" data-separate="${i}">Keep separate</button></div></div>`).join(''):'')+
       '<h4>Rejected claims</h4>'+ (rejected.length?rejected.map(t=>`<div class="evidence-card"><p>${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}</p><button class="btn small" data-restore="${esc(t.id)}">Restore</button></div>`).join(''):'<p class="muted">No rejected claims.</p>')+
       '<h4>Entity merges</h4>'+(Object.entries(merges).map(([a,b])=>`<div class="evidence-card">${esc(a)} → ${esc(b)} <button class="btn small" data-unmerge="${esc(a)}">Undo merge</button></div>`).join('')||'<p class="muted">No merges yet.</p>')+
@@ -50,7 +50,22 @@
     list.querySelectorAll('[data-unmerge]').forEach(b=>b.onclick=()=>correct('unmerge',{source:b.dataset.unmerge}));
     list.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>{const s=suggested[b.dataset.accept];correct('merge',{source:s.source,target:s.target});});
     list.querySelectorAll('[data-separate]').forEach(b=>b.onclick=()=>{const s=suggested[b.dataset.separate];correct('separate',{source:s.source,target:s.target});});
-    list.querySelectorAll('.suggestion').forEach((card,i)=>card.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const pair=[suggested[i].source,suggested[i].target].filter(n=>nodes.get(n));if(pair.length){network.selectNodes(pair);network.fit({nodes:pair,animation:true});}}));
+    list.querySelectorAll('.suggestion').forEach((card,i)=>card.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>showPair(i)));
+    markSuggestion();
+  }
+  // The review queue by keyboard: one pair is current; m merges it, k keeps it separate, n moves on.
+  var reviewAt=0;  // var: renderCorrections may run before this line
+  function showPair(i) { const s=(meta.mergeSuggestions||[])[i]; if(!s)return; const pair=[s.source,s.target].filter(n=>nodes.get(n)); if(pair.length){network.selectNodes(pair);network.fit({nodes:pair,animation:true});} }
+  function markSuggestion(scroll) { $('corrections-list').querySelectorAll('.suggestion').forEach((card,i)=>{card.classList.toggle('current',i===(reviewAt||0)); if(scroll&&i===reviewAt)card.scrollIntoView({block:'nearest'});}); }
+  function reviewKey(key) {
+    const suggested=meta.mergeSuggestions||[];
+    if(!meta.reviewEndpoint||!suggested.length||$('review-panel').classList.contains('hidden'))return false;
+    const s=suggested[reviewAt||0]||suggested[0];
+    if(key==='m')correct('merge',{source:s.source,target:s.target});
+    else if(key==='k')correct('separate',{source:s.source,target:s.target});
+    else if(key==='n'){reviewAt=((reviewAt||0)+1)%suggested.length;markSuggestion(true);showPair(reviewAt);}
+    else return false;
+    return true;
   }
   const resolveName = value => KG.nodes.find(n=>n.id.toLowerCase()===value.toLowerCase()||(n.label||'').toLowerCase()===value.toLowerCase())?.id;
   $('merge-entities').onclick=()=>correct('merge',{source:resolveName($('merge-source').value),target:resolveName($('merge-target').value)});
@@ -95,7 +110,7 @@
     state.hiddenCommunities=new Set(Array.isArray(view.hiddenCommunities)?view.hiddenCommunities:[]);state.hiddenTypes=new Set(Array.isArray(view.hiddenTypes)?view.hiddenTypes:[]);
     state.minDegree=Number(view.minDegree)||1;state.inferred=view.inferred!==false;state.document=view.document||'';
     state.undated=view.undated===true; if($('timeline-undated'))$('timeline-undated').checked=state.undated;
-    if(timelineReady&&Number.isFinite(view.untilYear)){ $('timeline').classList.remove('hidden'); $('btn-timeline').classList.add('on'); state.untilYear=Math.round(view.untilYear); $('timeline-year').value=state.untilYear; showYear(); }
+    if(timelineReady&&Number.isFinite(view.untilYear)){ $('timeline').classList.remove('hidden'); $('btn-timeline').classList.add('on'); const t=tickFromSaved(view.untilYear); state.untilYear=tickValue(t); $('timeline-year').value=stepIndex(t); showYear(); }
     else if(state.untilYear!=null){ $('timeline').classList.add('hidden'); $('btn-timeline').classList.remove('on'); state.untilYear=null; }
     state.predicate=view.predicate||'';state.focusHops=Math.min(Number(view.focusHops)||0,5);state.focusRoot=view.focusRoot;
     state.edgeLabels=['auto','all','none','selection'].includes(view.edgeLabels)?view.edgeLabels:'auto';
@@ -197,36 +212,59 @@
     $('source-list').querySelectorAll('[data-document]').forEach(b=>b.onclick=()=>{state.document=b.dataset.document;applyFilters();toast(state.document?'Showing '+state.document:'Showing all documents');});
     if(meta.manageUrl){$('manage-collection').href=meta.manageUrl;$('manage-collection').classList.remove('hidden');}
   }
-  // ---------- timeline: the graph as it stood in a given year ----------
+  // ---------- timeline: the graph as it stood at a given year, or month when the span is short ----------
   const span=meta.timeline||{dated:0};
   const timelineReady=span.dated>=5&&span.last>span.first;
+  // Step by month when a good share of the dated claims name one.
+  const tlUnit=(span.months>=5&&span.months*3>=span.dated)?12:1;
+  const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  // A claim's place on the slider. With monthly steps a claim dated only by its year counts from that
+  // year's December: "1945" must not appear before "August 1945".
+  function tickOf(r) { return r.year==null?null:tlUnit===1?r.year:(r.month?Math.floor(r.when*12+1e-3):r.year*12+11); }
+  const ticks=relations.map(tickOf).filter(t=>t!=null), tickFirst=Math.min(...ticks), tickLast=Math.max(...ticks);
+  // The slider moves through the years or months in which something happened, not through empty time:
+  // every notch changes the graph, and a few late dates do not squeeze the busy years into a sliver.
+  const steps=[...new Set(ticks)].sort((a,b)=>a-b);
+  function stepIndex(t) { let i=0; while(i+1<steps.length&&steps[i+1]<=t)i++; return i; }
+  // With monthly steps the stored value is the middle of the month, so it is never a whole number.
+  function untilTick() { return tlUnit===1?Math.round(state.untilYear):Math.floor(state.untilYear*12+1e-6); }
+  function tickValue(t) { return tlUnit===1?t:Math.round((t+0.5)/12*1e4)/1e4; }
+  function afterTimeline(r) { return tickOf(r)>untilTick(); }
+  function tickLabel(t) { return tlUnit===1?String(t):t%12===11?`the end of ${Math.floor(t/12)}`:`${MONTH_NAMES[((t%12)+12)%12]} ${Math.floor(t/12)}`; }
   let timelineTimer=null;
   function showYear() {
-    const dated=relations.filter(r=>r.year!=null&&r.year<=state.untilYear).length;
-    $('timeline-label').textContent=`up to ${state.untilYear} · ${dated} of ${span.dated} dated`;
+    const until=untilTick(), dated=ticks.filter(t=>t<=until).length;
+    $('timeline-label').textContent=`up to ${tickLabel(until)} · ${dated} of ${span.dated} dated`;
+    // What this step adds, so the timeline reads as a sequence of events and not only a growing graph.
+    const fresh=relations.filter(r=>tickOf(r)===until).sort((x,y)=>(x.inferred?1:0)-(y.inferred?1:0)||(x.when||0)-(y.when||0));
+    $('timeline-news').innerHTML=fresh.length?`<b>${esc(tlUnit===12&&until%12===11?'In '+Math.floor(until/12):tickLabel(until))}:</b> `+
+      fresh.slice(0,3).map(r=>esc(`${labelOf(r.from)} ${r.label} ${labelOf(r.to)}`)).join(' · ')+(fresh.length>3?` · and ${fresh.length-3} more`:''):'';
   }
-  function setYear(year) { state.untilYear=year; $('timeline-year').value=year; showYear(); applyFilters(); }
+  function setTick(t) { state.untilYear=tickValue(t); $('timeline-year').value=stepIndex(t); showYear(); applyFilters(); }
+  // A view saved before the timeline had months names a whole year: show all of that year.
+  function tickFromSaved(value) { return Math.max(tickFirst,Math.min(tickLast,tlUnit===1?Math.round(value):Number.isInteger(value)?value*12+11:Math.floor(value*12+1e-6))); }
   function stopTimeline() { clearInterval(timelineTimer); timelineTimer=null; $('timeline-play').textContent='Play'; }
   function toggleTimeline(open) {
     const show=open===undefined?$('timeline').classList.contains('hidden'):open;
     $('timeline').classList.toggle('hidden',!show); $('btn-timeline').classList.toggle('on',show);
-    if(show){ if(state.untilYear==null) setYear(span.last); }
+    if(show){ if(state.untilYear==null) setTick(tickLast); }
     else { stopTimeline(); state.untilYear=null; applyFilters(); }
   }
   if(timelineReady){
     $('btn-timeline').classList.remove('hidden');
-    Object.assign($('timeline-year'),{min:span.first,max:span.last,step:1,value:span.last});
+    Object.assign($('timeline-year'),{min:0,max:steps.length-1,step:1,value:steps.length-1});
+    if(tlUnit===12){ $('btn-timeline').title='Show the graph as it stood in a given month (t)'; $('timeline-play').title='Play through the months'; $('timeline-year').setAttribute('aria-label','Show relationships up to this month'); }
+    $('timeline-year').title=tlUnit===12?'Each step is a month in which something happened. A claim dated only by its year appears at the end of that year.':'Each step is a year in which something happened.';
     $('btn-timeline').onclick=()=>toggleTimeline();
     $('timeline-close').onclick=()=>toggleTimeline(false);
-    $('timeline-year').oninput=()=>{stopTimeline();setYear(Number($('timeline-year').value));};
+    $('timeline-year').oninput=()=>{stopTimeline();setTick(steps[Number($('timeline-year').value)]);};
     $('timeline-undated').onchange=()=>{state.undated=$('timeline-undated').checked;applyFilters();};
     $('timeline-play').onclick=()=>{
       if(timelineTimer){stopTimeline();return;}
-      // Step through the years that have something new, so a long quiet stretch does not stall the animation.
-      const years=[...new Set(relations.filter(r=>r.year!=null).map(r=>r.year))].sort((a,b)=>a-b);
-      let i=state.untilYear>=span.last?0:Math.max(0,years.findIndex(y=>y>state.untilYear));
-      $('timeline-play').textContent='Pause'; setYear(years[i]);
-      timelineTimer=setInterval(()=>{ i++; if(i>=years.length){stopTimeline();return;} setYear(years[i]); },900);
+      // Step through the years or months that have something new, so a long quiet stretch does not stall the animation.
+      let i=untilTick()>=tickLast?0:Math.max(0,steps.findIndex(t=>t>untilTick()));
+      $('timeline-play').textContent='Pause'; setTick(steps[i]);
+      timelineTimer=setInterval(()=>{ i++; if(i>=steps.length){stopTimeline();return;} setTick(steps[i]); },tlUnit===12?700:900);
     };
   }
   $('btn-discover').onclick=()=>togglePanel('discover');$('btn-stories').onclick=()=>togglePanel('stories');$('btn-sources').onclick=()=>togglePanel('sources-panel');$('btn-review').onclick=()=>togglePanel('review-panel');
