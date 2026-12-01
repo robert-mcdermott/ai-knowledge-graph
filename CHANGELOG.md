@@ -1,13 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 — MCP server and checked inference
 
 ### Added
 
 - `graph-mcp`, an MCP server (the `[mcp]` extra) that lets Claude and other agents use collections: list them, get an overview, search entities and claims, trace a path, read the source passages behind a claim, preview a document, and add one. Read tools make no model calls. `--read-only` removes the write tool and `--check` prints what a client would see. See [docs/MCP.md](docs/MCP.md).
 
+### Changed
+
+- A relationship proposed by a model during inference is kept only when the model, shown the source passages about both entities, cites one that supports it. That passage is stored as the claim's evidence and shown in the explorer, in chat and in the MCP tools. Unsupported proposals are dropped, so graphs have fewer inferred edges and some small groups of entities are no longer linked to the main graph. `inference.require_support = false` restores the old behaviour. Checking costs about one model request per ten proposals.
+- Proposals with a vague predicate ("is", "related to") are dropped.
+
 ### Fixed
 
+- The taxonomy rule no longer treats a word that follows a preposition as the head of a phrase ("remains of Marie Curie is a Curie"), links a name to the same name with an article, or links a phrase to a part of a name it already links to.
+- The sample graphs are regenerated: "Henri Becquerel discovered radium" and "University of Warsaw located in Bronisława" are gone, and every model-proposed claim cites a passage.
 - Entity standardization no longer applies a model-proposed merge of different people, of a pronoun with a name, or of two entities that a claim relates to each other. In the 0.9.0 Marie Curie sample this had put her mother's and sister's claims on Marie Curie and Jacques Curie's on Pierre Curie. The merge prompt now asks only for spelling variants of the same thing.
 - Claims whose subject or object is a bare pronoun are dropped at extraction, and the prompt asks for the name instead.
 - Rejecting a claim, merging names, saving a view or applying an update in `graph-serve` no longer erases the collection's community names; a name is kept when its central entities are still together.

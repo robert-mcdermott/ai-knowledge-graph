@@ -9,7 +9,7 @@ resolution-markers = [
 
 [[package]]
 name = "ai-knowledge-graph"
-version = "0.9.0"
+version = "0.10.0"
 source = { editable = "." }
 dependencies = [
     { name = "jinja2" },

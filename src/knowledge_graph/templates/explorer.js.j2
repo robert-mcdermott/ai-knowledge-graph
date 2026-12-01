@@ -17,7 +17,7 @@
     const t=r.triple||{}, evidence=evidenceFor(r);
     $('evidence-content').innerHTML=`<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
       qualifiers(t).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
-      `<p class="muted">${r.inferred?'Inferred by '+esc(r.method||'an inference method')+'. A connection is not proof of causation.':evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
+      `<p class="muted">${r.inferred?(evidence.length?'Proposed by '+esc(r.method||'an inference method')+' and checked against the passage below. The check is made by a model and can be wrong.':'Inferred by '+esc(r.method||'an inference method')+'. A connection is not proof of causation.'):evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
       evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote><span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
       (meta.reviewEndpoint?'<button class="btn" id="reject-claim">Reject this claim</button>':'<p class="muted">Open this graph in the local app to save corrections.</p>');
     if($('reject-claim')) $('reject-claim').onclick=()=>correct('reject',{claim_id:id});

@@ -71,7 +71,7 @@ Without a usable configuration file the server still starts and serves the read 
 | `kg_preview_document` | What adding a document would do, without calling the model or writing anything. |
 | `kg_add_document` | Extracts claims from a document's text and adds them to a collection, creating it if needed. |
 
-Each claim is marked `extracted` or `inferred`. An extracted claim says whether its evidence is `source-linked` or `unverified`. Lists carry the first 300 characters of the first passage; `kg_get_claim` returns passages in full. Entity names are matched without regard to case, and aliases are accepted.
+Each claim is marked `extracted` or `inferred`. An extracted claim says whether its evidence is `source-linked` or `unverified`. An inferred claim that a model proposed carries the passage it was checked against (`checked_against`); a rule-based one has none. Lists carry the first 300 characters of the first passage; `kg_get_claim` returns passages in full. Entity names are matched without regard to case, and aliases are accepted.
 
 Things to try once it is connected:
 

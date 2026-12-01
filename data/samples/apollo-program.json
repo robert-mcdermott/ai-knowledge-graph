@@ -3469,20 +3469,25 @@
     "rejected": false
   },
   {
-    "subject": "Apollo hardware",
-    "predicate": "derived from",
-    "object": "Apollo program",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_2c44f6ba8a67feff2e36",
-    "rejected": false
-  },
-  {
     "subject": "Harrison Schmitt",
     "predicate": "walked on",
     "object": "the Moon",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_2787cf0712ba00bb888e",
+        "text": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
+        "start": 3852,
+        "end": 4038,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
+    "evidence_status": "source-linked",
     "id": "claim_45070f00ad5d0c035a54",
     "rejected": false
   },
@@ -3492,6 +3497,20 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_9022f79a182615a6f0b1",
+        "text": "Apollo 15 introduced the Lunar Roving Vehicle, built by Boeing, which let David Scott and James Irwin explore the Hadley Rille region.",
+        "start": 3596,
+        "end": 3730,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 15 introduced the Lunar Roving Vehicle, built by Boeing, which let David Scott and James Irwin explore the Hadley Rille region.",
+    "evidence_status": "source-linked",
     "id": "claim_6f977c9aa51c1f1a7e03",
     "rejected": false
   },
@@ -3501,6 +3520,20 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d3d67bb56279ef2bb6d8",
+        "text": "Apollo 12 landed in November 1969 near the Surveyor 3 probe, and Pete Conrad and Alan Bean retrieved parts of it for study.",
+        "start": 3046,
+        "end": 3169,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 12 landed in November 1969 near the Surveyor 3 probe, and Pete Conrad and Alan Bean retrieved parts of it for study.",
+    "evidence_status": "source-linked",
     "id": "claim_13dab81fbee0edc2cc78",
     "rejected": false
   },
@@ -3510,6 +3543,20 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_8974de9116b6e0f984d4",
+        "text": "Apollo 14, commanded by Alan Shepard in 1971, reached the Fra Mauro highlands.",
+        "start": 3517,
+        "end": 3595,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 14, commanded by Alan Shepard in 1971, reached the Fra Mauro highlands.",
+    "evidence_status": "source-linked",
     "id": "claim_a90c42ad1f451fc87387",
     "rejected": false
   },
@@ -3519,16 +3566,21 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_321600bb2ecb2c7c3866",
+        "text": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
+        "start": 1987,
+        "end": 2114,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
+    "evidence_status": "source-linked",
     "id": "claim_dff9df43a3fe4dfd7986",
-    "rejected": false
-  },
-  {
-    "subject": "the command module in Earth orbit",
-    "predicate": "entered",
-    "object": "Earth orbit",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_8a5fbbb43f7412319e60",
     "rejected": false
   },
   {
@@ -3537,6 +3589,20 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_61bffec74163d9d03d10",
+        "text": "The program suffered its worst setback on 27 January 1967, when a fire in the command module during a launch rehearsal killed astronauts Gus Grissom, Ed White and Roger Chaffee.",
+        "start": 1636,
+        "end": 1813,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The program suffered its worst setback on 27 January 1967, when a fire in the command module during a launch rehearsal killed astronauts Gus Grissom, Ed White and Roger Chaffee.",
+    "evidence_status": "source-linked",
     "id": "claim_75ef1e80b135c947ba1c",
     "rejected": false
   },
@@ -3546,25 +3612,31 @@
     "object": "Saturn V",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d92eec9fb0886c0e5bb2",
+        "text": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+        "start": 1305,
+        "end": 1518,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_ae0dbcad1cf2da7df58d",
+        "text": "Under this plan a Saturn V rocket would launch a command and service module together with a separate lunar module; the lunar module would descend to the surface while the command module remained in lunar orbit.",
+        "start": 697,
+        "end": 907,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+    "evidence_status": "source-linked",
     "id": "claim_af931a688bcddceeefca",
-    "rejected": false
-  },
-  {
-    "subject": "the astronauts",
-    "predicate": "include",
-    "object": "Jim Lovell",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_f0403f9e87bda7520102",
-    "rejected": false
-  },
-  {
-    "subject": "the Mission Control team",
-    "predicate": "supported",
-    "object": "Apollo 13",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_bccf33aac4a6415bbb06",
     "rejected": false
   },
   {
@@ -3573,6 +3645,30 @@
     "object": "Apollo 11",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d92eec9fb0886c0e5bb2",
+        "text": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+        "start": 1305,
+        "end": 1518,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_1a56bcb4faf3a1968526",
+        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+        "start": 2465,
+        "end": 2553,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+    "evidence_status": "source-linked",
     "id": "claim_ca07b50cd4fed5e7d997",
     "rejected": false
   },
@@ -3582,16 +3678,31 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1c1448935e18425ebc17",
+        "text": "The mission was later designated Apollo 1.",
+        "start": 1814,
+        "end": 1856,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The mission was later designated Apollo 1.",
+    "evidence_status": "source-linked",
     "id": "claim_35ebe3f8ecdffdcd6216",
-    "rejected": false
-  },
-  {
-    "subject": "the investigation",
-    "predicate": "followed",
-    "object": "Apollo 1",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_cb792010f5d777b0978a",
     "rejected": false
   },
   {
@@ -3600,16 +3711,31 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_b9337b307e943bb2063a",
+        "text": "Apollo 9 tested the lunar module in Earth orbit, and Apollo 10 flew a full dress rehearsal in lunar orbit in May 1969.",
+        "start": 2345,
+        "end": 2463,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+    "evidence_status": "source-linked",
     "id": "claim_d91f61787d089c41a83d",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 10",
-    "predicate": "used",
-    "object": "command module",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_1c24fe03f9e0bd57dea3",
     "rejected": false
   },
   {
@@ -3618,16 +3744,31 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_405cd7f84dd6c56477a8",
+        "text": "Apollo 17, launched in December 1972, was the final lunar landing.",
+        "start": 3785,
+        "end": 3851,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+    "evidence_status": "source-linked",
     "id": "claim_143a97b5db0a3491aad3",
-    "rejected": false
-  },
-  {
-    "subject": "the final lunar landing",
-    "predicate": "occurred on",
-    "object": "the Moon",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_7cd930e5a493ee023cb2",
     "rejected": false
   },
   {
@@ -3636,25 +3777,31 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_402dd8ddcf9e57e54f95",
+        "text": "Apollo 16 landed in the Descartes Highlands in 1972.",
+        "start": 3731,
+        "end": 3783,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+    "evidence_status": "source-linked",
     "id": "claim_52e8c11cb100c31dfb47",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 16",
-    "predicate": "visited",
-    "object": "the Moon",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_3e5ca5de88d0962e93e9",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo Guidance Computer",
-    "predicate": "used by",
-    "object": "Apollo 11",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_2b72e4df206a7c3a7685",
     "rejected": false
   },
   {
@@ -3663,6 +3810,20 @@
     "object": "Apollo Guidance Computer",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_e164c6129652833481a7",
+        "text": "North American Aviation built the command and service module, Grumman built the lunar module on Long Island, and the MIT Instrumentation Laboratory designed the Apollo Guidance Computer, whose flight software was led by Margaret Hamilton.",
+        "start": 1066,
+        "end": 1304,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "North American Aviation built the command and service module, Grumman built the lunar module on Long Island, and the MIT Instrumentation Laboratory designed the Apollo Guidance Computer, whose flight software was led by Margaret Hamilton.",
+    "evidence_status": "source-linked",
     "id": "claim_0c268a6f7905d459d735",
     "rejected": false
   },
@@ -3672,6 +3833,20 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_740739dd475b9802927a",
+        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
+        "start": 109,
+        "end": 387,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
+    "evidence_status": "source-linked",
     "id": "claim_c58b833a2a7503e99cf8",
     "rejected": false
   },
@@ -3681,6 +3856,30 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_1a56bcb4faf3a1968526",
+        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+        "start": 2465,
+        "end": 2553,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+    "evidence_status": "source-linked",
     "id": "claim_6ae7cbc23aa753286336",
     "rejected": false
   },
@@ -3690,6 +3889,30 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_43ad210d0374a450adc3",
+        "text": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
+        "start": 3171,
+        "end": 3338,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
+    "evidence_status": "source-linked",
     "id": "claim_15348dba351ab333d6e3",
     "rejected": false
   },
@@ -3699,16 +3922,31 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_8d5b2976b66c2a657167",
+        "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+        "start": 2115,
+        "end": 2344,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+    "evidence_status": "source-linked",
     "id": "claim_8b38118b4c2082605f5e",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo-Soyuz Test Project",
-    "predicate": "part of",
-    "object": "Apollo program",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_ad2c21123ef6c44986e9",
     "rejected": false
   },
   {
@@ -3717,34 +3955,21 @@
     "object": "lunar module",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_c6f670158d87dee6bb00",
+        "text": "On 20 July the lunar module Eagle, flown by Armstrong and Aldrin, landed in the Sea of Tranquility while Collins orbited in the command module Columbia.",
+        "start": 2554,
+        "end": 2706,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "On 20 July the lunar module Eagle, flown by Armstrong and Aldrin, landed in the Sea of Tranquility while Collins orbited in the command module Columbia.",
+    "evidence_status": "source-linked",
     "id": "claim_dcc43d79b0434d41bf86",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "used",
-    "object": "Saturn V",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_b10c7ce4c3c745070894",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "used",
-    "object": "Eagle",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_c8ec1071cd3ecd519cba",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "landed on",
-    "object": "the Moon",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_0b6c8fb69bb2bc4dfcf6",
     "rejected": false
   },
   {
@@ -3753,34 +3978,21 @@
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
     "id": "claim_ea735c1f7c84efa9311b",
-    "rejected": false
-  },
-  {
-    "subject": "Lunar Roving Vehicle",
-    "predicate": "used on",
-    "object": "the Moon",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_d56c37688a21a02c082d",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 17",
-    "predicate": "used",
-    "object": "Lunar Roving Vehicle",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_92fc775cf08bafdd4792",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 17",
-    "predicate": "visited",
-    "object": "Taurus-Littrow valley",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_39ae3d6f642fce52f52c",
     "rejected": false
   },
   {
@@ -3789,61 +4001,21 @@
     "object": "the Moon",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_2787cf0712ba00bb888e",
+        "text": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
+        "start": 3852,
+        "end": 4038,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
+    "evidence_status": "source-linked",
     "id": "claim_a5d235ee486e489ed86b",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 13",
-    "predicate": "experienced",
-    "object": "a fire in the command module",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_f2ace27990935517af0a",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "visited",
-    "object": "Surveyor 3 probe",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_4c95a8854b5fe9a24feb",
-    "rejected": false
-  },
-  {
-    "subject": "Surveyor 3 probe",
-    "predicate": "located on",
-    "object": "the Moon",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_7fce4afc571d545ee1bf",
-    "rejected": false
-  },
-  {
-    "subject": "Saturn V",
-    "predicate": "launched",
-    "object": "Apollo 8",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_af8accedc2e31244b716",
-    "rejected": false
-  },
-  {
-    "subject": "Saturn V",
-    "predicate": "launched",
-    "object": "Apollo 13",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_95eac69f90bded3eae04",
-    "rejected": false
-  },
-  {
-    "subject": "lunar module",
-    "predicate": "landed on",
-    "object": "the Moon",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_ceb93f929ad5e3056235",
     "rejected": false
   },
   {
@@ -3852,6 +4024,20 @@
     "object": "the Moon",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_8d5b2976b66c2a657167",
+        "text": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+        "start": 2115,
+        "end": 2344,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "In December 1968 Apollo 8 carried Frank Borman, Jim Lovell and William Anders around the Moon; they became the first humans to leave Earth orbit and see the far side of the Moon, and Anders took the photograph known as Earthrise.",
+    "evidence_status": "source-linked",
     "id": "claim_c8766eb49a94ff572ebc",
     "rejected": false
   },
@@ -3861,79 +4047,30 @@
     "object": "Earth orbit",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_321600bb2ecb2c7c3866",
+        "text": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
+        "start": 1987,
+        "end": 2114,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 7, commanded by Wally Schirra in October 1968, was the first crewed flight and tested the command module in Earth orbit.",
+    "evidence_status": "source-linked",
     "id": "claim_af99ac6c5e04b6277959",
     "rejected": false
   },
   {
-    "subject": "382 kilograms of lunar rock and soil",
-    "predicate": "part of",
-    "object": "21.5 kilograms of samples",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_90048676d4b62831d1a9",
-    "rejected": false
-  },
-  {
-    "subject": "382 kilograms of lunar rock and soil",
-    "predicate": "collected by",
-    "object": "lunar module",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_7d32cee9ecd090d8302f",
-    "rejected": false
-  },
-  {
-    "subject": "lunar module",
-    "predicate": "enabled by",
-    "object": "lunar orbit rendezvous",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_5f4c4f842dd526cb0623",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "has crew",
-    "object": "Apollo 11 crew",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_4caae0fba45a7a342272",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 9",
-    "predicate": "part of",
-    "object": "Apollo program",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_fa26fc0d3e694db57459",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11 crew",
-    "predicate": "distinct from",
-    "object": "Apollo 13",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_5ed25797b07311713fb1",
-    "rejected": false
-  },
-  {
     "subject": "Skylab space station",
-    "predicate": "located in",
+    "predicate": "involves",
     "object": "space",
     "inferred": true,
-    "method": "llm_within",
-    "id": "claim_f55d61eb0952ea49154b",
-    "rejected": false
-  },
-  {
-    "subject": "the first international crewed space mission",
-    "predicate": "occurred in",
-    "object": "space",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_e5a3417b9598cd5c0a1f",
+    "method": "taxonomy",
+    "id": "claim_81637a05aeb70061b875",
     "rejected": false
   },
   {
@@ -3970,6 +4107,24 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_f6dbe87641febcc67623",
+    "rejected": false
+  },
+  {
+    "subject": "the command module in Earth orbit",
+    "predicate": "involves",
+    "object": "Earth orbit",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_722afd31ff27d6646f29",
+    "rejected": false
+  },
+  {
+    "subject": "the first international crewed space mission",
+    "predicate": "involves",
+    "object": "space",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_8bbdab3926ed1a0b4776",
     "rejected": false
   },
   {

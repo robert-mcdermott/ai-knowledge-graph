@@ -538,6 +538,8 @@ def infer_relationships(triples, config):
         candidates["lexical"] = _infer_relationships_by_lexical_similarity(
             all_entities, valid_triples, min_word_length=int(inf_cfg.get("lexical_min_word_length", 5)))
 
+    candidates = check_proposals(candidates, valid_triples, config)
+
     extracted_count = sum(1 for t in valid_triples if not t.get("inferred"))
     ratio = float(inf_cfg.get("max_inferred_ratio", 0.5))
     budget = int(extracted_count * ratio) if ratio >= 0 else None
@@ -687,6 +689,136 @@ def _llm_infer(config, system_prompt, user_prompt, method, context, known=None):
     return results
 
 
+LLM_METHODS = ("llm_bridge", "llm_hub", "llm_within")
+# A proposal with one of these predicates says nothing a reader can check or use.
+VAGUE_PREDICATES = {"is", "are", "was", "were", "related to", "relates to", "is related to", "associated with",
+                    "is associated with", "connected to", "is connected to", "linked to", "is linked to"}
+_CHECK_BATCH = 10          # proposals per model request
+_PASSAGES_PER_CLAIM = 4    # passages offered as possible support for one proposal
+
+
+def _passage_index(triples):
+    """``{entity: {passage id: passage}}`` from the evidence of the extracted claims an entity takes part in."""
+    index = defaultdict(dict)
+    for t in triples:
+        if t.get("inferred"):
+            continue
+        for passage in t.get("evidence") or []:
+            if isinstance(passage, dict) and isinstance(passage.get("text"), str) and passage["text"].strip():
+                key = passage.get("id") or passage["text"]
+                index[t["subject"]][key] = passage
+                index[t["object"]][key] = passage
+    return index
+
+
+def _passages_for(claim, index):
+    """The passages most likely to bear on a proposed claim: those about both entities first."""
+    about_subject, about_object = index.get(claim["subject"], {}), index.get(claim["object"], {})
+    subject, obj = claim["subject"].casefold(), claim["object"].casefold()
+    ranked = ([k for k in about_subject if k in about_object]
+              + [k for k, p in about_subject.items() if obj in p["text"].casefold()]
+              + [k for k, p in about_object.items() if subject in p["text"].casefold()]
+              + list(about_subject) + list(about_object))
+    both = {**about_subject, **about_object}
+    return [(key, both[key]) for key in dict.fromkeys(ranked)][:_PASSAGES_PER_CLAIM]
+
+
+def _mentions(passage, key, name, index):
+    """True when a passage has something to do with an entity: a claim about the entity cites it, or it
+    contains the name or one of the name's significant words."""
+    if key in index.get(name, {}):
+        return True
+    text = passage["text"].casefold()
+    if name.casefold() in text:
+        return True
+    words = [w for w in re.findall(r"\w+", name.casefold()) if len(w) >= 4 and w not in _PHRASE_BREAKERS]
+    return any(re.search(rf"\b{re.escape(word)}", text) for word in words)
+
+
+def check_proposals(candidates, triples, config):
+    """Keep only the model-proposed claims that the source passages support, and attach those passages.
+
+    The proposing prompts ask for plausible links, and a model answering from general knowledge
+    is sometimes wrong ("Henri Becquerel discovered radium"). Each proposal is therefore put to
+    the model again with the passages about its two entities, and kept only when the model
+    points at a passage that states or implies it. That passage becomes the claim's evidence.
+
+    Proposals with a vague predicate are dropped first. Rule-based methods are not checked:
+    they follow from names and from the graph. When no claim carries source passages there is
+    nothing to check against, so proposals pass unchanged; ``inference.require_support = false``
+    also skips the check.
+    """
+    candidates = dict(candidates)
+    dropped_vague = 0
+    for method in LLM_METHODS:
+        kept = [t for t in candidates.get(method, []) if _norm_pred(t["predicate"]) not in VAGUE_PREDICATES]
+        dropped_vague += len(candidates.get(method, [])) - len(kept)
+        candidates[method] = kept
+    if dropped_vague:
+        log.info(f"Dropped {dropped_vague} proposed relationships with a vague predicate (\"is\", \"related to\")")
+    if not config.get("inference", {}).get("require_support", True):
+        return candidates
+    index = _passage_index(triples)
+    if not index:
+        log.info("No source passages are stored with these claims; proposed relationships were not checked")
+        return candidates
+
+    connected = {_pair_key(t["subject"], t["object"]) for t in triples}
+    pending = []  # (method, proposal, [(key, passage)])
+    for method in LLM_METHODS:
+        for proposal in candidates[method]:
+            if proposal["subject"] == proposal["object"] or _pair_key(proposal["subject"], proposal["object"]) in connected:
+                continue  # would be dropped anyway; do not spend a request on it
+            pending.append((method, proposal, _passages_for(proposal, index)))
+    supported = {method: [] for method in LLM_METHODS}
+    system_prompt = system_prompt_for("support_check_system", config)
+    checkable = [item for item in pending if item[2]]
+    for start in range(0, len(checkable), _CHECK_BATCH):
+        batch = checkable[start:start + _CHECK_BATCH]
+        labels = {}
+        for _, _, offered in batch:
+            for key, _ in offered:
+                labels.setdefault(key, f"P{len(labels) + 1}")
+        passages = {label: passage for _, _, offered in batch for key, passage in offered
+                    for label in [labels[key]]}
+        passages_text = "\n".join(f"[{label}] {passage['text']}" for label, passage in passages.items())
+        claims_text = "\n".join(f"{n}. {p['subject']} | {p['predicate']} | {p['object']}"
+                                for n, (_, p, _) in enumerate(batch, start=1))
+        try:
+            reply = LLMClient.from_config(config).complete(
+                prompt_factory.get_prompt("support_check_user", passages_text, claims_text), system_prompt)
+            parsed = extract_json_from_text(reply, expect="object") or {}
+        except Exception as e:  # optional phase: an unchecked proposal is dropped, never the run
+            log.error(f"Error checking proposed relationships against their sources: {e}")
+            continue
+        results = parsed.get("results") if isinstance(parsed, dict) else None
+        for result in results if isinstance(results, list) else []:
+            if not isinstance(result, dict) or result.get("supported") is not True:
+                continue
+            number, ids = result.get("claim"), result.get("source_ids")
+            if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= len(batch):
+                continue
+            method, proposal, offered = batch[number - 1]
+            allowed = {labels[key]: key for key, _ in offered}  # only the passages offered for this claim count
+            cited = [i for i in dict.fromkeys(ids)] if isinstance(ids, list) and all(isinstance(i, str) for i in ids) else []
+            cited = [i for i in cited if i in allowed]
+            if not cited or any(proposal is kept for kept in supported[method]):
+                continue
+            # The cited passages must have something to do with both entities; a passage about
+            # neither end of the claim cannot be what supports it.
+            if not all(any(_mentions(passages[i], allowed[i], proposal[side], index) for i in cited)
+                       for side in ("subject", "object")):
+                continue
+            evidence = [dict(passages[i]) for i in cited]
+            proposal.update(evidence=evidence, source=evidence[0]["text"], evidence_status="source-linked")
+            supported[method].append(proposal)
+    kept_total = sum(len(v) for v in supported.values())
+    log.info(f"Checked {len(pending)} proposed relationships against their source passages: "
+             f"kept {kept_total}, dropped {len(pending) - kept_total} without support")
+    candidates.update(supported)
+    return candidates
+
+
 def _known_entities(triples):
     names = {}
     for t in triples:
@@ -790,24 +922,32 @@ def _infer_taxonomy(entities, triples, predicates=("is a", "involves"), head_fir
         #    ("quantum computing" -> "computing"), the longest prefix in Romance languages
         #    ("palacio nazarí" -> "palacio"); never across a preposition/article.
         if head_first:
-            heads = [(" ".join(words[:k]), words[k]) for k in range(len(words) - 1, 0, -1)]
+            heads = [(" ".join(words[:k]), False) for k in range(len(words) - 1, 0, -1)]
         else:
-            heads = [(" ".join(words[k:]), words[k - 1]) for k in range(1, len(words))]
-        for head, boundary in heads:
-            # A head-first phrase may continue with a preposition ("moteur à vapeur" is a moteur);
-            # a head-last phrase must not be preceded by one ("developments in electronics").
-            if head in by_lower and by_lower[head] != entity and (head_first or boundary not in _PHRASE_BREAKERS):
+            heads = [(" ".join(words[k:]), any(w in _PHRASE_BREAKERS for w in words[:k])) for k in range(1, len(words))]
+        for head, after_breaker in heads:
+            # A head-first phrase may continue with a preposition ("moteur à vapeur" is a moteur).
+            # In a head-last phrase nothing after a preposition or article is the head:
+            # "developments in electronics" is not electronics, "remains of marie curie" is not a curie.
+            if head in by_lower and by_lower[head] != entity and not after_breaker:
                 linked = by_lower[head]
                 if _pair_key(entity, linked) not in connected:
                     new_triples.append(_make_inferred(entity, predicates[0], linked, "taxonomy"))
                     connected.add(_pair_key(entity, linked))
                 break
         # 2. Another entity appears as a whole phrase inside this one (not as its head).
+        #    Longest first, so "remains of marie curie" involves "marie curie" and not also "curie".
         padded = f" {' '.join(words)} "
-        for other_lower, other in by_lower.items():
-            if other == entity or other == linked or len(other_lower) < 5:
+        contained = []
+        for other_lower, other in sorted(by_lower.items(), key=lambda kv: (-len(kv[0]), kv[0])):
+            if other == entity or other == linked or len(other_lower) < 5 or f" {other_lower} " not in padded:
                 continue
-            if f" {other_lower} " in padded and _pair_key(entity, other) not in connected:
+            if all(w in _PHRASE_BREAKERS for w in padded.replace(f" {other_lower} ", " ", 1).split()):
+                continue  # "the curie" does not involve "curie"; it is the same words with an article
+            if any(f" {other_lower} " in f" {longer} " for longer in contained):
+                continue
+            contained.append(other_lower)
+            if _pair_key(entity, other) not in connected:
                 new_triples.append(_make_inferred(entity, predicates[1], other, "taxonomy"))
                 connected.add(_pair_key(entity, other))
     log.info(f"Taxonomy rule proposed {len(new_triples)} relationships")

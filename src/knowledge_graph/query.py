@@ -208,7 +208,8 @@ def format_facts(index, indices):
         numbering[n] = i
         line = f"[{n}] {t['subject']} → {t['predicate']} → {t['object']}"
         if t.get("inferred"):
-            line += f"  (inferred: {t.get('method', 'unknown')}" + (f" via {t['via']}" if t.get("via") else "") + ")"
+            line += (f"  (inferred: {t.get('method', 'unknown')}" + (f" via {t['via']}" if t.get("via") else "")
+                     + (f'; checked against: "{t["source"]}"' if t.get("source") else "") + ")")
         else:
             line += "  (extracted" + (f': "{t["source"]}"' if t.get("source") else "") + ")"
         if t.get("document"):

@@ -1,18 +1,21 @@
 {
   "community_names": {
-    "0": "Alhambra fortifications and structure",
+    "0": "Alhambra fortress and walls",
     "1": "Nasrid art and decoration",
-    "2": "Alhambra literature and history",
-    "3": "Generalife and hydraulic systems",
-    "4": "Geography of Granada",
-    "5": "Nasrid palaces and courtyards",
-    "6": "Palace of Charles V",
-    "7": "Nasrid dynasty and kingdom"
+    "2": "Alhambra history and literature",
+    "3": "Fall of the Nasrid Kingdom",
+    "4": "Generalife and UNESCO site",
+    "5": "Palace of Charles V",
+    "6": "Nasrid dynasty rulers",
+    "7": "Hydraulic systems and baths",
+    "8": "Water supply and rivers",
+    "9": "Nasrid Palaces complex",
+    "10": "Court of the Lions"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Alhambra fortifications and structure",
+      "name": "Alhambra fortress and walls",
       "top": [
         "La Alhambra",
         "La Alcazaba",
@@ -24,65 +27,90 @@
       "name": "Nasrid art and decoration",
       "top": [
         "arte nazarí",
-        "palacios",
-        "Los Palacios Nazaríes"
+        "El Palacio de Comares",
+        "palacios"
       ]
     },
     {
       "id": 2,
-      "name": "Alhambra literature and history",
+      "name": "Alhambra history and literature",
       "top": [
         "Alhambra",
         "Cuentos de la Alhambra",
-        "al-Hamra"
+        "Leopoldo Torres Balbás"
       ]
     },
     {
       "id": 3,
-      "name": "Generalife and hydraulic systems",
+      "name": "Fall of the Nasrid Kingdom",
       "top": [
-        "el conjunto de la Alhambra y el Generalife",
-        "El sistema hidráulico",
-        "Generalife"
+        "Granada",
+        "entrega de Granada",
+        "último reino musulmán de la península ibérica"
       ]
     },
     {
       "id": 4,
-      "name": "Geography of Granada",
+      "name": "Generalife and UNESCO site",
       "top": [
-        "Granada",
-        "Boabdil",
-        "Torre de la Vela"
+        "Generalife",
+        "el conjunto de la Alhambra y el Generalife",
+        "UNESCO"
       ]
     },
     {
       "id": 5,
-      "name": "Nasrid palaces and courtyards",
-      "top": [
-        "El Palacio de Comares",
-        "Muhammad V",
-        "el Palacio de los Leones"
-      ]
-    },
-    {
-      "id": 6,
       "name": "Palace of Charles V",
       "top": [
         "Carlos V",
         "palacio renacentista",
-        "Isabel de Castilla"
+        "Pedro Machuca"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Nasrid dynasty rulers",
+      "top": [
+        "Muhammad V",
+        "dinastía nazarí",
+        "el Palacio de los Leones"
       ]
     },
     {
       "id": 7,
-      "name": "Nasrid dynasty and kingdom",
+      "name": "Hydraulic systems and baths",
       "top": [
-        "dinastía nazarí",
-        "Muhammad I",
-        "entrega de Granada"
+        "El sistema hidráulico",
+        "albercas",
+        "baños"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Water supply and rivers",
+      "top": [
+        "la Acequia Real",
+        "Patio de la Acequia",
+        "el río Darro"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Nasrid Palaces complex",
+      "top": [
+        "Los Palacios Nazaríes",
+        "conjunto"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Court of the Lions",
+      "top": [
+        "cuatro canales",
+        "una fuente sostenida por doce leones de mármol"
       ]
     }
   ],
-  "generated": "2026-11-30 21:37",
+  "generated": "2026-11-30 21:48",
   "model": "gemma4:31b-cloud"
 }

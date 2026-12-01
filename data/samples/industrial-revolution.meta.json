@@ -1,77 +1,82 @@
 {
   "community_names": {
-    "0": "Advanced Computing and AI",
-    "1": "Industrial Production and Trade",
-    "2": "Fourth Industrial Revolution",
-    "3": "Third Industrial Revolution",
-    "4": "Second Industrial Revolution",
-    "5": "Steam Power and Transport",
+    "0": "Third Industrial Revolution",
+    "1": "Fourth Industrial Revolution Ethics",
+    "2": "Information Age Technologies",
+    "3": "AI and Quantum Computing",
+    "4": "Transportation and Logistics",
+    "5": "Industrial Urbanization Centers",
     "6": "First Industrial Revolution",
-    "7": "Information Age Communications",
-    "8": "E-commerce and Autonomous Tech",
-    "9": "Marxism and Communism",
-    "10": "Robotic Assembly Efficiency",
-    "11": "Classical Economics",
-    "12": "Fordism and Mass Production",
-    "13": "Radio Invention",
-    "14": "Spinning Jenny",
-    "15": "Textile Industry Transition",
-    "16": "Telephone Invention",
-    "17": "Water Frame"
+    "7": "Robotics and Automation",
+    "8": "Second Industrial Revolution",
+    "9": "Blockchain and DeFi",
+    "10": "Mobile Phone Manufacturers",
+    "11": "Railway Expansion",
+    "12": "Marxism and Communism",
+    "13": "Utopian Socialism",
+    "14": "Global Tech Governance",
+    "15": "Electrification Pioneers",
+    "16": "Classical Economics",
+    "17": "Fordism and Mass Production",
+    "18": "Radio Invention",
+    "19": "Spinning Jenny",
+    "20": "Textile Industry Transition",
+    "21": "Telephone Invention",
+    "22": "Water Frame Invention"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Advanced Computing and AI",
+      "name": "Third Industrial Revolution",
       "top": [
-        "AI development",
-        "Quantum computing",
-        "Machine learning algorithms"
+        "Third Industrial Revolution",
+        "successive industrial revolutions",
+        "Personal computing"
       ]
     },
     {
       "id": 1,
-      "name": "Industrial Production and Trade",
+      "name": "Fourth Industrial Revolution Ethics",
       "top": [
-        "production",
-        "Manufacturing",
-        "automation"
+        "Fourth Industrial Revolution",
+        "Biotechnology advancements",
+        "Debates on how best to manage technological progress"
       ]
     },
     {
       "id": 2,
-      "name": "Fourth Industrial Revolution",
+      "name": "Information Age Technologies",
       "top": [
-        "Fourth Industrial Revolution",
-        "Blockchain technology",
-        "This revolution"
+        "This revolution",
+        "Internet",
+        "Machine learning algorithms"
       ]
     },
     {
       "id": 3,
-      "name": "Third Industrial Revolution",
+      "name": "AI and Quantum Computing",
       "top": [
-        "Third Industrial Revolution",
-        "Personal computing",
-        "Biotechnology advancements"
+        "Quantum computing",
+        "AI development",
+        "Google"
       ]
     },
     {
       "id": 4,
-      "name": "Second Industrial Revolution",
+      "name": "Transportation and Logistics",
       "top": [
-        "The Second Industrial Revolution",
-        "successive industrial revolutions",
-        "Bessemer Process"
+        "Autonomous vehicles",
+        "e-commerce",
+        "Transportation"
       ]
     },
     {
       "id": 5,
-      "name": "Steam Power and Transport",
+      "name": "Industrial Urbanization Centers",
       "top": [
-        "Railways",
-        "The Steam Engine",
-        "Transportation"
+        "production",
+        "migration",
+        "food and raw material production"
       ]
     },
     {
@@ -79,30 +84,57 @@
       "name": "First Industrial Revolution",
       "top": [
         "The Industrial Revolution",
-        "Factory Acts",
-        "Britain"
+        "The Steam Engine",
+        "Factory Acts"
       ]
     },
     {
       "id": 7,
-      "name": "Information Age Communications",
+      "name": "Robotics and Automation",
       "top": [
-        "Internet",
-        "cellular technologies",
-        "Apple"
+        "robotics",
+        "automation",
+        "Manufacturing"
       ]
     },
     {
       "id": 8,
-      "name": "E-commerce and Autonomous Tech",
+      "name": "Second Industrial Revolution",
       "top": [
-        "e-commerce",
-        "Autonomous vehicles",
-        "logistics"
+        "The Second Industrial Revolution",
+        "steel production",
+        "Bessemer Process"
       ]
     },
     {
       "id": 9,
+      "name": "Blockchain and DeFi",
+      "top": [
+        "Blockchain technology",
+        "decentralized financial systems",
+        "traditional financial and legal institutions"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Mobile Phone Manufacturers",
+      "top": [
+        "cellular technologies",
+        "Apple",
+        "Motorola"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Railway Expansion",
+      "top": [
+        "Railways",
+        "Liverpool-Manchester Railway",
+        "Transcontinental Railroad"
+      ]
+    },
+    {
+      "id": 12,
       "name": "Marxism and Communism",
       "top": [
         "The Communist Manifesto",
@@ -111,16 +143,34 @@
       ]
     },
     {
-      "id": 10,
-      "name": "Robotic Assembly Efficiency",
+      "id": 13,
+      "name": "Utopian Socialism",
       "top": [
-        "robotic assembly lines",
-        "Toyota",
-        "efficiency"
+        "New Lanark",
+        "Robert Owen",
+        "improved worker conditions"
       ]
     },
     {
-      "id": 11,
+      "id": 14,
+      "name": "Global Tech Governance",
+      "top": [
+        "topics to manage technological progress responsibly",
+        "United Nations",
+        "World Economic Forum"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Electrification Pioneers",
+      "top": [
+        "Electrification",
+        "Nikola Tesla",
+        "Thomas Edison"
+      ]
+    },
+    {
+      "id": 16,
       "name": "Classical Economics",
       "top": [
         "The Wealth of Nations",
@@ -129,7 +179,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 17,
       "name": "Fordism and Mass Production",
       "top": [
         "Henry Ford",
@@ -138,7 +188,7 @@
       ]
     },
     {
-      "id": 13,
+      "id": 18,
       "name": "Radio Invention",
       "top": [
         "Guglielmo Marconi",
@@ -146,7 +196,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 19,
       "name": "Spinning Jenny",
       "top": [
         "James Hargreaves",
@@ -154,7 +204,7 @@
       ]
     },
     {
-      "id": 15,
+      "id": 20,
       "name": "Textile Industry Transition",
       "top": [
         "early innovations in textiles",
@@ -162,7 +212,7 @@
       ]
     },
     {
-      "id": 16,
+      "id": 21,
       "name": "Telephone Invention",
       "top": [
         "Alexander Graham Bell",
@@ -170,14 +220,14 @@
       ]
     },
     {
-      "id": 17,
-      "name": "Water Frame",
+      "id": 22,
+      "name": "Water Frame Invention",
       "top": [
         "Richard Arkwright",
         "water frame"
       ]
     }
   ],
-  "generated": "2026-11-30 21:37",
+  "generated": "2026-11-30 21:48",
   "model": "gemma4:31b-cloud"
 }

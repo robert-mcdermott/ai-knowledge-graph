@@ -39,6 +39,18 @@ def test_taxonomy_containment_uses_involves():
     assert preds == {("involves", "internet"), ("involves", "things")}
 
 
+def test_taxonomy_ignores_a_head_that_follows_a_preposition_and_contained_parts_of_a_contained_name():
+    entities = {"remains of marie curie", "marie curie", "curie", "the curie", "nobel prize in physics", "physics"}
+    pairs = {(t["subject"], t["predicate"], t["object"]) for t in _infer_taxonomy(entities, [])}
+    # "remains of marie curie" is not a kind of curie; it involves the person, and that is enough.
+    # "the curie" is the same words as "curie" with an article, so nothing links them.
+    assert pairs == {("remains of marie curie", "involves", "marie curie"), ("marie curie", "is a", "curie"),
+                     ("nobel prize in physics", "involves", "physics")}
+    people = [T("marie curie", "born in", "warsaw", subject_type="person")]
+    typed = {(t["subject"], t["object"]) for t in _infer_taxonomy(entities, people)}
+    assert ("marie curie", "curie") not in typed  # a person is not a kind of their surname
+
+
 def test_taxonomy_never_invents_nodes_or_duplicates_pairs():
     triples = [T("quantum computing", "extends", "computing")]
     assert _infer_taxonomy({"quantum computing", "computing", "lonely term"}, triples) == []

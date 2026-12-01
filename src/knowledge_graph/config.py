@@ -34,6 +34,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "inference": {
         "enabled": True,
         "use_llm_for_inference": True,
+        "require_support": True,
         "apply_transitive": False,
         "transitive_max_hub_degree": 10,
         "transitive_max_per_subject": 5,

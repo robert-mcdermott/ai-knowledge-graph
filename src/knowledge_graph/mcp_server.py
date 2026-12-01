@@ -54,7 +54,8 @@ entities connect. kg_get_claim returns the full source passages for one claim.
 
 Claims are either "extracted" (stated in a document; the linked passage shows where, but has not
 been independently verified) or "inferred" (proposed by a rule or a model; treat as plausible, not
-certain). Say which kind you relied on, and quote the passage when accuracy matters."""
+certain). An inferred claim with a passage was checked against it by a model, which can be wrong.
+Say which kind you relied on, and quote the passage when accuracy matters."""
 
 SNIPPET_CHARS = 300
 
@@ -159,19 +160,23 @@ class Collections:
                 claim[key] = t[key]
         if t.get("polarity") in ("negative", "uncertain"):
             claim["polarity"] = t["polarity"]
+        passages = self._passages(t)
         if t.get("inferred"):
             claim["kind"] = "inferred"
             claim["method"] = t.get("method", "unknown")
             if t.get("via"):
                 claim["via"] = t["via"]
-            return claim
-        claim["kind"] = "extracted"
-        passages = self._passages(t)
+            if not passages:
+                return claim
+            claim["checked_against"] = "source passage"  # a model judged that the passage supports it
+        else:
+            claim["kind"] = "extracted"
         documents = list(dict.fromkeys([o.get("document") for o in origins_for(t) if o.get("document")]
                                        + [p["document"] for p in passages if p.get("document")]))
         if documents:
             claim["documents"] = documents
-        claim["evidence"] = "source-linked" if any(p.get("status") != "unverified" for p in passages) else "unverified"
+        if not t.get("inferred"):
+            claim["evidence"] = "source-linked" if any(p.get("status") != "unverified" for p in passages) else "unverified"
         if full:
             claim["passages"] = passages
         elif passages:

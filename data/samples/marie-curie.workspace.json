@@ -3070,179 +3070,298 @@
   ],
   "inferred": [
     {
-      "subject": "one gram of radium",
-      "predicate": "is",
-      "object": "radium",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Marie Curie's laboratory notebooks",
-      "predicate": "belong to",
-      "object": "Marie Curie",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
       "subject": "Marie and Pierre marriage",
       "predicate": "involved",
       "object": "Marie Curie",
       "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_4459887186ac7319efd8",
+          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+          "start": 775,
+          "end": 861,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Marie and Pierre marriage",
       "predicate": "involved",
       "object": "Pierre Curie",
       "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "University of Warsaw",
-      "predicate": "located in",
-      "object": "Bronisława",
-      "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_4459887186ac7319efd8",
+          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+          "start": 775,
+          "end": 861,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "the Curies",
       "predicate": "includes",
       "object": "Marie Curie",
       "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_252e112d53e7b68acb7e",
+          "text": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
+          "start": 2183,
+          "end": 2386,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Irène Joliot-Curie",
       "predicate": "married",
       "object": "Frédéric Joliot-Curie",
       "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Marie Curie",
-      "predicate": "is mother of",
-      "object": "Irène Joliot-Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Marie Curie",
-      "predicate": "is mother of",
-      "object": "Ève Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "is father of",
-      "object": "Irène Joliot-Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "is father of",
-      "object": "Ève Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Władysław Skłodowski",
-      "predicate": "is father of",
-      "object": "Bronisława",
-      "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_2165300514bd13a67541",
+          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+          "start": 3929,
+          "end": 4073,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "University of Paris",
       "predicate": "located in",
       "object": "Paris",
       "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_a0d9c2c0079c6f587d24",
+          "text": "In 1891 Maria moved to Paris and enrolled at the University of Paris, the Sorbonne, where she earned degrees in physics in 1893 and in mathematics in 1894.",
+          "start": 451,
+          "end": 606,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1891 Maria moved to Paris and enrolled at the University of Paris, the Sorbonne, where she earned degrees in physics in 1893 and in mathematics in 1894.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Pierre Curie",
       "predicate": "buried in",
       "object": "Panthéon",
       "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Marie Curie",
-      "predicate": "is",
-      "object": "Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "is",
-      "object": "Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Ève Curie",
-      "predicate": "is",
-      "object": "Curie",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Henri Becquerel",
-      "predicate": "discovered",
-      "object": "radium",
-      "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_8d26fbd058c0dede43aa",
+          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+          "start": 4149,
+          "end": 4307,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Curie",
       "predicate": "family name",
       "object": "Jacques Curie",
       "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_0f19ff189d9e1c7e7b5c",
+          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+          "start": 607,
+          "end": 774,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Curie",
+      "predicate": "family name",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_4459887186ac7319efd8",
+          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+          "start": 775,
+          "end": 861,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Curie",
+      "predicate": "family name",
+      "object": "Pierre Curie",
+      "inferred": true,
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_0f19ff189d9e1c7e7b5c",
+          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+          "start": 607,
+          "end": 774,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Curie",
+      "predicate": "family name",
+      "object": "Ève Curie",
+      "inferred": true,
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_659901105ae0654b8ec6",
+          "text": "Ève Curie became a writer and published a biography of her mother in 1937.",
+          "start": 4074,
+          "end": 4148,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "biography of Marie Curie",
       "predicate": "about",
       "object": "Marie Curie",
       "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_659901105ae0654b8ec6",
+          "text": "Ève Curie became a writer and published a biography of her mother in 1937.",
+          "start": 4074,
+          "end": 4148,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "remains of Marie Curie",
       "predicate": "of",
       "object": "Marie Curie",
       "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_8d26fbd058c0dede43aa",
+          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+          "start": 4149,
+          "end": 4307,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "remains of Pierre Curie",
       "predicate": "of",
       "object": "Pierre Curie",
       "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_8d26fbd058c0dede43aa",
+          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+          "start": 4149,
+          "end": 4307,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Jacques Curie",
       "predicate": "brother-in-law",
       "object": "Marie Curie",
       "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Jacques Curie",
-      "predicate": "related to",
-      "object": "biography of Marie Curie",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Jacques Curie",
-      "predicate": "related to",
-      "object": "remains of Marie Curie",
-      "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_0f19ff189d9e1c7e7b5c",
+          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+          "start": 607,
+          "end": 774,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Marie and Pierre marriage",
@@ -3261,14 +3380,14 @@
     {
       "subject": "Nobel Prize in Physics",
       "predicate": "involves",
-      "object": "physics",
+      "object": "Nobel Prize",
       "inferred": true,
       "method": "taxonomy"
     },
     {
       "subject": "Nobel Prize in Physics",
       "predicate": "involves",
-      "object": "Nobel Prize",
+      "object": "physics",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -3280,9 +3399,9 @@
       "method": "taxonomy"
     },
     {
-      "subject": "biography of Marie Curie",
-      "predicate": "is a",
-      "object": "Curie",
+      "subject": "one gram of radium",
+      "predicate": "involves",
+      "object": "radium",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -3290,27 +3409,6 @@
       "subject": "radium metal",
       "predicate": "involves",
       "object": "radium",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "remains of Marie Curie",
-      "predicate": "is a",
-      "object": "Curie",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "remains of Pierre Curie",
-      "predicate": "is a",
-      "object": "Curie",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "the curie",
-      "predicate": "involves",
-      "object": "Curie",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -3342,8 +3440,8 @@
       "chunks_done": 9,
       "usage": {},
       "cache_hits": 9,
-      "elapsed_seconds": 3.25
+      "elapsed_seconds": 2.95
     }
   ],
-  "updated": "2026-12-01T05:37:17.266946+00:00"
+  "updated": "2026-12-01T05:47:34.056657+00:00"
 }

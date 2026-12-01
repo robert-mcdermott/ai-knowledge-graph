@@ -163,3 +163,112 @@ def test_transitive_inference_never_drops_premise_qualifiers():
 def test_inference_context_retains_qualifiers():
     line = es._format_triples([T('a', 'founded', 'b', polarity='negative', time='1900', attribution='Author')], 1)
     assert 'negative' in line and '1900' in line and 'Author' in line
+
+
+# --- Proposals from a model are checked against the source passages ------------------------------
+
+def passage(pid, text):
+    return {"id": pid, "text": text, "document": "doc.txt", "document_id": "doc_1", "start": 0, "end": len(text),
+            "page": 1, "status": "source-linked"}
+
+
+BIRTH = passage("p_birth", "Marie Curie was born in Warsaw.")
+PRIZE = passage("p_prize", "Marie Curie and Henri Becquerel shared the 1903 Nobel Prize in Physics.")
+DAUGHTER = passage("p_daughter", "Her daughter Irène assisted her during the war.")
+SOURCED = [T("Marie Curie", "born in", "Warsaw", evidence=[BIRTH]),
+           T("Marie Curie", "shared", "Nobel Prize in Physics", evidence=[PRIZE]),
+           T("Henri Becquerel", "shared", "Nobel Prize in Physics", evidence=[PRIZE]),
+           T("Irène", "assisted", "Marie Curie", evidence=[DAUGHTER]),
+           T("radium", "glows in", "the dark")]  # a claim without a passage
+
+
+class Checker:
+    """Answers the support check; records what it was shown."""
+
+    def __init__(self, reply):
+        self.reply, self.prompts = reply, []
+
+    def complete(self, user, system=None):
+        self.prompts.append(user)
+        if isinstance(self.reply, Exception):
+            raise self.reply
+        return self.reply(user) if callable(self.reply) else self.reply
+
+
+def proposals(*items):
+    return {"llm_hub": [es._make_inferred(s, p, o, "llm_hub") for s, p, o in items], "llm_bridge": [], "llm_within": [],
+            "taxonomy": [es._make_inferred("Nobel Prize in Physics", "involves", "physics", "taxonomy")]}
+
+
+def test_supported_proposals_keep_their_passage_and_the_rest_are_dropped(monkeypatch):
+    checker = Checker('{"results": [{"claim": 1, "supported": true, "source_ids": ["P1"]},'
+                      ' {"claim": 2, "supported": false, "source_ids": []},'
+                      ' {"claim": 3, "supported": true, "source_ids": ["P9"]}]}')
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: checker))
+    out = es.check_proposals(proposals(("Henri Becquerel", "shared prize with", "Marie Curie"),
+                                       ("Henri Becquerel", "discovered", "radium"),
+                                       ("Irène", "is daughter of", "Warsaw"),
+                                       ("radium", "found in", "the dark"),
+                                       ("Marie Curie", "is", "Henri Becquerel")), SOURCED, {})
+    kept = out["llm_hub"]
+    assert [(t["subject"], t["predicate"], t["object"]) for t in kept] == [("Henri Becquerel", "shared prize with", "Marie Curie")]
+    assert kept[0]["evidence"] == [PRIZE] and kept[0]["evidence_status"] == "source-linked" and kept[0]["inferred"]
+    assert kept[0]["source"] == PRIZE["text"]
+    assert len(out["taxonomy"]) == 1  # rules are not checked
+    # One request: the vague "is" proposal and the one with no passages were never sent.
+    assert len(checker.prompts) == 1
+    shown = checker.prompts[0]
+    assert "1. Henri Becquerel | shared prize with | Marie Curie" in shown and "3. Irène | is daughter of | Warsaw" in shown
+    assert "found in" not in shown and "| is |" not in shown and f"[P1] {PRIZE['text']}" in shown
+
+
+def test_a_citation_must_be_one_of_the_passages_offered_for_that_claim(monkeypatch):
+    # P1 is the prize passage (offered for claim 1); claim 2 is about Irène and Warsaw and was never shown it.
+    def reply(user):
+        assert "[P1]" in user and "[P2]" in user
+        return '{"results": [{"claim": 2, "supported": true, "source_ids": ["P1"]}]}'
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: Checker(reply)))
+    out = es.check_proposals(proposals(("Henri Becquerel", "won", "Nobel Prize in Physics"),
+                                       ("Irène", "visited", "Warsaw")), SOURCED[:1] + SOURCED[2:4], {})
+    assert out["llm_hub"] == []
+
+
+def test_check_is_skipped_without_passages_or_when_switched_off_and_fails_closed(monkeypatch, caplog):
+    def explode(cls, cfg):
+        raise AssertionError("no model call expected")
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(explode))
+    wanted = proposals(("Henri Becquerel", "discovered", "radium"))
+    bare = [T(t["subject"], t["predicate"], t["object"]) for t in SOURCED]
+    assert len(es.check_proposals(wanted, bare, {})["llm_hub"]) == 1          # nothing to check against
+    assert len(es.check_proposals(wanted, SOURCED, {"inference": {"require_support": False}})["llm_hub"]) == 1
+
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: Checker(RuntimeError("down"))))
+    asked = proposals(("Henri Becquerel", "met", "Marie Curie"))
+    with caplog.at_level("ERROR", logger="knowledge_graph"):
+        assert es.check_proposals(asked, SOURCED, {})["llm_hub"] == []       # unchecked is dropped, the run goes on
+    assert "Error checking proposed relationships" in caplog.text
+
+
+def test_inference_only_adds_model_proposals_the_sources_support(monkeypatch):
+    monkeypatch.setattr(es, "_infer_bridges_with_llm", lambda *a, **k: [])
+    monkeypatch.setattr(es, "_infer_within_community_relationships", lambda *a, **k: [])
+    monkeypatch.setattr(es, "_infer_hub_relationships_with_llm", lambda *a, **k: [
+        es._make_inferred("Henri Becquerel", "shared prize with", "Marie Curie", "llm_hub"),
+        es._make_inferred("Henri Becquerel", "discovered", "radium", "llm_hub")])
+    checker = Checker('{"results": [{"claim": 1, "supported": true, "source_ids": ["P1"]}]}')
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: checker))
+    new = inferred(infer_relationships(SOURCED, {"inference": {"taxonomy": False}}))
+    assert [(t["subject"], t["object"], t["method"]) for t in new] == [("Henri Becquerel", "Marie Curie", "llm_hub")]
+    assert new[0]["evidence"][0]["id"] == "p_prize"
+
+
+def test_a_cited_passage_must_concern_both_entities(monkeypatch):
+    # The birth passage is offered for both claims (it is about Marie Curie), and the model cites it for both.
+    reply = '{"results": [{"claim": 1, "supported": true, "source_ids": ["P1"]}, {"claim": 2, "supported": true, "source_ids": ["P1"]}]}'
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: Checker(reply)))
+    sourced = [T("Marie Curie", "born in", "Warsaw", evidence=[BIRTH]), T("Poland", "contains", "Warsaw", evidence=[BIRTH]),
+               T("Irène", "assisted", "Paris hospitals", evidence=[DAUGHTER])]
+    out = es.check_proposals(proposals(("Marie Curie", "born in", "Poland"), ("Marie Curie", "trained", "Irène")), sourced, {})
+    # A claim about Poland cites the birth passage, so it concerns Poland. "Irène" is not in it
+    # and no claim about her cites it.
+    assert [(t["subject"], t["object"]) for t in out["llm_hub"]] == [("Marie Curie", "Poland")]

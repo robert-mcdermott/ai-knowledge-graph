@@ -1,11 +1,13 @@
 {
   "community_names": {
     "0": "Marie Curie's physics research",
-    "1": "Curie family and legacy",
-    "2": "Pierre Curie and discoveries",
-    "3": "Joliot-Curie radioactivity research",
-    "4": "Curie's academic institutions",
-    "5": "Radium isolation and funding"
+    "1": "Joliot-Curie and radioactivity",
+    "2": "Pierre Curie and legacy",
+    "3": "Curie's academic institutions",
+    "4": "Ève Curie and biography",
+    "5": "Radium isolation and campaigns",
+    "6": "Curie's laboratory archives",
+    "7": "Women at University of Warsaw"
   },
   "communities": [
     {
@@ -14,21 +16,21 @@
       "top": [
         "Marie Curie",
         "Nobel Prize in Physics",
-        "Władysław Skłodowski"
+        "Nobel Prize"
       ]
     },
     {
       "id": 1,
-      "name": "Curie family and legacy",
+      "name": "Joliot-Curie and radioactivity",
       "top": [
         "Curie",
-        "Ève Curie",
-        "biography of Marie Curie"
+        "Irène Joliot-Curie",
+        "Nobel Prize in Chemistry"
       ]
     },
     {
       "id": 2,
-      "name": "Pierre Curie and discoveries",
+      "name": "Pierre Curie and legacy",
       "top": [
         "Pierre Curie",
         "Jacques Curie",
@@ -37,32 +39,48 @@
     },
     {
       "id": 3,
-      "name": "Joliot-Curie radioactivity research",
+      "name": "Curie's academic institutions",
       "top": [
-        "Irène Joliot-Curie",
-        "Marie and Pierre marriage",
-        "Nobel Prize in Chemistry"
+        "Radium Institute",
+        "Paris",
+        "Bronisława"
       ]
     },
     {
       "id": 4,
-      "name": "Curie's academic institutions",
+      "name": "Ève Curie and biography",
       "top": [
-        "Bronisława",
-        "Radium Institute",
-        "Paris"
+        "Ève Curie",
+        "Marie and Pierre marriage",
+        "Marie and Pierre"
       ]
     },
     {
       "id": 5,
-      "name": "Radium isolation and funding",
+      "name": "Radium isolation and campaigns",
       "top": [
         "radium",
         "radium metal",
         "campaign"
       ]
+    },
+    {
+      "id": 6,
+      "name": "Curie's laboratory archives",
+      "top": [
+        "Bibliothèque nationale de France",
+        "Marie Curie's laboratory notebooks"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Women at University of Warsaw",
+      "top": [
+        "University of Warsaw",
+        "women"
+      ]
     }
   ],
-  "generated": "2026-11-30 21:37",
+  "generated": "2026-11-30 21:47",
   "model": "gemma4:31b-cloud"
 }
