@@ -55,7 +55,7 @@
   }
   // The review queue by keyboard: one pair is current; m merges it, k keeps it separate, n moves on.
   var reviewAt=0;  // var: renderCorrections may run before this line
-  function showPair(i) { const s=(meta.mergeSuggestions||[])[i]; if(!s)return; const pair=[s.source,s.target].filter(n=>nodes.get(n)); if(pair.length){network.selectNodes(pair);network.fit({nodes:pair,animation:true});} }
+  function showPair(i) { const s=(meta.mergeSuggestions||[])[i]; if(!s)return; const pair=[s.source,s.target].filter(n=>nodes.get(n)); if(pair.length){reveal(pair);network.selectNodes(pair);network.fit({nodes:pair,animation:true});} }
   function markSuggestion(scroll) { $('corrections-list').querySelectorAll('.suggestion').forEach((card,i)=>{card.classList.toggle('current',i===(reviewAt||0)); if(scroll&&i===reviewAt)card.scrollIntoView({block:'nearest'});}); }
   function reviewKey(key) {
     const suggested=meta.mergeSuggestions||[];
@@ -77,6 +77,7 @@
       const community=meta.communities.find(c=>c.id===Number(b.dataset.themeId));
       state.hiddenCommunities=new Set(meta.communities.filter(c=>c.id!==community.id).map(c=>c.id));
       state.focusHops=0; state.focusRoot=null; renderLegend(); applyFilters();
+      reveal(KG.nodes.filter(n=>n.community===community.id).slice(0,1).map(n=>n.id));
       network.fit({nodes:KG.nodes.filter(n=>n.community===community.id).map(n=>n.id),animation:true});
       $('discover').classList.add('hidden');
     });
@@ -102,7 +103,8 @@
       hiddenCommunities:[...state.hiddenCommunities],hiddenTypes:[...state.hiddenTypes],minDegree:state.minDegree,
       inferred:state.inferred,edgeLabels:state.edgeLabels,document:state.document||'',predicate:state.predicate||'',
       focusHops:state.focusHops||0,focusRoot:state.focusRoot||null,
-      ...(state.untilYear!=null?{untilYear:state.untilYear,undated:state.undated}:{}),  // only while the timeline is open
+      ...(state.untilYear!=null?{untilYear:state.untilYear,undated:state.undated}:{}),
+      ...(collapsed.size?{groupedThemes:[...collapsed]}:{}),  // only while the timeline is open
       position:network.getViewPosition(),scale:network.getScale()};
   }
   function restoreView(view) {
@@ -116,7 +118,9 @@
     state.edgeLabels=['auto','all','none','selection'].includes(view.edgeLabels)?view.edgeLabels:'auto';
     $('min-degree').value=state.minDegree;$('min-degree-value').textContent=state.minDegree;
     $('predicate-filter').value=state.predicate;$('show-inferred').checked=state.inferred;setBtn('btn-inferred',state.inferred);
-    renderLegend();renderTypeLegend();showEdgeLabelMode();applyFilters();
+    renderLegend();renderTypeLegend();showEdgeLabelMode();
+    if(home){ const want=new Set(Array.isArray(view.groupedThemes)?view.groupedThemes:[]); [...collapsed].filter(id=>!want.has(id)).forEach(expandTheme); applyFilters(); themes.forEach(c=>{if(want.has(c.id))collapseTheme(c.id);}); showGroupState(); }
+    else applyFilters();
     if(view.selected&&nodes.get(view.selected)&&!nodes.get(view.selected).hidden)select(view.selected);
     else clearSelection();
     if(view.pathTarget&&state.selected){$('path-target').value=view.pathTarget;$('path-extracted-only').checked=!!view.pathExtracted;runPath();}

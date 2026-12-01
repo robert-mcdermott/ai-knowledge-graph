@@ -119,7 +119,8 @@ def render_knowledge_graph(triples, output_file="knowledge_graph.html", edge_smo
                                   theme=vis_cfg.get("theme", "light"), edge_labels=vis_cfg.get("edge_labels", "auto"),
                                   title_case=vis_cfg.get("title_case", True),
                                   collapse_parallel_edges=vis_cfg.get("collapse_parallel_edges", True),
-                                  dates_as_values=vis_cfg.get("dates_as_values", True))
+                                  dates_as_values=vis_cfg.get("dates_as_values", True),
+                                  group_themes_above=vis_cfg.get("group_themes_above", 300))
     stats = graph_data["meta"]["stats"]
     log.info(f"Found {stats['nodes']} unique nodes")
     log.info(f"Found {stats['inferred_edges']} inferred relationships")
@@ -151,7 +152,7 @@ def render_knowledge_graph(triples, output_file="knowledge_graph.html", edge_smo
 
 def build_graph_data(triples, edge_smooth=False, community_names=None, show_inferred=True,
                      theme="light", edge_labels="auto", title_case=True, collapse_parallel_edges=True,
-                     dates_as_values=False):
+                     dates_as_values=False, group_themes_above=300):
     """Compute nodes, edges, options and metadata for the page (pure data, no I/O).
 
     With ``dates_as_values``, a date that is only ever the object of a claim ("died on", "12 April
@@ -309,6 +310,8 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             "communities": communities,
             "types": type_legend,
             "freezePhysicsAbove": FREEZE_PHYSICS_ABOVE,
+            # Above this many entities the page opens with each theme drawn as one circle; 0 never does.
+            "groupThemesAbove": max(0, int(group_themes_above or 0)),
             "showInferred": bool(show_inferred),
             "theme": theme if theme in ("light", "dark") else "light",
             "edgeLabels": edge_labels if edge_labels in ("auto", "all", "selection", "none") else "auto",

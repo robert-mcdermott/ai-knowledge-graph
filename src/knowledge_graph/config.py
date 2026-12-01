@@ -51,7 +51,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     },
     "visualization": {"edge_smooth": False, "name_communities": True, "show_inferred": True,
                       "theme": "light", "edge_labels": "auto", "title_case": True, "collapse_parallel_edges": True,
-                      "dates_as_values": True},
+                      "dates_as_values": True, "group_themes_above": 300},
 }
 
 

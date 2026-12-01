@@ -48,6 +48,7 @@ main { position: relative; flex: 1; min-height: 0; }
 #legend .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 #legend .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #legend .size { color: var(--muted); font-size: 12px; }
+#legend .group-toggle { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
 #legend .top { color: var(--muted); font-size: 11px; margin-left: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .control { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; }
 #legend h4, #details h4 { margin: 10px 0 4px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
@@ -167,6 +168,7 @@ footer a { color: inherit; text-decoration: none; }
     <button class="btn" id="btn-review">Review<span class="count-badge hidden" id="review-count"></span></button>
     <button class="btn hidden" id="btn-timeline" title="Show the graph as it stood in a given year (t)">Timeline</button>
     <button class="btn" id="btn-share-view">Share view</button>
+    <button class="btn hidden" id="btn-groups" title="Draw each theme as one circle; click a circle to open it (g)">Group themes</button>
     <button class="btn" id="btn-legend" title="Communities and filters (c)">Communities</button>
     <details class="menu controls-menu"><summary class="btn">Display ▾</summary><div class="items">
     <button class="btn on" id="btn-physics" title="Toggle physics (p)">Physics</button>
@@ -253,6 +255,7 @@ footer a { color: inherit; text-decoration: none; }
       <tr><td><kbd>i</kbd></td><td>Toggle inferred edges</td><td><kbd>p</kbd></td><td>Toggle physics</td></tr>
       <tr><td><kbd>s</kbd></td><td>Statistics</td><td><kbd>d</kbd></td><td>Toggle dark mode</td></tr>
       <tr><td><kbd>a</kbd></td><td>Ask the graph (when served)</td><td><kbd>t</kbd></td><td>Timeline (when claims are dated)</td></tr>
+      <tr><td><kbd>g</kbd></td><td>Group or open the themes</td><td></td><td></td></tr>
       <tr><td><kbd>r</kbd></td><td>Review (when served)</td><td><kbd>m</kbd> <kbd>k</kbd> <kbd>n</kbd></td><td>In Review: merge, keep separate, next pair</td></tr>
     </table>
     <p style="color: var(--muted); font-size: 12px; margin: 10px 0 0 0;">Click a node to highlight its neighbourhood and see its relationships. Double-click to zoom to it. Use "Path to another node" in the details panel to trace how two entities connect. Drag the canvas to pan, scroll to zoom.</p>
@@ -317,6 +320,9 @@ const KG = {{ data_json }};
   const state = { labels: true, edgeLabels: meta.edgeLabels || 'auto', inferred: true, minDegree: 1,
                   hiddenCommunities: new Set(), hiddenTypes: new Set(), selected: null, path: null, dark: false, physics: true,
                   untilYear: null, undated: false };
+  // Themes drawn as one group each (see "themes as groups" below).
+  const collapsed = new Set();
+  let home = null, home0 = null;   // each entity's place in the layout, and in the first full layout
   const TYPE_GLYPH = { diamond: '◆', square: '■', triangle: '▲', star: '★', hexagon: '⬢', triangleDown: '▼', dot: '●' };
 
   // ---------- theme ----------
@@ -387,6 +393,7 @@ const KG = {{ data_json }};
       else if (focused) { width = 2; color = Object.assign({}, color, { opacity: 1 }); }
       return { id: e.id, color, width, label, title:active.map(r=>r.title).join('\n\n'), dashes:active.length>0&&active.every(r=>r.inferred), font: { size: showLabel ? 11 : 0, color: t.edge, strokeColor: t.stroke, strokeWidth: 3 } };
     }));
+    if (collapsed.size) collapsed.forEach(id => { if (drawn(id)) network.clustering.updateClusteredNode(themeId(id), themeLook()); });
   }
   const applyFonts = refreshStyles;
   let savedTheme; try { savedTheme=localStorage.getItem('kg-theme'); } catch (_) {}
@@ -399,6 +406,115 @@ const KG = {{ data_json }};
   window.network = network;
   applyFonts();
 
+
+  // ---------- themes as groups ----------
+  // A large graph opens with each theme drawn as one circle, so the first view is a map of what the
+  // collection is about and not several hundred dots. Clicking a circle opens that theme in place.
+  // The entities stay in the data throughout: search, paths, filters and exports see all of them.
+  const GROUP_MIN = 4;                                    // smaller themes are left as they are
+  const themes = meta.communities.filter(c => c.size >= GROUP_MIN);
+  const themeById = new Map(themes.map(c => [c.id, c]));
+  const membersOf = new Map(themes.map(c => [c.id, KG.nodes.filter(n => n.community === c.id).map(n => n.id)]));
+  const themeId = id => 'theme:' + id;
+  const isTheme = id => typeof id === 'string' && id.startsWith('theme:');
+  const drawn = id => !!network.body.nodes[themeId(id)];   // isCluster() logs an error for a circle that is not there
+  function themeFont() {
+    const t = theme();
+    return { size: Math.round(13 * labelBoost()), color: t.node, strokeWidth: 4, strokeColor: t.stroke, multi: false };
+  }
+  // Labels are sized in graph units, so the width they wrap at has to grow with them.
+  const themeLook = () => ({ font: themeFont(), widthConstraint: { maximum: Math.round(170 * labelBoost()) } });
+  function centre(ids, positions) {
+    const pts = ids.map(id => positions[id]).filter(Boolean);
+    return pts.length ? { x: pts.reduce((a, p) => a + p.x, 0) / pts.length, y: pts.reduce((a, p) => a + p.y, 0) / pts.length } : { x: 0, y: 0 };
+  }
+  function collapseTheme(id, at) {
+    const c = themeById.get(id), members = membersOf.get(id);
+    if (!c || collapsed.has(id) || !home) return;
+    const shown = members.filter(m => !nodes.get(m).hidden);
+    if (!shown.length) return;                            // everything in it is filtered out: nothing to draw
+    if (!at) { Object.assign(home, network.getPositions(members)); at = centre(members, home); }
+    const names = c.top.slice(0, 4).map(labelOf).join(', ');
+    network.cluster({
+      joinCondition: n => n.community === id && !n.hidden,
+      clusterNodeProperties: { id: themeId(id), label: (c.name || 'Around ' + labelOf(c.top[0] || '')) + '\u00a0·\u00a0' + shown.length,
+        title: (c.name || 'Theme') + ' · ' + shown.length + (shown.length === 1 ? ' entity' : ' entities') + '\n' + names + (c.size > 4 ? '…' : '') + '\nClick to open',
+        shape: 'dot', size: 14 + 4 * Math.sqrt(c.size), color: { background: c.color, border: c.color, highlight: { background: c.color, border: c.color }, hover: { background: c.color, border: c.color } },
+        borderWidth: 3, opacity: 0.92, mass: 5 + c.size / 5, allowSingleNodeCluster: true, ...themeLook() },
+      clusterEdgeProperties: { label: '', title: '', font: { size: 0 }, arrows: { to: { enabled: false } }, dashes: false, width: 1.2, smooth: false,
+        color: { color: '#8a94a6', opacity: 0.28, inherit: false } }
+    });
+    if (!drawn(id)) return;
+    network.moveNode(themeId(id), at.x, at.y);
+    collapsed.add(id);
+  }
+  function expandTheme(id) {
+    if (!collapsed.has(id)) return null;
+    collapsed.delete(id);
+    if (!drawn(id)) return null;
+    const members = membersOf.get(id), at = network.getPositions([themeId(id)])[themeId(id)], from = centre(members, home);
+    // Members come back in the arrangement they had, moved to wherever the circle is now.
+    network.openCluster(themeId(id), { releaseFunction: (_, inside) => {
+      const placed = {};
+      Object.keys(inside).forEach(m => { const h = home[m] || from; placed[m] = { x: h.x + at.x - from.x, y: h.y + at.y - from.y }; });
+      return placed;
+    } });
+    // Members hidden by a filter were never inside the circle; they move with the rest.
+    members.forEach(m => { const h = home[m]; if (h) { home[m] = { x: h.x + at.x - from.x, y: h.y + at.y - from.y }; network.moveNode(m, home[m].x, home[m].y); } });
+    return at;
+  }
+  // Let the circles and the opened themes find room, then put the physics setting back.
+  function settle(fit, zoomTo) {
+    const frozen = !state.physics;
+    network.once('stabilizationIterationsDone', () => {
+      if (frozen && !state.physics) { network.setOptions({ physics: { enabled: false } }); network.stopSimulation(); }
+      if (fit) network.fit({ animation: true });
+      else if (zoomTo && zoomTo.length) network.fit({ nodes: zoomTo, animation: true });
+      refreshStyles();
+    });
+    if (frozen) network.setOptions({ physics: { enabled: true } });
+    network.stabilize(fit ? 220 : 90);
+  }
+  function showGroupState() {
+    const any = collapsed.size > 0, btn = $('btn-groups');
+    btn.classList.toggle('on', any);
+    btn.textContent = any && collapsed.size < themes.length ? 'Regroup themes' : 'Group themes';
+    btn.title = any && collapsed.size === themes.length ? 'Open every theme (g)' : 'Draw each theme as one circle; click a circle to open it (g)';
+    renderLegend();
+  }
+  function groupThemes(on) {
+    if (!home) return;
+    if (on) { themes.forEach(c => collapseTheme(c.id)); settle(true); }
+    else {
+      [...collapsed].forEach(expandTheme);
+      Object.keys(home0).forEach(id => network.moveNode(id, home0[id].x, home0[id].y));  // the layout the page opened with
+      home = Object.assign({}, home0);
+      network.fit({ animation: true });
+    }
+    showGroupState(); refreshStyles();
+  }
+  function toggleGroups() { groupThemes(collapsed.size < themes.length); }
+  function openTheme(id) {
+    if (expandTheme(id) === null) return;
+    showGroupState(); refreshStyles();
+    settle(false, membersOf.get(id).filter(m => !nodes.get(m).hidden));
+  }
+  // Anything that points at particular entities opens the themes they are in first.
+  function reveal(ids) {
+    let opened = false;
+    new Set(ids.map(id => (base.node.get(id) || {}).community)).forEach(c => { if (collapsed.has(c)) { expandTheme(c); opened = true; } });
+    if (opened) { showGroupState(); settle(false); }
+    return opened;
+  }
+  // Filters change which entities and links a circle stands for, so the circles are rebuilt in place.
+  function regroup() {
+    if (!collapsed.size) return;
+    const ids = [...collapsed], at = {};
+    ids.forEach(id => { at[id] = drawn(id) ? network.getPositions([themeId(id)])[themeId(id)] : centre(membersOf.get(id), home); });
+    ids.forEach(id => { if (drawn(id)) network.openCluster(themeId(id)); collapsed.delete(id); });
+    ids.forEach(id => { collapseTheme(id, at[id]); collapsed.add(id); });   // a theme with nothing visible stays collapsed, undrawn
+  }
+
   network.on('stabilizationProgress', p => { $('progress-bar').style.width = Math.round(100 * p.iterations / p.total) + '%'; });
   network.once('stabilizationIterationsDone', () => {
     $('progress').classList.add('hidden');
@@ -406,12 +522,18 @@ const KG = {{ data_json }};
     refreshStyles();  // the fit sets the zoom, and the zoom decides how much is labelled
     if (KG.nodes.length > meta.freezePhysicsAbove) setPhysics(false);
     updateStats();
+    home0 = network.getPositions(KG.nodes.map(n => n.id)); home = Object.assign({}, home0);
+    if (themes.length >= 3) {
+      $('btn-groups').classList.remove('hidden');
+      const asked = /^#(node|view)=/.test(location.hash);   // a link to an entity or a saved view decides for itself
+      if (!asked && meta.groupThemesAbove > 0 && KG.nodes.length > meta.groupThemesAbove) groupThemes(true);
+    }
     applyHash();
   });
   if (!KG.nodes.length) $('progress').classList.add('hidden');
   if (meta.showInferred === false) setTimeout(() => setInferred(false), 0);
-  network.on('click', params => { if (params.nodes.length) select(params.nodes[0]); else clearSelection(); });
-  network.on('doubleClick', params => { if (params.nodes.length) network.focus(params.nodes[0], { scale: 1.6, animation: true }); });
+  network.on('click', params => { const id = params.nodes[0]; if (isTheme(id)) openTheme(Number(id.slice(6))); else if (params.nodes.length) select(id); else clearSelection(); });
+  network.on('doubleClick', params => { if (params.nodes.length && !isTheme(params.nodes[0])) network.focus(params.nodes[0], { scale: 1.6, animation: true }); });
   window.addEventListener('resize', () => refreshStyles());  // keep the reader's view; refitting on resize threw away their zoom
   window.addEventListener('hashchange', () => applyHash());  // a pasted #node= or #view= link in an open page
   // Re-label only when the zoom crosses a level of detail, not on every wheel tick.
@@ -424,6 +546,7 @@ const KG = {{ data_json }};
   $('zoom-in').addEventListener('click', () => zoomBy(1.35));
   $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
   $('zoom-fit').addEventListener('click', () => network.fit({ animation: true }));
+  $('btn-groups').addEventListener('click', toggleGroups);
 
   // ---------- selection & highlighting ----------
   function neighbourhood(id) {
@@ -439,6 +562,7 @@ const KG = {{ data_json }};
   function unhighlight() { refreshStyles(); }
   function select(id, focus) {
     if (!nodes.get(id)) return;
+    reveal([id]);
     openPanel('details');
     state.selected = id;
     state.path = null;
@@ -496,6 +620,7 @@ const KG = {{ data_json }};
   }
   function highlightPath(steps) {
     state.path = steps;
+    reveal([steps[0].from].concat(steps.map(st => st.to)));
     refreshStyles();
     network.fit({ nodes: Array.from(new Set([steps[0].from].concat(steps.map(st => st.to)))), animation: true });
   }
@@ -605,6 +730,7 @@ const KG = {{ data_json }};
     }
     edges.update(edges.get().map(e => ({ id: e.id, hidden: e.members.every(m => hiddenRel.has(m)) })));
     if (state.selected) { if (hiddenNodes.has(state.selected)) clearSelection(); else { highlight(state.selected); const showDetails=!$('details').classList.contains('hidden'); renderDetails(state.selected); $('details').classList.toggle('hidden',!showDetails); } }
+    regroup();
     refreshStyles();
     updateStats();
   }
@@ -612,7 +738,11 @@ const KG = {{ data_json }};
     $('legend-list').innerHTML = meta.communities.map(c =>
       `<label class="row"><input type="checkbox" data-community="${c.id}" ${state.hiddenCommunities.has(c.id) ? '' : 'checked'}>` +
       `<span class="dot" style="background:${esc(c.color)}"></span><span class="name" title="${esc(c.name || '')}">${esc(c.name || ('Community ' + (c.id + 1)))}</span><span class="size">${c.size}</span></label>` +
-      `<div class="top">${esc(c.top.slice(0, 3).join(', '))}</div>`).join('');
+      `<div class="top">${esc(c.top.slice(0, 3).join(', '))}${themeById.has(c.id) && home ? ` · <button class="group-toggle" data-group="${c.id}">${collapsed.has(c.id) ? 'open' : 'group'}</button>` : ''}</div>`).join('');
+    $('legend-list').querySelectorAll('[data-group]').forEach(b => b.addEventListener('click', () => {
+      const id = Number(b.dataset.group);
+      if (collapsed.has(id)) openTheme(id); else { collapseTheme(id); settle(false); showGroupState(); refreshStyles(); }
+    }));
     $('legend-list').querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
       const id = Number(cb.dataset.community);
       if (cb.checked) state.hiddenCommunities.delete(id); else state.hiddenCommunities.add(id);
@@ -847,6 +977,7 @@ const KG = {{ data_json }};
       case 'a': toggleChat(); break;
       case 't': if (!$('btn-timeline').classList.contains('hidden')) toggleTimeline(); break;
       case 'r': if ($('btn-review').offsetParent) togglePanel('review-panel'); break;
+      case 'g': if (!$('btn-groups').classList.contains('hidden')) toggleGroups(); break;
     }
   });
 })();

@@ -17,8 +17,8 @@ Known gaps, in rough order of how much they limit people:
 - **Collections do not resolve entities across documents.** Automatic standardization is off for
   collections, so "Marie Curie" in one file and "Mme Curie" in another stay separate until
   someone merges them by hand.
-- **Large graphs are hard to read.** A 900-node graph renders as one dense cluster; nothing
-  collapses or summarizes communities.
+- **Very large graphs are slow to open.** Themes are grouped into circles once the layout is done,
+  so the first view is readable, but the full layout is still computed first.
 - **Retrieval is keyword-based**, in chat and in the MCP tools. It matches names, aliases and
   passage terms. Paraphrased questions can miss, and chat detects "overview" questions with a
   fixed phrase list.
@@ -109,7 +109,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] Publish to PyPI so `uvx --from ai-knowledge-graph graph-serve` works; add a Docker image (set aside for now)
 - [ ] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
 - [ ] Cited, model-written summaries per entity and per community, stored in the workspace
-- [ ] Obsidian vault export (one note per entity with wikilinks and source passages)
+- [x] Obsidian vault export (one note per entity with wikilinks and source passages)
 - [ ] Ingest a web page by URL
 - [x] Make inference trustworthy: check each model-proposed claim against the passages about its
       entities, stop the taxonomy rule treating a word after a preposition as the head, and drop
@@ -123,7 +123,8 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 
 ## Phase 3: scale and health
 
-- [ ] Collapse communities into expandable super-nodes above a node-count threshold
+- [x] Collapse communities into expandable super-nodes above a node-count threshold
+- [ ] Group the themes of a very large graph before laying it out, so a 5,000-entity page opens quickly
 - [ ] Typed data model (`Triple`, `Evidence`, `Workspace`) in place of plain dicts
 - [ ] Move the explorer script and styles into readable source files
 - [ ] Browser tests for search, path, filter, evidence, review and story export

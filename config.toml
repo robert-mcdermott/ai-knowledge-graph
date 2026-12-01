@@ -65,5 +65,6 @@ edge_labels = "auto"     # Edge labels: "auto" (when zoomed in, and around the s
 title_case = true        # Show "Steam Engine" for the entity "steam engine" (names in the JSON are unchanged)
 collapse_parallel_edges = true  # Draw one edge per node pair with a "+N" badge; every predicate stays in the tooltip
 dates_as_values = true          # List a date ("died on 12 April 1945") on its entity instead of drawing it as a node
+group_themes_above = 300        # Above this many entities the page opens with each theme as one circle; 0 never groups
 edge_smooth = false  # Options: false, "dynamic", "continuous", "discrete", "diagonalCross", 
                          # "straightCross", "horizontal", "vertical", "curvedCW", "curvedCCW", "cubicBezier": true = "continuous"
