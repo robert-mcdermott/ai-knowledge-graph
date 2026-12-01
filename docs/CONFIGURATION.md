@@ -64,6 +64,9 @@ max_context_tokens = 6000        # estimated token budget for retrieved facts
 use_llm_for_entity_matching = true
 history_turns = 3                # previous Q&A pairs kept for follow-up questions
 
+[summaries]                      # used by generate-graph --summarize
+max_themes = 12                  # the largest themes that get a cited summary, one model request each
+
 [visualization]
 edge_smooth = false              # or "dynamic", "continuous", "curvedCW", ... (true = "continuous")
 name_communities = true          # ask the LLM for a short name per community (one call)

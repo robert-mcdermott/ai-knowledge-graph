@@ -248,3 +248,65 @@ def test_a_read_only_library_can_be_explored_but_not_changed(app, tmp_path):
     assert 'read-only-note' in client.get('/').text and 'read-only-note' not in TestClient(app).get('/').text
     after = (tmp_path / 'Collection.workspace.json').read_bytes() if (tmp_path / 'Collection.workspace.json').exists() else (tmp_path / 'Collection.json').read_bytes()
     assert before == after
+
+
+def test_an_update_waiting_to_be_applied_survives_a_restart(app, tmp_path):
+    job = app.state.jobs.start('', [('b.txt', 'Bob founded Beta.')], target='Collection', background=False)
+    assert job.state == 'ready'
+    record = json.loads((tmp_path / '.jobs' / f'{job.id}.json').read_text(encoding='utf-8'))
+    assert record['state'] == 'ready' and record['pending']['claims']
+
+    restarted = server.create_app(copy.deepcopy(CFG), str(tmp_path))
+    client = TestClient(restarted)
+    status = client.get(f'/api/jobs/{job.id}').json()
+    assert status['state'] == 'ready' and status['diff']['added'] == ['b.txt'] and status['documents'] == ['b.txt']
+    assert restarted.state.jobs.active().id == job.id  # still the one job in progress
+    assert client.get(f'/jobs/{job.id}').status_code == 200
+    assert client.post(f'/api/jobs/{job.id}/apply').status_code == 200
+    assert {t['subject'] for t in load_triples_from_json(tmp_path / 'Collection.json')} == {'Alice', 'Bob'}
+
+    # Applied: a further restart remembers the outcome and no longer holds the text or the pending copy.
+    record = json.loads((tmp_path / '.jobs' / f'{job.id}.json').read_text(encoding='utf-8'))
+    assert record['state'] == 'done' and record['pending'] is None and record['documents'] == [['b.txt', '']]
+    again = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    assert again.get(f'/api/jobs/{job.id}').json()['graph_url'] == '/graph/Collection'
+    assert [g['name'] for g in again.get('/api/graphs').json()['graphs']] == ['Collection']  # .jobs is not a collection
+
+
+def test_a_stale_pending_update_is_still_refused_after_a_restart(app, tmp_path):
+    job = app.state.jobs.start('', [('b.txt', 'Bob founded Beta.')], target='Collection', background=False)
+    ws = load_workspace(tmp_path / 'Collection.json')
+    save_workspace(tmp_path / 'Collection.json', ws)  # the collection moved on while the server was down
+    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    refused = client.post(f'/api/jobs/{job.id}/apply')
+    assert refused.status_code == 409 and 'fresh preview' in refused.json()['detail']
+
+
+def test_work_cut_short_by_a_restart_is_reported_and_can_be_retried(app, tmp_path):
+    job = app.state.jobs.start('', [('b.txt', 'Bob founded Beta.')], target='Collection', background=False)
+    path = tmp_path / '.jobs' / f'{job.id}.json'
+    record = json.loads(path.read_text(encoding='utf-8'))
+    record.update(state='running', phase='extracting', pending=None)  # as it was when the process died
+    path.write_text(json.dumps(record), encoding='utf-8')
+    (tmp_path / '.jobs' / 'broken.json').write_text('{not json', encoding='utf-8')
+    (tmp_path / '.jobs' / 'aaaaaaaaaaaa.json').write_text(json.dumps({'id': '../x', 'name': 'x'}), encoding='utf-8')
+
+    restarted = server.create_app(copy.deepcopy(CFG), str(tmp_path))
+    client = TestClient(restarted)
+    assert set(restarted.state.jobs.jobs) == {job.id}  # the unreadable records are ignored
+    status = client.get(f'/api/jobs/{job.id}').json()
+    assert status['state'] == 'error' and 'server stopped' in status['error']
+    assert restarted.state.jobs.active() is None
+    retried = client.post(f'/api/jobs/{job.id}/retry')
+    assert retried.status_code == 200
+    new_id = retried.json()['page_url'].rsplit('/', 1)[1]
+    for _ in range(100):
+        if client.get(f'/api/jobs/{new_id}').json()['state'] == 'ready':
+            break
+        __import__('time').sleep(0.05)
+    assert client.get(f'/api/jobs/{new_id}').json()['diff']['added'] == ['b.txt']
+
+
+def test_a_read_only_library_keeps_no_job_records(app, tmp_path):
+    server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True)
+    assert not (tmp_path / '.jobs').exists()

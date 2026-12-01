@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "marie-curie",
-  "revision": 1,
+  "revision": 4,
   "documents": [
     {
       "id": "doc_a01d34647dde35484b79",
@@ -3373,5 +3373,266 @@
       "elapsed_seconds": 0.02
     }
   ],
-  "updated": "2026-12-01T07:30:20.731538+00:00"
+  "updated": "2026-12-01T21:17:49.704079+00:00",
+  "summaries": {
+    "themes": {
+      "Marie Curie": {
+        "text": "Marie Curie, born in Warsaw, Poland, studied at the clandestine Flying University and later earned degrees in physics and mathematics and a doctorate from the University of Paris [1][2][3][4][5][6][7]. She discovered and isolated radium and polonium, the latter named after her native country, and coined the term radioactivity [8][9][10][11][12][13]. A pioneer in her field, she was the first woman to receive a Nobel Prize and remains the only person to win them in two different sciences [14][15]. Throughout her career, she served as a professor at the Sorbonne, directed a physics laboratory at the Radium Institute in Paris, and developed mobile X-ray units during the First World War [16][17][18]. She died in Passy, France, of aplastic anaemia, which was almost certainly caused by exposure to radiation [19][20][21].",
+        "cites": {
+          "1": "claim_3ed5de870df2b31fccf8",
+          "2": "claim_3c453d13345ef41e077b",
+          "3": "claim_ad5e9978aad71087f83d",
+          "4": "claim_6d1dd4cab5819088f781",
+          "5": "claim_9b78f0b56e98526f5f3c",
+          "6": "claim_6f08f90b36f32cc66fe5",
+          "7": "claim_9f58eacebce867226136",
+          "8": "claim_709646d6c22f64f709f8",
+          "9": "claim_b900988670e0cd79ff93",
+          "10": "claim_8452eb7c8c04eab6f466",
+          "11": "claim_6a6092880ab89de6c20c",
+          "12": "claim_558e969be0d94255c8a1",
+          "13": "claim_1beb7d8ad9022718a7c9",
+          "14": "claim_d3a2e0c64baad6975489",
+          "15": "claim_4e618660a791390de356",
+          "16": "claim_5e6d8e47a26b28b33bfc",
+          "17": "claim_23d7db895c588776b4f7",
+          "18": "claim_63107f4c80875b2f506e",
+          "19": "claim_5999fa0ee093e8b650af",
+          "20": "claim_e4acadf1db36cf8f6d1e",
+          "21": "claim_48bb3f30c98749b404c3"
+        },
+        "basis": "basis_3f4378f8e6123dc34b51",
+        "claims": 47,
+        "label": "Marie Curie life",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:22+00:00"
+      },
+      "Nobel Prize in Physics": {
+        "text": "Władysław Skłodowski, who taught mathematics and physics, is the father of Marie Curie [1][2][3]. Henri Becquerel discovered uranium rays in 1896 [4], and Marie Curie found in 1898 that the mineral pitchblende was far more active than uranium alone [5]. In December 1903, the Nobel Prize in Physics was awarded for research on radiation [6]. This prize was awarded jointly to Henri Becquerel, Pierre Curie, and Marie Curie [7][8][9].",
+        "cites": {
+          "1": "claim_0f9d7fa777362da455b7",
+          "2": "claim_0fc0570e8c7d00a251e0",
+          "3": "claim_075f45dd0e436f29fade",
+          "4": "claim_953c1f65b0afac35c3b8",
+          "5": "claim_d85f67a33343f5bbdba5",
+          "6": "claim_cbe0962820ca817b6236",
+          "7": "claim_209b4c9e3826b766f5e1",
+          "8": "claim_98eee0ea7cc43e7292c4",
+          "9": "claim_2437b620b088ce676f6b"
+        },
+        "basis": "basis_50296ef095edf373dc46",
+        "claims": 9,
+        "label": "Uranium radioactivity Nobel",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:22+00:00"
+      },
+      "Pierre Curie": {
+        "text": "Pierre Curie was an instructor at the School of Physics and Chemistry in Paris [1] who was appointed professor at the University of Paris in 1904 [2]. Alongside his brother Jacques Curie, he discovered piezoelectricity [3][4] and built an electrometer [5][6]. Pierre also announced the elements polonium in July 1898 and radium in December 1898 [7][8] before he died in April 1906 after being struck by a horse-drawn wagon [9]. His daughter, Ève Curie, also the daughter of Marie Curie [10][11], became a writer and published a biography of her mother in 1937 [12][13].",
+        "cites": {
+          "1": "claim_25d573394ac37c801f1c",
+          "2": "claim_5cb74b27c0c7ce6f59ce",
+          "3": "claim_5c8555f8d90de3392718",
+          "4": "claim_b740bb8bf33cc5e1336f",
+          "5": "claim_b120a78cec4555751d54",
+          "6": "claim_6aef225084d84cb2e65b",
+          "7": "claim_cc184605803af2f5d813",
+          "8": "claim_3ece4f591cecc741fc2c",
+          "9": "claim_00f4e9f0808a0289d48d",
+          "10": "claim_38cb5395f0deaf89ce54",
+          "11": "claim_900e2e6fc926741584b0",
+          "12": "claim_1f0e262dbd53b913b327",
+          "13": "claim_15fc6c2dfdb5f8b141c0"
+        },
+        "basis": "basis_3f14d0b6a8a5fb74d200",
+        "claims": 14,
+        "label": "Curie family science",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:23+00:00"
+      },
+      "Paris": {
+        "text": "The Radium Institute in Paris was founded by the University of Paris and the Pasteur Institute and was completed in 1914 [1][2][3]. The University of Paris offered Pierre Curie's chair to Marie Curie [4]. In 1995, the remains of Marie Curie and Pierre Curie were moved to the Panthéon in Paris [5][6].",
+        "cites": {
+          "1": "claim_963d3e636667be4b4ba1",
+          "2": "claim_1c6deb4f21dcd79a7d04",
+          "3": "claim_fec7a08208e317e78d94",
+          "4": "claim_f1c5d9a1b4947ed07bb1",
+          "5": "claim_74e6d55c6f23385d56ce",
+          "6": "claim_dea0be8cec5b1b59d4ad"
+        },
+        "basis": "basis_43e2a5de5eebb195e214",
+        "claims": 6,
+        "label": "Paris Curie institutions",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:23+00:00"
+      },
+      "Irène Joliot-Curie": {
+        "text": "Irène Joliot-Curie is the daughter of Marie Curie and Pierre Curie [1][2]. Irène assisted Marie Curie, and together they trained radiology technicians [3][4]. Irène and her husband, Frédéric Joliot-Curie, discovered artificial radioactivity [5][6][7]. For this discovery, both Irène and Frédéric received the Nobel Prize in Chemistry in 1935 [8][9]. The Royal Swedish Academy of Sciences also awarded the Nobel Prize in Chemistry to Marie Curie in 1911 [10][11].",
+        "cites": {
+          "1": "claim_c0ead6eb7b3503ae59a6",
+          "2": "claim_9cbad537cc2e2b266c67",
+          "3": "claim_b619902132d48c14657d",
+          "4": "claim_be449fd741d1ab1ac368",
+          "5": "claim_38ec2f0836d5a8142144",
+          "6": "claim_76efb4601828a87b6251",
+          "7": "claim_0f5d00dfafd1339e4179",
+          "8": "claim_816035a2a1e9f78c6602",
+          "9": "claim_6c130c903fdd6da881ab",
+          "10": "claim_bf27eeb92c669e659f48",
+          "11": "claim_6da1bf2765edcb65975b"
+        },
+        "basis": "basis_1fe1cd04db1ef16c38ec",
+        "claims": 11,
+        "label": "Joliot-Curie radioactivity",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:24+00:00"
+      },
+      "radium": {
+        "text": "André-Louis Debierne isolated radium metal in 1910 [1]. Journalist Marie Mattingly Meloney organised a campaign [2]. This campaign raised money for one gram of radium [3].",
+        "cites": {
+          "1": "claim_b984560dd6a3da805a2d",
+          "2": "claim_7e105bb8bdf229166e86",
+          "3": "claim_123c06e937bc30819427"
+        },
+        "basis": "basis_df63820a9f7a165054ab",
+        "claims": 3,
+        "label": "Radium procurement campaign",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:24+00:00"
+      },
+      "Bronisława (sister)": {
+        "text": "Marie Curie was born in Warsaw, which was part of the Russian Empire on 7 November 1867 [1]. Her mother, Bronisława, ran a boarding school for girls [2][3]. Marie Curie's older sister, Bronisława, pursued medical studies in Paris [4][5][6]. This sister later served as the first director of the Radium Institute in Warsaw [7].",
+        "cites": {
+          "1": "claim_ce9eaceb3726f638b86c",
+          "2": "claim_0b6731d8ad419e8c91ad",
+          "3": "claim_23a48e06366a38a5f1f5",
+          "4": "claim_b16af00a2fae3ded9265",
+          "5": "claim_d515d5eef113714a4db5",
+          "6": "claim_52fe0b223182a3ce34f5",
+          "7": "claim_a979e7795c3cb962b5cd"
+        },
+        "basis": "basis_6e57bae2341860cb2d7c",
+        "claims": 7,
+        "label": "Polish Curie roots",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:13:25+00:00"
+      }
+    },
+    "entities": {
+      "Pierre Curie": {
+        "text": "Pierre Curie was an instructor at the School of Physics and Chemistry in Paris who discovered piezoelectricity with his brother Jacques Curie [1][2][3]. He married Marie Curie in July 1895, and they had daughters named Irène and Ève [4][5][6][7]. Pierre built an electrometer [8], announced the elements polonium and radium in 1898 [9][10], and was jointly awarded the Nobel Prize in Physics in December 1903 [11]. After being appointed professor at the University of Paris in 1904, he died in April 1906 after being struck by a horse-drawn wagon [12][13].",
+        "cites": {
+          "1": "claim_25d573394ac37c801f1c",
+          "2": "claim_c005f7be010631179352",
+          "3": "claim_5c8555f8d90de3392718",
+          "4": "claim_ec37ea4158530929d833",
+          "5": "claim_f50299b6b09fb72252df",
+          "6": "claim_9cbad537cc2e2b266c67",
+          "7": "claim_38cb5395f0deaf89ce54",
+          "8": "claim_b120a78cec4555751d54",
+          "9": "claim_cc184605803af2f5d813",
+          "10": "claim_3ece4f591cecc741fc2c",
+          "11": "claim_2437b620b088ce676f6b",
+          "12": "claim_5cb74b27c0c7ce6f59ce",
+          "13": "claim_00f4e9f0808a0289d48d"
+        },
+        "basis": "basis_721e43e4b07997da941c",
+        "claims": 13,
+        "label": "Pierre Curie",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:09+00:00"
+      },
+      "Marie Curie": {
+        "text": "Marie Curie was born in Warsaw to parents Władysław Skłodowski and Bronisława [1][2][3], later moving to Paris in 1891 to earn degrees in physics and mathematics from the University of Paris [4][5][6][7]. She married Pierre Curie [8], with whom she announced the elements polonium and radium [9][10], and she became the first woman to receive a Nobel Prize [11], eventually winning them in two different sciences [12]. Throughout her career, she served as the first female professor at the University of Paris [13], developed mobile X-ray units during the First World War [14], and helped establish the Radium Institute in Warsaw [15]. She died of aplastic anaemia on 4 July 1934 [16][17] and was the first woman honoured at the Panthéon in Paris [18].",
+        "cites": {
+          "1": "claim_3ed5de870df2b31fccf8",
+          "2": "claim_075f45dd0e436f29fade",
+          "3": "claim_23a48e06366a38a5f1f5",
+          "4": "claim_0ca52b1e2d33a8be6fd0",
+          "5": "claim_9f58eacebce867226136",
+          "6": "claim_6d1dd4cab5819088f781",
+          "7": "claim_9b78f0b56e98526f5f3c",
+          "8": "claim_f50299b6b09fb72252df",
+          "9": "claim_6a6092880ab89de6c20c",
+          "10": "claim_50e5360f2fd7747c0b22",
+          "11": "claim_d3a2e0c64baad6975489",
+          "12": "claim_4e618660a791390de356",
+          "13": "claim_5e6d8e47a26b28b33bfc",
+          "14": "claim_63107f4c80875b2f506e",
+          "15": "claim_d8bbe118a3b1df413196",
+          "16": "claim_5999fa0ee093e8b650af",
+          "17": "claim_e4acadf1db36cf8f6d1e",
+          "18": "claim_234ee2de06634e0e0238"
+        },
+        "basis": "basis_49ef430d16f1c5458292",
+        "claims": 52,
+        "label": "Marie Curie",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:47+00:00"
+      },
+      "University of Paris": {
+        "text": "Marie Curie enrolled at the University of Paris in 1891, earning degrees in physics in 1893 and mathematics in 1894, followed by a doctorate in 1903 [1][2][3][4]. Pierre Curie was appointed professor there in 1904 [5]. The university offered Marie Curie Pierre's chair, and she became the first female professor at the institution in 1908 [6][7]. Additionally, the University of Paris and the Pasteur Institute founded the Radium Institute in Paris [8].",
+        "cites": {
+          "1": "claim_9f58eacebce867226136",
+          "2": "claim_6d1dd4cab5819088f781",
+          "3": "claim_9b78f0b56e98526f5f3c",
+          "4": "claim_6f08f90b36f32cc66fe5",
+          "5": "claim_5cb74b27c0c7ce6f59ce",
+          "6": "claim_f1c5d9a1b4947ed07bb1",
+          "7": "claim_5e6d8e47a26b28b33bfc",
+          "8": "claim_963d3e636667be4b4ba1"
+        },
+        "basis": "basis_7acfd7ecd0677948b507",
+        "claims": 8,
+        "label": "University of Paris",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:48+00:00"
+      },
+      "Irène Joliot-Curie": {
+        "text": "Irène Joliot-Curie is the daughter of Marie Curie and Pierre Curie [1][2]. She assisted Marie Curie and together they trained radiology technicians [3][4]. In 1935, she and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity [5][6][7].",
+        "cites": {
+          "1": "claim_c0ead6eb7b3503ae59a6",
+          "2": "claim_9cbad537cc2e2b266c67",
+          "3": "claim_be449fd741d1ab1ac368",
+          "4": "claim_b619902132d48c14657d",
+          "5": "claim_816035a2a1e9f78c6602",
+          "6": "claim_38ec2f0836d5a8142144",
+          "7": "claim_76efb4601828a87b6251"
+        },
+        "basis": "basis_bb7aca71d59721062dc9",
+        "claims": 7,
+        "label": "Irène Joliot-Curie",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:48+00:00"
+      },
+      "radium": {
+        "text": "Marie and Pierre Curie announced radium in December 1898 [1][2]. Marie Curie discovered and isolated radium [3][4].",
+        "cites": {
+          "1": "claim_50e5360f2fd7747c0b22",
+          "2": "claim_3ece4f591cecc741fc2c",
+          "3": "claim_b900988670e0cd79ff93",
+          "4": "claim_8452eb7c8c04eab6f466"
+        },
+        "basis": "basis_fd605d5f05f354192a62",
+        "claims": 4,
+        "label": "radium",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:49+00:00"
+      },
+      "Bronisława (sister)": {
+        "text": "Bronisława is the older sister of Marie Curie [1][2]. She pursued medical studies in Paris, which Marie Curie helped fund by working as a governess [3][4]. Bronisława also served as the first director of the Radium Institute in Warsaw [5].",
+        "cites": {
+          "1": "claim_d515d5eef113714a4db5",
+          "2": "claim_b16af00a2fae3ded9265",
+          "3": "claim_46642f8d6cea8080a076",
+          "4": "claim_52fe0b223182a3ce34f5",
+          "5": "claim_a979e7795c3cb962b5cd"
+        },
+        "basis": "basis_f3e6f012860fb33830bd",
+        "claims": 5,
+        "label": "Bronisława (sister)",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:49+00:00"
+      }
+    }
+  }
 }

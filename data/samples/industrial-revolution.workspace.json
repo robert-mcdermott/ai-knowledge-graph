@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "industrial-revolution",
-  "revision": 1,
+  "revision": 3,
   "documents": [
     {
       "id": "doc_f504b8b9c7dd5fd04731",
@@ -6484,5 +6484,396 @@
       "elapsed_seconds": 397.76
     }
   ],
-  "updated": "2026-12-01T08:59:46.920838+00:00"
+  "updated": "2026-12-01T21:17:39.937060+00:00",
+  "summaries": {
+    "themes": {
+      "Fourth Industrial Revolution": {
+        "text": "The Fourth Industrial Revolution is distinguished by the fusion of biological, digital, and physical domains and centers around groundbreaking technologies including biotechnology, artificial intelligence (AI), blockchain, robotics, quantum computing, machine learning, and the Internet of Things (IoT) [1][2][3][4][5][6][7][8]. Blockchain technology, exemplified by Bitcoin and Ethereum, has challenged traditional financial and legal institutions by introducing smart contracts and decentralized financial systems [9][10][11][12][13][14]. Biotechnology advancements, such as CRISPR-Cas9 gene editing, have significantly altered medicine and ethical considerations by introducing possibilities to address previously incurable diseases [15][16][17][18]. Debates on managing technological progress are shaped by concerns regarding the ethical dimensions of biotechnology and AI, as well as the privacy implications of pervasive data collection and automation's impact on employment [19][20][21][22][23][24]. To manage this progress responsibly, governments globally, the United Nations, and the World Economic Forum are actively engaging with these topics [25][26][27].",
+        "cites": {
+          "1": "claim_852c36f0ab8ed3eda510",
+          "2": "claim_2da1d0a4d889a959f671",
+          "3": "claim_6b106aa294d481c5c468",
+          "4": "claim_b6780e096a364d765d77",
+          "5": "claim_b7d2aad2e588946c70ce",
+          "6": "claim_dd824dbf644e4aa4f304",
+          "7": "claim_43f3c21ac2365db26f9b",
+          "8": "claim_86ec6184c9c96c3c4f8f",
+          "9": "claim_05e2c7bbd74204e9fe47",
+          "10": "claim_16268b27f35a33bb2b17",
+          "11": "claim_1e70d690f057ce60cae9",
+          "12": "claim_328683d1424f1096820c",
+          "13": "claim_3ce165db6d62cf8cd79f",
+          "14": "claim_413da1a1e42a2cecb874",
+          "15": "claim_b04bb9330661303cb0c4",
+          "16": "claim_652fd072389ded58bf07",
+          "17": "claim_6b8e2965d510f5860250",
+          "18": "claim_77f73a3696d0bc31111e",
+          "19": "claim_c5a1b85d1fa8a6a73eb4",
+          "20": "claim_261debea291470bf2526",
+          "21": "claim_46e315a8410708102ecf",
+          "22": "claim_46e1c4615e748be6e123",
+          "23": "claim_511646a64abffa1f6139",
+          "24": "claim_e87baf8801434268328d",
+          "25": "claim_198f6de1d79c31bb08d5",
+          "26": "claim_57c55f1940ab8f21beaa",
+          "27": "claim_b8feeeec53e925e00473"
+        },
+        "basis": "basis_e7c09dc35da31954f8d1",
+        "claims": 27,
+        "label": "Emerging technology ethics",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:10+00:00"
+      },
+      "Industrial Revolution": {
+        "text": "Originating in Great Britain during the late 18th century, the Industrial Revolution was a significant turning point in human history [1][2]. This era was driven by socioeconomic shifts and groundbreaking inventions, transitioning away from manual labor and agrarian economies toward machine-based manufacturing [3][4][5][6][7]. James Watt refined the steam engine, which served as a key catalyst of the First Industrial Revolution by enabling widespread adoption in mining, manufacturing, and transportation [8][9][10][11]. Specifically, steam-powered locomotives and ships revolutionized transportation and linked previously distant markets [12][13][14][15][16]. Additionally, Toyota pioneered robotic assembly lines to improve product consistency and efficiency [17].",
+        "cites": {
+          "1": "claim_36a6ab3d327c2adbbb7a",
+          "2": "claim_e1c5327162659ec83734",
+          "3": "claim_0012d4634b9ec2ff9b05",
+          "4": "claim_f3b04a0bf034dd9ad032",
+          "5": "claim_4add8ded1e7ae7bd4b0e",
+          "6": "claim_4cd7d26c7efdec6dfe7c",
+          "7": "claim_d55496d4c0fcc060b689",
+          "8": "claim_f985c252da27281ed500",
+          "9": "claim_f783ecec58858166ace9",
+          "10": "claim_2888b423a5ec26e77d17",
+          "11": "claim_f14bf44048bf624841b8",
+          "12": "claim_295b1ab6afe8b08352c5",
+          "13": "claim_762dd2ddf1234d7cfd4d",
+          "14": "claim_8a02662f95a1dfd1a22b",
+          "15": "claim_21a75238a22f780ec3e8",
+          "16": "claim_a88e1233aeb02b55f417",
+          "17": "claim_2b21ae4c9fd565fcf245"
+        },
+        "basis": "basis_568c6d33e527a3bf8c31",
+        "claims": 17,
+        "label": "Steam-powered industrialization",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:11+00:00"
+      },
+      "electrification": {
+        "text": "The Second Industrial Revolution occurred roughly between the late 19th and early 20th centuries and featured breakthroughs in steel, chemicals, communications, and electricity [1][2][3][4][5]. Electrification was spearheaded by Nikola Tesla and Thomas Edison, bringing electric lighting, motors, and appliances into homes and factories [6][7][8][9][10][11][12][13]. This process transformed daily life and accelerated urban growth [14][15]. Additionally, the Second Industrial Revolution saw the rise of labor movements and workers' rights organizations, which responded to conditions in industrial enterprises [16][17][18][19].",
+        "cites": {
+          "1": "claim_3523374c3e35fc78c1d5",
+          "2": "claim_4c3b0281200d1aefbc3c",
+          "3": "claim_5da4c720fe435acbc597",
+          "4": "claim_6cb7d8056016e73e4841",
+          "5": "claim_9115823a84f8d53522df",
+          "6": "claim_362f929d4fcd27bd4b1b",
+          "7": "claim_65ecb26dec24f245efc0",
+          "8": "claim_6be439443daee5357755",
+          "9": "claim_89f4577d9c32797700f2",
+          "10": "claim_b6ffdef07979b55a6202",
+          "11": "claim_fa345c6013d410b0cb3d",
+          "12": "claim_dcedadc7ec413d3a8c8c",
+          "13": "claim_f19393de74584bfcff82",
+          "14": "claim_21054d6913b711c19e1a",
+          "15": "claim_7321dabcc219325891ea",
+          "16": "claim_e90911d213e28349d8f7",
+          "17": "claim_f3a2db57fc6b413a05a5",
+          "18": "claim_8041219a9a33db9aebef",
+          "19": "claim_b5bf4b25e98e75badd5f"
+        },
+        "basis": "basis_2cad7c4dcba93f4c9129",
+        "claims": 22,
+        "label": "Electrification and labor",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:11+00:00"
+      },
+      "AI development": {
+        "text": "Quantum computing is in early stages of development by IBM, Google, and MIT [1][2][3][4]. It promises unprecedented computational power and could potentially revolutionize pharmaceuticals, cryptography, and materials science [5][6][7][8]. AI development has been advanced by corporations and research institutions including Microsoft, OpenAI, Google, and IBM [9][10][11][12]. This development has enabled predictive analytics, natural language processing, autonomous vehicles, and smart assistants such as ChatGPT [13][14][15][16][17].",
+        "cites": {
+          "1": "claim_89fd8f6544f2af74f93a",
+          "2": "claim_d06884b9fedaeb415b4c",
+          "3": "claim_19b666fd6737b698dee3",
+          "4": "claim_96e2fb665fdb6dce8405",
+          "5": "claim_1fea95740af9cfa818f9",
+          "6": "claim_3ee0230d06c221df0a97",
+          "7": "claim_d01f0142c386fa808d0c",
+          "8": "claim_dd8e7fe02fe389347adc",
+          "9": "claim_aa60e6ec5d030ea9a857",
+          "10": "claim_bb38817e049e3baeca5d",
+          "11": "claim_1a490eb7d08380da0641",
+          "12": "claim_406fc8889d4dde35d55c",
+          "13": "claim_aecc8a5cc981d902e8a3",
+          "14": "claim_3d0726864299b31004ca",
+          "15": "claim_f1e5f670e57abb71e665",
+          "16": "claim_e1f7dbdca2b58921f925",
+          "17": "claim_92e5910549ec1e773f8e"
+        },
+        "basis": "basis_83e09e1f448ac7b9a8db",
+        "claims": 17,
+        "label": "AI and quantum computing",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:12+00:00"
+      },
+      "production": {
+        "text": "Textile innovations including James Hargreaves' spinning jenny and Richard Arkwright's water frame accelerated production [1][2][3][4]. Henry Bessemer developed the Bessemer Process, which revolutionized steel production and drove construction and infrastructure projects [5][6][7][8]. Additionally, agricultural advances allowed for more efficient food and raw material production, which fed urban expansion [9][10][11].",
+        "cites": {
+          "1": "claim_afe14a10f24c4f9810c9",
+          "2": "claim_d8a08213ecadcab5773f",
+          "3": "claim_d2da3b1da6ee43aa7555",
+          "4": "claim_ea8361f0adb9f657c8fb",
+          "5": "claim_418d1c9349558846359c",
+          "6": "claim_e4bad67afea56ea26cb8",
+          "7": "claim_3335e9f8461a511adeb0",
+          "8": "claim_5c943f59d085ba64491e",
+          "9": "claim_7f01333a3d0994f40d4a",
+          "10": "claim_fb389e8ae2dadf2b933c",
+          "11": "claim_aee800960580d6fec4ac"
+        },
+        "basis": "basis_a5ecf66ad9fce6067e9a",
+        "claims": 11,
+        "label": "Industrial production advances",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:13+00:00"
+      },
+      "Third Industrial Revolution": {
+        "text": "Following World War II, humanity entered the Third Industrial Revolution, also known as the Digital Revolution [1][2]. This era began around the mid-20th century, extended into the late 20th century, and was characterized by transformative developments in electronics, computing, and automation [3][4][5][6][7]. In recent decades, humanity has begun experiencing the Fourth Industrial Revolution [8]. Collectively, successive industrial revolutions have transformed society, reshaped global economic systems, altered cultural norms, and influenced human interactions with technology and the environment [9][10][11][12][13].",
+        "cites": {
+          "1": "claim_47ea3aece61fae88c097",
+          "2": "claim_1c1a66e5792915f5c6cc",
+          "3": "claim_53cc714bb155a3c49107",
+          "4": "claim_c53663551c43365daa74",
+          "5": "claim_44c913237fb65551a73d",
+          "6": "claim_b72fc851a9f1c3b61207",
+          "7": "claim_0d99d39f6c21efbe30c7",
+          "8": "claim_4f485e275fec439cff99",
+          "9": "claim_7b2f0dae4ee6b094bc04",
+          "10": "claim_bb745370fc6f211cb022",
+          "11": "claim_c0ac25ed6318b1b3ea59",
+          "12": "claim_c74f325887e4048bea19",
+          "13": "claim_d60d7f3681cad5e620bf"
+        },
+        "basis": "basis_3633faf99f6e5bd04fea",
+        "claims": 13,
+        "label": "Third Industrial Revolution",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:13+00:00"
+      },
+      "Automation and robotics technologies": {
+        "text": "Advancements in automation and robotics altered manufacturing industries [1]. These technologies enabled mass customization and just-in-time production [2][3], while reshaping economic structures and global supply chains [4][5]. Additionally, automation has an impact on employment [6].",
+        "cites": {
+          "1": "claim_2bc108f4363350906bac",
+          "2": "claim_9e3a29340e1b498ee8e7",
+          "3": "claim_7621a2cfd66a054d1cb3",
+          "4": "claim_c985720750e25b326040",
+          "5": "claim_ef22464b8f3e4d9b613a",
+          "6": "claim_f7a228ca28f3f86efe16"
+        },
+        "basis": "basis_1d05ca6007a82d55c57c",
+        "claims": 6,
+        "label": "Automation and employment",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:14+00:00"
+      },
+      "Autonomous vehicles": {
+        "text": "Autonomous vehicles, championed by Tesla, Waymo, and Cruise, have begun reshaping transportation and logistics [1][2][3][4][5]. These vehicles promise significant changes in infrastructure and urban planning [6][7]. Additionally, e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed consumer behavior, retail, and logistics [8][9][10][11][12].",
+        "cites": {
+          "1": "claim_2f9d9c2039ce329dfa00",
+          "2": "claim_8241f50c7253553c56c7",
+          "3": "claim_e90364e227299e34b121",
+          "4": "claim_ec6c8b352670122fa1d8",
+          "5": "claim_bc18778a4e2613f353c7",
+          "6": "claim_595365892464dd58d3e3",
+          "7": "claim_ce1594850051a34142a4",
+          "8": "claim_e600b688bf8df87043b2",
+          "9": "claim_205b77621a18907d6f1f",
+          "10": "claim_61e331ddce3fad30dfb6",
+          "11": "claim_d2431e0836c976f32226",
+          "12": "claim_e4155565924667dddbe1"
+        },
+        "basis": "basis_30848b03010452731fe5",
+        "claims": 12,
+        "label": "E-commerce and autonomous vehicles",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:14+00:00"
+      },
+      "radio": {
+        "text": "Alexander Graham Bell invented the telephone [1], while Guglielmo Marconi invented the radio [2]. Both the telephone and the radio revolutionized global communications [3][4], enhancing cultural exchange and interconnectedness [5][6][7][8]. Additionally, mobile communications reshaped global interactions [9].",
+        "cites": {
+          "1": "claim_097fbee95ea1f9d4f325",
+          "2": "claim_898309a037436d92e268",
+          "3": "claim_c618bb48f3ecab50ddd6",
+          "4": "claim_f5ea262d89b9a3565e51",
+          "5": "claim_0dac84e0c2e971981afb",
+          "6": "claim_26c8a5e69bacf4506495",
+          "7": "claim_eca006d0f3cee39280ab",
+          "8": "claim_ff7e446d9992cbcdeb75",
+          "9": "claim_ee084ec759e886ed06b9"
+        },
+        "basis": "basis_bb2842d86a77f6c4548e",
+        "claims": 9,
+        "label": "Telecommunications and connectivity",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:15+00:00"
+      },
+      "Ideological critiques of capitalism": {
+        "text": "Adam Smith shaped capitalism and wrote The Wealth of Nations, which laid ideological foundations for free-market economies [1][2][3]. Ideological critiques of capitalism emerged through philosophers and activists Karl Marx and Friedrich Engels [4][5]. Marx and Engels wrote The Communist Manifesto, a work that profoundly impacted political systems worldwide [6][7][8].",
+        "cites": {
+          "1": "claim_b0be71e26c87d7d1992a",
+          "2": "claim_f8b48b7a666e067adef0",
+          "3": "claim_c409bcd611df61b7365f",
+          "4": "claim_1c711c45ea53d27a126d",
+          "5": "claim_38d32c043689afc262d2",
+          "6": "claim_15c00ce04c717915eb25",
+          "7": "claim_94be597bdd05d5a2874c",
+          "8": "claim_ae97c0988b26bd88ca56"
+        },
+        "basis": "basis_6a4652ebab95ae56b27f",
+        "claims": 8,
+        "label": "Capitalism and its critics",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:15+00:00"
+      },
+      "industrial city": {
+        "text": "Industrial cities, including Manchester, Birmingham, Pittsburgh, and Lowell, became epicenters of production, trade, and migration [1][2][3][4][5][6][7]. These industrial cities often suffered from overcrowded and unsanitary conditions [8][9].",
+        "cites": {
+          "1": "claim_03959a7b21ed12f7cb94",
+          "2": "claim_0da1e71dcb25e67f7866",
+          "3": "claim_20e42348b98ba0d4c822",
+          "4": "claim_4b200ddb009d904bdeab",
+          "5": "claim_9df1beba38794d457054",
+          "6": "claim_b02eda7319209a2a15dd",
+          "7": "claim_5cc481897b4ab9ad4e53",
+          "8": "claim_1990a54719b758c225a2",
+          "9": "claim_d2f50f5e1856cc269dec"
+        },
+        "basis": "basis_266a130351500624539f",
+        "claims": 9,
+        "label": "Industrial urban conditions",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:16+00:00"
+      },
+      "Internet": {
+        "text": "The Internet was initially developed by agencies like DARPA [1]. Tim Berners-Lee contributed to the global expansion of the Internet [2]. This creation enabled information sharing and instantaneous communication [3][4], which ushered in the Information Age [5].",
+        "cites": {
+          "1": "claim_96ad9789fb82233f2bb9",
+          "2": "claim_a63e8b1ef363be51cf34",
+          "3": "claim_47ef506f33195464a1cc",
+          "4": "claim_8de3f8765d659b2e4342",
+          "5": "claim_ea02a8e90c4119b13a8e"
+        },
+        "basis": "basis_7934af8111a773d4feec",
+        "claims": 5,
+        "label": "Internet and Information Age",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:16+00:00"
+      }
+    },
+    "entities": {
+      "Fourth Industrial Revolution": {
+        "text": "Humanity has begun experiencing the Fourth Industrial Revolution in recent decades [1]. It is distinguished by the fusion of biological, digital, and physical domains [2]. This revolution centers around groundbreaking technologies including artificial intelligence (AI), machine learning, robotics, biotechnology, quantum computing, blockchain, and the Internet of Things (IoT) [3][4][5][6][7][8][9]. As it unfolds, critical questions emerge regarding employment, ethics, data privacy, and economic inequality [10].",
+        "cites": {
+          "1": "claim_4f485e275fec439cff99",
+          "2": "claim_b6780e096a364d765d77",
+          "3": "claim_2da1d0a4d889a959f671",
+          "4": "claim_86ec6184c9c96c3c4f8f",
+          "5": "claim_dd824dbf644e4aa4f304",
+          "6": "claim_852c36f0ab8ed3eda510",
+          "7": "claim_b7d2aad2e588946c70ce",
+          "8": "claim_6b106aa294d481c5c468",
+          "9": "claim_43f3c21ac2365db26f9b",
+          "10": "claim_186bf3144d187725cf76"
+        },
+        "basis": "basis_73998eea64170bd52c00",
+        "claims": 10,
+        "label": "Fourth Industrial Revolution",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:37+00:00"
+      },
+      "electrification": {
+        "text": "Electrification was spearheaded by inventors Nikola Tesla and Thomas Edison [1][2]. It brought electric lighting, motors, and appliances into factories and homes [3][4][5][6][7][8][9][10][11]. This process transformed daily life and accelerated urban growth [12][13].",
+        "cites": {
+          "1": "claim_dcedadc7ec413d3a8c8c",
+          "2": "claim_f19393de74584bfcff82",
+          "3": "claim_65ecb26dec24f245efc0",
+          "4": "claim_6be439443daee5357755",
+          "5": "claim_362f929d4fcd27bd4b1b",
+          "6": "claim_b6ffdef07979b55a6202",
+          "7": "claim_89f4577d9c32797700f2",
+          "8": "claim_fa345c6013d410b0cb3d",
+          "9": "claim_db82eafb6ca377fe3f06",
+          "10": "claim_ef99fbcb071bfe9835d5",
+          "11": "claim_a02bcc93e491cc9047fc",
+          "12": "claim_7321dabcc219325891ea",
+          "13": "claim_21054d6913b711c19e1a"
+        },
+        "basis": "basis_4540f6724c4e29f816bf",
+        "claims": 13,
+        "label": "electrification",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:38+00:00"
+      },
+      "Industrial Revolution": {
+        "text": "The Industrial Revolution originated in Great Britain and represented one of the most significant turning points in human history [1][2]. This era was driven by socioeconomic shifts and groundbreaking inventions [3][4]. It was marked by a transition away from agrarian economies and manual labor toward machine-based manufacturing [5][6][7].",
+        "cites": {
+          "1": "claim_36a6ab3d327c2adbbb7a",
+          "2": "claim_e1c5327162659ec83734",
+          "3": "claim_4cd7d26c7efdec6dfe7c",
+          "4": "claim_4add8ded1e7ae7bd4b0e",
+          "5": "claim_0012d4634b9ec2ff9b05",
+          "6": "claim_f3b04a0bf034dd9ad032",
+          "7": "claim_d55496d4c0fcc060b689"
+        },
+        "basis": "basis_be8aeac4060c484ff116",
+        "claims": 7,
+        "label": "Industrial Revolution",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:38+00:00"
+      },
+      "Third Industrial Revolution": {
+        "text": "Following World War II, humanity entered the Third Industrial Revolution, which is often termed the Digital Revolution [1][2]. This era began around the mid-20th century and extended into the late 20th century [3][4]. It was characterized by developments in electronics, computing, and automation [5][6][7].",
+        "cites": {
+          "1": "claim_47ea3aece61fae88c097",
+          "2": "claim_1c1a66e5792915f5c6cc",
+          "3": "claim_c53663551c43365daa74",
+          "4": "claim_53cc714bb155a3c49107",
+          "5": "claim_b72fc851a9f1c3b61207",
+          "6": "claim_44c913237fb65551a73d",
+          "7": "claim_0d99d39f6c21efbe30c7"
+        },
+        "basis": "basis_7178ec61d4ee7c6f268f",
+        "claims": 7,
+        "label": "Third Industrial Revolution",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:38+00:00"
+      },
+      "Second Industrial Revolution": {
+        "text": "The Second Industrial Revolution occurred during the late 19th and early 20th centuries [1]. It featured breakthroughs in electricity, steel, chemicals, and communications [2][3][4][5]. This period also saw the rise of workers' rights organizations and significant labor movements [6][7].",
+        "cites": {
+          "1": "claim_9115823a84f8d53522df",
+          "2": "claim_4c3b0281200d1aefbc3c",
+          "3": "claim_6cb7d8056016e73e4841",
+          "4": "claim_3523374c3e35fc78c1d5",
+          "5": "claim_5da4c720fe435acbc597",
+          "6": "claim_e90911d213e28349d8f7",
+          "7": "claim_f3a2db57fc6b413a05a5"
+        },
+        "basis": "basis_f52eea940d590d17f460",
+        "claims": 7,
+        "label": "Second Industrial Revolution",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:39+00:00"
+      },
+      "AI development": {
+        "text": "AI development has been advanced by corporations and research institutions including OpenAI, Google, Microsoft, and IBM [1][2][3][4]. This development has enabled capabilities such as natural language processing, predictive analytics, autonomous vehicles, and smart assistants [5][6][7][8].",
+        "cites": {
+          "1": "claim_1a490eb7d08380da0641",
+          "2": "claim_bb38817e049e3baeca5d",
+          "3": "claim_406fc8889d4dde35d55c",
+          "4": "claim_aa60e6ec5d030ea9a857",
+          "5": "claim_f1e5f670e57abb71e665",
+          "6": "claim_3d0726864299b31004ca",
+          "7": "claim_92e5910549ec1e773f8e",
+          "8": "claim_aecc8a5cc981d902e8a3"
+        },
+        "basis": "basis_073d97e60a3e73d70efa",
+        "claims": 8,
+        "label": "AI development",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:39+00:00"
+      }
+    }
+  }
 }

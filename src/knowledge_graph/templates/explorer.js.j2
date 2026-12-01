@@ -69,10 +69,33 @@
   }
   const resolveName = value => KG.nodes.find(n=>n.id.toLowerCase()===value.toLowerCase()||(n.label||'').toLowerCase()===value.toLowerCase())?.id;
   $('merge-entities').onclick=()=>correct('merge',{source:resolveName($('merge-source').value),target:resolveName($('merge-target').value)});
+  // ---------- summaries: a few cited sentences about a theme or an entity ----------
+  var summaries=meta.summaries||{}; summaries.themes=summaries.themes||{}; summaries.entities=summaries.entities||{};
+  function summaryHtml(kind, key, clamp, enough) {
+    const s=summaries[kind==='theme'?'themes':'entities'][key], can=!!meta.summaryEndpoint;
+    if(!s) return can&&enough!==false?`<p class="summary-ask"><button class="evidence-link" data-summarize="${kind}" data-key="${esc(key)}" title="Ask the model for a few cited sentences (one request)">Write a summary</button></p>`:'';
+    const text=esc(s.text).replace(/(\s*)\[(\d+)\]/g,(all,gap,n)=>s.cites&&s.cites[n]?`<button class="citation" data-claim="${esc(s.cites[n])}" title="Open the claim behind this sentence">${n}</button>`:gap);
+    return `<div class="summary${clamp?' clamp':''}"><p>${text}</p>${clamp?'<button class="evidence-link more">Read more</button>':''}`+
+      `<small class="muted">${s.stale?'<span class="status-pill warning">May be out of date</span> The claims changed after this was written. ':''}<span title="A model wrote this from extracted claims only. Each number opens the claim behind the sentence; check it before relying on the summary.">Written by ${esc(s.model||'a model')} from ${s.claims||'the'} claims.</span>`+
+      `${can?` <button class="evidence-link" data-summarize="${kind}" data-key="${esc(key)}" data-refresh="1">Rewrite</button>`:''}</small></div>`;
+  }
+  function wireSummary(root, after) {
+    root.querySelectorAll('.summary [data-claim]').forEach(b=>b.onclick=e=>{e.stopPropagation();inspectClaim(b.dataset.claim);});
+    root.querySelectorAll('.summary .more').forEach(b=>b.onclick=()=>{const open=b.parentNode.classList.toggle('clamp')===false;b.textContent=open?'Show less':'Read more';});
+    root.querySelectorAll('.summary.clamp').forEach(box=>{const p=box.querySelector('p');if(p.scrollHeight<=p.clientHeight+2)box.querySelector('.more').classList.add('hidden');});
+    root.querySelectorAll('[data-summarize]').forEach(b=>b.onclick=async e=>{
+      e.stopPropagation(); const label=b.textContent; b.disabled=true; b.textContent='Writing…';
+      try {
+        const data=await post(meta.summaryEndpoint,{kind:b.dataset.summarize,key:b.dataset.key,refresh:!!b.dataset.refresh});
+        summaries[b.dataset.summarize==='theme'?'themes':'entities'][b.dataset.key]=data.summary; meta.revision=data.revision; after();
+      } catch(err){ toast(err.message); b.disabled=false; b.textContent=label; }
+    });
+  }
   function renderDiscoveries() {
     $('collection-title').textContent=meta.workspaceTitle||'Follow your curiosity.';
     if(meta.workspaceTitle){$('brand-title').textContent=meta.workspaceTitle;document.title=meta.workspaceTitle+' · Knowledge Graph';}
-    $('discovery-list').innerHTML=meta.communities.slice(0,4).map(c=>`<button class="discovery" data-theme-id="${c.id}"><strong>${esc(c.name||'Explore '+labelOf(c.top[0]||''))}</strong><small>${c.size} entities · ${esc(c.top.slice(0,2).map(labelOf).join(' & '))}</small></button>`).join('') || '<p class="muted">This collection has no visible claims yet. Restore a claim or add a document.</p>';
+    $('discovery-list').innerHTML=meta.communities.slice(0,4).map(c=>`<button class="discovery" data-theme-id="${c.id}"><strong>${esc(c.name||'Explore '+labelOf(c.top[0]||''))}</strong><small>${c.size} entities · ${esc(c.top.slice(0,2).map(labelOf).join(' & '))}</small></button>`+summaryHtml('theme',c.top[0]||'',true)).join('') || '<p class="muted">This collection has no visible claims yet. Restore a claim or add a document.</p>';
+    wireSummary($('discovery-list'),renderDiscoveries);
     $('discovery-list').querySelectorAll('[data-theme-id]').forEach(b=>b.onclick=()=>{
       const community=meta.communities.find(c=>c.id===Number(b.dataset.themeId));
       state.hiddenCommunities=new Set(meta.communities.filter(c=>c.id!==community.id).map(c=>c.id));

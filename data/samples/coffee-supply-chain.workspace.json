@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "coffee-supply-chain",
-  "revision": 1,
+  "revision": 3,
   "documents": [
     {
       "id": "doc_032f36a985ef21056dea",
@@ -3668,5 +3668,294 @@
       "elapsed_seconds": 250.57
     }
   ],
-  "updated": "2026-12-01T08:53:02.934582+00:00"
+  "updated": "2026-12-01T21:17:37.013763+00:00",
+  "summaries": {
+    "themes": {
+      "Coffea canephora": {
+        "text": "The coffee plant is a shrub of the genus Coffea that produces coffee cherries [1][2]. World production is dominated by Coffea arabica and Coffea canephora [3][4]. Coffea arabica originated in the highlands of Ethiopia, is grown at higher altitudes, and is prized for its acidity and sweetness [5][6][7][8]. Its commodity price is set on the Intercontinental Exchange in New York [9][10], and Colombian arabica is marketed by the Colombian Coffee Growers Federation [11]. Coffea canephora, which is native to central and western Africa, trades on the London exchange, tolerates disease and heat, contains roughly twice as much caffeine, and supplies many espresso blends and most instant coffee [3][12][13][14][15][16][17][18].",
+        "cites": {
+          "1": "claim_0ab26fbbc5a14ea8616e",
+          "2": "claim_d8b31c367f8bdcf485c3",
+          "3": "claim_0147335271881f775368",
+          "4": "claim_7c17fa8b6e29926e5688",
+          "5": "claim_4e3d963db1f7f0b24f84",
+          "6": "claim_5c451ecdf4bb2ab01ba5",
+          "7": "claim_e4ee2f8e377bbcab707a",
+          "8": "claim_73f24954526164d57ba4",
+          "9": "claim_e7156ff12a203f1b96db",
+          "10": "claim_40672da4563db21d3d1e",
+          "11": "claim_88d814931d50c4591ce0",
+          "12": "claim_e509ece24017d9e9fb88",
+          "13": "claim_0ca9f7b9fa13d3eb57bc",
+          "14": "claim_26ec7466317e4f3fde53",
+          "15": "claim_30c2820222bab431c551",
+          "16": "claim_3309cf2a168bb2f24c69",
+          "17": "claim_47d9622e7b7f02259446",
+          "18": "claim_70574cc465aaede5e362"
+        },
+        "basis": "basis_b3146f700a23dfe5348f",
+        "claims": 18,
+        "label": "Coffee species and markets",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:03+00:00"
+      },
+      "Coffee": {
+        "text": "Coffee begins as the seed of a fruit [1] and is made stimulating by caffeine [2]. Ethiopia is regarded as the birthplace of coffee [3], while Brazil is the largest producer [4]. Most of the world's coffee is grown by smallholder farmers located in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn [5][6], many of whom sell through cooperatives [7]. Shade-grown coffee is planted under a tree canopy, which supports birds and reduces the need for fertiliser [8][9][10]. Regarding preparation, a French press steeps coffee for about four minutes [11], while under-extracted coffee tastes sour and over-extracted coffee tastes bitter [12][13].",
+        "cites": {
+          "1": "claim_24be6ddfc5b67f176944",
+          "2": "claim_92e8e052571683f5628b",
+          "3": "claim_55231c22d6681a04f5f4",
+          "4": "claim_72d8d88298ba1dfaa905",
+          "5": "claim_ee52932aa78d067ca303",
+          "6": "claim_4d57bcf9cc581bb93ac1",
+          "7": "claim_af0bb9dbf80218a00ef4",
+          "8": "claim_0b798c9a2f9c665af5ec",
+          "9": "claim_7c74a53c58170726dcb6",
+          "10": "claim_9aa099bc6a03663b11fb",
+          "11": "claim_7a1e15c99f8dfc18bd8d",
+          "12": "claim_bc0fcc74557c150b6e59",
+          "13": "claim_e1e9436420d2cc90b863"
+        },
+        "basis": "basis_bcccab889963cbe01a06",
+        "claims": 14,
+        "label": "Coffee origins and extraction",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:04+00:00"
+      },
+      "green coffee": {
+        "text": "Coffee beans may ferment in tanks [1] and are washed and dried through the washed process [2], or dried with some mucilage attached via the honey process, which is common in Costa Rica [3][4]. Dried coffee beans are called parchment coffee [5], which is stored until milling removes the parchment layer to yield green coffee [6][7][8]. Green coffee is graded by size, density, and defect count [9][10][11] before being transformed by roasting [12] or shipped to importing countries by exporters [13]. Cooperatives pool harvests, provide credit, and negotiate with these exporters [14][15][16].",
+        "cites": {
+          "1": "claim_0df5f66d2b11d47dcd2e",
+          "2": "claim_9052860896d488aa27de",
+          "3": "claim_9942512b47da5e230273",
+          "4": "claim_85a69501ad54f10fe401",
+          "5": "claim_73a4b861651c9fa80ad9",
+          "6": "claim_a4c9a1e410ebd22417f3",
+          "7": "claim_2a8473a4213f079d0e74",
+          "8": "claim_5f37e3b1831bddb27a8d",
+          "9": "claim_5155ff500773689a5512",
+          "10": "claim_7d0e05782fb5f3f3dbdc",
+          "11": "claim_a72f1a8d12eed9bbeb3f",
+          "12": "claim_890bcc05662934f7c5b1",
+          "13": "claim_e3c9b1d4c795217993dc",
+          "14": "claim_b3ffdc21e07ea5dcbaff",
+          "15": "claim_56034b6355f76e2b3412",
+          "16": "claim_a3523c9c2483c4937449"
+        },
+        "basis": "basis_190054290954b682fb9a",
+        "claims": 16,
+        "label": "Green coffee processing",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:05+00:00"
+      },
+      "Filter methods": {
+        "text": "Filter methods, which include drip and pour-over, use gravity and coarser grounds [1][2][3][4]. Cold brew uses cold water to steep coarse grounds for twelve to twenty-four hours [5][6]. A metal mesh separates grounds in a French press [7]. Processing removes the fruit from the seed [8], and the resulting pulp and spent grounds are increasingly used as fuel or composted [9][10].",
+        "cites": {
+          "1": "claim_874e113f775d0717bfe5",
+          "2": "claim_5b2eec4b0d5b342ee503",
+          "3": "claim_91abd30a41b87f8d2668",
+          "4": "claim_ba37120b919c2b022b34",
+          "5": "claim_8fdbd1b56795a29c91fa",
+          "6": "claim_40203225cc7e94e625a2",
+          "7": "claim_eed6897ab62622aac2e5",
+          "8": "claim_d04798eaab09ab2bd733",
+          "9": "claim_850bc69ad1cebd9be41a",
+          "10": "claim_f430d378a5b6ab2e411b"
+        },
+        "basis": "basis_6a70f9ab63ee68023804",
+        "claims": 10,
+        "label": "Grounds and byproducts",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:06+00:00"
+      },
+      "Caffeine": {
+        "text": "Caffeine is an alkaloid that makes coffee stimulating [1]. For decaffeinated coffee, caffeine is removed using either supercritical carbon dioxide extraction [2][3] or the Swiss Water process, which utilizes carbon filters [4][5][6]. Separately, steam and carbon dioxide burst the bean structure at the first crack, near 196 degrees [7][8]. Carbon dioxide also escapes from roasted coffee, causing it to stale quickly [9].",
+        "cites": {
+          "1": "claim_542ea1baa3948a8fece2",
+          "2": "claim_c9464e381776c880aec5",
+          "3": "claim_8f7a933c3ccc953e799a",
+          "4": "claim_e9eb33cc0ac6fe5042ed",
+          "5": "claim_35deb946c446cbb7fe89",
+          "6": "claim_08f4a7300af895a6b1ae",
+          "7": "claim_f08d51153ab0a42c38c1",
+          "8": "claim_dd85d3edf28c886436f8",
+          "9": "claim_d00b62467d30152956e0"
+        },
+        "basis": "basis_91b4fba55794f9ba86dd",
+        "claims": 9,
+        "label": "Coffee decaffeination",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:06+00:00"
+      },
+      "Espresso": {
+        "text": "Brewing uses hot water to extract soluble compounds from ground coffee [1][2]. Espresso specifically forces water through finely ground coffee using about nine bars of pressure in under thirty seconds [3][4]. This process produces a concentrated shot [5], which is topped with crema [6].",
+        "cites": {
+          "1": "claim_1b934a211eae2be5ee01",
+          "2": "claim_a43c55ac6292b145442a",
+          "3": "claim_ca81fb99c31b8fa0e66c",
+          "4": "claim_006d40653f267e5d1bd4",
+          "5": "claim_d855c561a3cde4e171f5",
+          "6": "claim_c2a030e441100139b802"
+        },
+        "basis": "basis_14c5987a145822596646",
+        "claims": 6,
+        "label": "Espresso brewing",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:07+00:00"
+      },
+      "Acidity": {
+        "text": "Cuppers evaluate coffee samples for body, flavour, aroma, and acidity [1]. Light roasts preserve acidity and origin character [2][3]. In contrast, dark roasts develop oils on the surface and bitterness [4][5].",
+        "cites": {
+          "1": "claim_04852d5a9a64f02d5761",
+          "2": "claim_694ced415863b96f6443",
+          "3": "claim_3ef3ab4e19e55f7c1709",
+          "4": "claim_c431c8b3c18a9a4dfb3f",
+          "5": "claim_e83fcdcbc10ca2d9d494"
+        },
+        "basis": "basis_bc3c99fda2a0c7cfa293",
+        "claims": 5,
+        "label": "Coffee cupping attributes",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:08+00:00"
+      },
+      "Baristas": {
+        "text": "Baristas control extraction [1]. To achieve this, they adjust the dose, water temperature, contact time, and grind size [2][3][4][5].",
+        "cites": {
+          "1": "claim_299323dd13e76b3d1166",
+          "2": "claim_9105778c878f8469f96b",
+          "3": "claim_0fea70bd6d29c292e4d1",
+          "4": "claim_77191f404f63b581326e",
+          "5": "claim_791ba435fb2aaf4817ea"
+        },
+        "basis": "basis_8e21f6ed902e554eb40a",
+        "claims": 5,
+        "label": "Brewing variables",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:08+00:00"
+      },
+      "Certification schemes": {
+        "text": "Certification schemes, including Fairtrade and Rainforest Alliance, set environmental standards or minimum prices [1][2][3]. Specifically, these schemes establish minimum prices [4] and environmental standards [5].",
+        "cites": {
+          "1": "claim_10590e008f506e8fd1b1",
+          "2": "claim_9833a08ccd43781f2fd2",
+          "3": "claim_a1215eaf49e2d2df5df4",
+          "4": "claim_709c5e0fef793ca40041",
+          "5": "claim_b7c73139e23f7d640c5a"
+        },
+        "basis": "basis_fad406075a07b9138806",
+        "claims": 5,
+        "label": "Coffee certification schemes",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:08+00:00"
+      },
+      "Maillard reaction": {
+        "text": "The Maillard reaction occurs at around 150 degrees Celsius [1]. This reaction involves sugars and amino acids [2][3]. It produces a brown colour and hundreds of aromatic compounds [4][5].",
+        "cites": {
+          "1": "claim_666914f4c7c2e015998a",
+          "2": "claim_3daa3ec4bdf59c7ed85c",
+          "3": "claim_775d1dbc1263781e088a",
+          "4": "claim_b2d4843513ae66f46139",
+          "5": "claim_cd689c0c5656c3521a5c"
+        },
+        "basis": "basis_c23ec2e10ba1c52133d5",
+        "claims": 5,
+        "label": "Maillard roasting chemistry",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:09+00:00"
+      },
+      "Port of Antwerp": {
+        "text": "The port of Santos is located in Brazil [1] and the port of Antwerp is located in Belgium [2]. Both the port of Santos [3] and the port of Antwerp [4] handle large volumes.",
+        "cites": {
+          "1": "claim_362fee1ebaa00fa04c86",
+          "2": "claim_b63c46c66dda3b05a138",
+          "3": "claim_06da627ca292e22bb33d",
+          "4": "claim_47f8341c8a7785306f03"
+        },
+        "basis": "basis_8f154053c608df5c36bd",
+        "claims": 4,
+        "label": "Major coffee ports",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:09+00:00"
+      }
+    },
+    "entities": {
+      "Coffee": {
+        "text": "Coffee begins as the seed of a fruit [1]. Brazil is the largest producer of coffee [2]. Caffeine is the alkaloid that makes coffee stimulating [3]. A French press steeps coffee for about four minutes [4].",
+        "cites": {
+          "1": "claim_24be6ddfc5b67f176944",
+          "2": "claim_72d8d88298ba1dfaa905",
+          "3": "claim_92e8e052571683f5628b",
+          "4": "claim_7a1e15c99f8dfc18bd8d"
+        },
+        "basis": "basis_2d022a9c10bee5ae8852",
+        "claims": 4,
+        "label": "Coffee",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:35+00:00"
+      },
+      "Coffea canephora": {
+        "text": "Coffea canephora, known as robusta, is native to central and western Africa and dominates world production [1][2]. It tolerates disease and heat, contains roughly twice as much caffeine, and supplies many espresso blends and most instant coffee [3][4][5][6][7]. This species trades on the London exchange and is grown mainly in Vietnam [8][9].",
+        "cites": {
+          "1": "claim_0147335271881f775368",
+          "2": "claim_30c2820222bab431c551",
+          "3": "claim_0ca9f7b9fa13d3eb57bc",
+          "4": "claim_3309cf2a168bb2f24c69",
+          "5": "claim_70574cc465aaede5e362",
+          "6": "claim_e509ece24017d9e9fb88",
+          "7": "claim_47d9622e7b7f02259446",
+          "8": "claim_ae47b6e0304f6ed12ede",
+          "9": "claim_26ec7466317e4f3fde53"
+        },
+        "basis": "basis_44c176bbb3f7d2cbd2cf",
+        "claims": 9,
+        "label": "Coffea canephora",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:35+00:00"
+      },
+      "Coffea arabica": {
+        "text": "Coffea arabica dominates world production [1] and originated in the highlands of Ethiopia [2]. It is grown at higher altitudes [3] and is prized for its acidity and sweetness [4][5].",
+        "cites": {
+          "1": "claim_7c17fa8b6e29926e5688",
+          "2": "claim_4e3d963db1f7f0b24f84",
+          "3": "claim_e4ee2f8e377bbcab707a",
+          "4": "claim_5c451ecdf4bb2ab01ba5",
+          "5": "claim_73f24954526164d57ba4"
+        },
+        "basis": "basis_91d8239ac6476e9c7f4c",
+        "claims": 5,
+        "label": "Coffea arabica",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:36+00:00"
+      },
+      "green coffee": {
+        "text": "Milling removes the parchment layer from dried beans to yield green coffee [1]. This green coffee is graded by density, size, and defect count [2][3][4]. Exporters ship green coffee to importing countries in bulk containers or jute bags [5], and roasting transforms it [6].",
+        "cites": {
+          "1": "claim_a4c9a1e410ebd22417f3",
+          "2": "claim_a72f1a8d12eed9bbeb3f",
+          "3": "claim_5155ff500773689a5512",
+          "4": "claim_7d0e05782fb5f3f3dbdc",
+          "5": "claim_e3c9b1d4c795217993dc",
+          "6": "claim_890bcc05662934f7c5b1"
+        },
+        "basis": "basis_1d90a5df5e7bf550728a",
+        "claims": 6,
+        "label": "green coffee",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:36+00:00"
+      },
+      "coffee beans": {
+        "text": "In the washed process, coffee beans ferment in tanks for one to two days to allow enzymes to break down sticky mucilage [1]. These beans are then washed and dried on raised beds or patios [2]. Alternatively, the honey process dries coffee beans while some mucilage remains attached [3].",
+        "cites": {
+          "1": "claim_0df5f66d2b11d47dcd2e",
+          "2": "claim_9052860896d488aa27de",
+          "3": "claim_9942512b47da5e230273"
+        },
+        "basis": "basis_c5e721cd4c34600bdff7",
+        "claims": 3,
+        "label": "coffee beans",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:37+00:00"
+      }
+    }
+  }
 }

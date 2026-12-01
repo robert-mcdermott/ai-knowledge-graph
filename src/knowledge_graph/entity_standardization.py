@@ -303,6 +303,10 @@ def normalize_predicates(triples):
 _FILLER_WORDS = {"is", "are", "was", "were", "be", "been", "being", "has", "have", "had", "a", "an", "the", "jointly", "also"}
 
 
+_DATE_PREPOSITIONS = {"on", "in", "at", "during", "en", "el"}
+_DATE_OBJECT = re.compile(r"^(?:\D{0,24})?(?:\d{1,2}\D{1,14})?(?:1\d{3}|20\d{2})$")
+
+
 def merge_reworded_claims(triples):
     """Merge claims about the same pair of entities that say the same thing in slightly different words.
 
@@ -315,6 +319,10 @@ def merge_reworded_claims(triples):
     """
     def key(t):
         words = [w for w in _norm_pred(t["predicate"]).split() if w not in _FILLER_WORDS]
+        # Before a date the preposition belongs to the date: "was abolished on | 15 August 1947" and
+        # "was abolished | 15 August 1947" are one statement. "by", "until" and "since" are not dropped.
+        if len(words) > 1 and words[-1] in _DATE_PREPOSITIONS and (t.get("object_type") == "date" or _DATE_OBJECT.search(t["object"])):
+            words = words[:-1]
         return (t["subject"], t["object"], t.get("polarity", "positive") or "positive", bool(t.get("inferred")),
                 (t.get("attribution") or "").casefold(), " ".join(words) or _norm_pred(t["predicate"]))
 

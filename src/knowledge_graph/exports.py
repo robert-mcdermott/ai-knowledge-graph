@@ -203,6 +203,15 @@ def write_obsidian(triples, graph_data, path, title="Knowledge graph"):
                 lines.append(f"    > {quote}" + (f" — *{passage['document']}*" if passage.get("document") else ""))
         return lines
 
+    summaries = graph_data["meta"].get("summaries") or {}
+
+    def summary(record):
+        """A stored summary as a quoted paragraph, without the claim numbers (the claims are listed in the notes)."""
+        text = re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s*\[\d+\]", "", record["text"])).strip()
+        note = "Summary written by a model from the claims" + (
+            "; the claims have changed since, so it may be out of date." if record.get("stale") else ".")
+        return [f"> {text}", ">", f"> *{note}*", ""]
+
     os.makedirs(path, exist_ok=True)
     outgoing, incoming = {e: [] for e in entities}, {e: [] for e in entities}
     for t in triples:
@@ -219,6 +228,8 @@ def write_obsidian(triples, graph_data, path, title="Knowledge graph"):
         if node.get("aliases"):
             front.append("aliases: [" + ", ".join(_yaml(a) for a in node["aliases"]) + "]")
         body = front + ["---", "", f"# {entity}", ""]
+        if entity in (summaries.get("entities") or {}):
+            body += summary(summaries["entities"][entity])
         if outgoing[entity]:
             body += ["## Relationships", ""] + outgoing[entity] + [""]
         if incoming[entity]:
@@ -230,7 +241,10 @@ def write_obsidian(triples, graph_data, path, title="Knowledge graph"):
         members = sorted((n for n in entities if attrs.get(n, {}).get("community") == community["id"]),
                          key=lambda n: -(attrs[n].get("degree") or 0))
         if members:
-            index += [f"## {communities[community['id']]}", "", ", ".join(link(m) for m in members), ""]
+            index += [f"## {communities[community['id']]}", ""]
+            if (community.get("top") or [""])[0] in (summaries.get("themes") or {}):
+                index += summary(summaries["themes"][community["top"][0]])
+            index += [", ".join(link(m) for m in members), ""]
     index_name = "Index" if "index" not in {n.casefold() for n in names.values()} else "Index of this graph"
     with open(os.path.join(path, index_name + ".md"), "w", encoding="utf-8") as f:
         f.write("\n".join(index))

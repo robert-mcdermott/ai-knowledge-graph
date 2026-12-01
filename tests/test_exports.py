@@ -90,3 +90,18 @@ def test_obsidian_vault_has_a_note_per_entity_with_links_evidence_and_safe_file_
     assert "[[Marie Curie]]" in (tmp_path / "curie-vault" / "Index.md").read_text(encoding="utf-8")
     # Names that differ only by case, or only by a forbidden character, get separate files.
     assert note_names(["AEC", "aec", "a/b", "a:b"]) == {"AEC": "AEC", "aec": "aec (2)", "a/b": "a b", "a:b": "a b (2)"}
+
+
+def test_obsidian_notes_carry_stored_summaries(tmp_path):
+    from knowledge_graph.visualization import build_graph_data
+    triples = [{"subject": "Marie Curie", "predicate": "was born in", "object": "Warsaw"},
+               {"subject": "Marie Curie", "predicate": "discovered", "object": "polonium"}]
+    data = build_graph_data(triples)
+    data["meta"]["summaries"] = {
+        "entities": {"Marie Curie": {"text": "She was born in Warsaw [1] and found polonium [2].", "cites": {}, "stale": True}},
+        "themes": {data["meta"]["communities"][0]["top"][0]: {"text": "A life in science [1].", "cites": {}, "stale": False}}}
+    export_graph(triples, str(tmp_path / "curie.html"), ["obsidian"], data)
+    note = (tmp_path / "curie-vault" / "Marie Curie.md").read_text(encoding="utf-8")
+    assert "> She was born in Warsaw and found polonium." in note and "may be out of date" in note
+    index = (tmp_path / "curie-vault" / "Index.md").read_text(encoding="utf-8")
+    assert "> A life in science." in index and "out of date" not in index

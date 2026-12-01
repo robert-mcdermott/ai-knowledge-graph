@@ -30,6 +30,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "extraction": {"language": "auto", "profile": "general", "strict_evidence": False},
     "query": {"hops": 2, "max_triples": 150, "max_seed_entities": 8, "use_llm_for_entity_matching": True,
               "history_turns": 3, "max_context_tokens": 6000},
+    "summaries": {"max_themes": 12},
     "standardization": {"enabled": True, "use_llm_for_entities": True, "merge_word_subsets": False},
     "inference": {
         "enabled": True,
@@ -149,6 +150,9 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
     for key in ("hops", "max_triples", "max_seed_entities", "history_turns", "max_context_tokens"):
         if not isinstance(query[key], int) or query[key] < 0:
             raise ConfigError(f"[query] {key} must be a non-negative integer")
+
+    if not isinstance(config["summaries"]["max_themes"], int) or config["summaries"]["max_themes"] < 0:
+        raise ConfigError("[summaries] max_themes must be a non-negative integer")
 
     visualization = config["visualization"]
     if visualization["theme"] not in ("light", "dark"):

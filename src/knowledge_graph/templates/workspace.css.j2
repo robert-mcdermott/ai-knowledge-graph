@@ -71,3 +71,12 @@ body[data-theme=dark] { --accent:#a89bff; --accent-fg:#17132b; --bg:#10121d; --p
 .controls-menu summary::-webkit-details-marker { display:none; }
 .controls-menu .items { padding:6px; min-width:180px; }
 .controls-menu .items button.on { color:var(--accent); font-weight:600; }
+.summary { margin:2px 0 10px; font-size:12px; line-height:1.5; }
+.summary p { margin:0 0 4px; }
+.summary.clamp p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+.summary small { display:block; font-size:10px; line-height:1.4; }
+.summary .citation { font-size:9px; vertical-align:super; line-height:1; color:var(--accent); background:none; border:0; padding:0 1px; cursor:pointer; }
+.summary .citation:hover { text-decoration:underline; }
+.summary-ask { margin:0 0 8px; }
+#d-summary .summary { margin-top:8px; padding:9px 11px; border:1px solid var(--panel-border); border-radius:9px; background:var(--bg); }
+#d-summary .summary.clamp p { -webkit-line-clamp:6; }

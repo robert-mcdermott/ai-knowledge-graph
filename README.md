@@ -12,6 +12,7 @@ Turn documents into a knowledge map you can explore, question, correct, and grow
 - **Build a lasting collection.** Add, update, or remove documents without re-extracting unchanged files. Preview document changes before generation and inspect claim changes before applying a browser update.
 - **Correct your graph.** Reject and restore claims, merge entity names, and undo merges. Corrections and saved views live alongside the original claims.
 - **Follow a story.** Start with community discovery cards, focus on a neighborhood, expand outward, trace a path, and save annotated views. Export a sequence of views as an offline interactive story.
+- **Read a summary you can check.** Themes and entities can carry a few model-written sentences, each ending with numbers that open the claims behind it. They are marked when the claims they were written from change.
 - **Ask better questions.** Chat retrieves Unicode names, aliases, and source-passage terms. Overview questions draw facts from across communities. Inline citations open evidence; an extracted-only option excludes inferred facts from retrieved context.
 - **Choose the task.** General reading, research literature, and organizations profiles guide extraction. Relationships preserve negation, time, attribution, and full predicate text when supplied by the model.
 - **See what is happening.** Check the model connection, try a short extraction, inspect progress and extraction usage, cancel work, and retry partial runs.
@@ -80,6 +81,9 @@ uv run generate-graph --collection out/research.json --input new-paper.txt
 # Remove one document and only its evidence
 uv run generate-graph --collection out/research.json --remove-document new-paper.txt
 
+# Write a short cited summary of each theme (one model request per theme)
+uv run generate-graph --collection out/research.json --summarize
+
 # Ask a question using extracted facts
 uv run graph-chat out/research.json "What are the main themes?" --extracted-only
 ```
@@ -121,7 +125,7 @@ Then ask, for example, "What does my research collection say about radium, and w
 
 A graph of more than 300 entities opens with each theme drawn as one circle; click a circle to open it, or use **Group themes** (`g`) to regroup or open them all. **Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow, by day or month when the dates name them and by year otherwise, with a line saying what each step adds. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. **Communities** filters by community, entity type, relationship, and minimum connections. **Display** contains physics, labels, inferred-edge visibility, fitting, and statistics. **Export** writes visible triples as JSON/CSV or an image as PNG. Dark mode is remembered in the browser.
 
-Static pages can save views in browser storage and export stories. Persistent claim corrections, collection changes, and model-backed chat require `graph-serve`.
+Static pages can save views in browser storage and export stories, and show the summaries stored with the collection. Persistent claim corrections, collection changes, writing a summary, and model-backed chat require `graph-serve`.
 
 ## Understand the evidence
 
@@ -138,7 +142,7 @@ Full relationship text and qualifiers remain in JSON and exports. Claim identity
 | File | Contents |
 |---|---|
 | `name.json` | Compatible flat list of the currently active triples |
-| `name.workspace.json` | Versioned sources, original claims, corrections, saved views, and recent run summaries |
+| `name.workspace.json` | Versioned sources, original claims, corrections, saved views, summaries, and recent run summaries |
 | `name.html` | Portable explorer, including evidence and saved views |
 | `name.meta.json` | Stored community names and generation metadata |
 | `name.csv`, `.graphml`, `.cypher`, `name-vault/` | Optional exports (`--export csv,graphml,cypher,obsidian`); the vault is a folder of linked Obsidian notes |
@@ -147,11 +151,11 @@ Keep the workspace sidecar with its JSON file. It is authoritative when present;
 
 `generate-graph.py`, `json_to_html.py` and `requirements.txt` at the repository root exist only so that older instructions keep working: the two scripts run the same code as the installed commands, and `requirements.txt` is an export of the dependencies for `pip`. New set-ups should use `uv run generate-graph` and the other commands above.
 
-The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no accounts or authentication and is intended for personal local use. Generation sends source text to your configured model endpoint. Workspace files retain the extracted text; back up or share them accordingly. One generation or pending update runs at a time.
+The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no accounts or authentication and is intended for personal local use. Generation sends source text to your configured model endpoint. Workspace files retain the extracted text; back up or share them accordingly. One generation or pending update runs at a time; jobs are kept in `.jobs/` inside the graphs folder, so an update waiting to be applied survives a restart.
 
 ## Examples and development
 
-The six committed examples cover the Manhattan Project, the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. The Manhattan Project example is built from eight documents (about 6,000 words, in `data/samples/manhattan-project/`) and has about 640 entities; use its **Sources** panel to see the graph one document at a time. The others are single short texts. Every extracted claim links to its source passage, and many carry a date. They can be explored offline. Chat and regenerating the examples require your model.
+The six committed examples cover the Manhattan Project, the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. The Manhattan Project example is built from eight documents (about 6,000 words, in `data/samples/manhattan-project/`) and has about 640 entities; use its **Sources** panel to see the graph one document at a time. The others are single short texts. Every extracted claim links to its source passage, and many carry a date. Each example has cited summaries of its themes and of its most connected entities. They can be explored offline. Chat and regenerating the examples require your model.
 
 ```bash
 uv sync --extra dev --extra all

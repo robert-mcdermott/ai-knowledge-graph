@@ -44,7 +44,20 @@ Jobs show completed/total chunks, elapsed time, cache hits, extraction token usa
 
 A run that skips failed chunks is visibly partial, and affected documents retain a partial flag. Retry from the job page, or resubmit those documents to the collection. The document is processed again so successful and newly recovered evidence can be merged consistently; matching successful chunk requests reuse the cache when enabled. This is not a provider-side continuation of an interrupted request.
 
-Cancellation stops further scheduled work and prevents publishing the result. An HTTP request already in flight may continue until its response or configured timeout; cancellation does not revoke a provider request or its usage. Jobs and pending previews live in server memory. After restarting the server, saved collections and run summaries remain; resubmit partial documents to retry. Unapplied previews must be prepared again.
+Cancellation stops further scheduled work and prevents publishing the result. An HTTP request already in flight may continue until its response or configured timeout; cancellation does not revoke a provider request or its usage. Jobs are kept in `.jobs/` inside the graphs folder, so a restart loses nothing that was finished: an update waiting to be applied can still be applied or discarded, and a finished job's page still opens. Work that was under way when the server stopped is shown as interrupted; **Retry** runs it again and takes the passages already read from the cache. The folder holds the text of documents that have not been applied yet; delete it to forget all jobs. A read-only server keeps no job records.
+
+## Summaries
+
+A summary is a few sentences about a theme or an entity, written by your model from the extracted claims and nothing else. Every sentence ends with numbers; each opens the claim behind it, and from there its source passage. A reply that cites nothing is refused.
+
+```bash
+uv run generate-graph --input notes.txt --output out/notes.html --summarize    # with a new graph
+uv run generate-graph --collection out/research.json --summarize               # for a collection as it is
+```
+
+Both write one summary for each of the largest themes (`max_themes` under `[summaries]`, default 12), one model request per theme. Run the second command again after adding documents: only themes whose claims changed are written again. In `graph-serve`, **Write a summary** on a theme card or in an entity's details writes one on request, and **Rewrite** replaces it.
+
+Summaries are stored in the workspace and travel with the offline page. Each one remembers which claims it was written from. When those change (a document added or removed, a claim rejected, two names merged) the summary stays but is marked "may be out of date" until it is rewritten. A summary is a model's reading of the claims: the citations show where each sentence came from, not that it is right.
 
 ## Saved views and stories
 
@@ -56,7 +69,7 @@ Saved notes are plain text. HTML exports contain source evidence and review meta
 
 ## Storage and backup
 
-Back up `collection.json`, `collection.workspace.json`, and `collection.meta.json` together. The workspace sidecar is authoritative. It retains extracted source text, original claims, review overrides, saved views, and the latest 20 run summaries. The flat JSON remains compatible with other tools but is a projection of the workspace.
+Back up `collection.json`, `collection.workspace.json`, and `collection.meta.json` together. The workspace sidecar is authoritative. It retains extracted source text, original claims, review overrides, saved views, summaries, and the latest 20 run summaries. The flat JSON remains compatible with other tools but is a projection of the workspace.
 
 Writes replace each JSON file atomically. Browser updates render to a temporary file before publication. This is not a multi-file database transaction: if interrupted between file replacements, re-render the authoritative workspace to refresh derived files. Do not run two server processes or simultaneous CLI writers against the same collection; revision checks coordinate edits within one server process.
 

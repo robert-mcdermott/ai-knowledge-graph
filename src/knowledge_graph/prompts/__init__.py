@@ -29,6 +29,7 @@ from .query_prompts import (
     get_entity_pick_user_prompt,
     get_query_user_prompt,
 )
+from .summary_prompts import SUMMARY_SYSTEM_PROMPT, get_summary_user_prompt
 
 __all__ = [
     "PromptFactory",
@@ -94,6 +95,8 @@ class PromptFactory:
             "query_user": get_query_user_prompt,
             "entity_pick_system": ENTITY_PICK_SYSTEM_PROMPT,
             "entity_pick_user": get_entity_pick_user_prompt,
+            "summary_system": SUMMARY_SYSTEM_PROMPT,
+            "summary_user": get_summary_user_prompt,
         }
 
     def get_prompt(self, name: str, *args, **kwargs) -> str:

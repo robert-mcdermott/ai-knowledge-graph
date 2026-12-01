@@ -42,6 +42,8 @@ from knowledge_graph.main import (
 from knowledge_graph.profiles import PROFILES
 from knowledge_graph.query import GraphChat
 from knowledge_graph.suggestions import suggest_merges
+from knowledge_graph.summaries import KINDS as SUMMARY_KINDS
+from knowledge_graph.summaries import current_summaries, store_summary, summarize
 from knowledge_graph.visualization import (
     ENTITY_TYPES,
     TEMPLATE_DIR,
@@ -54,6 +56,7 @@ from knowledge_graph.visualization import (
 from knowledge_graph.workspace import (
     WorkspaceError,
     apply_document_update,
+    atomic_json,
     empty_workspace,
     load_workspace,
     preview_documents,
@@ -61,11 +64,13 @@ from knowledge_graph.workspace import (
     save_workspace,
     set_correction,
     validate_view,
+    validate_workspace,
     workspace_path,
 )
 
 log = logging.getLogger("knowledge_graph.server")
 _SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._ -]*$")
+_SAFE_JOB = re.compile(r"^[0-9a-f]{12}$")
 
 
 def _require_web_deps():
@@ -140,15 +145,7 @@ class GraphStore:
                 return cached[1]
         workspace = load_workspace(path)
         triples = projected_claims(workspace)
-        vis = self.config.get("visualization", {})
-        stored_names = load_graph_meta(path).get("community_names") or None
-        graph_data = build_graph_data(triples, vis.get("edge_smooth", False), community_names=stored_names,
-                                      show_inferred=vis.get("show_inferred", True),
-                                      theme=vis.get("theme", "light"), edge_labels=vis.get("edge_labels", "auto"),
-                                      title_case=vis.get("title_case", True),
-                                      collapse_parallel_edges=vis.get("collapse_parallel_edges", True),
-                                      dates_as_values=vis.get("dates_as_values", True),
-                                      group_themes_above=vis.get("group_themes_above", 300))
+        graph_data = self.graph_data_for(path, triples)
         attach_workspace(graph_data, workspace)
         graph_data["meta"]["chatEndpoint"] = f"/api/chat/{quote(name)}"
         graph_data["meta"]["workspaceEndpoint"] = f"/api/workspaces/{quote(name)}"
@@ -159,12 +156,25 @@ class GraphStore:
             used = {t.get(k) for t in triples for k in ("subject_type", "object_type")} - {None, ""}
             graph_data["meta"]["entityTypes"] = list(ENTITY_TYPES) + sorted(used - set(ENTITY_TYPES))
             graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
+            graph_data["meta"]["summaryEndpoint"] = f"/api/summaries/{quote(name)}"
             graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
         graph_data["meta"]["libraryUrl"] = "/"
         html = render_html(graph_data)
         with self._lock:
             self._pages[name] = (mtime, html)
         return html
+
+    def graph_data_for(self, path, triples):
+        """The graph a page of this collection shows: the same themes, with their stored names."""
+        vis = self.config.get("visualization", {})
+        stored_names = load_graph_meta(path).get("community_names") or None
+        return build_graph_data(triples, vis.get("edge_smooth", False), community_names=stored_names,
+                                show_inferred=vis.get("show_inferred", True),
+                                theme=vis.get("theme", "light"), edge_labels=vis.get("edge_labels", "auto"),
+                                title_case=vis.get("title_case", True),
+                                collapse_parallel_edges=vis.get("collapse_parallel_edges", True),
+                                dates_as_values=vis.get("dates_as_values", True),
+                                group_themes_above=vis.get("group_themes_above", 300))
 
     @staticmethod
     def fingerprint(path):
@@ -295,7 +305,58 @@ class IngestJob:
         self.started = datetime.now()
         self.finished = None
         self.finished_at = None  # monotonic time the work stopped, so the page stops counting
+        self.record_dir = None   # where this job is kept so that a restart does not lose it
         self._lock = threading.Lock()
+
+    # ---- surviving a restart ---------------------------------------------- #
+    def save(self):
+        """Write the job next to the collections. A pending update is kept whole, so it can still be applied."""
+        if not self.record_dir:
+            return
+        with self._lock:
+            waiting = self.state in ("queued", "running", "ready")
+            record = {
+                "id": self.id, "name": self.name, "target": self.target, "remove": self.remove, "state": self.state,
+                "phase": self.phase, "log": self.log[-40:], "error": self.error, "stats": self.stats, "diff": self.diff,
+                "base_revision": self.base_revision, "chunks_total": self.chunks_total, "chunks_done": self.chunks_done,
+                "profile": self.config.get("extraction", {}).get("profile"),
+                "strict": bool(self.config.get("extraction", {}).get("strict_evidence", False)),
+                "started": self.started.isoformat(), "run": self.run_context.snapshot(),
+                # The text is needed to retry; once a job has succeeded the collection holds it.
+                "documents": [[n, t] for n, t in self.documents] if waiting or self.state != "done" else
+                             [[n, ""] for n, _ in self.documents],
+                "pending": self.pending if self.state == "ready" else None,
+            }
+        try:
+            atomic_json(os.path.join(self.record_dir, f"{self.id}.json"), record)
+        except (OSError, TypeError, ValueError) as e:
+            log.warning(f"Could not keep job {self.id} for a restart: {e}")
+
+    @classmethod
+    def restore(cls, record, store):
+        """A job as it was when the server stopped. Work that was under way is marked interrupted."""
+        job = cls(record["name"], [(n, t) for n, t in record.get("documents", [])], store, record.get("target"),
+                  record.get("remove", ()), record.get("profile"), record.get("strict", False))
+        job.id = record["id"]
+        for name in ("state", "phase", "error", "stats", "diff", "base_revision", "chunks_total", "chunks_done"):
+            setattr(job, name, record.get(name))
+        job.log = list(record.get("log", []))
+        job.pending = record.get("pending")
+        run = record.get("run") or {}
+        job.run_context.failures = list(run.get("failures", []))
+        job.run_context.total, job.run_context.completed = run.get("chunks_total", 0), run.get("chunks_done", 0)
+        job.run_context.usage, job.run_context.cache_hits = dict(run.get("usage", {})), run.get("cache_hits", 0)
+        job.finished_at = time.monotonic()
+        job.run_context.started = job.finished_at - float(run.get("elapsed_seconds", 0) or 0)
+        try:
+            job.started = datetime.fromisoformat(record.get("started", ""))
+        except (TypeError, ValueError):
+            pass
+        if job.state in ("queued", "running") or (job.state == "ready" and job.pending is None):
+            job.state = job.phase = "error"
+            job.error = ("The server stopped while this was being prepared, so nothing was changed. "
+                         "Retry to pick it up: the passages already read come from the cache.")
+        return job
 
     def progress(self, snapshot):
         with self._lock:
@@ -328,6 +389,7 @@ class IngestJob:
 
     def run(self):
         self.state = "running"
+        self.save()
         handler = _JobLogHandler(self)
         handler.setFormatter(ConsoleFormatter())
         pipeline_logger = logging.getLogger(ROOT_LOGGER)
@@ -363,13 +425,54 @@ class IngestJob:
             pipeline_logger.removeHandler(handler)
             self.finished = datetime.now()
             self.finished_at = time.monotonic()
+            self.save()
 
 
 class JobManager:
-    def __init__(self, store):
+    """The jobs of this server, kept in ``<graphs>/.jobs`` so that a restart loses neither a finished
+    job's page nor an update that is waiting to be applied."""
+
+    KEEP = 30  # finished jobs remembered on disk
+
+    def __init__(self, store, persist=True):
         self.store = store
         self.jobs: dict[str, IngestJob] = {}
         self._lock = threading.Lock()
+        self.dir = os.path.join(store.graphs_dir, ".jobs") if persist else None
+        if self.dir:
+            self._restore()
+
+    def _restore(self):
+        try:
+            names = [n for n in os.listdir(self.dir) if n.endswith(".json")]
+        except OSError:
+            return
+        paths = sorted((os.path.join(self.dir, n) for n in names), key=lambda p: os.path.getmtime(p))
+        for path in paths[:-self.KEEP]:
+            self._forget(path)
+        for path in paths[-self.KEEP:]:
+            try:
+                with open(path, encoding="utf-8") as f:
+                    record = json.load(f)
+                if not _SAFE_JOB.match(str(record.get("id", ""))) or os.path.basename(path) != f"{record['id']}.json":
+                    raise ValueError("not a job record")
+                if record.get("pending") is not None:
+                    validate_workspace(record["pending"])
+                job = IngestJob.restore(record, self.store)
+            except (OSError, ValueError, KeyError, TypeError) as e:  # WorkspaceError is a ValueError
+                log.warning(f"Ignoring the saved job {os.path.basename(path)}: {e}")
+                continue
+            job.record_dir = self.dir
+            self.jobs[job.id] = job
+            if record.get("state") != job.state:
+                job.save()
+
+    @staticmethod
+    def _forget(path):
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
 
     def active(self):
         return next((j for j in list(self.jobs.values()) if j.state in ("queued", "running", "ready")), None)
@@ -382,9 +485,13 @@ class JobManager:
                 workspace = load_workspace(self.store.path_for(target))
                 preview_documents(workspace, documents, remove)
             job = IngestJob(target or self.store.unique_name(name), documents, self.store, target, remove, profile, strict)
+            job.record_dir = self.dir
             if len(self.jobs) >= 100:
-                self.jobs.pop(next(iter(self.jobs)))
+                dropped = self.jobs.pop(next(iter(self.jobs)))
+                if self.dir:
+                    self._forget(os.path.join(self.dir, f"{dropped.id}.json"))
             self.jobs[job.id] = job
+            job.save()
         if background:
             threading.Thread(target=job.run, name=f"ingest-{job.id}", daemon=True).start()
         else:
@@ -429,7 +536,7 @@ def documents_from_upload(text, uploads, text_name=""):
     return documents
 
 
-READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/")
+READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/")
 
 
 def create_app(config, graphs_dir, read_only=False):
@@ -447,7 +554,7 @@ def create_app(config, graphs_dir, read_only=False):
     os.makedirs(graphs_dir, exist_ok=True)
     store = GraphStore(graphs_dir, config)
     store.read_only = bool(read_only)
-    jobs = JobManager(store)
+    jobs = JobManager(store, persist=not read_only)
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=True)
     app = FastAPI(title="AI Knowledge Graph", docs_url=None, redoc_url=None)
     app.state.store = store
@@ -598,6 +705,28 @@ def create_app(config, graphs_dir, read_only=False):
             store.save(name, workspace)
             return {"views": workspace["views"], "revision": workspace["revision"]}
 
+    @app.post("/api/summaries/{name}")
+    def write_summary(name: str, body: dict):
+        """Write a cited summary of a theme or an entity (one model request) and keep it in the workspace."""
+        kind, key = body.get("kind"), body.get("key")
+        if kind not in SUMMARY_KINDS or not isinstance(key, str) or not key:
+            raise HTTPException(status_code=400, detail="Say which theme or entity to summarize")
+        workspace = workspace_for(name)
+        path = store.path_for(name)
+        try:
+            record = summarize(workspace, store.graph_data_for(path, projected_claims(workspace)), kind, key, config,
+                               refresh=bool(body.get("refresh")))
+        except LLMError as e:
+            return JSONResponse(status_code=502, content={"detail": str(e)})
+        with store.mutation_lock:
+            # The request took a while: save into the collection as it is now, not as it was.
+            workspace = workspace_for(name)
+            store_summary(workspace, kind, key, record)
+            store.save(name, workspace)
+            current = current_summaries(workspace, store.graph_data_for(path, projected_claims(workspace)))
+        group = "themes" if kind == "theme" else "entities"
+        return {"summary": current[group].get(key) or dict(record, stale=True), "revision": workspace["revision"]}
+
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel_job(job_id: str):
         job = jobs.get(job_id)
@@ -609,6 +738,7 @@ def create_app(config, graphs_dir, read_only=False):
                 if job.state == "ready":
                     job.pending = None
                     job.state = job.phase = "cancelled"
+                    job.save()
         return {"ok": True}
 
     @app.post("/api/jobs/{job_id}/apply")
@@ -620,6 +750,7 @@ def create_app(config, graphs_dir, read_only=False):
             job.stats = store.save(job.name, job.pending, job.base_revision, name_new_themes=True)
             job.pending = None
             job.state = job.phase = "partial" if job.run_context.failures else "done"
+            job.save()
         return job.status()
 
     @app.post("/api/jobs/{job_id}/retry")

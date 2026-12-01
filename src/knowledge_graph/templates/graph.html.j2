@@ -223,6 +223,7 @@ footer a { color: inherit; text-decoration: none; }
     <h3><span id="d-kind">Entity</span> <button class="close" data-close="details" title="Close (Esc)">×</button></h3>
     <div class="name" id="d-name"></div>
     <div class="meta" id="d-meta"></div>
+    <div id="d-summary"></div>
     <div class="compact-row"><button class="btn small" id="focus-nearby">Focus nearby</button><button class="btn small" id="expand-nearby">Expand</button><button class="btn small" id="clear-focus">Full map</button></div>
     <div id="d-relations"></div>
     <h4>Path to another entity</h4>
@@ -682,6 +683,10 @@ const KG = {{ data_json }};
     const comm = meta.communities[n.community] || {};
     $('d-meta').innerHTML = `<span><span class="dot" style="background:${esc(n.color)}"></span>${esc(comm.name || ('Community ' + (n.community + 1)))}</span>` +
                             `<span>${degree.get(id)} connection${degree.get(id) === 1 ? '' : 's'}</span>`;
+    // A summary is offered once there is something to summarize: three extracted claims or more.
+    const stated = relations.concat(facts).filter(r => !r.inferred && (r.from === id || r.to === id)).length;
+    $('d-summary').innerHTML = summaryHtml('entity', id, true, stated >= 3);
+    wireSummary($('d-summary'), () => renderDetails(id));
     const out = [], inc = [];
     relations.forEach(e => {
       if (!relVisible(e)) return;

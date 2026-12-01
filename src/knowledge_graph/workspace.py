@@ -261,6 +261,14 @@ def validate_workspace(data):
         not isinstance(pair, list) or len(pair) != 2 or any(not isinstance(n, str) for n in pair) for pair in separate
     ):
         raise WorkspaceError("Invalid workspace separate pairs")
+    summaries = data.get("summaries", {})
+    if not isinstance(summaries, dict) or any(
+        not isinstance(group, dict) or any(
+            not isinstance(s, dict) or not isinstance(s.get("text"), str) or not isinstance(s.get("cites", {}), dict)
+            for s in group.values())
+        for group in summaries.values()
+    ):
+        raise WorkspaceError("Invalid workspace summaries")
     data.setdefault("documents", [])
     data.setdefault("views", [])
     data.setdefault("runs", [])

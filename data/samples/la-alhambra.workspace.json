@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "la-alhambra",
-  "revision": 1,
+  "revision": 3,
   "documents": [
     {
       "id": "doc_6c37794d1e26a49843ea",
@@ -1690,5 +1690,181 @@
       "elapsed_seconds": 223.55
     }
   ],
-  "updated": "2026-12-01T09:03:38.519354+00:00"
+  "updated": "2026-12-01T21:17:42.114405+00:00",
+  "summaries": {
+    "themes": {
+      "Alhambra": {
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado en Granada sobre la colina de la Sabika [1][2], cuyo nombre procede del árabe [3]. Fue la residencia de los sultanes nazaríes y el centro del último reino musulmán de la península ibérica [4][5], siendo los Palacios Nazaríes su parte más célebre [6]. El monumento sufrió daños durante la ocupación napoleónica, incluyendo la voladura de varias torres por tropas francesas en 1812 [7][8], pero fue declarado monumento nacional en 1870 [9] y tuvo su conservación dirigida por Leopoldo Torres Balbás entre 1923 y 1936 [10]. Washington Irving vivió allí en 1829 y publicó en 1832 los Cuentos de la Alhambra, obra que atrajo a viajeros románticos y dio a conocer el monumento mundialmente [11][12][13][14]. Finalmente, la UNESCO inscribió a la Alhambra y al Generalife en la lista del Patrimonio Mundial en 1984 [15][16], y el conjunto es gestionado actualmente por el Patronato de la Alhambra y Generalife [17].",
+        "cites": {
+          "1": "claim_b9d3de3a119739b88b93",
+          "2": "claim_ef704c8ec12baa799348",
+          "3": "claim_772deb3db30b098076a3",
+          "4": "claim_1fda67b900a6cb91b513",
+          "5": "claim_b9b98153ca66593f085c",
+          "6": "claim_9d0ec48ca87f129dc536",
+          "7": "claim_4df3e7cb045b8cae536c",
+          "8": "claim_7cae75dd9d3b06a5f332",
+          "9": "claim_98b265be9f43150ab70a",
+          "10": "claim_1f1c7053e9ae166b0163",
+          "11": "claim_546b532817c7079689d7",
+          "12": "claim_152b1833ba40c63f9201",
+          "13": "claim_c40dd1214fa36f5e99cd",
+          "14": "claim_2fb6e55e6634f1fb4e7e",
+          "15": "claim_a42a2f62ed0f69844af9",
+          "16": "claim_51a60261e783aafe5bb8",
+          "17": "claim_051169e5012ccb3aacd3"
+        },
+        "basis": "basis_3f9355e55b3db88124ae",
+        "claims": 17,
+        "label": "Alhambra patrimonial y literaria",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:17+00:00"
+      },
+      "Boabdil": {
+        "text": "El 2 de enero de 1492, el último sultán Boabdil entregó Granada a Isabel de Castilla y Fernando de Aragón, quienes formaban parte de los Reyes Católicos [1][2][3][4], poniendo fin al reino nazarí [5]. Los Reyes Católicos conservaron los palacios de la Alhambra [6]. En 1527, Carlos V, quien era nieto de los Reyes Católicos, ordenó construir un palacio renacentista de la Alhambra dentro del recinto [7][8]. Este palacio fue diseñado por Pedro Machuca y cuenta con un patio circular [9][10].",
+        "cites": {
+          "1": "claim_d02eded999e969a6cea2",
+          "2": "claim_e55a082a2e8f07caf096",
+          "3": "claim_4ef51dcf7652b3f9a521",
+          "4": "claim_d1bec9ca389b000b5942",
+          "5": "claim_2983322e746b3c53ba8f",
+          "6": "claim_2bceb8459896f4bdf36a",
+          "7": "claim_a3191f0f53bb01830120",
+          "8": "claim_ac22e0da249999b0359e",
+          "9": "claim_371501fefa0e27e13265",
+          "10": "claim_eb634c15b5bf13f376d7"
+        },
+        "basis": "basis_b67248686ea2b2a33ccc",
+        "claims": 10,
+        "label": "Palacio renacentista cristiano",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:18+00:00"
+      },
+      "Generalife": {
+        "text": "Generalife fue la finca de recreo de los sultanes nazaríes [1] y se encuentra junto a la Alhambra [2]. Esta finca incluye el Patio de la Acequia [3], el cual es alimentado por la Acequia Real [4]. La Acequia Real trae el agua desde el río Darro [5]. Todo esto se sitúa en Granada, que se encuentra en el sur de España [6].",
+        "cites": {
+          "1": "claim_f1d344f4cb989bf1032c",
+          "2": "claim_f40d8da5d2e6539d0032",
+          "3": "claim_593fcfc118ab678394a2",
+          "4": "claim_08fdbf10460fd24566c9",
+          "5": "claim_47e6191aab9667762442",
+          "6": "claim_45f009f742af0d53425c"
+        },
+        "basis": "basis_c60ee370cb4025d4d539",
+        "claims": 6,
+        "label": "Generalife y agua nazarí",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:18+00:00"
+      },
+      "Palacio de Comares": {
+        "text": "Yusuf I levantó el Palacio de Comares en el siglo XIV [1], el cual alberga el Salón de Embajadores y el Patio de los Arrayanes [2][3]. Muhammad V, quien es hijo de Yusuf I, construyó el Palacio de los Leones [4][5]. Este último palacio está organizado en torno al Patio de los Leones [6].",
+        "cites": {
+          "1": "claim_1f36345638153dec98b5",
+          "2": "claim_45f8e1af34e471a6ef50",
+          "3": "claim_4ebaac8f894674f8b3ff",
+          "4": "claim_1d0dc27bc8ea820e5342",
+          "5": "claim_2c8b57f1bc534994141d",
+          "6": "claim_0cc44fd4c8f172e56561"
+        },
+        "basis": "basis_175e369f8047bccbcd81",
+        "claims": 6,
+        "label": "Comares y Leones",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:19+00:00"
+      },
+      "Muhammad I": {
+        "text": "Muhammad I fundó la dinastía nazarí [1]. En 1238, Muhammad I estableció su corte en la Alhambra [2]. La construcción del recinto actual de la Alhambra comenzó en ese mismo año [3].",
+        "cites": {
+          "1": "claim_721d04d92692be27f7aa",
+          "2": "claim_02e9885d9921f5af5833",
+          "3": "claim_03585be3b6c0651cac6f"
+        },
+        "basis": "basis_9422f171d8b5ebff983d",
+        "claims": 3,
+        "label": "Muhammad I fundador nazarí",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:19+00:00"
+      },
+      "Alcazaba": {
+        "text": "La Alcazaba es la parte militar más antigua de la Alhambra [1] y se encuentra en el extremo occidental de la colina [2]. La Torre de la Vela forma parte de la Alcazaba [3]. Esta torre servía para vigilar la vega de Granada [4].",
+        "cites": {
+          "1": "claim_0e06318d428965ac8c31",
+          "2": "claim_abde13140039abf78d12",
+          "3": "claim_3fc533814592360fe567",
+          "4": "claim_9a7c8124e9a35a99e4d3"
+        },
+        "basis": "basis_3f22bf84c3daa148ac29",
+        "claims": 4,
+        "label": "Fortaleza de la Alcazaba",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:19+00:00"
+      }
+    },
+    "entities": {
+      "Alhambra": {
+        "text": "La Alhambra se encuentra en Granada, situada sobre la colina de la Sabika [1][2], y su nombre procede del árabe [3]. Fue el centro del último reino musulmán de la península ibérica y residencia de los sultanes nazaríes [4][5], estableciendo Muhammad I su corte allí en 1238 [6]. El conjunto incluye la Alcazaba, su parte militar más antigua, y los Palacios Nazaríes, que son su parte más célebre [7][8], encontrándose el Generalife junto al recinto [9]. Tras sufrir daños por tropas francesas durante la ocupación napoleónica [10][11], fue declarada monumento nacional en 1870 [12], conservada por Leopoldo Torres Balbás entre 1923 y 1936 [13], e inscrita por la UNESCO en la lista del Patrimonio Mundial en 1984 [14].",
+        "cites": {
+          "1": "claim_b9d3de3a119739b88b93",
+          "2": "claim_ef704c8ec12baa799348",
+          "3": "claim_772deb3db30b098076a3",
+          "4": "claim_b9b98153ca66593f085c",
+          "5": "claim_1fda67b900a6cb91b513",
+          "6": "claim_02e9885d9921f5af5833",
+          "7": "claim_9d0ec48ca87f129dc536",
+          "8": "claim_0e06318d428965ac8c31",
+          "9": "claim_f40d8da5d2e6539d0032",
+          "10": "claim_7cae75dd9d3b06a5f332",
+          "11": "claim_4df3e7cb045b8cae536c",
+          "12": "claim_98b265be9f43150ab70a",
+          "13": "claim_1f1c7053e9ae166b0163",
+          "14": "claim_a42a2f62ed0f69844af9"
+        },
+        "basis": "basis_bb277668c197d241505f",
+        "claims": 16,
+        "label": "Alhambra",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:40+00:00"
+      },
+      "Boabdil": {
+        "text": "Boabdil fue el último sultán [1][2][3]. El 2 de enero de 1492, entregó Granada a Isabel de Castilla y a Fernando de Aragón [1][2]. Esta acción puso fin al reino nazarí [3].",
+        "cites": {
+          "1": "claim_d02eded999e969a6cea2",
+          "2": "claim_e55a082a2e8f07caf096",
+          "3": "claim_2983322e746b3c53ba8f"
+        },
+        "basis": "basis_24100955b51d16155e1f",
+        "claims": 3,
+        "label": "Boabdil",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:41+00:00"
+      },
+      "Generalife": {
+        "text": "El Generalife se encuentra junto a la Alhambra [1] y fue la finca de recreo de los sultanes nazaríes [2]. Este lugar incluye el Patio de la Acequia [3]. Además, la UNESCO inscribió al Generalife en la lista del Patrimonio Mundial en 1984 [4].",
+        "cites": {
+          "1": "claim_f40d8da5d2e6539d0032",
+          "2": "claim_f1d344f4cb989bf1032c",
+          "3": "claim_593fcfc118ab678394a2",
+          "4": "claim_51a60261e783aafe5bb8"
+        },
+        "basis": "basis_42b146125daebd55f215",
+        "claims": 4,
+        "label": "Generalife",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:41+00:00"
+      },
+      "palacio renacentista de la Alhambra": {
+        "text": "Carlos V ordenó construir el palacio renacentista de la Alhambra en 1527 [1]. Este palacio fue diseñado por Pedro Machuca [2] y tiene un patio circular [3].",
+        "cites": {
+          "1": "claim_a3191f0f53bb01830120",
+          "2": "claim_371501fefa0e27e13265",
+          "3": "claim_eb634c15b5bf13f376d7"
+        },
+        "basis": "basis_f0879d162a015f61d94b",
+        "claims": 3,
+        "label": "palacio renacentista de la Alhambra",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:42+00:00"
+      }
+    }
+  }
 }
