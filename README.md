@@ -144,7 +144,7 @@ The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no acc
 
 ## Examples and development
 
-The five committed examples cover the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. Each is a full collection: every extracted claim links to its source passage, and many carry a date. They can be explored offline. Chat and regenerating the examples require your model.
+The six committed examples cover the Manhattan Project, the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. The Manhattan Project example is built from eight documents (about 6,000 words, in `data/samples/manhattan-project/`) and has about 640 entities; use its **Sources** panel to see the graph one document at a time. The others are single short texts. Every extracted claim links to its source passage, and many carry a date. They can be explored offline. Chat and regenerating the examples require your model.
 
 ```bash
 uv sync --extra dev --extra all

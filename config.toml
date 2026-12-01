@@ -1,5 +1,5 @@
 [llm]
-model = "gemma4:31b-cloud"
+model = "deepseek-v4.1-flash:cloud"   # More accurate than gemma4:31b-cloud in our tests, and slower; see docs/CONFIGURATION.md
 api_key = "sk-1234"
 base_url = "http://localhost:11434/v1/chat/completions"
 max_tokens = 32768  # Reasoning models (deepseek, qwen3, gpt-5, o-series) spend most of this on hidden
@@ -9,7 +9,7 @@ temperature = 0.2   # Lower = more consistent entity naming across chunks. Omit 
 #max_retries = 3            # Retries on 429/5xx/connection errors with exponential back-off (default 3)
 #token_param = "auto"       # "auto" (default) switches to max_completion_tokens when the server asks for it
 #json_mode = false          # Send response_format = json_object (OpenAI, Ollama, vLLM, LiteLLM support it)
-#reasoning_effort = "low"   # Passed through as-is for models/servers that support it
+reasoning_effort = "low"   # Passed through as-is; reasoning models such as deepseek need it. Remove it for other models
 concurrency = 1            # Chunks extracted in parallel (default 4); lower it if your server rate-limits
 #cache_dir = ".kg-cache"    # LLM replies are cached here so re-runs with the same settings are free; "" disables
 #api_key = "env:OPENAI_API_KEY"  # Read the key from an environment variable instead of this file
@@ -17,8 +17,8 @@ concurrency = 1            # Chunks extracted in parallel (default 4); lower it 
 #think = false
 
 [chunking]
-chunk_size = 100  # Number of words per chunk
-overlap = 20      # Number of words to overlap between chunks
+chunk_size = 400  # Words per chunk. Small chunks lose context: "Curie" or "she" in a 100-word chunk cannot be resolved
+overlap = 50      # Words repeated between neighbouring chunks
 
 [extraction]
 language = "auto"        # Language for entity names and predicates, e.g. "Chinese", "German"; "auto" keeps the
@@ -61,7 +61,7 @@ apply_transitive = false     # Rule: A -p-> B -p-> C  =>  A -p-> C, only for tra
 name_communities = true  # Ask the LLM for a short name per community (one call); shown in the Communities panel
 show_inferred = true     # Whether inferred (dashed) relationships are visible when the page opens
 theme = "light"          # Initial theme: "light" or "dark" (the page has a toggle)
-edge_labels = "all"      # Initial edge label mode: "all", "selection" (only around the selected node) or "none"
+edge_labels = "auto"     # Edge labels: "auto" (when zoomed in, and around the selected node), "all", "selection" or "none"
 title_case = true        # Show "Steam Engine" for the entity "steam engine" (names in the JSON are unchanged)
 collapse_parallel_edges = true  # Draw one edge per node pair with a "+N" badge; every predicate stays in the tooltip
 edge_smooth = false  # Options: false, "dynamic", "continuous", "discrete", "diagonalCross", 

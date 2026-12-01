@@ -1,123 +1,181 @@
 {
   "community_names": {
-    "0": "Third Industrial Revolution",
-    "1": "Fourth Industrial Revolution Ethics",
-    "2": "Information Age Technologies",
-    "3": "AI and Quantum Computing",
-    "4": "Transportation and Logistics",
-    "5": "Industrial Urbanization Centers",
-    "6": "First Industrial Revolution",
-    "7": "Robotics and Automation",
-    "8": "Second Industrial Revolution",
-    "9": "Blockchain and DeFi",
-    "10": "Mobile Phone Manufacturers",
-    "11": "Railway Expansion",
-    "12": "Marxism and Communism",
-    "13": "Utopian Socialism",
-    "14": "Global Tech Governance",
-    "15": "Electrification Pioneers",
-    "16": "Classical Economics",
-    "17": "Fordism and Mass Production",
-    "18": "Radio Invention",
-    "19": "Spinning Jenny",
-    "20": "Textile Industry Transition",
-    "21": "Telephone Invention",
-    "22": "Water Frame Invention"
+    "0": "Automation and robotics",
+    "1": "AI and biotech ethics",
+    "2": "Blockchain and digital revolutions",
+    "3": "AI and quantum computing",
+    "4": "Transport and market expansion",
+    "5": "Steel and labor movements",
+    "6": "Steam engine revolution",
+    "7": "Electrification and daily life",
+    "8": "Telecom and global connectivity",
+    "9": "Capitalism and its critics",
+    "10": "Industrial urban conditions",
+    "11": "Internet and Information Age",
+    "12": "Machine learning applications",
+    "13": "Personal computing pioneers",
+    "14": "Industrialization and society",
+    "15": "Factory reform laws",
+    "16": "Mobile phone industry",
+    "17": "Assembly line mass production",
+    "18": "Railways and urbanization",
+    "19": "Utopian worker communities",
+    "20": "Transistor and integrated circuits",
+    "21": "Early industrial labor conditions",
+    "22": "Mechanical reaper invention",
+    "23": "Cotton gin innovation",
+    "24": "Robotic automotive assembly",
+    "25": "Civilization and technological change",
+    "26": "Cottage textile industries"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Third Industrial Revolution",
+      "name": "Automation and robotics",
       "top": [
-        "Third Industrial Revolution",
-        "successive industrial revolutions",
-        "Personal computing"
+        "Automation and robotics technologies",
+        "manufacturing",
+        "production"
       ]
     },
     {
       "id": 1,
-      "name": "Fourth Industrial Revolution Ethics",
+      "name": "AI and biotech ethics",
       "top": [
-        "Fourth Industrial Revolution",
         "Biotechnology advancements",
-        "Debates on how best to manage technological progress"
+        "Debates on managing technological progress",
+        "ethical dimensions"
       ]
     },
     {
       "id": 2,
-      "name": "Information Age Technologies",
+      "name": "Blockchain and digital revolutions",
       "top": [
-        "This revolution",
-        "Internet",
-        "Machine learning algorithms"
+        "Fourth Industrial Revolution",
+        "Third Industrial Revolution",
+        "Blockchain technology"
       ]
     },
     {
       "id": 3,
-      "name": "AI and Quantum Computing",
+      "name": "AI and quantum computing",
       "top": [
-        "Quantum computing",
         "AI development",
+        "Quantum computing",
         "Google"
       ]
     },
     {
       "id": 4,
-      "name": "Transportation and Logistics",
+      "name": "Transport and market expansion",
       "top": [
         "Autonomous vehicles",
-        "e-commerce",
-        "Transportation"
+        "E-commerce",
+        "transportation"
       ]
     },
     {
       "id": 5,
-      "name": "Industrial Urbanization Centers",
+      "name": "Steel and labor movements",
       "top": [
-        "production",
-        "migration",
-        "food and raw material production"
+        "Second Industrial Revolution",
+        "Bessemer Process",
+        "steel production"
       ]
     },
     {
       "id": 6,
-      "name": "First Industrial Revolution",
+      "name": "Steam engine revolution",
       "top": [
-        "The Industrial Revolution",
-        "The Steam Engine",
-        "Factory Acts"
+        "Industrial Revolution",
+        "steam engine refinement",
+        "First Industrial Revolution"
       ]
     },
     {
       "id": 7,
-      "name": "Robotics and Automation",
+      "name": "Electrification and daily life",
       "top": [
-        "robotics",
-        "automation",
-        "Manufacturing"
+        "electrification",
+        "Nikola Tesla",
+        "Thomas Edison"
       ]
     },
     {
       "id": 8,
-      "name": "Second Industrial Revolution",
+      "name": "Telecom and global connectivity",
       "top": [
-        "The Second Industrial Revolution",
-        "steel production",
-        "Bessemer Process"
+        "radio",
+        "telephone",
+        "communications"
       ]
     },
     {
       "id": 9,
-      "name": "Blockchain and DeFi",
+      "name": "Capitalism and its critics",
       "top": [
-        "Blockchain technology",
-        "decentralized financial systems",
-        "traditional financial and legal institutions"
+        "Ideological critiques of capitalism",
+        "The Communist Manifesto",
+        "Adam Smith"
       ]
     },
     {
       "id": 10,
-      "name": "Mobile Phone Manufacturers",
+      "name": "Industrial urban conditions",
+      "top": [
+        "industrial city",
+        "overcrowded conditions",
+        "unsanitary conditions"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Internet and Information Age",
+      "top": [
+        "Internet",
+        "Internet of Things (IoT)",
+        "global expansion of Internet"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Machine learning applications",
+      "top": [
+        "Machine learning algorithms",
+        "machine learning",
+        "predictive modeling"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Personal computing pioneers",
+      "top": [
+        "Personal computing",
+        "Bill Gates",
+        "Steve Jobs"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Industrialization and society",
+      "top": [
+        "Successive industrial revolutions",
+        "cultural norms",
+        "global economic systems"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Factory reform laws",
+      "top": [
+        "Factory Acts",
+        "Britain",
+        "child labor"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Mobile phone industry",
       "top": [
         "cellular technologies",
         "Apple",
@@ -125,26 +183,26 @@
       ]
     },
     {
-      "id": 11,
-      "name": "Railway Expansion",
+      "id": 17,
+      "name": "Assembly line mass production",
       "top": [
-        "Railways",
+        "assembly line",
+        "Henry Ford",
+        "mass-production method"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Railways and urbanization",
+      "top": [
+        "railways",
         "Liverpool-Manchester Railway",
         "Transcontinental Railroad"
       ]
     },
     {
-      "id": 12,
-      "name": "Marxism and Communism",
-      "top": [
-        "The Communist Manifesto",
-        "Friedrich Engels",
-        "Karl Marx"
-      ]
-    },
-    {
-      "id": 13,
-      "name": "Utopian Socialism",
+      "id": 19,
+      "name": "Utopian worker communities",
       "top": [
         "New Lanark",
         "Robert Owen",
@@ -152,82 +210,64 @@
       ]
     },
     {
-      "id": 14,
-      "name": "Global Tech Governance",
-      "top": [
-        "topics to manage technological progress responsibly",
-        "United Nations",
-        "World Economic Forum"
-      ]
-    },
-    {
-      "id": 15,
-      "name": "Electrification Pioneers",
-      "top": [
-        "Electrification",
-        "Nikola Tesla",
-        "Thomas Edison"
-      ]
-    },
-    {
-      "id": 16,
-      "name": "Classical Economics",
-      "top": [
-        "The Wealth of Nations",
-        "Adam Smith",
-        "free-market economies"
-      ]
-    },
-    {
-      "id": 17,
-      "name": "Fordism and Mass Production",
-      "top": [
-        "Henry Ford",
-        "assembly line",
-        "mass-production methods"
-      ]
-    },
-    {
-      "id": 18,
-      "name": "Radio Invention",
-      "top": [
-        "Guglielmo Marconi",
-        "radio"
-      ]
-    },
-    {
-      "id": 19,
-      "name": "Spinning Jenny",
-      "top": [
-        "James Hargreaves",
-        "spinning jenny"
-      ]
-    },
-    {
       "id": 20,
-      "name": "Textile Industry Transition",
+      "name": "Transistor and integrated circuits",
       "top": [
-        "early innovations in textiles",
-        "factories to replace cottage industries"
+        "Transistor",
+        "modern computing devices",
+        "Integrated circuit"
       ]
     },
     {
       "id": 21,
-      "name": "Telephone Invention",
+      "name": "Early industrial labor conditions",
       "top": [
-        "Alexander Graham Bell",
-        "telephone"
+        "harsh labor conditions",
+        "initial industrial boom",
+        "social movements for reform"
       ]
     },
     {
       "id": 22,
-      "name": "Water Frame Invention",
+      "name": "Mechanical reaper invention",
       "top": [
-        "Richard Arkwright",
-        "water frame"
+        "Cyrus McCormick",
+        "mechanical reaper"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Cotton gin innovation",
+      "top": [
+        "Eli Whitney",
+        "cotton gin"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Robotic automotive assembly",
+      "top": [
+        "Toyota",
+        "robotic assembly lines"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Civilization and technological change",
+      "top": [
+        "Understanding the narrative",
+        "interplay between technological innovation, socioeconomic shifts, global politics, and human civilization"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Cottage textile industries",
+      "top": [
+        "cottage industries",
+        "early textile innovations"
       ]
     }
   ],
-  "generated": "2026-11-30 21:48",
-  "model": "gemma4:31b-cloud"
+  "generated": "2026-11-30 22:52",
+  "model": "deepseek-v4.1-flash:cloud"
 }

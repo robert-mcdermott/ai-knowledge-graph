@@ -364,7 +364,7 @@
       "predicate": "was part of",
       "object": "Russian Empire",
       "subject_type": "place",
-      "object_type": "organization",
+      "object_type": "place",
       "time": "7 November 1867",
       "evidence": [
         {
@@ -409,6 +409,30 @@
       "document": "marie-curie.txt"
     },
     {
+      "subject": "Bronisława (mother)",
+      "predicate": "is mother of",
+      "object": "Marie Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_91ccadc17ece7707e0b3",
+          "text": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
+          "start": 114,
+          "end": 240,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
       "subject": "Władysław Skłodowski",
       "predicate": "taught",
       "object": "mathematics",
@@ -457,31 +481,7 @@
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Bronisława",
-      "predicate": "is mother of",
-      "object": "Marie Curie",
-      "subject_type": "person",
-      "object_type": "person",
-      "evidence": [
-        {
-          "id": "passage_91ccadc17ece7707e0b3",
-          "text": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
-          "start": 114,
-          "end": 240,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
-      "evidence_status": "source-linked",
-      "chunk": 1,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Bronisława",
+      "subject": "Bronisława (mother)",
       "predicate": "ran",
       "object": "boarding school for girls",
       "subject_type": "person",
@@ -508,7 +508,7 @@
       "subject": "women",
       "predicate": "could not enroll at",
       "object": "University of Warsaw",
-      "subject_type": "person",
+      "subject_type": "group",
       "object_type": "organization",
       "polarity": "negative",
       "evidence": [
@@ -551,10 +551,7 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -578,15 +575,12 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Bronisława",
-      "predicate": "is older sister of",
-      "object": "Marie Curie",
+      "subject": "Marie Curie",
+      "predicate": "helped fund medical studies of",
+      "object": "Bronisława (sister)",
       "subject_type": "person",
       "object_type": "person",
       "evidence": [
@@ -605,17 +599,38 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "Maria"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Bronisława",
+      "subject": "Bronisława (sister)",
       "predicate": "pursued medical studies in",
       "object": "Paris",
       "subject_type": "person",
       "object_type": "place",
+      "evidence": [
+        {
+          "id": "passage_60a87bdabcfe454dc004",
+          "text": "Because women could not enroll at the University of Warsaw, Maria studied at the clandestine Flying University and worked as a governess to help pay for her older sister Bronisława's medical studies in Paris.",
+          "start": 241,
+          "end": 449,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Because women could not enroll at the University of Warsaw, Maria studied at the clandestine Flying University and worked as a governess to help pay for her older sister Bronisława's medical studies in Paris.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Bronisława (sister)",
+      "predicate": "is older sister of",
+      "object": "Marie Curie",
+      "subject_type": "person",
+      "object_type": "person",
       "evidence": [
         {
           "id": "passage_60a87bdabcfe454dc004",
@@ -641,7 +656,6 @@
       "subject_type": "person",
       "object_type": "place",
       "time": "1891",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -656,12 +670,9 @@
       ],
       "source": "In 1891 Maria moved to Paris and enrolled at the University of Paris, the Sorbonne, where she earned degrees in physics in 1893 and in mathematics in 1894.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -670,7 +681,6 @@
       "subject_type": "person",
       "object_type": "organization",
       "time": "1891",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -685,21 +695,20 @@
       ],
       "source": "In 1891 Maria moved to Paris and enrolled at the University of Paris, the Sorbonne, where she earned degrees in physics in 1893 and in mathematics in 1894.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
+      "object_aliases": [
+        "University of Paris (Sorbonne)"
       ]
     },
     {
       "subject": "Marie Curie",
-      "predicate": "earned degree in",
-      "object": "physics",
+      "predicate": "earned degree in physics from",
+      "object": "University of Paris",
       "subject_type": "person",
-      "object_type": "concept",
+      "object_type": "organization",
       "time": "1893",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -714,21 +723,20 @@
       ],
       "source": "In 1891 Maria moved to Paris and enrolled at the University of Paris, the Sorbonne, where she earned degrees in physics in 1893 and in mathematics in 1894.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
+      "object_aliases": [
+        "University of Paris (Sorbonne)"
       ]
     },
     {
       "subject": "Marie Curie",
-      "predicate": "earned degree in",
-      "object": "mathematics",
+      "predicate": "earned degree in mathematics from",
+      "object": "University of Paris",
       "subject_type": "person",
-      "object_type": "concept",
+      "object_type": "organization",
       "time": "1894",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -743,11 +751,11 @@
       ],
       "source": "In 1891 Maria moved to Paris and enrolled at the University of Paris, the Sorbonne, where she earned degrees in physics in 1893 and in mathematics in 1894.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
+      "object_aliases": [
+        "University of Paris (Sorbonne)"
       ]
     },
     {
@@ -757,7 +765,6 @@
       "subject_type": "person",
       "object_type": "person",
       "time": "1894",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -772,21 +779,16 @@
       ],
       "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Maria"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Pierre Curie",
-      "predicate": "was an instructor at",
+      "predicate": "was instructor at",
       "object": "School of Physics and Chemistry in Paris",
       "subject_type": "person",
       "object_type": "organization",
-      "time": "1894",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -801,7 +803,31 @@
       ],
       "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "is brother of",
+      "object": "Pierre Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_0f19ff189d9e1c7e7b5c",
+          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+          "start": 607,
+          "end": 774,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -811,7 +837,6 @@
       "object": "piezoelectricity",
       "subject_type": "person",
       "object_type": "concept",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -826,7 +851,7 @@
       ],
       "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -836,7 +861,6 @@
       "object": "piezoelectricity",
       "subject_type": "person",
       "object_type": "concept",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -851,32 +875,7 @@
       ],
       "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
       "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "is the brother of",
-      "object": "Jacques Curie",
-      "subject_type": "person",
-      "object_type": "person",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_0f19ff189d9e1c7e7b5c",
-          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
-          "start": 607,
-          "end": 774,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -887,7 +886,6 @@
       "subject_type": "person",
       "object_type": "person",
       "time": "July 1895",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_4459887186ac7319efd8",
@@ -902,50 +900,16 @@
       ],
       "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
       "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
-      ],
-      "object_aliases": [
-        "Pierre"
-      ]
-    },
-    {
-      "subject": "Marie and Pierre marriage",
-      "predicate": "took place in",
-      "object": "Sceaux",
-      "subject_type": "event",
-      "object_type": "place",
-      "time": "July 1895",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_4459887186ac7319efd8",
-          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
-          "start": 775,
-          "end": 861,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Irène Joliot-Curie",
-      "predicate": "is the daughter of",
-      "object": "Marie and Pierre",
+      "predicate": "is daughter of",
+      "object": "Marie Curie",
       "subject_type": "person",
       "object_type": "person",
-      "time": "1897",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_99bc24728ef53194c56e",
@@ -956,52 +920,39 @@
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
+        },
+        {
+          "id": "passage_2225943b4d297bb2a1be",
+          "text": "Her daughter Irène assisted her, and together they trained radiology technicians.",
+          "start": 3131,
+          "end": 3212,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
         }
       ],
       "source": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
       "evidence_status": "source-linked",
-      "chunk": 2,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
       "subject_aliases": [
         "Irène"
-      ]
-    },
-    {
-      "subject": "Ève Curie",
-      "predicate": "is the daughter of",
-      "object": "Marie and Pierre",
-      "subject_type": "person",
-      "object_type": "person",
-      "time": "1904",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_99bc24728ef53194c56e",
-          "text": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
-          "start": 862,
-          "end": 931,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
       ],
-      "source": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Ève"
+      "origins": [
+        {
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt"
+        }
       ]
     },
     {
       "subject": "Irène Joliot-Curie",
-      "predicate": "was born in",
-      "object": "1897",
+      "predicate": "is daughter of",
+      "object": "Pierre Curie",
       "subject_type": "person",
-      "object_type": "date",
+      "object_type": "person",
       "evidence": [
         {
           "id": "passage_99bc24728ef53194c56e",
@@ -1016,7 +967,7 @@
       ],
       "source": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
       "subject_aliases": [
@@ -1025,10 +976,53 @@
     },
     {
       "subject": "Ève Curie",
-      "predicate": "was born in",
-      "object": "1904",
+      "predicate": "is daughter of",
+      "object": "Marie Curie",
       "subject_type": "person",
-      "object_type": "date",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_99bc24728ef53194c56e",
+          "text": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
+          "start": 862,
+          "end": 931,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_659901105ae0654b8ec6",
+          "text": "Ève Curie became a writer and published a biography of her mother in 1937.",
+          "start": 4074,
+          "end": 4148,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt",
+      "subject_aliases": [
+        "Ève"
+      ],
+      "origins": [
+        {
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt"
+        }
+      ]
+    },
+    {
+      "subject": "Ève Curie",
+      "predicate": "is daughter of",
+      "object": "Pierre Curie",
+      "subject_type": "person",
+      "object_type": "person",
       "evidence": [
         {
           "id": "passage_99bc24728ef53194c56e",
@@ -1043,7 +1037,7 @@
       ],
       "source": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
       "subject_aliases": [
@@ -1070,7 +1064,7 @@
       ],
       "source": "For her doctoral research Marie Curie chose the uranium rays that Henri Becquerel had discovered in 1896.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1095,7 +1089,7 @@
       ],
       "source": "For her doctoral research Marie Curie chose the uranium rays that Henri Becquerel had discovered in 1896.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1104,7 +1098,7 @@
       "predicate": "built",
       "object": "electrometer",
       "subject_type": "person",
-      "object_type": "product",
+      "object_type": "technology",
       "evidence": [
         {
           "id": "passage_18e79c2c16840e9ca710",
@@ -1119,7 +1113,7 @@
       ],
       "source": "Using an electrometer built by Pierre and Jacques Curie, she showed that the radiation came from the uranium atoms themselves, and she coined the term radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1128,7 +1122,7 @@
       "predicate": "built",
       "object": "electrometer",
       "subject_type": "person",
-      "object_type": "product",
+      "object_type": "technology",
       "evidence": [
         {
           "id": "passage_18e79c2c16840e9ca710",
@@ -1143,13 +1137,13 @@
       ],
       "source": "Using an electrometer built by Pierre and Jacques Curie, she showed that the radiation came from the uranium atoms themselves, and she coined the term radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
-      "predicate": "showed that radiation came from",
+      "predicate": "showed radiation came from",
       "object": "uranium atoms",
       "subject_type": "person",
       "object_type": "concept",
@@ -1167,13 +1161,13 @@
       ],
       "source": "Using an electrometer built by Pierre and Jacques Curie, she showed that the radiation came from the uranium atoms themselves, and she coined the term radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
-      "predicate": "coined the term",
+      "predicate": "coined",
       "object": "radioactivity",
       "subject_type": "person",
       "object_type": "concept",
@@ -1191,17 +1185,18 @@
       ],
       "source": "Using an electrometer built by Pierre and Jacques Curie, she showed that the radiation came from the uranium atoms themselves, and she coined the term radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
-      "predicate": "found that pitchblende was more active than",
+      "subject": "pitchblende",
+      "predicate": "was more active than",
       "object": "uranium",
-      "subject_type": "person",
+      "subject_type": "concept",
       "object_type": "concept",
       "time": "1898",
+      "attribution": "Marie Curie",
       "evidence": [
         {
           "id": "passage_44204779dcbf9a200422",
@@ -1216,7 +1211,7 @@
       ],
       "source": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1229,6 +1224,16 @@
       "time": "July 1898",
       "evidence": [
         {
+          "id": "passage_44204779dcbf9a200422",
+          "text": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
+          "start": 1205,
+          "end": 1291,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
           "id": "passage_eb5031c0c6e6b6eea00b",
           "text": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
           "start": 1292,
@@ -1239,9 +1244,9 @@
           "status": "source-linked"
         }
       ],
-      "source": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
+      "source": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1254,6 +1259,16 @@
       "time": "July 1898",
       "evidence": [
         {
+          "id": "passage_44204779dcbf9a200422",
+          "text": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
+          "start": 1205,
+          "end": 1291,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
           "id": "passage_eb5031c0c6e6b6eea00b",
           "text": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
           "start": 1292,
@@ -1264,9 +1279,9 @@
           "status": "source-linked"
         }
       ],
-      "source": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
+      "source": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1279,6 +1294,16 @@
       "time": "December 1898",
       "evidence": [
         {
+          "id": "passage_44204779dcbf9a200422",
+          "text": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
+          "start": 1205,
+          "end": 1291,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
           "id": "passage_eb5031c0c6e6b6eea00b",
           "text": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
           "start": 1292,
@@ -1289,9 +1314,9 @@
           "status": "source-linked"
         }
       ],
-      "source": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
+      "source": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1304,6 +1329,16 @@
       "time": "December 1898",
       "evidence": [
         {
+          "id": "passage_44204779dcbf9a200422",
+          "text": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
+          "start": 1205,
+          "end": 1291,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
           "id": "passage_eb5031c0c6e6b6eea00b",
           "text": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
           "start": 1292,
@@ -1314,15 +1349,15 @@
           "status": "source-linked"
         }
       ],
-      "source": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
+      "source": "In 1898 she found that the mineral pitchblende was far more active than uranium alone.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "polonium",
-      "predicate": "named after",
+      "predicate": "was named after",
       "object": "Poland",
       "subject_type": "concept",
       "object_type": "place",
@@ -1340,7 +1375,31 @@
       ],
       "source": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
       "evidence_status": "source-linked",
-      "chunk": 3,
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Poland",
+      "predicate": "is native country of",
+      "object": "Marie Curie",
+      "subject_type": "place",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_eb5031c0c6e6b6eea00b",
+          "text": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
+          "start": 1292,
+          "end": 1464,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Working together in a converted shed, Marie and Pierre Curie announced two new elements that year: polonium, named after her native Poland, in July, and radium in December.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1351,7 +1410,6 @@
       "subject_type": "person",
       "object_type": "concept",
       "time": "1902",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_e0c15eb36f7e6dabea91",
@@ -1366,12 +1424,9 @@
       ],
       "source": "To isolate a measurable amount of radium chloride, Marie processed several tonnes of pitchblende residue, work she completed in 1902.",
       "evidence_status": "source-linked",
-      "chunk": 4,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -1380,7 +1435,6 @@
       "subject_type": "person",
       "object_type": "organization",
       "time": "1903",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_6277643a788a59bc29f9",
@@ -1395,18 +1449,20 @@
       ],
       "source": "In 1903 Marie Curie received her doctorate from the University of Paris, and in December of that year the Nobel Prize in Physics was awarded jointly to Henri Becquerel, Pierre Curie and Marie Curie for their research on radiation.",
       "evidence_status": "source-linked",
-      "chunk": 4,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
+      "document": "marie-curie.txt",
+      "object_aliases": [
+        "University of Paris (Sorbonne)"
+      ]
     },
     {
       "subject": "Nobel Prize in Physics",
-      "predicate": "awarded to",
+      "predicate": "was awarded jointly to",
       "object": "Henri Becquerel",
-      "subject_type": "work",
+      "subject_type": "event",
       "object_type": "person",
       "time": "December 1903",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_6277643a788a59bc29f9",
@@ -1421,18 +1477,17 @@
       ],
       "source": "In 1903 Marie Curie received her doctorate from the University of Paris, and in December of that year the Nobel Prize in Physics was awarded jointly to Henri Becquerel, Pierre Curie and Marie Curie for their research on radiation.",
       "evidence_status": "source-linked",
-      "chunk": 4,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Nobel Prize in Physics",
-      "predicate": "awarded to",
+      "predicate": "was awarded jointly to",
       "object": "Pierre Curie",
-      "subject_type": "work",
+      "subject_type": "event",
       "object_type": "person",
       "time": "December 1903",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_6277643a788a59bc29f9",
@@ -1447,18 +1502,17 @@
       ],
       "source": "In 1903 Marie Curie received her doctorate from the University of Paris, and in December of that year the Nobel Prize in Physics was awarded jointly to Henri Becquerel, Pierre Curie and Marie Curie for their research on radiation.",
       "evidence_status": "source-linked",
-      "chunk": 4,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Nobel Prize in Physics",
-      "predicate": "awarded to",
+      "predicate": "was awarded jointly to",
       "object": "Marie Curie",
-      "subject_type": "work",
+      "subject_type": "event",
       "object_type": "person",
       "time": "December 1903",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_6277643a788a59bc29f9",
@@ -1473,17 +1527,41 @@
       ],
       "source": "In 1903 Marie Curie received her doctorate from the University of Paris, and in December of that year the Nobel Prize in Physics was awarded jointly to Henri Becquerel, Pierre Curie and Marie Curie for their research on radiation.",
       "evidence_status": "source-linked",
-      "chunk": 4,
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Nobel Prize in Physics",
+      "predicate": "was awarded for",
+      "object": "research on radiation",
+      "subject_type": "event",
+      "object_type": "concept",
+      "time": "December 1903",
+      "evidence": [
+        {
+          "id": "passage_6277643a788a59bc29f9",
+          "text": "In 1903 Marie Curie received her doctorate from the University of Paris, and in December of that year the Nobel Prize in Physics was awarded jointly to Henri Becquerel, Pierre Curie and Marie Curie for their research on radiation.",
+          "start": 1600,
+          "end": 1830,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1903 Marie Curie received her doctorate from the University of Paris, and in December of that year the Nobel Prize in Physics was awarded jointly to Henri Becquerel, Pierre Curie and Marie Curie for their research on radiation.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
-      "predicate": "was the first woman to receive",
+      "predicate": "was first woman to receive",
       "object": "Nobel Prize",
       "subject_type": "person",
-      "object_type": "work",
-      "polarity": "positive",
+      "object_type": "concept",
       "evidence": [
         {
           "id": "passage_8f4ba24d47412e0abe7c",
@@ -1498,74 +1576,9 @@
       ],
       "source": "She was the first woman to receive a Nobel Prize.",
       "evidence_status": "source-linked",
-      "chunk": 4,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "appointed professor at",
-      "object": "University of Paris",
-      "subject_type": "person",
-      "object_type": "organization",
-      "time": "1904",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_71a7986868808fe52a46",
-          "text": "Pierre was appointed professor at the Sorbonne in 1904, and Marie became the head of his laboratory.",
-          "start": 1881,
-          "end": 1981,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Pierre was appointed professor at the Sorbonne in 1904, and Marie became the head of his laboratory.",
-      "evidence_status": "source-linked",
-      "chunk": 4,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "Sorbonne",
-        "the Sorbonne"
-      ],
-      "subject_aliases": [
-        "Pierre"
-      ]
-    },
-    {
-      "subject": "Marie Curie",
-      "predicate": "became the head of laboratory of",
-      "object": "Pierre Curie",
-      "subject_type": "person",
-      "object_type": "person",
-      "time": "1904",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_71a7986868808fe52a46",
-          "text": "Pierre was appointed professor at the Sorbonne in 1904, and Marie became the head of his laboratory.",
-          "start": 1881,
-          "end": 1981,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Pierre was appointed professor at the Sorbonne in 1904, and Marie became the head of his laboratory.",
-      "evidence_status": "source-linked",
-      "chunk": 4,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
-      ],
-      "object_aliases": [
-        "Pierre"
-      ]
     },
     {
       "subject": "Pierre Curie",
@@ -1574,7 +1587,6 @@
       "subject_type": "person",
       "object_type": "organization",
       "time": "1904",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_71a7986868808fe52a46",
@@ -1589,24 +1601,19 @@
       ],
       "source": "Pierre was appointed professor at the Sorbonne in 1904, and Marie became the head of his laboratory.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Pierre"
-      ],
       "object_aliases": [
-        "the Sorbonne"
+        "University of Paris (Sorbonne)"
       ]
     },
     {
       "subject": "Marie Curie",
-      "predicate": "became the head of the laboratory of",
-      "object": "Pierre Curie",
+      "predicate": "became head of",
+      "object": "Pierre Curie's laboratory",
       "subject_type": "person",
-      "object_type": "person",
-      "time": "1904",
-      "polarity": "positive",
+      "object_type": "organization",
       "evidence": [
         {
           "id": "passage_71a7986868808fe52a46",
@@ -1621,50 +1628,17 @@
       ],
       "source": "Pierre was appointed professor at the Sorbonne in 1904, and Marie became the head of his laboratory.",
       "evidence_status": "source-linked",
-      "chunk": 5,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
-      ],
-      "object_aliases": [
-        "Pierre"
-      ]
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "died in",
-      "object": "April 1906",
-      "subject_type": "person",
-      "object_type": "date",
-      "time": "April 1906",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_e1f7326778b0f2bef3f8",
-          "text": "Pierre Curie died in April 1906 when he was struck by a horse-drawn wagon on a Paris street.",
-          "start": 1983,
-          "end": 2075,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Pierre Curie died in April 1906 when he was struck by a horse-drawn wagon on a Paris street.",
-      "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Pierre Curie",
-      "predicate": "was struck by",
-      "object": "a horse-drawn wagon",
+      "predicate": "died after being struck by",
+      "object": "horse-drawn wagon",
       "subject_type": "person",
       "object_type": "product",
       "time": "April 1906",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_e1f7326778b0f2bef3f8",
@@ -1679,18 +1653,16 @@
       ],
       "source": "Pierre Curie died in April 1906 when he was struck by a horse-drawn wagon on a Paris street.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
-      "predicate": "became the first female professor at",
-      "object": "University of Paris",
-      "subject_type": "person",
-      "object_type": "organization",
-      "time": "1908",
-      "polarity": "positive",
+      "subject": "University of Paris",
+      "predicate": "offered Pierre Curie's chair to",
+      "object": "Marie Curie",
+      "subject_type": "organization",
+      "object_type": "person",
       "evidence": [
         {
           "id": "passage_b0005a4a258121c4d971",
@@ -1705,14 +1677,46 @@
       ],
       "source": "The university offered Marie his chair, and in 1908 she became the first female professor at the Sorbonne.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
       "subject_aliases": [
-        "Marie"
+        "University of Paris (Sorbonne)"
+      ]
+    },
+    {
+      "subject": "Marie Curie",
+      "predicate": "became first female professor at",
+      "object": "University of Paris",
+      "subject_type": "person",
+      "object_type": "organization",
+      "time": "1908",
+      "evidence": [
+        {
+          "id": "passage_b0005a4a258121c4d971",
+          "text": "The university offered Marie his chair, and in 1908 she became the first female professor at the Sorbonne.",
+          "start": 2076,
+          "end": 2182,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
       ],
+      "source": "The university offered Marie his chair, and in 1908 she became the first female professor at the Sorbonne.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt",
       "object_aliases": [
-        "the Sorbonne"
+        "Sorbonne",
+        "University of Paris (Sorbonne)"
+      ],
+      "origins": [
+        {
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt"
+        }
       ]
     },
     {
@@ -1720,9 +1724,8 @@
       "predicate": "isolated",
       "object": "radium metal",
       "subject_type": "person",
-      "object_type": "technology",
+      "object_type": "concept",
       "time": "1910",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_252e112d53e7b68acb7e",
@@ -1737,11 +1740,14 @@
       ],
       "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
+      "origins": [
+        {
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt"
+        }
       ]
     },
     {
@@ -1749,9 +1755,8 @@
       "predicate": "isolated",
       "object": "radium metal",
       "subject_type": "person",
-      "object_type": "technology",
+      "object_type": "concept",
       "time": "1910",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_252e112d53e7b68acb7e",
@@ -1766,18 +1771,17 @@
       ],
       "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
       "predicate": "defined",
-      "object": "an international standard for radioactive emissions",
+      "object": "international standard for radioactive emissions",
       "subject_type": "person",
       "object_type": "concept",
       "time": "1910",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_252e112d53e7b68acb7e",
@@ -1792,20 +1796,23 @@
       ],
       "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
+      "origins": [
+        {
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt"
+        }
       ]
     },
     {
-      "subject": "the curie",
+      "subject": "curie (unit)",
       "predicate": "was named in honour of",
-      "object": "the Curies",
+      "object": "Curies",
       "subject_type": "concept",
-      "object_type": "person",
-      "polarity": "positive",
+      "object_type": "group",
+      "time": "later",
       "evidence": [
         {
           "id": "passage_252e112d53e7b68acb7e",
@@ -1820,18 +1827,48 @@
       ],
       "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
       "evidence_status": "source-linked",
-      "chunk": 5,
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt",
+      "origins": [
+        {
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt"
+        }
+      ]
+    },
+    {
+      "subject": "Marie Curie",
+      "predicate": "collaborated with",
+      "object": "André-Louis Debierne",
+      "subject_type": "person",
+      "object_type": "person",
+      "time": "1910",
+      "evidence": [
+        {
+          "id": "passage_252e112d53e7b68acb7e",
+          "text": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
+          "start": 2183,
+          "end": 2386,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
+      "evidence_status": "source-linked",
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Royal Swedish Academy of Sciences",
       "predicate": "awarded",
-      "object": "Marie Curie",
+      "object": "Nobel Prize in Chemistry",
       "subject_type": "organization",
-      "object_type": "person",
+      "object_type": "event",
       "time": "1911",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_f8f094f3b8806b695be2",
@@ -1846,18 +1883,17 @@
       ],
       "source": "In 1911 the Royal Swedish Academy of Sciences awarded Marie Curie the Nobel Prize in Chemistry for the discovery of polonium and radium and the isolation of radium.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
-      "predicate": "received",
-      "object": "Nobel Prize in Chemistry",
-      "subject_type": "person",
-      "object_type": "work",
+      "subject": "Nobel Prize in Chemistry",
+      "predicate": "was awarded to",
+      "object": "Marie Curie",
+      "subject_type": "event",
+      "object_type": "person",
       "time": "1911",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_f8f094f3b8806b695be2",
@@ -1872,7 +1908,7 @@
       ],
       "source": "In 1911 the Royal Swedish Academy of Sciences awarded Marie Curie the Nobel Prize in Chemistry for the discovery of polonium and radium and the isolation of radium.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1882,7 +1918,6 @@
       "object": "polonium",
       "subject_type": "person",
       "object_type": "concept",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_f8f094f3b8806b695be2",
@@ -1897,7 +1932,7 @@
       ],
       "source": "In 1911 the Royal Swedish Academy of Sciences awarded Marie Curie the Nobel Prize in Chemistry for the discovery of polonium and radium and the isolation of radium.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1907,7 +1942,6 @@
       "object": "radium",
       "subject_type": "person",
       "object_type": "concept",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_f8f094f3b8806b695be2",
@@ -1922,7 +1956,7 @@
       ],
       "source": "In 1911 the Royal Swedish Academy of Sciences awarded Marie Curie the Nobel Prize in Chemistry for the discovery of polonium and radium and the isolation of radium.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1932,7 +1966,6 @@
       "object": "radium",
       "subject_type": "person",
       "object_type": "concept",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_f8f094f3b8806b695be2",
@@ -1947,7 +1980,7 @@
       ],
       "source": "In 1911 the Royal Swedish Academy of Sciences awarded Marie Curie the Nobel Prize in Chemistry for the discovery of polonium and radium and the isolation of radium.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1956,8 +1989,7 @@
       "predicate": "won",
       "object": "Nobel Prizes in two different sciences",
       "subject_type": "person",
-      "object_type": "work",
-      "polarity": "positive",
+      "object_type": "event",
       "evidence": [
         {
           "id": "passage_3268d6cec4b0420c9c25",
@@ -1972,7 +2004,7 @@
       ],
       "source": "She remains the only person to have won Nobel Prizes in two different sciences.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -1983,7 +2015,6 @@
       "subject_type": "person",
       "object_type": "event",
       "time": "1911",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_698d59af3c7c28a3aa72",
@@ -1998,17 +2029,17 @@
       ],
       "source": "That same year she attended the first Solvay Conference in Brussels, where she met Albert Einstein, who became a lifelong friend.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "first Solvay Conference",
-      "predicate": "located in",
+      "predicate": "took place in",
       "object": "Brussels",
       "subject_type": "event",
       "object_type": "place",
-      "polarity": "positive",
+      "time": "1911",
       "evidence": [
         {
           "id": "passage_698d59af3c7c28a3aa72",
@@ -2023,7 +2054,7 @@
       ],
       "source": "That same year she attended the first Solvay Conference in Brussels, where she met Albert Einstein, who became a lifelong friend.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2034,7 +2065,6 @@
       "subject_type": "person",
       "object_type": "person",
       "time": "1911",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_698d59af3c7c28a3aa72",
@@ -2049,17 +2079,16 @@
       ],
       "source": "That same year she attended the first Solvay Conference in Brussels, where she met Albert Einstein, who became a lifelong friend.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Albert Einstein",
-      "predicate": "became a lifelong friend of",
+      "predicate": "became lifelong friend of",
       "object": "Marie Curie",
       "subject_type": "person",
       "object_type": "person",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_698d59af3c7c28a3aa72",
@@ -2074,17 +2103,16 @@
       ],
       "source": "That same year she attended the first Solvay Conference in Brussels, where she met Albert Einstein, who became a lifelong friend.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "University of Paris",
-      "predicate": "founded",
-      "object": "Radium Institute",
+      "subject": "Radium Institute in Paris",
+      "predicate": "was founded by",
+      "object": "University of Paris",
       "subject_type": "organization",
       "object_type": "organization",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a8748431a3cbe18d305a",
@@ -2099,17 +2127,16 @@
       ],
       "source": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Pasteur Institute",
-      "predicate": "founded",
-      "object": "Radium Institute",
+      "subject": "Radium Institute in Paris",
+      "predicate": "was founded by",
+      "object": "Pasteur Institute",
       "subject_type": "organization",
       "object_type": "organization",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a8748431a3cbe18d305a",
@@ -2124,43 +2151,17 @@
       ],
       "source": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Radium Institute",
-      "predicate": "located in",
-      "object": "Paris",
-      "subject_type": "organization",
-      "object_type": "place",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_a8748431a3cbe18d305a",
-          "text": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
-          "start": 2763,
-          "end": 2933,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
-      "evidence_status": "source-linked",
-      "chunk": 6,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Radium Institute",
-      "predicate": "completed",
+      "subject": "Radium Institute in Paris",
+      "predicate": "was completed in",
       "object": "1914",
       "subject_type": "organization",
       "object_type": "date",
       "time": "1914",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a8748431a3cbe18d305a",
@@ -2175,18 +2176,17 @@
       ],
       "source": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
-      "predicate": "director of physics laboratory of",
-      "object": "Radium Institute",
+      "predicate": "was director of physics laboratory at",
+      "object": "Radium Institute in Paris",
       "subject_type": "person",
       "object_type": "organization",
       "time": "1914",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a8748431a3cbe18d305a",
@@ -2201,18 +2201,17 @@
       ],
       "source": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
       "evidence_status": "source-linked",
-      "chunk": 6,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Curie",
+      "subject": "Marie Curie",
       "predicate": "developed",
-      "object": "petites Curies",
+      "object": "mobile X-ray units",
       "subject_type": "person",
       "object_type": "technology",
       "time": "First World War",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_ef45ab97dd48a4ef3a01",
@@ -2227,21 +2226,16 @@
       ],
       "source": "When the First World War began, she developed mobile X-ray units, nicknamed \"petites Curies\", to help surgeons locate shrapnel in wounded soldiers, and she drove the vehicles to the front herself.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "mobile X-ray units"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Curie",
-      "predicate": "drove",
+      "subject": "mobile X-ray units",
+      "predicate": "were nicknamed",
       "object": "petites Curies",
-      "subject_type": "person",
-      "object_type": "technology",
-      "time": "First World War",
-      "polarity": "positive",
+      "subject_type": "technology",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_ef45ab97dd48a4ef3a01",
@@ -2256,48 +2250,41 @@
       ],
       "source": "When the First World War began, she developed mobile X-ray units, nicknamed \"petites Curies\", to help surgeons locate shrapnel in wounded soldiers, and she drove the vehicles to the front herself.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "mobile X-ray units"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Irène Joliot-Curie",
-      "predicate": "daughter of",
-      "object": "Curie",
+      "subject": "Marie Curie",
+      "predicate": "drove vehicles to",
+      "object": "front",
       "subject_type": "person",
-      "object_type": "person",
-      "polarity": "positive",
+      "object_type": "place",
+      "time": "First World War",
       "evidence": [
         {
-          "id": "passage_2225943b4d297bb2a1be",
-          "text": "Her daughter Irène assisted her, and together they trained radiology technicians.",
-          "start": 3131,
-          "end": 3212,
+          "id": "passage_ef45ab97dd48a4ef3a01",
+          "text": "When the First World War began, she developed mobile X-ray units, nicknamed \"petites Curies\", to help surgeons locate shrapnel in wounded soldiers, and she drove the vehicles to the front herself.",
+          "start": 2934,
+          "end": 3130,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Her daughter Irène assisted her, and together they trained radiology technicians.",
+      "source": "When the First World War began, she developed mobile X-ray units, nicknamed \"petites Curies\", to help surgeons locate shrapnel in wounded soldiers, and she drove the vehicles to the front herself.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Irène"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Irène Joliot-Curie",
       "predicate": "assisted",
-      "object": "Curie",
+      "object": "Marie Curie",
       "subject_type": "person",
       "object_type": "person",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_2225943b4d297bb2a1be",
@@ -2312,20 +2299,16 @@
       ],
       "source": "Her daughter Irène assisted her, and together they trained radiology technicians.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Irène"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Irène Joliot-Curie",
       "predicate": "trained",
       "object": "radiology technicians",
       "subject_type": "person",
-      "object_type": "person",
-      "polarity": "positive",
+      "object_type": "group",
       "evidence": [
         {
           "id": "passage_2225943b4d297bb2a1be",
@@ -2340,46 +2323,41 @@
       ],
       "source": "Her daughter Irène assisted her, and together they trained radiology technicians.",
       "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Irène"
-      ]
-    },
-    {
-      "subject": "Curie",
-      "predicate": "trained",
-      "object": "radiology technicians",
-      "subject_type": "person",
-      "object_type": "person",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_2225943b4d297bb2a1be",
-          "text": "Her daughter Irène assisted her, and together they trained radiology technicians.",
-          "start": 3131,
-          "end": 3212,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Her daughter Irène assisted her, and together they trained radiology technicians.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Curie",
+      "subject": "Marie Curie",
+      "predicate": "trained",
+      "object": "radiology technicians",
+      "subject_type": "person",
+      "object_type": "group",
+      "evidence": [
+        {
+          "id": "passage_2225943b4d297bb2a1be",
+          "text": "Her daughter Irène assisted her, and together they trained radiology technicians.",
+          "start": 3131,
+          "end": 3212,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Her daughter Irène assisted her, and together they trained radiology technicians.",
+      "evidence_status": "source-linked",
+      "chunk": 2,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Marie Curie",
       "predicate": "toured",
       "object": "United States",
       "subject_type": "person",
       "object_type": "place",
       "time": "1921",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_eca53b511dcde948fa97",
@@ -2394,7 +2372,7 @@
       ],
       "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2404,8 +2382,6 @@
       "object": "campaign",
       "subject_type": "person",
       "object_type": "event",
-      "time": "1921",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_eca53b511dcde948fa97",
@@ -2420,7 +2396,7 @@
       ],
       "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2429,9 +2405,7 @@
       "predicate": "raised money for",
       "object": "one gram of radium",
       "subject_type": "event",
-      "object_type": "technology",
-      "time": "1921",
-      "polarity": "positive",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_eca53b511dcde948fa97",
@@ -2446,18 +2420,17 @@
       ],
       "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Warren G. Harding",
       "predicate": "presented one gram of radium to",
-      "object": "Curie",
+      "object": "Marie Curie",
       "subject_type": "person",
       "object_type": "person",
       "time": "1921",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_eca53b511dcde948fa97",
@@ -2472,58 +2445,7 @@
       ],
       "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Warren G. Harding",
-      "predicate": "presented one gram of radium at",
-      "object": "White House",
-      "subject_type": "person",
-      "object_type": "place",
-      "time": "1921",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_eca53b511dcde948fa97",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
-          "start": 3214,
-          "end": 3453,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Curie",
-      "predicate": "served on",
-      "object": "League of Nations International Committee on Intellectual Cooperation",
-      "subject_type": "person",
-      "object_type": "organization",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_7837221a473e69533932",
-          "text": "She also served on the League of Nations International Committee on Intellectual Cooperation.",
-          "start": 3454,
-          "end": 3547,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "She also served on the League of Nations International Committee on Intellectual Cooperation.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2547,14 +2469,14 @@
       ],
       "source": "She also served on the League of Nations International Committee on Intellectual Cooperation.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
       "predicate": "helped establish",
-      "object": "Radium Institute",
+      "object": "Radium Institute in Warsaw",
       "subject_type": "person",
       "object_type": "organization",
       "time": "1932",
@@ -2572,17 +2494,14 @@
       ],
       "source": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "Radium Institute in Warsaw"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Bronisława",
+      "subject": "Bronisława (sister)",
       "predicate": "was first director of",
-      "object": "Radium Institute",
+      "object": "Radium Institute in Warsaw",
       "subject_type": "person",
       "object_type": "organization",
       "evidence": [
@@ -2599,15 +2518,12 @@
       ],
       "source": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "Radium Institute in Warsaw"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Bronisława",
+      "subject": "Bronisława (sister)",
       "predicate": "is sister of",
       "object": "Marie Curie",
       "subject_type": "person",
@@ -2626,40 +2542,17 @@
       ],
       "source": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
-      "predicate": "died on",
-      "object": "4 July 1934",
-      "subject_type": "person",
-      "object_type": "date",
-      "evidence": [
-        {
-          "id": "passage_04f05e0dc16993a03677",
-          "text": "Marie Curie died on 4 July 1934 at a sanatorium in Passy, France, of aplastic anaemia, almost certainly caused by decades of exposure to radiation.",
-          "start": 3658,
-          "end": 3805,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Marie Curie died on 4 July 1934 at a sanatorium in Passy, France, of aplastic anaemia, almost certainly caused by decades of exposure to radiation.",
-      "evidence_status": "source-linked",
-      "chunk": 8,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Marie Curie",
-      "predicate": "died at",
-      "object": "sanatorium in Passy, France",
+      "predicate": "died in",
+      "object": "Passy, France",
       "subject_type": "person",
       "object_type": "place",
+      "time": "4 July 1934",
       "evidence": [
         {
           "id": "passage_04f05e0dc16993a03677",
@@ -2674,7 +2567,7 @@
       ],
       "source": "Marie Curie died on 4 July 1934 at a sanatorium in Passy, France, of aplastic anaemia, almost certainly caused by decades of exposure to radiation.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2684,6 +2577,7 @@
       "object": "aplastic anaemia",
       "subject_type": "person",
       "object_type": "concept",
+      "time": "4 July 1934",
       "evidence": [
         {
           "id": "passage_04f05e0dc16993a03677",
@@ -2698,17 +2592,16 @@
       ],
       "source": "Marie Curie died on 4 July 1934 at a sanatorium in Passy, France, of aplastic anaemia, almost certainly caused by decades of exposure to radiation.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "aplastic anaemia",
-      "predicate": "caused by",
-      "object": "decades of exposure to radiation",
+      "predicate": "was almost certainly caused by",
+      "object": "exposure to radiation",
       "subject_type": "concept",
       "object_type": "concept",
-      "polarity": "uncertain",
       "evidence": [
         {
           "id": "passage_04f05e0dc16993a03677",
@@ -2723,15 +2616,15 @@
       ],
       "source": "Marie Curie died on 4 July 1934 at a sanatorium in Passy, France, of aplastic anaemia, almost certainly caused by decades of exposure to radiation.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie's laboratory notebooks",
-      "predicate": "are stored in",
+      "predicate": "are stored at",
       "object": "Bibliothèque nationale de France",
-      "subject_type": "product",
+      "subject_type": "work",
       "object_type": "organization",
       "evidence": [
         {
@@ -2747,7 +2640,7 @@
       ],
       "source": "Her laboratory notebooks are still radioactive and are stored in lead-lined boxes at the Bibliothèque nationale de France.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2756,7 +2649,7 @@
       "predicate": "received",
       "object": "Nobel Prize in Chemistry",
       "subject_type": "person",
-      "object_type": "product",
+      "object_type": "event",
       "time": "1935",
       "evidence": [
         {
@@ -2772,22 +2665,16 @@
       ],
       "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "origins": [
-        {
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
-        }
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Frédéric Joliot-Curie",
       "predicate": "received",
       "object": "Nobel Prize in Chemistry",
       "subject_type": "person",
-      "object_type": "product",
+      "object_type": "event",
       "time": "1935",
       "evidence": [
         {
@@ -2803,15 +2690,33 @@
       ],
       "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "origins": [
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Frédéric Joliot-Curie",
+      "predicate": "is husband of",
+      "object": "Irène Joliot-Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "evidence": [
         {
+          "id": "passage_2165300514bd13a67541",
+          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+          "start": 3929,
+          "end": 4073,
+          "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
+          "document": "marie-curie.txt",
+          "status": "source-linked"
         }
-      ]
+      ],
+      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+      "evidence_status": "source-linked",
+      "chunk": 2,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Irène Joliot-Curie",
@@ -2833,7 +2738,7 @@
       ],
       "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2857,59 +2762,7 @@
       ],
       "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 8,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Irène Joliot-Curie",
-      "predicate": "discovered",
-      "object": "artificial radioactivity",
-      "subject_type": "person",
-      "object_type": "concept",
-      "time": "1935",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_2165300514bd13a67541",
-          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
-          "start": 3929,
-          "end": 4073,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
-      "evidence_status": "source-linked",
-      "chunk": 9,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Frédéric Joliot-Curie",
-      "predicate": "discovered",
-      "object": "artificial radioactivity",
-      "subject_type": "person",
-      "object_type": "concept",
-      "time": "1935",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_2165300514bd13a67541",
-          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
-          "start": 3929,
-          "end": 4073,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
-      "evidence_status": "source-linked",
-      "chunk": 9,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2918,8 +2771,7 @@
       "predicate": "became",
       "object": "writer",
       "subject_type": "person",
-      "object_type": "person",
-      "polarity": "positive",
+      "object_type": "concept",
       "evidence": [
         {
           "id": "passage_659901105ae0654b8ec6",
@@ -2934,7 +2786,7 @@
       ],
       "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
       "evidence_status": "source-linked",
-      "chunk": 9,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2945,7 +2797,6 @@
       "subject_type": "person",
       "object_type": "work",
       "time": "1937",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_659901105ae0654b8ec6",
@@ -2960,18 +2811,17 @@
       ],
       "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
       "evidence_status": "source-linked",
-      "chunk": 9,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "remains of Marie Curie",
+      "subject": "Marie Curie's remains",
       "predicate": "were moved to",
-      "object": "Panthéon",
+      "object": "Panthéon in Paris",
       "subject_type": "concept",
       "object_type": "place",
       "time": "1995",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_8d26fbd058c0dede43aa",
@@ -2986,18 +2836,17 @@
       ],
       "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
       "evidence_status": "source-linked",
-      "chunk": 9,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "remains of Pierre Curie",
+      "subject": "Pierre Curie's remains",
       "predicate": "were moved to",
-      "object": "Panthéon",
+      "object": "Panthéon in Paris",
       "subject_type": "concept",
       "object_type": "place",
       "time": "1995",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_8d26fbd058c0dede43aa",
@@ -3012,43 +2861,17 @@
       ],
       "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
       "evidence_status": "source-linked",
-      "chunk": 9,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt"
-    },
-    {
-      "subject": "Panthéon",
-      "predicate": "is located in",
-      "object": "Paris",
-      "subject_type": "place",
-      "object_type": "place",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_8d26fbd058c0dede43aa",
-          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
-          "start": 4149,
-          "end": 4307,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
-      "evidence_status": "source-linked",
-      "chunk": 9,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
-      "predicate": "was the first woman honoured at",
-      "object": "Panthéon",
+      "predicate": "was first woman honoured at",
+      "object": "Panthéon in Paris",
       "subject_type": "person",
       "object_type": "place",
       "time": "1995",
-      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_8d26fbd058c0dede43aa",
@@ -3063,57 +2886,78 @@
       ],
       "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
       "evidence_status": "source-linked",
-      "chunk": 9,
+      "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     }
   ],
   "inferred": [
     {
-      "subject": "Marie and Pierre marriage",
-      "predicate": "involved",
+      "subject": "Marie Mattingly Meloney",
+      "predicate": "organized campaign for",
       "object": "Marie Curie",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
         {
-          "id": "passage_4459887186ac7319efd8",
-          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
-          "start": 775,
-          "end": 861,
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
+          "start": 3214,
+          "end": 3453,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Marie and Pierre marriage",
-      "predicate": "involved",
-      "object": "Pierre Curie",
+      "subject": "campaign",
+      "predicate": "raised money for",
+      "object": "radium",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
         {
-          "id": "passage_4459887186ac7319efd8",
-          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
-          "start": 775,
-          "end": 861,
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
+          "start": 3214,
+          "end": 3453,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "the Curies",
-      "predicate": "includes",
+      "subject": "Marie Curie's laboratory notebooks",
+      "predicate": "belonged to",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_7967930afdda68fc560c",
+          "text": "Her laboratory notebooks are still radioactive and are stored in lead-lined boxes at the Bibliothèque nationale de France.",
+          "start": 3806,
+          "end": 3928,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Her laboratory notebooks are still radioactive and are stored in lead-lined boxes at the Bibliothèque nationale de France.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "curie (unit)",
+      "predicate": "named after",
       "object": "Marie Curie",
       "inferred": true,
       "method": "llm_bridge",
@@ -3133,9 +2977,61 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Irène Joliot-Curie",
-      "predicate": "married",
-      "object": "Frédéric Joliot-Curie",
+      "subject": "curie (unit)",
+      "predicate": "named after",
+      "object": "Pierre Curie",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_252e112d53e7b68acb7e",
+          "text": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
+          "start": 2183,
+          "end": 2386,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "University of Warsaw",
+      "predicate": "denied admission to",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_274bb2a0dc6b9bf2d931",
+          "text": "Marie Curie was born Maria Skłodowska in Warsaw on 7 November 1867, when the city was part of the Russian Empire.",
+          "start": 0,
+          "end": 113,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_60a87bdabcfe454dc004",
+          "text": "Because women could not enroll at the University of Warsaw, Maria studied at the clandestine Flying University and worked as a governess to help pay for her older sister Bronisława's medical studies in Paris.",
+          "start": 241,
+          "end": 449,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Marie Curie was born Maria Skłodowska in Warsaw on 7 November 1867, when the city was part of the Russian Empire.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Nobel Prize in Chemistry",
+      "predicate": "recognized",
+      "object": "artificial radioactivity",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
@@ -3154,8 +3050,50 @@
       "evidence_status": "source-linked"
     },
     {
+      "subject": "Radium Institute in Paris",
+      "predicate": "is located in",
+      "object": "Paris",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_a8748431a3cbe18d305a",
+          "text": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
+          "start": 2763,
+          "end": 2933,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The Radium Institute in Paris, founded by the University of Paris and the Pasteur Institute, was completed in 1914 with Marie Curie as director of its physics laboratory.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Radium Institute in Warsaw",
+      "predicate": "is located in",
+      "object": "Warsaw",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_f58f3e4f8ccfa37a668e",
+          "text": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
+          "start": 3548,
+          "end": 3656,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
+      "evidence_status": "source-linked"
+    },
+    {
       "subject": "University of Paris",
-      "predicate": "located in",
+      "predicate": "is located in",
       "object": "Paris",
       "inferred": true,
       "method": "llm_hub",
@@ -3175,9 +3113,9 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Pierre Curie",
-      "predicate": "buried in",
-      "object": "Panthéon",
+      "subject": "Panthéon in Paris",
+      "predicate": "is located in",
+      "object": "Paris",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
@@ -3196,55 +3134,65 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Curie",
-      "predicate": "family name",
-      "object": "Jacques Curie",
+      "subject": "Frédéric Joliot-Curie",
+      "predicate": "was son-in-law of",
+      "object": "Marie Curie",
       "inferred": true,
-      "method": "llm_within",
+      "method": "llm_hub",
       "evidence": [
         {
-          "id": "passage_0f19ff189d9e1c7e7b5c",
-          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
-          "start": 607,
-          "end": 774,
+          "id": "passage_2165300514bd13a67541",
+          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+          "start": 3929,
+          "end": 4073,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
         }
       ],
-      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Curie",
-      "predicate": "family name",
+      "subject": "Bronisława (mother)",
+      "predicate": "mother of",
+      "object": "Bronisława (sister)",
+      "inferred": true,
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_91ccadc17ece7707e0b3",
+          "text": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
+          "start": 114,
+          "end": 240,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_60a87bdabcfe454dc004",
+          "text": "Because women could not enroll at the University of Warsaw, Maria studied at the clandestine Flying University and worked as a governess to help pay for her older sister Bronisława's medical studies in Paris.",
+          "start": 241,
+          "end": 449,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "brother-in-law of",
       "object": "Marie Curie",
       "inferred": true,
       "method": "llm_within",
       "evidence": [
         {
-          "id": "passage_4459887186ac7319efd8",
-          "text": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
-          "start": 775,
-          "end": 861,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Marie and Pierre married in July 1895 in Sceaux, and she adopted the name Marie Curie.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Curie",
-      "predicate": "family name",
-      "object": "Pierre Curie",
-      "inferred": true,
-      "method": "llm_within",
-      "evidence": [
-        {
           "id": "passage_0f19ff189d9e1c7e7b5c",
           "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
           "start": 607,
@@ -3259,101 +3207,27 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Curie",
-      "predicate": "family name",
+      "subject": "Jacques Curie",
+      "predicate": "uncle of",
       "object": "Ève Curie",
       "inferred": true,
       "method": "llm_within",
       "evidence": [
         {
-          "id": "passage_659901105ae0654b8ec6",
-          "text": "Ève Curie became a writer and published a biography of her mother in 1937.",
-          "start": 4074,
-          "end": 4148,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "biography of Marie Curie",
-      "predicate": "about",
-      "object": "Marie Curie",
-      "inferred": true,
-      "method": "llm_within",
-      "evidence": [
-        {
-          "id": "passage_659901105ae0654b8ec6",
-          "text": "Ève Curie became a writer and published a biography of her mother in 1937.",
-          "start": 4074,
-          "end": 4148,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "remains of Marie Curie",
-      "predicate": "of",
-      "object": "Marie Curie",
-      "inferred": true,
-      "method": "llm_within",
-      "evidence": [
-        {
-          "id": "passage_8d26fbd058c0dede43aa",
-          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
-          "start": 4149,
-          "end": 4307,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "remains of Pierre Curie",
-      "predicate": "of",
-      "object": "Pierre Curie",
-      "inferred": true,
-      "method": "llm_within",
-      "evidence": [
-        {
-          "id": "passage_8d26fbd058c0dede43aa",
-          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
-          "start": 4149,
-          "end": 4307,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Jacques Curie",
-      "predicate": "brother-in-law",
-      "object": "Marie Curie",
-      "inferred": true,
-      "method": "llm_within",
-      "evidence": [
-        {
           "id": "passage_0f19ff189d9e1c7e7b5c",
           "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
           "start": 607,
           "end": 774,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_99bc24728ef53194c56e",
+          "text": "Their daughter Irène was born in 1897 and their daughter Ève in 1904.",
+          "start": 862,
+          "end": 931,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
@@ -3364,11 +3238,46 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Marie and Pierre marriage",
-      "predicate": "involves",
-      "object": "Marie and Pierre",
+      "subject": "Marie Curie",
+      "predicate": "subject of",
+      "object": "biography of Marie Curie",
       "inferred": true,
-      "method": "taxonomy"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_659901105ae0654b8ec6",
+          "text": "Ève Curie became a writer and published a biography of her mother in 1937.",
+          "start": 4074,
+          "end": 4148,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Ève Curie became a writer and published a biography of her mother in 1937.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Marie Curie's remains",
+      "predicate": "remains of",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_8d26fbd058c0dede43aa",
+          "text": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+          "start": 4149,
+          "end": 4307,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1995 the remains of Marie and Pierre Curie were moved to the Panthéon in Paris, making Marie Curie the first woman honoured there for her own achievements.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Nobel Prize in Chemistry",
@@ -3392,6 +3301,13 @@
       "method": "taxonomy"
     },
     {
+      "subject": "Pierre Curie's remains",
+      "predicate": "involves",
+      "object": "Pierre Curie",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
       "subject": "artificial radioactivity",
       "predicate": "is a",
       "object": "radioactivity",
@@ -3402,6 +3318,20 @@
       "subject": "one gram of radium",
       "predicate": "involves",
       "object": "radium",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "petites Curies",
+      "predicate": "involves",
+      "object": "Curies",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "pitchblende residue",
+      "predicate": "involves",
+      "object": "pitchblende",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -3436,12 +3366,12 @@
     {
       "status": "complete",
       "failures": [],
-      "chunks_total": 9,
-      "chunks_done": 9,
+      "chunks_total": 2,
+      "chunks_done": 2,
       "usage": {},
-      "cache_hits": 9,
-      "elapsed_seconds": 2.95
+      "cache_hits": 2,
+      "elapsed_seconds": 0.01
     }
   ],
-  "updated": "2026-12-01T05:47:34.056657+00:00"
+  "updated": "2026-12-01T06:51:49.344750+00:00"
 }

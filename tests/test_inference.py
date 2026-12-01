@@ -266,9 +266,29 @@ def test_a_cited_passage_must_concern_both_entities(monkeypatch):
     # The birth passage is offered for both claims (it is about Marie Curie), and the model cites it for both.
     reply = '{"results": [{"claim": 1, "supported": true, "source_ids": ["P1"]}, {"claim": 2, "supported": true, "source_ids": ["P1"]}]}'
     monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: Checker(reply)))
+    much_later = dict(DAUGHTER, start=5000, end=5048)
     sourced = [T("Marie Curie", "born in", "Warsaw", evidence=[BIRTH]), T("Poland", "contains", "Warsaw", evidence=[BIRTH]),
-               T("Irène", "assisted", "Paris hospitals", evidence=[DAUGHTER])]
+               T("Irène", "assisted", "Paris hospitals", evidence=[much_later])]
     out = es.check_proposals(proposals(("Marie Curie", "born in", "Poland"), ("Marie Curie", "trained", "Irène")), sourced, {})
-    # A claim about Poland cites the birth passage, so it concerns Poland. "Irène" is not in it
-    # and no claim about her cites it.
+    # A claim about Poland cites the birth passage, so it concerns Poland. "Irène" is not in it,
+    # no claim about her cites it, and she is first mentioned thousands of characters later.
     assert [(t["subject"], t["object"]) for t in out["llm_hub"]] == [("Marie Curie", "Poland")]
+
+
+def test_a_passage_supports_a_claim_about_an_entity_named_in_the_sentence_before(monkeypatch):
+    def at(pid, text, start):
+        return dict(passage(pid, text), start=start, end=start + len(text))
+    died = at("p_died", "Marie Curie died on 4 July 1934 at a sanatorium in Passy.", 0)
+    notebooks = at("p_notebooks", "Her laboratory notebooks are stored at the Bibliothèque nationale de France.", 58)
+    far = at("p_far", "Their laboratory was a converted shed.", 5000)
+    sourced = [T("Marie Curie", "died at", "sanatorium in Passy", evidence=[died]),
+               T("laboratory notebooks", "are stored at", "Bibliothèque nationale de France", evidence=[notebooks]),
+               T("converted shed", "housed", "laboratory", evidence=[far])]
+    # Every claim cites the first passage offered for it, which is about its subject.
+    reply = '{"results": [{"claim": 1, "supported": true, "source_ids": ["P1"]}, {"claim": 2, "supported": true, "source_ids": ["P3"]}]}'
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: Checker(reply)))
+    out = es.check_proposals(proposals(("laboratory notebooks", "belong to", "Marie Curie"),
+                                       ("converted shed", "belonged to", "Marie Curie")), sourced, {})
+    # "Her" in the notebooks passage reaches the sentence before; the shed passage is far from any mention of her.
+    assert [(t["subject"], t["object"]) for t in out["llm_hub"]] == [("laboratory notebooks", "Marie Curie")]
+    assert out["llm_hub"][0]["evidence"][0]["id"] == "p_notebooks"

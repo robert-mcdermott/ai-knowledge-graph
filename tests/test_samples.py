@@ -11,14 +11,17 @@ from knowledge_graph.visualization import ENTITY_TYPES, build_graph_data
 
 SAMPLES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "samples")
 SAMPLE_JSON = [os.path.join(SAMPLES_DIR, name + ".json") for name in
-               ("apollo-program", "coffee-supply-chain", "industrial-revolution", "la-alhambra", "marie-curie")]
+               ("apollo-program", "coffee-supply-chain", "industrial-revolution", "la-alhambra", "manhattan-project",
+                "marie-curie")]
+COLLECTION = os.path.join(SAMPLES_DIR, "manhattan-project")  # a folder of source documents, one graph
 METHODS = {"llm_bridge", "llm_hub", "llm_within", "taxonomy", "transitive", "lexical"}
 
 
 def test_every_sample_text_has_a_graph():
     texts = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(SAMPLES_DIR, "*.txt"))}
+    folders = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(SAMPLES_DIR, "*", "*.txt"))}
     graphs = {os.path.splitext(os.path.basename(p))[0] for p in SAMPLE_JSON}
-    assert texts and texts == graphs
+    assert texts and folders and texts | folders == graphs
 
 
 @pytest.mark.parametrize("path", SAMPLE_JSON, ids=[os.path.basename(p) for p in SAMPLE_JSON])
@@ -48,7 +51,9 @@ def test_sample_graph_is_mostly_connected(path):
     index = GraphIndex.build(triples)
     hub = index.entities[0]
     reached = retrieve_subgraph(index, [hub], hops=6, max_triples=10_000)
-    assert len(reached) >= 0.8 * len(triples), f"{path}: only {len(reached)} of {len(triples)} triples reachable from {hub}"
+    # Links nothing in the text supports are no longer added, so a text with several side topics
+    # (certification schemes, a chemical reaction) leaves small groups of entities on their own.
+    assert len(reached) >= 0.7 * len(triples), f"{path}: only {len(reached)} of {len(triples)} triples reachable from {hub}"
 
 
 def test_sample_questions_find_their_entities():
@@ -73,3 +78,18 @@ def test_samples_are_valid_json_and_have_named_communities():
         assert isinstance(raw, list)
         names = load_graph_meta(path).get("community_names") or {}
         assert len(names) >= 3, f"{path} has no community-name sidecar"
+
+
+def test_the_collection_sample_draws_on_every_one_of_its_documents():
+    from knowledge_graph.workspace import load_workspace
+    workspace = load_workspace(COLLECTION + ".json")
+    sources = sorted(os.path.basename(p) for p in glob.glob(os.path.join(COLLECTION, "*.txt")))
+    assert len(sources) == 8 and sorted(d["name"] for d in workspace["documents"]) == sources
+    for document in workspace["documents"]:
+        with open(os.path.join(COLLECTION, document["name"]), encoding="utf-8") as f:
+            assert f.read() == document["text"], f"{document['name']} differs from the text the graph was built from"
+    cited = {e.get("document") for t in workspace["claims"] for e in t.get("evidence", [])}
+    assert cited == set(sources)
+    # The point of a collection: some claims are stated in more than one document.
+    shared = [t for t in workspace["claims"] if len({e.get("document") for e in t.get("evidence", [])}) > 1]
+    assert len(shared) >= 5

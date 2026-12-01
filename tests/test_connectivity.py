@@ -49,6 +49,15 @@ def test_taxonomy_ignores_a_head_that_follows_a_preposition_and_contained_parts_
     people = [T("marie curie", "born in", "warsaw", subject_type="person")]
     typed = {(t["subject"], t["object"]) for t in _infer_taxonomy(entities, people)}
     assert ("marie curie", "curie") not in typed  # a person is not a kind of their surname
+    family = [T("the curies", "includes", "pierre curie", subject_type="person"), T("petites curies", "nicknamed", "x-ray vans")]
+    named = {(t["subject"], t["predicate"], t["object"]) for t in _infer_taxonomy({"petites curies", "the curies", "curies"}, family + [T("curies", "are", "family", subject_type="person")])}
+    assert ("petites curies", "is a", "curies") not in named  # nothing is a kind of a person
+
+
+def test_taxonomy_links_a_possessive_name_to_its_owner():
+    entities = {"Marie Curie's laboratory notebooks", "Marie Curie", "Bibliothèque nationale de France", "Curie’s chair"}
+    pairs = {(t["subject"], t["predicate"], t["object"]) for t in _infer_taxonomy(entities, [])}
+    assert pairs == {("Marie Curie's laboratory notebooks", "involves", "Marie Curie")}
 
 
 def test_taxonomy_never_invents_nodes_or_duplicates_pairs():

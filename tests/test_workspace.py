@@ -280,3 +280,42 @@ def test_pronoun_entities_are_dropped_and_initials_do_not_split_passages(monkeyp
     text = "ENIAC was built by John Mauchly and J. Presper Eckert. Dr. Hopper did not design it! It ran in 1945."
     parts = [p["text"] for p in document_record("eniac.txt", text)["passages"]]
     assert parts == ["ENIAC was built by John Mauchly and J. Presper Eckert.", "Dr. Hopper did not design it!", "It ran in 1945."]
+
+
+def test_a_chunk_cut_off_by_the_output_limit_is_retried_in_halves(monkeypatch, caplog):
+    from knowledge_graph.llm import LLMTruncatedError
+    text = "Alice founded Acme. Bob joined Acme. Carol left Acme. Dan bought Acme."
+
+    class Limited:
+        """Cannot answer a prompt that contains more than two passages."""
+        calls = 0
+
+        def complete(self, user, system=None):
+            Limited.calls += 1
+            shown = user.count("[P")
+            if shown > 2:
+                raise LLMTruncatedError("cut off")
+            names = [line.split("] ")[1].split()[0] for line in user.splitlines() if line.startswith("[P")]
+            return json.dumps({"triples": [{"subject": name, "predicate": "acted on", "object": "Acme",
+                                            "source_ids": [f"P{n}"]} for n, name in enumerate(names, start=1)]})
+
+        def invalidate(self, *args):
+            pass
+
+    install(monkeypatch, Limited())
+    with caplog.at_level("WARNING", logger="knowledge_graph"):
+        out = process_documents(dict(CFG, chunking={"chunk_size": 500, "overlap": 0}), [("a.txt", text)])
+    assert sorted(t["subject"] for t in out) == ["Alice", "Bob", "Carol", "Dan"] and Limited.calls == 3
+    assert all(t["evidence"][0]["text"].startswith(t["subject"]) and t["chunk"] == 1 for t in out)
+    assert "retrying it as two smaller chunks" in caplog.text
+
+    class Never:
+        def complete(self, user, system=None):
+            raise LLMTruncatedError("cut off")
+
+        def invalidate(self, *args):
+            pass
+
+    install(monkeypatch, Never())
+    with pytest.raises(LLMError, match="Chunk 1/1 failed"):
+        process_documents(dict(CFG, chunking={"chunk_size": 500, "overlap": 0}), [("a.txt", text)])

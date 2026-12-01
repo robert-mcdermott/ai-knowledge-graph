@@ -1,24 +1,34 @@
 {
   "community_names": {
-    "0": "Early Apollo program missions",
-    "1": "Lunar exploration and personnel",
-    "2": "Apollo 11 moon landing",
-    "3": "Saturn V launch infrastructure",
-    "4": "Apollo 7 and 1 crews",
-    "5": "Lunar module and recovery",
-    "6": "International space cooperation",
-    "7": "Lunar Roving Vehicle missions",
-    "8": "Apollo 13 mission failure",
-    "9": "Apollo 14 lunar mission",
-    "10": "Apollo Guidance Computer development",
-    "11": "Mission Control operations",
-    "12": "Apollo 1 fire investigation",
-    "13": "Apollo 17 final mission"
+    "0": "Apollo 11 Moon landing",
+    "1": "Lunar orbit rendezvous",
+    "2": "First lunar orbit",
+    "3": "Apollo 13 rescue",
+    "4": "Apollo 1 fire",
+    "5": "Saturn V development",
+    "6": "Lunar module operations",
+    "7": "Apollo-Soyuz and Skylab",
+    "8": "Lunar Roving Vehicle",
+    "9": "Apollo 12 Surveyor",
+    "10": "Apollo 14 mission",
+    "11": "Apollo guidance software",
+    "12": "Apollo launch facilities",
+    "13": "Apollo Mission Control",
+    "14": "Apollo 16 mission"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Early Apollo program missions",
+      "name": "Apollo 11 Moon landing",
+      "top": [
+        "Moon",
+        "Buzz Aldrin",
+        "Neil Armstrong"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Lunar orbit rendezvous",
       "top": [
         "Apollo program",
         "Project Gemini",
@@ -26,89 +36,89 @@
       ]
     },
     {
-      "id": 1,
-      "name": "Lunar exploration and personnel",
-      "top": [
-        "the Moon",
-        "Earth orbit",
-        "Apollo 8"
-      ]
-    },
-    {
       "id": 2,
-      "name": "Apollo 11 moon landing",
+      "name": "First lunar orbit",
       "top": [
-        "Apollo 11",
-        "Buzz Aldrin",
-        "Neil Armstrong"
+        "Apollo 7",
+        "Apollo 8",
+        "Earth orbit"
       ]
     },
     {
       "id": 3,
-      "name": "Saturn V launch infrastructure",
+      "name": "Apollo 13 rescue",
       "top": [
-        "Saturn V",
-        "Launch Complex 39",
-        "F-1 engines"
+        "Apollo 13",
+        "Apollo 13 crew",
+        "Gene Kranz"
       ]
     },
     {
       "id": 4,
-      "name": "Apollo 7 and 1 crews",
+      "name": "Apollo 1 fire",
       "top": [
-        "Apollo 7",
-        "a fire in the command module",
-        "command module"
+        "command module fire",
+        "Apollo 1 fire investigation",
+        "Apollo 1"
       ]
     },
     {
       "id": 5,
-      "name": "Lunar module and recovery",
+      "name": "Saturn V development",
       "top": [
-        "lunar module",
-        "The crew",
-        "Apollo 11 crew"
+        "Saturn V",
+        "F-1 engines",
+        "Marshall Space Flight Center"
       ]
     },
     {
       "id": 6,
-      "name": "International space cooperation",
+      "name": "Lunar module operations",
       "top": [
-        "Apollo-Soyuz Test Project",
-        "space",
-        "Apollo hardware"
+        "command module",
+        "lunar module",
+        "lunar orbit"
       ]
     },
     {
       "id": 7,
-      "name": "Lunar Roving Vehicle missions",
+      "name": "Apollo-Soyuz and Skylab",
       "top": [
-        "Lunar Roving Vehicle",
-        "Apollo 15",
-        "Boeing"
+        "Apollo-Soyuz Test Project",
+        "Apollo hardware",
+        "Skylab space station"
       ]
     },
     {
       "id": 8,
-      "name": "Apollo 13 mission failure",
+      "name": "Lunar Roving Vehicle",
       "top": [
-        "Apollo 13",
-        "Fred Haise",
-        "Jack Swigert"
+        "Lunar Roving Vehicle",
+        "David Scott",
+        "Hadley Rille region"
       ]
     },
     {
       "id": 9,
-      "name": "Apollo 14 lunar mission",
+      "name": "Apollo 12 Surveyor",
       "top": [
-        "Apollo 14",
-        "Alan Shepard",
-        "Fra Mauro highlands"
+        "parts of Surveyor 3",
+        "Surveyor 3",
+        "Alan Bean"
       ]
     },
     {
       "id": 10,
-      "name": "Apollo Guidance Computer development",
+      "name": "Apollo 14 mission",
+      "top": [
+        "Alan Shepard",
+        "Apollo 14",
+        "Fra Mauro highlands"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Apollo guidance software",
       "top": [
         "Apollo Guidance Computer",
         "Apollo Guidance Computer flight software",
@@ -116,33 +126,32 @@
       ]
     },
     {
-      "id": 11,
-      "name": "Mission Control operations",
-      "top": [
-        "Gene Kranz",
-        "the astronauts",
-        "flight director"
-      ]
-    },
-    {
       "id": 12,
-      "name": "Apollo 1 fire investigation",
+      "name": "Apollo launch facilities",
       "top": [
-        "the investigation",
-        "a cabin atmosphere that was no longer pure oxygen at launch",
-        "a redesigned hatch"
+        "Kennedy Space Center",
+        "Launch Complex 39",
+        "Apollo launches"
       ]
     },
     {
       "id": 13,
-      "name": "Apollo 17 final mission",
+      "name": "Apollo Mission Control",
       "top": [
-        "Apollo 17",
-        "December 1972",
-        "the final lunar landing"
+        "Johnson Space Center",
+        "Mission Control",
+        "Apollo flights"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Apollo 16 mission",
+      "top": [
+        "Apollo 16",
+        "Descartes Highlands"
       ]
     }
   ],
-  "generated": "2026-11-30 21:47",
-  "model": "gemma4:31b-cloud"
+  "generated": "2026-11-30 22:51",
+  "model": "deepseek-v4.1-flash:cloud"
 }

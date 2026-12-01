@@ -35,6 +35,25 @@ Known gaps, in rough order of how much they limit people:
 - **The explorer's script and styles are dense.** `explorer.js.j2`, `workspace.css.j2`, and the
   library and job templates are written as long single lines.
 
+## Current focus: quality, appearance and correctness
+
+Publishing to PyPI and a Docker image are set aside for now. The priority is that what the
+application shows is right and reads well.
+
+- [x] Compare models and chunk sizes on a text read claim by claim; set defaults from the result
+- [x] Stricter naming and predicate rules in the extraction prompt; merge reworded duplicate claims
+- [x] Explorer: zoom-dependent labels, readable overview, own controls, shape key, relationship filter
+- [ ] Detect the language of a text, so a Spanish document is not extracted partly in English
+      when `extraction.language` is left on "auto"
+- [ ] Reconnect small groups of entities honestly: DeepSeek's source check leaves 8 to 17
+      separate groups in the larger samples
+- [ ] Merge claims that say the same thing with different objects across a chunk boundary
+      ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit")
+- [ ] Review the library, job and update-review pages of `graph-serve` with the same care
+- [ ] A hand-checked evaluation text per sample, so a prompt or model change can be scored
+- [ ] Dates as values, not entities: stop "1897" and "April 1906" appearing as nodes
+- [ ] Entity types the model gets wrong ("Apollo 11" as technology) and a way to correct a type in review
+
 ## Phase 1: three signature features
 
 ### 1. MCP server (`graph-mcp`)
@@ -75,7 +94,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 
 ## Phase 2: reach and depth
 
-- [ ] Publish to PyPI so `uvx --from ai-knowledge-graph graph-serve` works; add a Docker image
+- [ ] Publish to PyPI so `uvx --from ai-knowledge-graph graph-serve` works; add a Docker image (set aside for now)
 - [ ] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
 - [ ] Cited, model-written summaries per entity and per community, stored in the workspace
 - [ ] Obsidian vault export (one note per entity with wikilinks and source passages)

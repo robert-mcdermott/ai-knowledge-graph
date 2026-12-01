@@ -13,9 +13,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 
 from knowledge_graph.config import load_config
-from knowledge_graph.entity_standardization import PRONOUNS, infer_relationships, standardize_entities
+from knowledge_graph.entity_standardization import (
+    PRONOUNS,
+    infer_relationships,
+    merge_reworded_claims,
+    standardize_entities,
+)
 from knowledge_graph.exports import export_graph, parse_formats
-from knowledge_graph.llm import LLMClient, LLMError, extract_json_from_text
+from knowledge_graph.llm import LLMClient, LLMError, LLMTruncatedError, extract_json_from_text
 from knowledge_graph.logging_utils import configure_logging, level_from_flags
 from knowledge_graph.profiles import profile_prompt
 from knowledge_graph.prompts import prompt_factory, system_prompt_for
@@ -104,6 +109,8 @@ def normalize_triple(item, chunk_text_value, numbered=None, config=None):
         value = item.get(key)
         if isinstance(value, str) and value.strip().lower() in allowed_types:
             triple[key] = value.strip().lower()
+        elif isinstance(value, str) and value.strip() and "concept" in allowed_types:
+            triple[key] = "concept"  # a type outside the list ("plant", "species") is still a thing with a name
     for key in ("time", "attribution", "polarity"):
         if isinstance(item.get(key), str) and item[key].strip():
             triple[key] = item[key].strip()
@@ -179,12 +186,28 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
     if concurrency > 1:
         log.info(f"Extracting with {concurrency} parallel requests")
 
+    def extract(batch, label, depth=0):
+        """Extract one batch of passages; if the reply was cut off, halve the batch and try each half.
+
+        A reasoning model can spend its whole output budget thinking about a long chunk. Two
+        smaller requests usually succeed where the large one could not, and no text is skipped.
+        """
+        try:
+            return process_with_llm(config, " ".join(p["text"] for p in batch), debug, client=client, source_passages=batch)
+        except LLMTruncatedError:
+            if len(batch) < 2 or depth >= 2:
+                raise
+            log.warning(f"chunk {label} was cut off by the model's output limit; retrying it as two smaller chunks")
+            middle = len(batch) // 2
+            run.check()
+            return extract(batch[:middle], label, depth + 1) + extract(batch[middle:], label, depth + 1)
+
     def run_chunk(index_chunk):
         i, chunk = index_chunk
         log.info(f"Processing chunk {i+1}/{len(text_chunks)} ({len(chunk.split())} words)")
         try:
             run.check()
-            results = process_with_llm(config, chunk, debug, client=client, source_passages=chunk_passages[i])
+            results = extract(chunk_passages[i], i + 1)
         except LLMError as e:
             return i, None, e
         return i, results, None
@@ -240,7 +263,7 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
         return []
 
     run.check()
-    all_results = merge_claims(all_results)
+    all_results = merge_reworded_claims(merge_claims(all_results))
     # Apply entity standardization if enabled
     if config.get("standardization", {}).get("enabled", False):
         log.info("\n" + "="*50)

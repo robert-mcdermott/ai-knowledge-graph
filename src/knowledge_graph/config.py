@@ -50,7 +50,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "hub_max_new": 25,
     },
     "visualization": {"edge_smooth": False, "name_communities": True, "show_inferred": True,
-                      "theme": "light", "edge_labels": "all", "title_case": True, "collapse_parallel_edges": True},
+                      "theme": "light", "edge_labels": "auto", "title_case": True, "collapse_parallel_edges": True},
 }
 
 
@@ -152,8 +152,8 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
     visualization = config["visualization"]
     if visualization["theme"] not in ("light", "dark"):
         raise ConfigError("[visualization] theme must be 'light' or 'dark'")
-    if visualization["edge_labels"] not in ("all", "selection", "none"):
-        raise ConfigError("[visualization] edge_labels must be 'all', 'selection' or 'none'")
+    if visualization["edge_labels"] not in ("auto", "all", "selection", "none"):
+        raise ConfigError("[visualization] edge_labels must be 'auto', 'all', 'selection' or 'none'")
 
     inference = config["inference"]
     ratio = inference["max_inferred_ratio"]

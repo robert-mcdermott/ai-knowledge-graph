@@ -32,10 +32,10 @@ COMMUNITY_PALETTE = [
 INFERRED_EDGE_COLOR = "#8a8a8a"
 FREEZE_PHYSICS_ABOVE = 300  # nodes; larger graphs stop simulating once laid out
 
-ENTITY_TYPES = ("person", "organization", "place", "event", "technology", "product", "work", "date", "concept")
+ENTITY_TYPES = ("person", "group", "organization", "place", "event", "technology", "product", "work", "date", "concept")
 # vis-network shapes with the label drawn outside the shape, one per entity type.
 TYPE_SHAPES = {
-    "person": "diamond", "organization": "square", "place": "triangle", "event": "star",
+    "person": "diamond", "group": "diamond", "organization": "square", "place": "triangle", "event": "star",
     "technology": "hexagon", "product": "hexagon", "work": "triangleDown", "date": "square", "concept": "dot",
 }
 TYPE_GLYPHS = {"diamond": "◆", "square": "■", "triangle": "▲", "star": "★", "hexagon": "⬢", "triangleDown": "▼", "dot": "●"}
@@ -115,7 +115,7 @@ def render_knowledge_graph(triples, output_file="knowledge_graph.html", edge_smo
     vis_cfg = (config or {}).get("visualization", {})
     graph_data = build_graph_data(triples, edge_smooth, community_names=community_names,
                                   show_inferred=vis_cfg.get("show_inferred", True),
-                                  theme=vis_cfg.get("theme", "light"), edge_labels=vis_cfg.get("edge_labels", "all"),
+                                  theme=vis_cfg.get("theme", "light"), edge_labels=vis_cfg.get("edge_labels", "auto"),
                                   title_case=vis_cfg.get("title_case", True),
                                   collapse_parallel_edges=vis_cfg.get("collapse_parallel_edges", True))
     stats = graph_data["meta"]["stats"]
@@ -148,7 +148,7 @@ def render_knowledge_graph(triples, output_file="knowledge_graph.html", edge_smo
 
 
 def build_graph_data(triples, edge_smooth=False, community_names=None, show_inferred=True,
-                     theme="light", edge_labels="all", title_case=True, collapse_parallel_edges=True):
+                     theme="light", edge_labels="auto", title_case=True, collapse_parallel_edges=True):
     """Compute nodes, edges, options and metadata for the page (pure data, no I/O)."""
     all_nodes = set()
     aliases = defaultdict(set)
@@ -238,7 +238,7 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             edge["dashes"] = True
             edge["color"] = {"color": INFERRED_EDGE_COLOR, "opacity": 0.8}
         else:
-            edge["color"] = {"inherit": "from", "opacity": 0.9}
+            edge["color"] = {"inherit": "from", "opacity": 0.6}
         edges.append(edge)
 
     members = {}
@@ -276,7 +276,7 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             "freezePhysicsAbove": FREEZE_PHYSICS_ABOVE,
             "showInferred": bool(show_inferred),
             "theme": theme if theme in ("light", "dark") else "light",
-            "edgeLabels": edge_labels if edge_labels in ("all", "selection", "none") else "all",
+            "edgeLabels": edge_labels if edge_labels in ("auto", "all", "selection", "none") else "auto",
             "collapseParallelEdges": bool(collapse_parallel_edges),
             "generated": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         },
@@ -389,10 +389,10 @@ def _get_visualization_options(edge_smooth=False):
             "forceAtlas2Based": {"gravitationalConstant": -50, "centralGravity": 0.01, "springLength": 100, "springConstant": 0.08},
             "stabilization": {"iterations": 200, "enabled": True},
         },
-        "edges": {"smooth": edge_smoothing, "width": 1, "arrows": {"to": {"scaleFactor": 0.6}},
+        "edges": {"smooth": edge_smoothing, "width": 1, "arrows": {"to": {"scaleFactor": 0.5}},
                   "font": {"size": 0, "align": "middle"}, "selectionWidth": 2, "hoverWidth": 1.5},
         "nodes": {"shape": "dot", "borderWidth": 1, "font": {"size": 14}, "scaling": {"min": 10, "max": 50}},
-        "interaction": {"hover": True, "navigationButtons": True, "keyboard": False, "tooltipDelay": 150},
+        "interaction": {"hover": True, "navigationButtons": False, "keyboard": False, "tooltipDelay": 150},
         "layout": {"improvedLayout": True},
     }
 
