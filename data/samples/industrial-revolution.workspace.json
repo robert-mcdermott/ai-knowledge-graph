@@ -5564,7 +5564,7 @@
   "inferred": [
     {
       "subject": "spinning jenny",
-      "predicate": "transformed",
+      "predicate": "accelerated",
       "object": "manufacturing",
       "inferred": true,
       "method": "llm_bridge",
@@ -5584,90 +5584,38 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "water frame",
-      "predicate": "transformed",
+      "subject": "electrification",
+      "predicate": "was spearheaded by",
+      "object": "Tesla",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_14f9daee84074061ccfd",
+          "text": "Electrification, spearheaded by inventors like Thomas Edison and Nikola Tesla, brought electric lighting, motors, and appliances into homes and factories, transforming daily life and further accelerating urban growth.",
+          "start": 2718,
+          "end": 2935,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Electrification, spearheaded by inventors like Thomas Edison and Nikola Tesla, brought electric lighting, motors, and appliances into homes and factories, transforming daily life and further accelerating urban growth.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Industrial Revolution",
+      "predicate": "transitioned to",
       "object": "manufacturing",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
         {
-          "id": "passage_635f725f2535aeaf3df3",
-          "text": "Early innovations, particularly in textiles, such as James Hargreaves' spinning jenny and Richard Arkwright's water frame, accelerated production dramatically, enabling factories to replace cottage industries.",
-          "start": 330,
-          "end": 539,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Early innovations, particularly in textiles, such as James Hargreaves' spinning jenny and Richard Arkwright's water frame, accelerated production dramatically, enabling factories to replace cottage industries.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Second Industrial Revolution",
-      "predicate": "preceded",
-      "object": "Third Industrial Revolution",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_81406648f25b785841b2",
-          "text": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
-          "start": 1956,
-          "end": 2160,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_44e4aab09ae99e4413f7",
-          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
-          "start": 3347,
-          "end": 3537,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Industrial Revolution",
-      "predicate": "relied on",
-      "object": "steam engine refinement",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_5b25880ac0435c1b994e",
-          "text": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
-          "start": 541,
-          "end": 737,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Industrial Revolution",
-      "predicate": "preceded",
-      "object": "Third Industrial Revolution",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_44e4aab09ae99e4413f7",
-          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
-          "start": 3347,
-          "end": 3537,
+          "id": "passage_ece145e2878bb89bbc09",
+          "text": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+          "start": 159,
+          "end": 329,
           "page": 1,
           "document_id": "doc_f504b8b9c7dd5fd04731",
           "document": "industrial-revolution.txt",
@@ -5684,12 +5632,33 @@
           "status": "source-linked"
         }
       ],
-      "source": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+      "source": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "manual labor",
+      "predicate": "gave way to",
+      "object": "manufacturing",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_ece145e2878bb89bbc09",
+          "text": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+          "start": 159,
+          "end": 329,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
       "evidence_status": "source-linked"
     },
     {
       "subject": "Automation and robotics technologies",
-      "predicate": "transformed",
+      "predicate": "altered",
       "object": "manufacturing",
       "inferred": true,
       "method": "llm_bridge",
@@ -5709,9 +5678,30 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Biotechnology advancements",
-      "predicate": "raise",
-      "object": "ethical dimensions",
+      "subject": "Bessemer Process",
+      "predicate": "drove",
+      "object": "infrastructure",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_7c3b6906e665108968f5",
+          "text": "Technological advancements like the Bessemer Process, developed by Henry Bessemer, revolutionized steel production, driving construction and infrastructure projects such as skyscrapers and bridges.",
+          "start": 2520,
+          "end": 2717,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Technological advancements like the Bessemer Process, developed by Henry Bessemer, revolutionized steel production, driving construction and infrastructure projects such as skyscrapers and bridges.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "CRISPR-Cas9 gene editing",
+      "predicate": "is example of",
+      "object": "Biotechnology",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -5724,16 +5714,6 @@
           "document_id": "doc_f504b8b9c7dd5fd04731",
           "document": "industrial-revolution.txt",
           "status": "source-linked"
-        },
-        {
-          "id": "passage_5fd20b4cfea2fb1ecb8a",
-          "text": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
-          "start": 6892,
-          "end": 7133,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
         }
       ],
       "source": "Biotechnology advancements, such as CRISPR-Cas9 gene editing, have introduced possibilities of addressing previously incurable diseases, significantly altering medicine and ethical considerations.",
@@ -5741,8 +5721,8 @@
     },
     {
       "subject": "concerns about automation's impact on employment",
-      "predicate": "relate to",
-      "object": "employment",
+      "predicate": "is about",
+      "object": "Automation",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -5758,6 +5738,215 @@
         }
       ],
       "source": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "concerns about ethical dimensions of artificial intelligence",
+      "predicate": "are about",
+      "object": "Artificial intelligence",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_5fd20b4cfea2fb1ecb8a",
+          "text": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
+          "start": 6892,
+          "end": 7133,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Automation",
+      "predicate": "altered",
+      "object": "manufacturing industries",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_f75f456ca5be75cf73e5",
+          "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+          "start": 4349,
+          "end": 4560,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "robotics",
+      "predicate": "altered",
+      "object": "manufacturing industries",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_f75f456ca5be75cf73e5",
+          "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+          "start": 4349,
+          "end": 4560,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "James Watt",
+      "predicate": "catalyzed",
+      "object": "First Industrial Revolution",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_5b25880ac0435c1b994e",
+          "text": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
+          "start": 541,
+          "end": 737,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "steam engine",
+      "predicate": "was adopted in",
+      "object": "transportation",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_5b25880ac0435c1b994e",
+          "text": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
+          "start": 541,
+          "end": 737,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Pervasive data collection",
+      "predicate": "raises concerns about",
+      "object": "data privacy",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_5fd20b4cfea2fb1ecb8a",
+          "text": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
+          "start": 6892,
+          "end": 7133,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Toyota",
+      "predicate": "operates in",
+      "object": "manufacturing",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_f75f456ca5be75cf73e5",
+          "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+          "start": 4349,
+          "end": 4560,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Blockchain technology",
+      "predicate": "is part of",
+      "object": "Fourth Industrial Revolution",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_c1ea22fbc790095ef4bd",
+          "text": "In recent decades, humanity has begun experiencing the Fourth Industrial Revolution, distinguished by the fusion of physical, digital, and biological domains.",
+          "start": 5076,
+          "end": 5234,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_7675400a45f1569c5e29",
+          "text": "This revolution centers around groundbreaking technologies such as artificial intelligence (AI), machine learning, robotics, biotechnology, quantum computing, blockchain, and the Internet of Things (IoT).",
+          "start": 5235,
+          "end": 5439,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In recent decades, humanity has begun experiencing the Fourth Industrial Revolution, distinguished by the fusion of physical, digital, and biological domains.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Successive industrial revolutions",
+      "predicate": "includes",
+      "object": "Third Industrial Revolution",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_c2ac8ef053019d5353c6",
+          "text": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+          "start": 7313,
+          "end": 7546,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_44e4aab09ae99e4413f7",
+          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+          "start": 3347,
+          "end": 3537,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
       "evidence_status": "source-linked"
     },
     {
@@ -5792,6 +5981,37 @@
       "evidence_status": "source-linked"
     },
     {
+      "subject": "Second Industrial Revolution",
+      "predicate": "preceded",
+      "object": "Third Industrial Revolution",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_44e4aab09ae99e4413f7",
+          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+          "start": 3347,
+          "end": 3537,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_81406648f25b785841b2",
+          "text": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+          "start": 1956,
+          "end": 2160,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+      "evidence_status": "source-linked"
+    },
+    {
       "subject": "Third Industrial Revolution",
       "predicate": "preceded",
       "object": "Fourth Industrial Revolution",
@@ -5823,6 +6043,37 @@
       "evidence_status": "source-linked"
     },
     {
+      "subject": "Second Industrial Revolution",
+      "predicate": "included",
+      "object": "electrification",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_81406648f25b785841b2",
+          "text": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+          "start": 1956,
+          "end": 2160,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_14f9daee84074061ccfd",
+          "text": "Electrification, spearheaded by inventors like Thomas Edison and Nikola Tesla, brought electric lighting, motors, and appliances into homes and factories, transforming daily life and further accelerating urban growth.",
+          "start": 2718,
+          "end": 2935,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+      "evidence_status": "source-linked"
+    },
+    {
       "subject": "Fourth Industrial Revolution",
       "predicate": "includes",
       "object": "AI development",
@@ -5844,37 +6095,6 @@
           "text": "AI development, advanced by research institutions and corporations including OpenAI, Google, Microsoft, and IBM, has enabled capabilities such as natural language processing, predictive analytics, autonomous vehicles, and smart assistants like ChatGPT.",
           "start": 5440,
           "end": 5692,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "This revolution centers around groundbreaking technologies such as artificial intelligence (AI), machine learning, robotics, biotechnology, quantum computing, blockchain, and the Internet of Things (IoT).",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Fourth Industrial Revolution",
-      "predicate": "includes",
-      "object": "Blockchain technology",
-      "inferred": true,
-      "method": "llm_hub",
-      "evidence": [
-        {
-          "id": "passage_7675400a45f1569c5e29",
-          "text": "This revolution centers around groundbreaking technologies such as artificial intelligence (AI), machine learning, robotics, biotechnology, quantum computing, blockchain, and the Internet of Things (IoT).",
-          "start": 5235,
-          "end": 5439,
-          "page": 1,
-          "document_id": "doc_f504b8b9c7dd5fd04731",
-          "document": "industrial-revolution.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_b4a5c3d78ce57b5e90cb",
-          "text": "Blockchain technology, exemplified by cryptocurrencies like Bitcoin and Ethereum, has challenged traditional financial and legal institutions by introducing decentralized financial systems and smart contracts.",
-          "start": 6070,
-          "end": 6279,
           "page": 1,
           "document_id": "doc_f504b8b9c7dd5fd04731",
           "document": "industrial-revolution.txt",
@@ -5965,6 +6185,27 @@
         }
       ],
       "source": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "steam-powered locomotives",
+      "predicate": "paralleled",
+      "object": "steam-powered ships",
+      "inferred": true,
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_22bf4d5bfe508d0cc1b9",
+          "text": "Steam-powered locomotives and ships revolutionized transport, linking previously distant markets.",
+          "start": 738,
+          "end": 835,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Steam-powered locomotives and ships revolutionized transport, linking previously distant markets.",
       "evidence_status": "source-linked"
     },
     {
@@ -6080,6 +6321,13 @@
       "method": "taxonomy"
     },
     {
+      "subject": "Third Industrial Revolution",
+      "predicate": "is a",
+      "object": "Industrial Revolution",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
       "subject": "artificial intelligence (AI)",
       "predicate": "involves",
       "object": "Artificial intelligence",
@@ -6089,14 +6337,7 @@
     {
       "subject": "concerns about automation's impact on employment",
       "predicate": "involves",
-      "object": "Automation",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "concerns about ethical dimensions of artificial intelligence",
-      "predicate": "involves",
-      "object": "Artificial intelligence",
+      "object": "employment",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -6240,8 +6481,8 @@
       "chunks_done": 3,
       "usage": {},
       "cache_hits": 3,
-      "elapsed_seconds": 0.04
+      "elapsed_seconds": 397.76
     }
   ],
-  "updated": "2026-12-01T07:30:25.332403+00:00"
+  "updated": "2026-12-01T08:59:46.920838+00:00"
 }

@@ -33,8 +33,8 @@ use_llm_for_entities = true  # Whether to use LLM for additional entity resoluti
 [inference]
 enabled = true               # Whether to enable relationship inference
 use_llm_for_inference = true # Master switch for the LLM-based methods below
-#llm_bridge = true            # LLM links every isolated component to the main graph
-#max_bridge_components = 20   # ...for up to this many components, batched
+#llm_bridge = true            # LLM links every isolated group to the main graph, from the passages it came from
+#max_bridge_components = 40   # ...for up to this many components, batched
 #bridge_groups_per_call = 5   #    this many per call
 #llm_hub = true               # LLM adds well-known relationships among the most central entities
 #hub_entities = 25            #    how many central entities to consider

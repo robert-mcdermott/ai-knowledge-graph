@@ -3828,9 +3828,40 @@
   ],
   "inferred": [
     {
+      "subject": "Yuri Gagarin",
+      "predicate": "preceded announcement by",
+      "object": "John F. Kennedy",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_740739dd475b9802927a",
+          "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
+          "start": 109,
+          "end": 387,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_009ca2a930dae4a0f8b6",
+          "text": "The announcement came weeks after Yuri Gagarin of the Soviet Union became the first human in space and Alan Shepard made the first American suborbital flight.",
+          "start": 388,
+          "end": 546,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
+      "evidence_status": "source-linked"
+    },
+    {
       "subject": "Apollo 13 crew",
-      "predicate": "was crew of",
-      "object": "Apollo 13",
+      "predicate": "included",
+      "object": "Jim Lovell",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -3849,9 +3880,9 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Aquarius (lunar module)",
-      "predicate": "flew on",
-      "object": "Apollo 13",
+      "subject": "Apollo 13 crew",
+      "predicate": "used",
+      "object": "lunar module",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -3864,7 +3895,91 @@
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
+        }
+      ],
+      "source": "The crew used the lunar module Aquarius as a lifeboat, and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Alan Shepard",
+      "predicate": "preceded announcement by",
+      "object": "John F. Kennedy",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_740739dd475b9802927a",
+          "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
+          "start": 109,
+          "end": 387,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
         },
+        {
+          "id": "passage_009ca2a930dae4a0f8b6",
+          "text": "The announcement came weeks after Yuri Gagarin of the Soviet Union became the first human in space and Alan Shepard made the first American suborbital flight.",
+          "start": 388,
+          "end": 546,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Mission Control",
+      "predicate": "directed flights of",
+      "object": "Apollo program",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_d92eec9fb0886c0e5bb2",
+          "text": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+          "start": 1305,
+          "end": 1518,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Launch Complex 39",
+      "predicate": "launch site for",
+      "object": "Apollo program",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_d92eec9fb0886c0e5bb2",
+          "text": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+          "start": 1305,
+          "end": 1518,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Launches took place from Launch Complex 39 at the Kennedy Space Center in Florida, and flights were directed from Mission Control at the Manned Spacecraft Center in Houston, later renamed the Johnson Space Center.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "oxygen tank explosion",
+      "predicate": "was explosion of",
+      "object": "oxygen tank (Apollo 13)",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
         {
           "id": "passage_43ad210d0374a450adc3",
           "text": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
@@ -3876,26 +3991,16 @@
           "status": "source-linked"
         }
       ],
-      "source": "The crew used the lunar module Aquarius as a lifeboat, and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely.",
+      "source": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Gene Kranz",
-      "predicate": "directed",
-      "object": "Apollo 13",
+      "subject": "Apollo 13",
+      "predicate": "included",
+      "object": "service module (Apollo 13)",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
-        {
-          "id": "passage_321e7ffc71c32ac61f79",
-          "text": "The crew used the lunar module Aquarius as a lifeboat, and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely.",
-          "start": 3339,
-          "end": 3516,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        },
         {
           "id": "passage_43ad210d0374a450adc3",
           "text": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
@@ -3907,48 +4012,28 @@
           "status": "source-linked"
         }
       ],
-      "source": "The crew used the lunar module Aquarius as a lifeboat, and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely.",
+      "source": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Apollo 1 fire investigation",
-      "predicate": "investigated",
-      "object": "command module fire",
+      "subject": "Apollo 11 crew",
+      "predicate": "crewed",
+      "object": "Apollo 11",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
         {
-          "id": "passage_a80895d7d2cc9ce17b15",
-          "text": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
-          "start": 1857,
-          "end": 1986,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_61bffec74163d9d03d10",
-          "text": "The program suffered its worst setback on 27 January 1967, when a fire in the command module during a launch rehearsal killed astronauts Gus Grissom, Ed White and Roger Chaffee.",
-          "start": 1636,
-          "end": 1813,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_1c1448935e18425ebc17",
-          "text": "The mission was later designated Apollo 1.",
-          "start": 1814,
-          "end": 1856,
+          "id": "passage_1a56bcb4faf3a1968526",
+          "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+          "start": 2465,
+          "end": 2553,
           "page": 1,
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
         }
       ],
-      "source": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+      "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
       "evidence_status": "source-linked"
     },
     {
@@ -3994,66 +4079,24 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Apollo 11 crew",
-      "predicate": "flew",
+      "subject": "Apollo program",
+      "predicate": "included",
       "object": "Apollo 11",
       "inferred": true,
-      "method": "llm_bridge",
+      "method": "llm_hub",
       "evidence": [
         {
-          "id": "passage_1a56bcb4faf3a1968526",
-          "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-          "start": 2465,
-          "end": 2553,
+          "id": "passage_faf5cbd0f0a1e4980657",
+          "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+          "start": 0,
+          "end": 108,
           "page": 1,
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "service module (Apollo 13)",
-      "predicate": "was part of",
-      "object": "Apollo 13",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_43ad210d0374a450adc3",
-          "text": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
-          "start": 3171,
-          "end": 3338,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "oxygen tank (Apollo 13)",
-      "predicate": "crippled",
-      "object": "Apollo 13",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_43ad210d0374a450adc3",
-          "text": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
-          "start": 3171,
-          "end": 3338,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Apollo 13, launched in April 1970 with Jim Lovell, Jack Swigert and Fred Haise, was aborted after an oxygen tank in the service module exploded on the way to the Moon.",
+      "source": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
       "evidence_status": "source-linked"
     },
     {
@@ -4204,45 +4247,44 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Taurus-Littrow valley",
-      "predicate": "located on",
-      "object": "Moon",
+      "subject": "Apollo 1 fire investigation",
+      "predicate": "examined",
+      "object": "command module fire",
       "inferred": true,
       "method": "llm_hub",
       "evidence": [
         {
-          "id": "passage_2787cf0712ba00bb888e",
-          "text": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
-          "start": 3852,
-          "end": 4038,
+          "id": "passage_a80895d7d2cc9ce17b15",
+          "text": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+          "start": 1857,
+          "end": 1986,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_61bffec74163d9d03d10",
+          "text": "The program suffered its worst setback on 27 January 1967, when a fire in the command module during a launch rehearsal killed astronauts Gus Grissom, Ed White and Roger Chaffee.",
+          "start": 1636,
+          "end": 1813,
+          "page": 1,
+          "document_id": "doc_f385e273c3fba1054952",
+          "document": "apollo-program.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_1c1448935e18425ebc17",
+          "text": "The mission was later designated Apollo 1.",
+          "start": 1814,
+          "end": 1856,
           "page": 1,
           "document_id": "doc_f385e273c3fba1054952",
           "document": "apollo-program.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Commander Gene Cernan and geologist Harrison Schmitt, the only professional scientist to walk on the Moon, spent three days in the Taurus-Littrow valley while Ronald Evans orbited above.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Lunar Roving Vehicle",
-      "predicate": "operated on",
-      "object": "Moon",
-      "inferred": true,
-      "method": "llm_hub",
-      "evidence": [
-        {
-          "id": "passage_9022f79a182615a6f0b1",
-          "text": "Apollo 15 introduced the Lunar Roving Vehicle, built by Boeing, which let David Scott and James Irwin explore the Hadley Rille region.",
-          "start": 3596,
-          "end": 3730,
-          "page": 1,
-          "document_id": "doc_f385e273c3fba1054952",
-          "document": "apollo-program.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Apollo 15 introduced the Lunar Roving Vehicle, built by Boeing, which let David Scott and James Irwin explore the Hadley Rille region.",
+      "source": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
       "evidence_status": "source-linked"
     },
     {
@@ -4432,8 +4474,8 @@
       "chunks_done": 3,
       "usage": {},
       "cache_hits": 3,
-      "elapsed_seconds": 0.02
+      "elapsed_seconds": 268.33
     }
   ],
-  "updated": "2026-12-01T07:30:20.942240+00:00"
+  "updated": "2026-12-01T08:47:53.097117+00:00"
 }

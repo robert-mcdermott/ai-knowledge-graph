@@ -1,40 +1,47 @@
 {
   "community_names": {
-    "0": "Coffee extraction and origins",
-    "1": "Green coffee processing",
-    "2": "Grounds and filter brewing",
-    "3": "Caffeine and decaffeination",
-    "4": "Robusta and espresso",
-    "5": "Arabica coffee commodity",
-    "6": "Light roast characteristics",
-    "7": "Coffee certification schemes",
-    "8": "Maillard roasting reactions",
-    "9": "Global coffee trade",
-    "10": "Shade-grown coffee ecology",
-    "11": "Dark roast traits",
-    "12": "Natural coffee process",
-    "13": "Strip harvesting coffee",
-    "14": "Drum roaster temperatures",
-    "15": "Coffee packaging valves",
-    "16": "Colombian coffee federation",
-    "17": "First crack roasting",
-    "18": "Specialty coffee sourcing",
-    "19": "Mucilage fermentation enzymes",
-    "20": "Selective cherry picking",
-    "21": "Depulping coffee cherries"
+    "0": "Coffee species and markets",
+    "1": "Coffee origins and extraction",
+    "2": "Green coffee processing",
+    "3": "Grounds and byproducts",
+    "4": "Coffee decaffeination",
+    "5": "Espresso brewing",
+    "6": "Coffee cupping attributes",
+    "7": "Brewing variables",
+    "8": "Coffee certification schemes",
+    "9": "Maillard roasting chemistry",
+    "10": "Major coffee ports",
+    "11": "Natural coffee processing",
+    "12": "Strip cherry harvesting",
+    "13": "Drum roasting",
+    "14": "One-way valve packaging",
+    "15": "First crack stage",
+    "16": "Specialty coffee sourcing",
+    "17": "Mucilage fermentation",
+    "18": "Selective cherry picking",
+    "19": "Coffee pulping"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Coffee extraction and origins",
+      "name": "Coffee species and markets",
       "top": [
-        "Coffee",
-        "smallholder farmers",
-        "Finely ground coffee"
+        "Coffea canephora",
+        "Coffea arabica",
+        "Coffee plant"
       ]
     },
     {
       "id": 1,
+      "name": "Coffee origins and extraction",
+      "top": [
+        "Coffee",
+        "Shade-grown coffee",
+        "smallholder farmers"
+      ]
+    },
+    {
+      "id": 2,
       "name": "Green coffee processing",
       "top": [
         "green coffee",
@@ -43,8 +50,8 @@
       ]
     },
     {
-      "id": 2,
-      "name": "Grounds and filter brewing",
+      "id": 3,
+      "name": "Grounds and byproducts",
       "top": [
         "Filter methods",
         "Grounds",
@@ -52,43 +59,43 @@
       ]
     },
     {
-      "id": 3,
-      "name": "Caffeine and decaffeination",
+      "id": 4,
+      "name": "Coffee decaffeination",
       "top": [
         "Caffeine",
-        "Baristas",
-        "Supercritical carbon dioxide extraction"
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Robusta and espresso",
-      "top": [
-        "Coffea canephora",
-        "Espresso",
-        "Concentrated shot"
+        "Supercritical carbon dioxide extraction",
+        "Carbon dioxide"
       ]
     },
     {
       "id": 5,
-      "name": "Arabica coffee commodity",
+      "name": "Espresso brewing",
       "top": [
-        "Coffea arabica",
-        "Coffee plant",
-        "Intercontinental Exchange"
+        "Espresso",
+        "Finely ground coffee",
+        "Ground coffee"
       ]
     },
     {
       "id": 6,
-      "name": "Light roast characteristics",
+      "name": "Coffee cupping attributes",
       "top": [
-        "Carbon dioxide",
-        "Light roasts",
-        "Roasted coffee"
+        "Acidity",
+        "Dark roasts",
+        "Light roasts"
       ]
     },
     {
       "id": 7,
+      "name": "Brewing variables",
+      "top": [
+        "Baristas",
+        "Grind size",
+        "size"
+      ]
+    },
+    {
+      "id": 8,
       "name": "Coffee certification schemes",
       "top": [
         "Certification schemes",
@@ -97,8 +104,8 @@
       ]
     },
     {
-      "id": 8,
-      "name": "Maillard roasting reactions",
+      "id": 9,
+      "name": "Maillard roasting chemistry",
       "top": [
         "Maillard reaction",
         "Amino acids",
@@ -106,35 +113,17 @@
       ]
     },
     {
-      "id": 9,
-      "name": "Global coffee trade",
-      "top": [
-        "world production",
-        "Brazil",
-        "Port of Antwerp"
-      ]
-    },
-    {
       "id": 10,
-      "name": "Shade-grown coffee ecology",
+      "name": "Major coffee ports",
       "top": [
-        "Shade-grown coffee",
-        "Birds",
-        "Fertiliser"
+        "Port of Antwerp",
+        "Port of Santos",
+        "large volumes"
       ]
     },
     {
       "id": 11,
-      "name": "Dark roast traits",
-      "top": [
-        "Dark roasts",
-        "Bitterness",
-        "Oils on surface"
-      ]
-    },
-    {
-      "id": 12,
-      "name": "Natural coffee process",
+      "name": "Natural coffee processing",
       "top": [
         "natural process",
         "fruity flavours",
@@ -142,8 +131,8 @@
       ]
     },
     {
-      "id": 13,
-      "name": "Strip harvesting coffee",
+      "id": 12,
+      "name": "Strip cherry harvesting",
       "top": [
         "strip harvesting",
         "all cherries",
@@ -151,39 +140,31 @@
       ]
     },
     {
-      "id": 14,
-      "name": "Drum roaster temperatures",
+      "id": 13,
+      "name": "Drum roasting",
       "top": [
         "180 to 250 degrees Celsius",
         "Drum roaster"
       ]
     },
     {
-      "id": 15,
-      "name": "Coffee packaging valves",
+      "id": 14,
+      "name": "One-way valve packaging",
       "top": [
         "Bags with one-way valves",
         "Roasters"
       ]
     },
     {
-      "id": 16,
-      "name": "Colombian coffee federation",
-      "top": [
-        "Colombian Coffee Growers Federation",
-        "Colombian arabica"
-      ]
-    },
-    {
-      "id": 17,
-      "name": "First crack roasting",
+      "id": 15,
+      "name": "First crack stage",
       "top": [
         "196 degrees Celsius",
         "First crack"
       ]
     },
     {
-      "id": 18,
+      "id": 16,
       "name": "Specialty coffee sourcing",
       "top": [
         "Individual farms",
@@ -191,15 +172,15 @@
       ]
     },
     {
-      "id": 19,
-      "name": "Mucilage fermentation enzymes",
+      "id": 17,
+      "name": "Mucilage fermentation",
       "top": [
         "enzymes",
         "sticky mucilage"
       ]
     },
     {
-      "id": 20,
+      "id": 18,
       "name": "Selective cherry picking",
       "top": [
         "only ripe cherries",
@@ -207,14 +188,14 @@
       ]
     },
     {
-      "id": 21,
-      "name": "Depulping coffee cherries",
+      "id": 19,
+      "name": "Coffee pulping",
       "top": [
         "depulper",
         "skin"
       ]
     }
   ],
-  "generated": "2026-11-30 23:30",
+  "generated": "2026-12-01 00:53",
   "model": "deepseek-v4.1-flash:cloud"
 }

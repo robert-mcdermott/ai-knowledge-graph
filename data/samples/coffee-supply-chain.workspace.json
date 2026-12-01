@@ -2972,93 +2972,30 @@
   ],
   "inferred": [
     {
-      "subject": "smallholder farmers",
-      "predicate": "contribute to",
-      "object": "world production",
+      "subject": "green coffee",
+      "predicate": "evaluated for",
+      "object": "Acidity",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
         {
-          "id": "passage_b72e8fb3da5d4c4c053d",
-          "text": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
-          "start": 788,
-          "end": 968,
+          "id": "passage_2e47206ba7f4a0d82b68",
+          "text": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
+          "start": 1858,
+          "end": 1982,
           "page": 1,
           "document_id": "doc_032f36a985ef21056dea",
           "document": "coffee-supply-chain.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Coffee",
-      "predicate": "made from",
-      "object": "Coffea arabica",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Coffee",
-      "predicate": "made from",
-      "object": "Coffea canephora",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Caffeine",
-      "predicate": "found in",
-      "object": "Coffea canephora",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
       "evidence_status": "source-linked"
     },
     {
       "subject": "Brazil",
-      "predicate": "leads",
-      "object": "world production",
+      "predicate": "followed by",
+      "object": "Vietnam",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -3077,72 +3014,30 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Espresso",
-      "predicate": "often contains",
-      "object": "Coffea canephora",
+      "subject": "Vietnam",
+      "predicate": "produces",
+      "object": "Coffee",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
         {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
+          "id": "passage_c0847691faadde301ff8",
+          "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
+          "start": 616,
+          "end": 787,
           "page": 1,
           "document_id": "doc_032f36a985ef21056dea",
           "document": "coffee-supply-chain.txt",
           "status": "source-linked"
         }
       ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "coffee beans",
-      "predicate": "come from",
-      "object": "Coffea arabica",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "coffee beans",
-      "predicate": "come from",
-      "object": "Coffea canephora",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Roasted coffee",
-      "predicate": "includes",
-      "object": "Light roasts",
+      "subject": "Light roasts",
+      "predicate": "contrast with",
+      "object": "Dark roasts",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -3161,22 +3056,12 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Coffee plant",
+      "subject": "genus Coffea",
       "predicate": "includes",
       "object": "Coffea arabica",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        },
         {
           "id": "passage_98f930fa721a26540caf",
           "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
@@ -3186,13 +3071,23 @@
           "document_id": "doc_032f36a985ef21056dea",
           "document": "coffee-supply-chain.txt",
           "status": "source-linked"
+        },
+        {
+          "id": "passage_1cf510d3d84b309d72e4",
+          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+          "start": 153,
+          "end": 457,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
         }
       ],
-      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "source": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
       "evidence_status": "source-linked"
     },
     {
-      "subject": "Coffee plant",
+      "subject": "genus Coffea",
       "predicate": "includes",
       "object": "Coffea canephora",
       "inferred": true,
@@ -3223,40 +3118,9 @@
       "evidence_status": "source-linked"
     },
     {
-      "subject": "coffee cherries",
-      "predicate": "produced by",
-      "object": "Coffea arabica",
-      "inferred": true,
-      "method": "llm_bridge",
-      "evidence": [
-        {
-          "id": "passage_98f930fa721a26540caf",
-          "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
-          "start": 38,
-          "end": 152,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_1cf510d3d84b309d72e4",
-          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-          "start": 153,
-          "end": 457,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
-      "evidence_status": "source-linked"
-    },
-    {
-      "subject": "Intercontinental Exchange",
-      "predicate": "trades",
-      "object": "Coffea arabica",
+      "subject": "Coffea canephora",
+      "predicate": "trades separately from",
+      "object": "arabica commodity price",
       "inferred": true,
       "method": "llm_bridge",
       "evidence": [
@@ -3272,6 +3136,183 @@
         }
       ],
       "source": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Coffea arabica",
+      "predicate": "originated in",
+      "object": "Ethiopia",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_1cf510d3d84b309d72e4",
+          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+          "start": 153,
+          "end": 457,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_7ce6e64470062775fd54",
+          "text": "Arabica originated in the highlands of Ethiopia, which is still regarded as the birthplace of coffee, while robusta is native to central and western Africa.",
+          "start": 458,
+          "end": 614,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "cuppers",
+      "predicate": "evaluate for",
+      "object": "Acidity",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_2e47206ba7f4a0d82b68",
+          "text": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
+          "start": 1858,
+          "end": 1982,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "coffee samples",
+      "predicate": "evaluated for",
+      "object": "Acidity",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_2e47206ba7f4a0d82b68",
+          "text": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
+          "start": 1858,
+          "end": 1982,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Colombian arabica",
+      "predicate": "is type of",
+      "object": "Coffea arabica",
+      "inferred": true,
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_1cf510d3d84b309d72e4",
+          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+          "start": 153,
+          "end": 457,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_c0847691faadde301ff8",
+          "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
+          "start": 616,
+          "end": 787,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Coffea arabica",
+      "predicate": "is species of",
+      "object": "Coffee plant",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_1cf510d3d84b309d72e4",
+          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+          "start": 153,
+          "end": 457,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_98f930fa721a26540caf",
+          "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
+          "start": 38,
+          "end": 152,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Coffea canephora",
+      "predicate": "is species of",
+      "object": "Coffee plant",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_1cf510d3d84b309d72e4",
+          "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+          "start": 153,
+          "end": 457,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+      "evidence_status": "source-linked"
+    },
+    {
+      "subject": "Espresso",
+      "predicate": "uses",
+      "object": "coffee beans",
+      "inferred": true,
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_d940c0ae84d11e6d74fe",
+          "text": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
+          "start": 3149,
+          "end": 3304,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
       "evidence_status": "source-linked"
     },
     {
@@ -3318,7 +3359,7 @@
     },
     {
       "subject": "Coffea arabica",
-      "predicate": "same genus",
+      "predicate": "differs from",
       "object": "Coffea canephora",
       "inferred": true,
       "method": "llm_within",
@@ -3624,8 +3665,8 @@
       "chunks_done": 2,
       "usage": {},
       "cache_hits": 2,
-      "elapsed_seconds": 0.02
+      "elapsed_seconds": 250.57
     }
   ],
-  "updated": "2026-12-01T07:30:25.098682+00:00"
+  "updated": "2026-12-01T08:53:02.934582+00:00"
 }

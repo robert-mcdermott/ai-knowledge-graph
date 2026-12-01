@@ -1,25 +1,42 @@
 {
   "community_names": {
-    "0": "Crewed lunar landings",
-    "1": "Lunar orbit rendezvous",
-    "2": "Apollo 8 mission",
-    "3": "Apollo 13 rescue",
+    "0": "Apollo spacecraft and crews",
+    "1": "Apollo mission architecture",
+    "2": "Apollo 11 Moon landing",
+    "3": "US-Soviet space programs",
     "4": "Apollo 1 fire",
-    "5": "Saturn V development",
-    "6": "Apollo 10 rehearsal",
-    "7": "Post-Apollo cooperation",
-    "8": "Lunar Roving Vehicle",
-    "9": "Apollo 12 Surveyor",
-    "10": "Apollo 14 mission",
-    "11": "Apollo guidance software",
-    "12": "Apollo launch facilities",
-    "13": "Apollo mission control",
-    "14": "Apollo 16 Highlands"
+    "5": "Apollo launch vehicle development",
+    "6": "Apollo 17 lunar mission",
+    "7": "Apollo 15 lunar rover",
+    "8": "Apollo 13 accident",
+    "9": "Apollo 12 Surveyor 3",
+    "10": "Apollo Guidance Computer software",
+    "11": "Houston Mission Control",
+    "12": "Mission Control crisis response",
+    "13": "Apollo 16 landing site"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Crewed lunar landings",
+      "name": "Apollo spacecraft and crews",
+      "top": [
+        "Jim Lovell",
+        "lunar module",
+        "Apollo 7"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Apollo mission architecture",
+      "top": [
+        "Apollo program",
+        "Launch Complex 39",
+        "Project Gemini"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Apollo 11 Moon landing",
       "top": [
         "Moon",
         "Buzz Aldrin",
@@ -27,30 +44,12 @@
       ]
     },
     {
-      "id": 1,
-      "name": "Lunar orbit rendezvous",
-      "top": [
-        "Apollo program",
-        "Project Gemini",
-        "lunar orbit rendezvous"
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Apollo 8 mission",
-      "top": [
-        "Apollo 7",
-        "Apollo 8",
-        "Earth orbit"
-      ]
-    },
-    {
       "id": 3,
-      "name": "Apollo 13 rescue",
+      "name": "US-Soviet space programs",
       "top": [
-        "Apollo 13",
-        "Apollo 13 crew",
-        "Gene Kranz"
+        "John F. Kennedy",
+        "Alan Shepard",
+        "Apollo-Soyuz Test Project"
       ]
     },
     {
@@ -64,7 +63,7 @@
     },
     {
       "id": 5,
-      "name": "Saturn V development",
+      "name": "Apollo launch vehicle development",
       "top": [
         "Saturn V",
         "F-1 engines",
@@ -73,25 +72,16 @@
     },
     {
       "id": 6,
-      "name": "Apollo 10 rehearsal",
+      "name": "Apollo 17 lunar mission",
       "top": [
-        "command module",
-        "lunar module",
-        "Apollo 10"
+        "Gene Cernan",
+        "Harrison Schmitt",
+        "Taurus-Littrow valley"
       ]
     },
     {
       "id": 7,
-      "name": "Post-Apollo cooperation",
-      "top": [
-        "Apollo-Soyuz Test Project",
-        "Apollo hardware",
-        "Skylab space station"
-      ]
-    },
-    {
-      "id": 8,
-      "name": "Lunar Roving Vehicle",
+      "name": "Apollo 15 lunar rover",
       "top": [
         "Lunar Roving Vehicle",
         "David Scott",
@@ -99,8 +89,17 @@
       ]
     },
     {
+      "id": 8,
+      "name": "Apollo 13 accident",
+      "top": [
+        "Apollo 13",
+        "oxygen tank (Apollo 13)",
+        "oxygen tank explosion"
+      ]
+    },
+    {
       "id": 9,
-      "name": "Apollo 12 Surveyor",
+      "name": "Apollo 12 Surveyor 3",
       "top": [
         "parts of Surveyor 3",
         "Surveyor 3",
@@ -109,16 +108,7 @@
     },
     {
       "id": 10,
-      "name": "Apollo 14 mission",
-      "top": [
-        "Alan Shepard",
-        "Apollo 14",
-        "Fra Mauro highlands"
-      ]
-    },
-    {
-      "id": 11,
-      "name": "Apollo guidance software",
+      "name": "Apollo Guidance Computer software",
       "top": [
         "Apollo Guidance Computer",
         "Apollo Guidance Computer flight software",
@@ -126,32 +116,32 @@
       ]
     },
     {
-      "id": 12,
-      "name": "Apollo launch facilities",
+      "id": 11,
+      "name": "Houston Mission Control",
       "top": [
-        "Kennedy Space Center",
-        "Launch Complex 39",
-        "Apollo launches"
-      ]
-    },
-    {
-      "id": 13,
-      "name": "Apollo mission control",
-      "top": [
-        "Johnson Space Center",
         "Mission Control",
+        "Johnson Space Center",
         "Apollo flights"
       ]
     },
     {
-      "id": 14,
-      "name": "Apollo 16 Highlands",
+      "id": 12,
+      "name": "Mission Control crisis response",
+      "top": [
+        "improvised procedures",
+        "Gene Kranz",
+        "Mission Control team"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Apollo 16 landing site",
       "top": [
         "Apollo 16",
         "Descartes Highlands"
       ]
     }
   ],
-  "generated": "2026-11-30 23:30",
+  "generated": "2026-12-01 00:47",
   "model": "deepseek-v4.1-flash:cloud"
 }
