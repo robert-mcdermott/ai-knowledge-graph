@@ -65,3 +65,28 @@ def test_label_and_rel_type_helpers():
     assert cypher_label(None) == "Entity"
     assert cypher_rel_type("led to") == "LED_TO"
     assert cypher_rel_type("  ") == "RELATED_TO"
+
+
+def test_obsidian_vault_has_a_note_per_entity_with_links_evidence_and_safe_file_names(tmp_path):
+    from knowledge_graph.exports import note_names
+    passage = {"id": "p1", "text": "Marie Curie was born  in Warsaw.", "document": "curie.txt"}
+    triples = [
+        {"subject": "Marie Curie", "predicate": "was born in", "object": "Warsaw", "subject_type": "person", "object_type": "place",
+         "time": "1867", "evidence": [passage]},
+        {"subject": "Marie Curie", "predicate": "discovered", "object": "Polonium: a new element?", "object_type": "concept"},
+        {"subject": "Warsaw", "predicate": "is in", "object": "Poland", "inferred": True},
+    ]
+    (vault,) = export_graph(triples, str(tmp_path / "curie.html"), ["obsidian"])
+    assert vault.endswith("curie-vault")
+    files = {p.name for p in (tmp_path / "curie-vault").iterdir()}
+    assert files == {"Marie Curie.md", "Warsaw.md", "Poland.md", "Polonium a new element.md", "Index.md"}
+    curie = (tmp_path / "curie-vault" / "Marie Curie.md").read_text(encoding="utf-8")
+    assert 'type: "person"' in curie and "- was born in [[Warsaw]] (1867)" in curie
+    assert "    > Marie Curie was born in Warsaw. — *curie.txt*" in curie
+    assert "- discovered [[Polonium a new element|Polonium: a new element?]]" in curie  # the link shows the real name
+    warsaw = (tmp_path / "curie-vault" / "Warsaw.md").read_text(encoding="utf-8")
+    assert "## Mentioned by" in warsaw and "- [[Marie Curie]] was born in (1867)" in warsaw
+    assert "- is in [[Poland]] — *inferred*" in warsaw
+    assert "[[Marie Curie]]" in (tmp_path / "curie-vault" / "Index.md").read_text(encoding="utf-8")
+    # Names that differ only by case, or only by a forbidden character, get separate files.
+    assert note_names(["AEC", "aec", "a/b", "a:b"]) == {"AEC": "AEC", "aec": "aec (2)", "a/b": "a b", "a:b": "a b (2)"}

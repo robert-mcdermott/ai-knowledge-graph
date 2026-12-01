@@ -325,5 +325,8 @@ def test_a_saved_view_may_carry_a_timeline_year_but_not_a_broken_one():
     from knowledge_graph.workspace import validate_view
     validate_view({"title": "1903", "state": {"untilYear": 1903, "undated": True}})
     validate_view({"title": "no timeline", "state": {"selected": "a"}})
+    validate_view({"title": "grouped", "state": {"groupedThemes": [0, 3]}})
+    with pytest.raises(WorkspaceError, match="groupedThemes"):
+        validate_view({"title": "bad", "state": {"groupedThemes": "all"}})
     with pytest.raises(WorkspaceError, match="untilYear"):
         validate_view({"title": "bad", "state": {"untilYear": "1903"}})

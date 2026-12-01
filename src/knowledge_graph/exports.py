@@ -1,4 +1,4 @@
-"""Export a knowledge graph to formats other tools understand (GraphML, Cypher, CSV)."""
+"""Export a knowledge graph to formats other tools understand (GraphML, Cypher, CSV, an Obsidian vault)."""
 from __future__ import annotations
 
 import csv
@@ -10,7 +10,7 @@ import networkx as nx
 
 from knowledge_graph.visualization import build_graph_data
 
-EXPORT_FORMATS = ("json", "csv", "graphml", "cypher")
+EXPORT_FORMATS = ("json", "csv", "graphml", "cypher", "obsidian")
 
 
 def export_graph(triples, output_html, formats, graph_data=None):
@@ -32,6 +32,9 @@ def export_graph(triples, output_html, formats, graph_data=None):
         elif fmt == "cypher":
             path = f"{base}.cypher"
             write_cypher(triples, graph_data, path)
+        elif fmt == "obsidian":
+            path = f"{base}-vault"
+            write_obsidian(triples, graph_data, path, title=os.path.basename(base))
         else:
             raise ValueError(f"Unknown export format {fmt!r}; choose from {', '.join(EXPORT_FORMATS)}")
         written.append(path)
@@ -140,3 +143,95 @@ def write_cypher(triples, graph_data, path):
         )
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+
+_NOT_IN_FILENAMES = re.compile(r'[\\/:*?"<>|#^\[\]]+')
+
+
+def note_names(entities):
+    """A file name for each entity that every operating system and Obsidian accept.
+
+    Characters that cannot be in a file name or a wikilink are replaced with a space, and names that
+    would collide on a case-insensitive file system get a number, so no note overwrites another.
+    """
+    names, taken = {}, set()
+    for entity in sorted(entities, key=lambda e: (e.casefold(), e)):
+        base = " ".join(_NOT_IN_FILENAMES.sub(" ", entity).split()).strip(". ")[:120] or "entity"
+        name, n = base, 2
+        while name.casefold() in taken:
+            name, n = f"{base} ({n})", n + 1
+        taken.add(name.casefold())
+        names[entity] = name
+    return names
+
+
+def _yaml(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
+def write_obsidian(triples, graph_data, path, title="Knowledge graph"):
+    """Write an Obsidian vault: one note per entity, linked to the entities it is related to.
+
+    Each note lists what the entity does and what is said of it as wikilinks, with the date, a mark
+    for inferred relationships and the source passage quoted under the claim. An index note lists
+    the themes. Dates shown as values in the page stay plain text here, not notes.
+    """
+    attrs, communities = _node_attrs(graph_data), _community_names(graph_data)
+    values = {n["id"] for n in graph_data.get("valueNodes", [])}
+    entities = sorted({name for t in triples for name in (t["subject"], t["object"])} - values)
+    names = note_names(entities)
+
+    def link(entity):
+        if entity in values:
+            return entity
+        return f"[[{names[entity]}]]" if names[entity] == entity else f"[[{names[entity]}|{entity}]]"
+
+    def claim(t, text):
+        line = f"- {text}"
+        if t.get("time") and t["object"] not in values:
+            line += f" ({t['time']})"
+        if t.get("polarity") in ("negative", "uncertain"):
+            line += f" — {'denied' if t['polarity'] == 'negative' else 'uncertain'}"
+        if t.get("attribution"):
+            line += f" — according to {t['attribution']}"
+        if t.get("inferred"):
+            line += " — *inferred*"
+        lines = [line]
+        for passage in (t.get("evidence") or [])[:2]:
+            quote = " ".join(str(passage.get("text") or "").split())
+            if quote:
+                lines.append(f"    > {quote}" + (f" — *{passage['document']}*" if passage.get("document") else ""))
+        return lines
+
+    os.makedirs(path, exist_ok=True)
+    outgoing, incoming = {e: [] for e in entities}, {e: [] for e in entities}
+    for t in triples:
+        outgoing[t["subject"]].extend(claim(t, f"{t['predicate']} {link(t['object'])}"))
+        if t["object"] not in values:
+            incoming[t["object"]].extend(claim(t, f"{link(t['subject'])} {t['predicate']}"))
+    for entity in entities:
+        node = attrs.get(entity, {})
+        front = ["---"]
+        if node.get("type"):
+            front.append(f"type: {_yaml(node['type'])}")
+        if node.get("community") in communities:
+            front.append(f"theme: {_yaml(communities[node['community']])}")
+        if node.get("aliases"):
+            front.append("aliases: [" + ", ".join(_yaml(a) for a in node["aliases"]) + "]")
+        body = front + ["---", "", f"# {entity}", ""]
+        if outgoing[entity]:
+            body += ["## Relationships", ""] + outgoing[entity] + [""]
+        if incoming[entity]:
+            body += ["## Mentioned by", ""] + incoming[entity] + [""]
+        with open(os.path.join(path, names[entity] + ".md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(body))
+    index = [f"# {title}", "", f"{len(entities)} entities and {len(triples)} relationships.", ""]
+    for community in graph_data["meta"]["communities"]:
+        members = sorted((n for n in entities if attrs.get(n, {}).get("community") == community["id"]),
+                         key=lambda n: -(attrs[n].get("degree") or 0))
+        if members:
+            index += [f"## {communities[community['id']]}", "", ", ".join(link(m) for m in members), ""]
+    index_name = "Index" if "index" not in {n.casefold() for n in names.values()} else "Index of this graph"
+    with open(os.path.join(path, index_name + ".md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(index))
+    return path

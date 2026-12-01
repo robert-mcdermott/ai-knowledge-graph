@@ -16,7 +16,7 @@ Turn documents into a knowledge map you can explore, question, correct, and grow
 - **Choose the task.** General reading, research literature, and organizations profiles guide extraction. Relationships preserve negation, time, attribution, and full predicate text when supplied by the model.
 - **See what is happening.** Check the model connection, try a short extraction, inspect progress and extraction usage, cancel work, and retry partial runs.
 
-The lightweight core still exports JSON, CSV, GraphML, Cypher, and self-contained HTML. It needs no database or vector service. New generation and chat use an OpenAI-compatible chat completions endpoint; exploring existing graphs does not require one.
+The lightweight core still exports JSON, CSV, GraphML, Cypher, an Obsidian vault, and self-contained HTML. It needs no database or vector service. New generation and chat use an OpenAI-compatible chat completions endpoint; exploring existing graphs does not require one.
 
 ## Quick start
 
@@ -114,7 +114,7 @@ Then ask, for example, "What does my research collection say about radium, and w
 
 **Share view** copies a link with the current view in its URL. Recipients need access to the same graph URL; a localhost link only works on your machine. For a portable result, export the HTML story instead.
 
-**Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow, by month when the dates name months and by year otherwise, with a line saying what each step adds. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. **Communities** filters by community, entity type, relationship, and minimum connections. **Display** contains physics, labels, inferred-edge visibility, fitting, and statistics. **Export** writes visible triples as JSON/CSV or an image as PNG. Dark mode is remembered in the browser.
+A graph of more than 300 entities opens with each theme drawn as one circle; click a circle to open it, or use **Group themes** (`g`) to regroup or open them all. **Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow, by month when the dates name months and by year otherwise, with a line saying what each step adds. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. **Communities** filters by community, entity type, relationship, and minimum connections. **Display** contains physics, labels, inferred-edge visibility, fitting, and statistics. **Export** writes visible triples as JSON/CSV or an image as PNG. Dark mode is remembered in the browser.
 
 Static pages can save views in browser storage and export stories. Persistent claim corrections, collection changes, and model-backed chat require `graph-serve`.
 
@@ -136,7 +136,7 @@ Full relationship text and qualifiers remain in JSON and exports. Claim identity
 | `name.workspace.json` | Versioned sources, original claims, corrections, saved views, and recent run summaries |
 | `name.html` | Portable explorer, including evidence and saved views |
 | `name.meta.json` | Stored community names and generation metadata |
-| `name.csv`, `.graphml`, `.cypher` | Optional exports |
+| `name.csv`, `.graphml`, `.cypher`, `name-vault/` | Optional exports (`--export csv,graphml,cypher,obsidian`); the vault is a folder of linked Obsidian notes |
 
 Keep the workspace sidecar with its JSON file. It is authoritative when present; edit through the app instead of modifying only the flat export. Older triples files still open without a migration. Their old source snippets remain unverified until regenerated from the original documents.
 

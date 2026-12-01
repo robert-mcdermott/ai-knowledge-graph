@@ -147,7 +147,8 @@ class GraphStore:
                                       theme=vis.get("theme", "light"), edge_labels=vis.get("edge_labels", "auto"),
                                       title_case=vis.get("title_case", True),
                                       collapse_parallel_edges=vis.get("collapse_parallel_edges", True),
-                                      dates_as_values=vis.get("dates_as_values", True))
+                                      dates_as_values=vis.get("dates_as_values", True),
+                                      group_themes_above=vis.get("group_themes_above", 300))
         attach_workspace(graph_data, workspace)
         graph_data["meta"]["chatEndpoint"] = f"/api/chat/{quote(name)}"
         graph_data["meta"]["workspaceEndpoint"] = f"/api/workspaces/{quote(name)}"

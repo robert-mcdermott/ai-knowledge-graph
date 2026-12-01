@@ -603,7 +603,7 @@ def main():
     parser.add_argument('--no-cache', action='store_true',
                         help='Do not read or write the LLM response cache (llm.cache_dir)')
     parser.add_argument('--export', type=str, default='json', metavar='FORMATS',
-                        help='Comma-separated extra outputs written next to the HTML: json (always), csv, graphml, cypher')
+                        help='Comma-separated extra outputs written next to the HTML: json (always), csv, graphml, cypher, obsidian (a folder of linked notes)')
     parser.add_argument('--library-path', type=str, metavar='DIR',
                         help='Reference the vis-network library from DIR (copied there if missing) instead of embedding it; '
                              'useful when publishing many pages, e.g. on GitHub Pages')

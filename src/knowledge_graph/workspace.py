@@ -212,7 +212,7 @@ def validate_view(view):
     state = view.get("state", {})
     if not isinstance(state, dict):
         raise WorkspaceError("A view state must be an object")
-    for field in ("hiddenCommunities", "hiddenTypes"):
+    for field in ("hiddenCommunities", "hiddenTypes", "groupedThemes"):
         if field in state and (not isinstance(state[field], list) or any(not isinstance(v, (str, int)) for v in state[field])):
             raise WorkspaceError(f"View {field} must be a list")
     for field in ("selected", "pathTarget", "focusRoot", "document", "predicate", "edgeLabels"):

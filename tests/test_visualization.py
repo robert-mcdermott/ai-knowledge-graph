@@ -58,7 +58,7 @@ def test_embedded_data_matches_triples(page):
 def test_title_and_ui_present(page):
     html, _ = page
     assert "<title>Knowledge Graph – " in html
-    for element in ('id="search"', 'id="details"', 'id="legend"', 'id="btn-inferred"', 'id="export-png"'):
+    for element in ('id="search"', 'id="details"', 'id="legend"', 'id="btn-inferred"', 'id="export-png"', 'id="btn-groups"'):
         assert element in html
     assert "{{" not in html  # every placeholder rendered
 
@@ -208,3 +208,10 @@ def test_dates_become_values_on_their_entity_instead_of_nodes(tmp_path):
     from knowledge_graph.exports import export_graph
     paths = export_graph(triples, str(tmp_path / "g.html"), ["graphml", "cypher"], data)
     assert "12 April 1945" in open(paths[0], encoding="utf-8").read()
+
+
+def test_a_large_graph_tells_the_page_to_open_with_themes_grouped():
+    triples = [{"subject": "a", "predicate": "knows", "object": "b"}]
+    assert build_graph_data(triples)["meta"]["groupThemesAbove"] == 300
+    assert build_graph_data(triples, group_themes_above=0)["meta"]["groupThemesAbove"] == 0
+    assert build_graph_data(triples, group_themes_above=-5)["meta"]["groupThemesAbove"] == 0
