@@ -254,6 +254,66 @@ class LLMClient:
                 self._resolved_token_param = token_param
             return self._parse(http)
 
+    def stream(self, user_prompt: str, system_prompt: str | None = None):
+        """Yield the reply's text as the model writes it.
+
+        For answers a person is waiting for (chat). Nothing is cached and nothing is retried once text
+        has started to arrive. A server that ignores ``stream`` and sends one JSON reply is handled:
+        the whole reply is yielded at once. Raises like :meth:`complete` when the request fails or the
+        reply is empty; a reply cut off by the output limit ends where it was cut.
+        """
+        token_param = self._resolved_token_param or "max_tokens"
+        for _ in range(2):  # at most one switch to max_completion_tokens
+            payload = dict(self._build_payload(user_prompt, system_prompt, token_param), stream=True)
+            try:
+                http = self._session.post(self.base_url, headers=self._headers(), json=payload, timeout=self.timeout, stream=True)
+            except (requests.ConnectionError, requests.Timeout) as exc:
+                raise LLMRequestError(f"Could not reach {self.base_url}: {exc}") from exc
+            if (http.status_code == 400 and token_param == "max_tokens" and self.token_param == "auto"
+                    and "max_completion_tokens" in (http.text or "")):
+                token_param = self._resolved_token_param = "max_completion_tokens"
+                continue
+            break
+        if http.status_code != 200:
+            raise LLMRequestError(f"API request failed (HTTP {http.status_code}) for model {self.model!r}: {(http.text or '')[:600]}")
+        if "text/event-stream" not in (http.headers.get("Content-Type") or ""):
+            response = self._parse(http)
+            if not response.content.strip():
+                raise LLMEmptyResponseError(self._empty_message(response))
+            yield response.content
+            return
+        wrote = False
+        try:
+            for raw in http.iter_lines():
+                line = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
+                if not line.startswith("data:"):
+                    continue
+                data = line[5:].strip()
+                if data == "[DONE]":
+                    break
+                try:
+                    event = json.loads(data)
+                    delta = (event.get("choices") or [{}])[0].get("delta") or {}
+                except (ValueError, AttributeError, IndexError):
+                    continue
+                if isinstance(event.get("usage"), dict):
+                    with self._metrics_lock:
+                        for key, value in event["usage"].items():
+                            if isinstance(value, (int, float)):
+                                self.usage[key] = self.usage.get(key, 0) + value
+                text = delta.get("content")
+                if isinstance(text, str) and text:
+                    wrote = True
+                    yield text
+        except requests.RequestException as exc:
+            raise LLMRequestError(f"The reply from {self.base_url} stopped part way: {exc}") from exc
+        finally:
+            http.close()
+        if not wrote:
+            raise LLMEmptyResponseError(
+                f"Model {self.model!r} returned no text. A reasoning model may have spent its whole output "
+                f"limit thinking; raise llm.max_tokens (now {self.max_tokens}).")
+
     # ---- helpers ---------------------------------------------------------- #
     def _headers(self) -> dict[str, str]:
         headers = {"Content-Type": "application/json"}

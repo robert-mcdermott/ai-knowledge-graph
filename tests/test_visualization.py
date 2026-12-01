@@ -180,7 +180,9 @@ def test_dated_relationships_carry_a_year_and_the_page_gets_a_timeline_span():
     data = build_graph_data(triples)
     assert [e.get("year") for e in data["edges"]] == [1894, 1895, None, None]
     assert [(e.get("when"), e.get("month")) for e in data["edges"]] == [(1894.0, None), (1895.5, 7), (None, None), (None, None)]
-    assert data["meta"]["timeline"] == {"first": 1894, "last": 1895, "dated": 2, "months": 1}
+    assert data["meta"]["timeline"] == {"first": 1894, "last": 1895, "dated": 2, "months": 1, "days": 0}
+    dated = build_graph_data([{"subject": "a", "predicate": "met", "object": "b", "time": "6 August 1945"}])
+    assert (dated["edges"][0]["month"], dated["edges"][0]["day"]) == (8, 6) and dated["meta"]["timeline"]["days"] == 1
     assert build_graph_data(triples[2:])["meta"]["timeline"] == {"dated": 0}
 
 

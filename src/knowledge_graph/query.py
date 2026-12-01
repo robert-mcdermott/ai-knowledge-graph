@@ -29,7 +29,7 @@ import networkx as nx
 
 from knowledge_graph.config import load_config
 from knowledge_graph.entity_standardization import _singularize
-from knowledge_graph.llm import LLMClient, LLMError, extract_json_from_text
+from knowledge_graph.llm import LLMClient, LLMError, extract_json_from_text, strip_reasoning
 from knowledge_graph.logging_utils import configure_logging
 from knowledge_graph.prompts import prompt_factory, system_prompt_for
 
@@ -281,10 +281,37 @@ class GraphChat:
 
     def ask(self, question, extracted_only=False):
         with self._lock:
-            return self._ask(question, extracted_only)
+            context = self._prepare(question, extracted_only)
+            reply = self.client.complete(context["prompt"], system_prompt_for("query_system", self.config))
+            return self._finish(context, reply)
 
-    def _ask(self, question, extracted_only=False):
-        """Return a dict with the answer, the seed entities, and the cited facts."""
+    def ask_stream(self, question, extracted_only=False):
+        """Answer as :meth:`ask` does, yielding the answer while the model writes it.
+
+        Yields ``("context", {...})`` once retrieval is done (the entities the question matched and
+        the claim behind each fact number the model was shown), then ``("delta", text)`` for each
+        piece of the reply, then ``("done", result)`` with the same result :meth:`ask` returns.
+        A client without streaming gives the whole answer as one piece.
+        """
+        with self._lock:
+            context = self._prepare(question, extracted_only)
+            index, numbering = context["index"], context["numbering"]
+            yield "context", {"seeds": context["seeds"], "mode": "overview" if context["broad"] else "focused",
+                              "facts_considered": len(context["kept"]),
+                              "numbered": {str(n): index.triples[i].get("id") for n, i in numbering.items()}}
+            system = system_prompt_for("query_system", self.config)
+            parts = []
+            if hasattr(self.client, "stream"):
+                for piece in self.client.stream(context["prompt"], system):
+                    parts.append(piece)
+                    yield "delta", piece
+            else:
+                parts.append(self.client.complete(context["prompt"], system))
+                yield "delta", parts[0]
+            yield "done", self._finish(context, strip_reasoning("".join(parts)))
+
+    def _prepare(self, question, extracted_only=False):
+        """Retrieve the facts for a question and build the prompt."""
         broad = bool(re.search(r"main themes|overview|summari[sz]e|across (?:the |my )?documents|big picture|主要主题|总结", question, re.I))
         index = GraphIndex.build([t for t in self.index.triples if not t.get("inferred")]) if extracted_only else self.index
         seeds = self.seeds_for(question) if not broad else []
@@ -306,8 +333,13 @@ class GraphChat:
         facts_text, numbering = format_facts(index, kept)
         history = self.history[-self.history_turns:] if self.history_turns else []
         history_text = "\n".join(f"Q: {q}\nA: {a}" for q, a in history)
-        user_prompt = prompt_factory.get_prompt("query_user", question, facts_text or "(no facts found)", history_text)
-        reply = self.client.complete(user_prompt, system_prompt_for("query_system", self.config))
+        prompt = prompt_factory.get_prompt("query_user", question, facts_text or "(no facts found)", history_text)
+        return {"question": question, "broad": broad, "index": index, "seeds": seeds, "kept": kept, "used": used,
+                "numbering": numbering, "prompt": prompt}
+
+    def _finish(self, context, reply):
+        """Turn the model's reply into the result dict: the answer, the seed entities, and the cited facts."""
+        question, index, numbering, seeds = context["question"], context["index"], context["numbering"], context["seeds"]
         answer, cited = parse_answer(reply)
         facts = [index.triples[numbering[n]] for n in cited if n in numbering]
         citations = {str(n): index.triples[numbering[n]] for n in cited if n in numbering}
@@ -318,8 +350,8 @@ class GraphChat:
         self.last_seeds = seeds
         return {"question": question, "answer": answer, "seeds": seeds, "facts": facts,
                 "citations": citations, "citation_status": "invalid" if any(n not in numbering for n in cited)
-                else "linked" if facts else "uncited", "mode": "overview" if broad else "focused",
-                "facts_considered": len(kept), "context_tokens_estimate": used}
+                else "linked" if facts else "uncited", "mode": "overview" if context["broad"] else "focused",
+                "facts_considered": len(context["kept"]), "context_tokens_estimate": context["used"]}
 
 
 def passage_search(index, question):

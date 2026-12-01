@@ -22,7 +22,7 @@ class FakeSession:
         self.script = list(script)
         self.calls = []
 
-    def post(self, url, headers=None, json=None, timeout=None):
+    def post(self, url, headers=None, json=None, timeout=None, stream=False):
         self.calls.append({"url": url, "headers": headers, "json": json, "timeout": timeout})
         item = self.script.pop(0)
         if isinstance(item, Exception):
@@ -38,3 +38,21 @@ def completion(content, finish_reason="stop", reasoning=None, completion_tokens=
         "choices": [{"message": message, "finish_reason": finish_reason}],
         "usage": {"completion_tokens": completion_tokens},
     })
+
+
+class FakeStream(FakeResponse):
+    """A server-sent-events reply: one ``data:`` line per piece, as OpenAI-compatible servers send."""
+
+    def __init__(self, pieces, reasoning=()):
+        super().__init__(200, headers={"Content-Type": "text/event-stream; charset=utf-8"})
+        events = [{"choices": [{"delta": {"reasoning": r}}]} for r in reasoning]
+        events += [{"choices": [{"delta": {"content": p}}]} for p in pieces]
+        events.append({"choices": [{"delta": {}, "finish_reason": "stop"}], "usage": {"completion_tokens": len(pieces)}})
+        self.lines = [b": keep-alive", b""] + [("data: " + json.dumps(e)).encode() for e in events] + [b"data: [DONE]"]
+        self.closed = False
+
+    def iter_lines(self):
+        yield from self.lines
+
+    def close(self):
+        self.closed = True

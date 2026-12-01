@@ -219,34 +219,49 @@
   // ---------- timeline: the graph as it stood at a given year, or month when the span is short ----------
   const span=meta.timeline||{dated:0};
   const timelineReady=span.dated>=5&&span.last>span.first;
-  // Step by month when a good share of the dated claims name one.
-  const tlUnit=(span.months>=5&&span.months*3>=span.dated)?12:1;
+  // Step by the finest unit that several dated claims carry: day, month or year. The steps are the
+  // dates on which something happened, so finer steps cost nothing where the dates are coarse.
+  const tlUnit=span.days>=5?372:span.months>=5?12:1;
   const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  // A claim's place on the slider. With monthly steps a claim dated only by its year counts from that
-  // year's December: "1945" must not appear before "August 1945".
-  function tickOf(r) { return r.year==null?null:tlUnit===1?r.year:(r.month?Math.floor(r.when*12+1e-3):r.year*12+11); }
+  // A claim's place on the slider, counting 31 days to every month so the numbers stay simple. A claim
+  // dated more coarsely than the steps counts from the end of its year or month: "1945" must not
+  // appear before "August 1945", nor "August 1945" before "6 August 1945".
+  function tickOf(r) {
+    if(r.year==null) return null;
+    if(tlUnit===1) return r.year;
+    const month=r.month?r.month-1:11;
+    if(tlUnit===12) return r.year*12+month;
+    return r.year*372+month*31+(r.month&&r.day?r.day-1:30);
+  }
   const ticks=relations.map(tickOf).filter(t=>t!=null), tickFirst=Math.min(...ticks), tickLast=Math.max(...ticks);
-  // The slider moves through the years or months in which something happened, not through empty time:
+  // The slider moves through the dates on which something happened, not through empty time:
   // every notch changes the graph, and a few late dates do not squeeze the busy years into a sliver.
   const steps=[...new Set(ticks)].sort((a,b)=>a-b);
   function stepIndex(t) { let i=0; while(i+1<steps.length&&steps[i+1]<=t)i++; return i; }
-  // With monthly steps the stored value is the middle of the month, so it is never a whole number.
-  function untilTick() { return tlUnit===1?Math.round(state.untilYear):Math.floor(state.untilYear*12+1e-6); }
-  function tickValue(t) { return tlUnit===1?t:Math.round((t+0.5)/12*1e4)/1e4; }
+  // With monthly or daily steps the stored value is the middle of the step, so it is never a whole number.
+  function untilTick() { return tlUnit===1?Math.round(state.untilYear):Math.floor(state.untilYear*tlUnit+1e-6); }
+  function tickValue(t) { return tlUnit===1?t:Math.round((t+0.5)/tlUnit*1e6)/1e6; }
   function afterTimeline(r) { return tickOf(r)>untilTick(); }
-  function tickLabel(t) { return tlUnit===1?String(t):t%12===11?`the end of ${Math.floor(t/12)}`:`${MONTH_NAMES[((t%12)+12)%12]} ${Math.floor(t/12)}`; }
+  function tickLabel(t, heading) {
+    if(tlUnit===1) return String(t);
+    const year=Math.floor(t/tlUnit), rest=t-year*tlUnit, month=tlUnit===12?rest:Math.floor(rest/31), day=tlUnit===12?null:rest%31;
+    if(month===11&&(day===null||day===30)) return heading?`In ${year}`:`the end of ${year}`;
+    if(day===null) return `${MONTH_NAMES[month]} ${year}`;
+    if(day===30) return heading?`${MONTH_NAMES[month]} ${year}`:`the end of ${MONTH_NAMES[month]} ${year}`;
+    return `${day+1} ${MONTH_NAMES[month]} ${year}`;
+  }
   let timelineTimer=null;
   function showYear() {
     const until=untilTick(), dated=ticks.filter(t=>t<=until).length;
     $('timeline-label').textContent=`up to ${tickLabel(until)} · ${dated} of ${span.dated} dated`;
     // What this step adds, so the timeline reads as a sequence of events and not only a growing graph.
     const fresh=relations.filter(r=>tickOf(r)===until).sort((x,y)=>(x.inferred?1:0)-(y.inferred?1:0)||(x.when||0)-(y.when||0));
-    $('timeline-news').innerHTML=fresh.length?`<b>${esc(tlUnit===12&&until%12===11?'In '+Math.floor(until/12):tickLabel(until))}:</b> `+
+    $('timeline-news').innerHTML=fresh.length?`<b>${esc(tickLabel(until,true))}:</b> `+
       fresh.slice(0,3).map(r=>esc(`${labelOf(r.from)} ${r.label} ${labelOf(r.to)}`)).join(' · ')+(fresh.length>3?` · and ${fresh.length-3} more`:''):'';
   }
   function setTick(t) { state.untilYear=tickValue(t); $('timeline-year').value=stepIndex(t); showYear(); applyFilters(); }
   // A view saved before the timeline had months names a whole year: show all of that year.
-  function tickFromSaved(value) { return Math.max(tickFirst,Math.min(tickLast,tlUnit===1?Math.round(value):Number.isInteger(value)?value*12+11:Math.floor(value*12+1e-6))); }
+  function tickFromSaved(value) { return Math.max(tickFirst,Math.min(tickLast,tlUnit===1?Math.round(value):Number.isInteger(value)?value*tlUnit+tlUnit-1:Math.floor(value*tlUnit+1e-6))); }
   function stopTimeline() { clearInterval(timelineTimer); timelineTimer=null; $('timeline-play').textContent='Play'; }
   function toggleTimeline(open) {
     const show=open===undefined?$('timeline').classList.contains('hidden'):open;
@@ -257,8 +272,8 @@
   if(timelineReady){
     $('btn-timeline').classList.remove('hidden');
     Object.assign($('timeline-year'),{min:0,max:steps.length-1,step:1,value:steps.length-1});
-    if(tlUnit===12){ $('btn-timeline').title='Show the graph as it stood in a given month (t)'; $('timeline-play').title='Play through the months'; $('timeline-year').setAttribute('aria-label','Show relationships up to this month'); }
-    $('timeline-year').title=tlUnit===12?'Each step is a month in which something happened. A claim dated only by its year appears at the end of that year.':'Each step is a year in which something happened.';
+    if(tlUnit>1){ const unit=tlUnit===12?'month':'day'; $('btn-timeline').title=`Show the graph as it stood on a given ${unit} (t)`; $('timeline-play').title=`Play through the ${unit}s`; $('timeline-year').setAttribute('aria-label',`Show relationships up to this ${unit}`); }
+    $('timeline-year').title=tlUnit===372?'Each step is a day on which something happened. A claim dated only by its month or year appears at the end of it.':tlUnit===12?'Each step is a month in which something happened. A claim dated only by its year appears at the end of that year.':'Each step is a year in which something happened.';
     $('btn-timeline').onclick=()=>toggleTimeline();
     $('timeline-close').onclick=()=>toggleTimeline(false);
     $('timeline-year').oninput=()=>{stopTimeline();setTick(steps[Number($('timeline-year').value)]);};
@@ -268,7 +283,7 @@
       // Step through the years or months that have something new, so a long quiet stretch does not stall the animation.
       let i=untilTick()>=tickLast?0:Math.max(0,steps.findIndex(t=>t>untilTick()));
       $('timeline-play').textContent='Pause'; setTick(steps[i]);
-      timelineTimer=setInterval(()=>{ i++; if(i>=steps.length){stopTimeline();return;} setTick(steps[i]); },tlUnit===12?700:900);
+      timelineTimer=setInterval(()=>{ i++; if(i>=steps.length){stopTimeline();return;} setTick(steps[i]); },tlUnit>1?700:900);
     };
   }
   $('btn-discover').onclick=()=>togglePanel('discover');$('btn-stories').onclick=()=>togglePanel('stories');$('btn-sources').onclick=()=>togglePanel('sources-panel');$('btn-review').onclick=()=>togglePanel('review-panel');

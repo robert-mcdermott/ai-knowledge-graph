@@ -931,23 +931,72 @@ const KG = {{ data_json }};
     return `<div class="fact" data-node="${esc(t.subject)}" title="${title}"><span>${esc(t.subject)}</span>` +
            `<span class="pred">→ ${esc(t.predicate)} →</span><span>${esc(t.object)}</span><span class="tag ${t.inferred ? '' : 'extracted'}">${tag}</span></div>`;
   }
+  // The claims an answer cites are selected on the graph, while it is being written and afterwards.
+  function showCited(claimIds) {
+    const cited = relations.filter(r => claimIds.has(r.claim_id));
+    if (!cited.length) return [];
+    const drawn = [...new Set(cited.map(r => visualOf.get(r.id)))].filter(id => edges.get(id) && !edges.get(id).hidden);
+    try { network.setSelection({ nodes: [], edges: drawn }, { unselectAll: true, highlightEdges: false }); } catch (_) {}
+    return [...new Set(cited.flatMap(r => [r.from, r.to]))];
+  }
+  function renderReply(node, data) {
+    // "[2]" and each number in "[2, 47, 50]" link to the claim they cite.
+    const answerHtml=renderAnswer(data.answer||'').replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g,(all,group)=>{const ns=group.split(/\s*,\s*/);return ns.some(n=>data.citations&&data.citations[n])?'['+ns.map(n=>data.citations[n]?`<button class="citation" data-citation="${n}">${n}</button>`:n).join(', ')+']':all;});
+    node.innerHTML = `<div class="a">${answerHtml}</div><p class="muted">${data.citation_status==='linked'?'Citations linked to graph evidence.':data.citation_status==='invalid'?'Some citations could not be resolved. Treat this answer as unverified.':'No citations supplied. Treat this answer as unverified.'}</p>` + (data.facts || []).map(factRow).join('');
+    node.querySelectorAll('[data-citation]').forEach(b=>b.onclick=()=>{const t=data.citations[b.dataset.citation];const r=relations.concat(facts).find(r=>t.id?r.claim_id===t.id:r.from===t.subject&&r.to===t.object&&r.label===t.predicate); if(r)inspectClaim(r.claim_id);});
+    node.querySelectorAll('.fact[data-node]').forEach(el => el.onclick = () => select(el.dataset.node, true));
+  }
   async function askGraph(question) {
     const log = $('chat-log');
     log.insertAdjacentHTML('beforeend', `<div class="q">${esc(question)}</div><div class="thinking">Thinking…</div>`);
     log.scrollTop = log.scrollHeight;
     const thinking = log.lastElementChild;
+    const replyNode = document.createElement('div');
+    const request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, session:sessionId, extracted_only:$('chat-extracted').checked }) };
     try {
-      const res = await fetch(chatEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, session:sessionId, extracted_only:$('chat-extracted').checked }) });
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error || data.detail || res.statusText);
-      const answerHtml=renderAnswer(data.answer||'').replace(/\[(\d+)\]/g,(all,n)=>data.citations&&data.citations[n]?`<button class="citation" data-citation="${n}">[${n}]</button>`:all);
-      const replyNode=document.createElement("div");
-      replyNode.innerHTML = `<div class="a">${answerHtml}</div><p class="muted">${data.citation_status==='linked'?'Citations linked to graph evidence.':data.citation_status==='invalid'?'Some citations could not be resolved. Treat this answer as unverified.':'No citations supplied. Treat this answer as unverified.'}</p>` + (data.facts || []).map(factRow).join('');
-      thinking.replaceWith(replyNode);
-      replyNode.querySelectorAll('[data-citation]').forEach(b=>b.onclick=()=>{const t=data.citations[b.dataset.citation];const r=relations.concat(facts).find(r=>t.id?r.claim_id===t.id:r.from===t.subject&&r.to===t.object&&r.label===t.predicate); if(r)inspectClaim(r.claim_id);});
-      replyNode.querySelectorAll('.fact[data-node]').forEach(el => el.onclick = () => select(el.dataset.node, true));
+      const res = await fetch(chatEndpoint + '/stream', request);
+      if (!res.ok || !res.body) {  // an older server, or a proxy that will not stream: ask the plain way
+        const plain = res.status === 404 || !res.body ? await fetch(chatEndpoint, request) : res;
+        const data = await plain.json();
+        if (!plain.ok || data.error) throw new Error(data.error || data.detail || plain.statusText);
+        renderReply(replyNode, data); thinking.replaceWith(replyNode);
+      } else {
+        const reader = res.body.getReader(), decoder = new TextDecoder();
+        let pending = '', written = '', numbered = {}, result = null, started = false;
+        const citedSoFar = new Set();
+        const handle = event => {
+          if (event.type === 'context') { numbered = event.numbered || {}; thinking.textContent = `Reading ${event.facts_considered} relationships…`; }
+          else if (event.type === 'delta') {
+            written += event.text;
+            if (!started) { started = true; replyNode.innerHTML = '<div class="a"></div>'; thinking.replaceWith(replyNode); }
+            // The reply ends with a "Facts used: [...]" line for the program; keep it off the screen.
+            replyNode.firstChild.innerHTML = renderAnswer(written.replace(/\n?\s*facts?\s+used\s*:[\s\S]*$/i, ''));
+            let grew = false;
+            (written.match(/\[(\d+(?:\s*,\s*\d+)*)\]/g) || []).forEach(group => (group.match(/\d+/g) || []).forEach(n => { const id = numbered[n]; if (id && !citedSoFar.has(id)) { citedSoFar.add(id); grew = true; } }));
+            if (grew) showCited(citedSoFar);
+            log.scrollTop = log.scrollHeight;
+          }
+          else if (event.type === 'done') result = event.result;
+          else if (event.type === 'error') throw new Error(event.error);
+        };
+        for (;;) {
+          const { value, done } = await reader.read();
+          pending += decoder.decode(value || new Uint8Array(), { stream: !done });
+          const lines = pending.split('\n'); pending = lines.pop();
+          lines.filter(line => line.trim()).forEach(line => handle(JSON.parse(line)));
+          if (done) break;
+        }
+        if (pending.trim()) handle(JSON.parse(pending));
+        if (!result) throw new Error('The answer stopped before it was finished.');
+        renderReply(replyNode, result);
+        if (!started) thinking.replaceWith(replyNode);
+        // Bring what the answer rests on into view: open grouped themes and fit to the cited entities.
+        const ends = showCited(new Set(Object.values(result.citations || {}).map(t => t.id).filter(Boolean)));
+        if (ends.length && !state.selected) { reveal(ends); showCited(new Set(Object.values(result.citations).map(t => t.id))); network.fit({ nodes: ends.filter(n => nodes.get(n) && !nodes.get(n).hidden), animation: true }); }
+      }
     } catch (e) {
-      thinking.outerHTML = `<div class="err">Error: ${esc(e.message || e)}</div>`;
+      const failed = `<div class="err">Error: ${esc(e.message || e)}</div>`;
+      if (thinking.isConnected) thinking.outerHTML = failed; else replyNode.insertAdjacentHTML('beforeend', failed);
     }
     log.scrollTop = log.scrollHeight;
   }

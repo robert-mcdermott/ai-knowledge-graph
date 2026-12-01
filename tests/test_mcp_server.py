@@ -267,8 +267,9 @@ def test_server_lists_tools_with_schemas_and_hints(kg, graphs):
     tools, instructions = run_client(kg, scenario)
     by_name = {t.name: t for t in tools}
     assert set(by_name) == {"kg_list_collections", "kg_get_overview", "kg_search_entities", "kg_get_entity",
-                            "kg_search_claims", "kg_find_path", "kg_get_claim", "kg_preview_document", "kg_add_document"}
-    assert all(t.annotations.read_only_hint for name, t in by_name.items() if name != "kg_add_document")
+                            "kg_search_claims", "kg_find_path", "kg_get_claim", "kg_preview_document", "kg_add_document",
+                            "kg_suggest_merges", "kg_reject_claim", "kg_merge_entities"}
+    assert all(t.annotations.read_only_hint for name, t in by_name.items() if name not in ("kg_add_document", "kg_reject_claim", "kg_merge_entities"))
     add = by_name["kg_add_document"]
     assert add.annotations.read_only_hint is False and add.annotations.open_world_hint is True
     assert set(add.input_schema["required"]) == {"collection", "name", "text"} and "ctx" not in add.input_schema["properties"]
@@ -333,3 +334,74 @@ def test_inferred_claims_that_were_checked_carry_their_passage(graphs, kg):
     assert kg.get_claim("history", claims["enabled"]["id"])["passages"][0]["document"] == "a.txt"
     unchecked = kg.get_entity("history", "engine")["claims"][0]
     assert unchecked["kind"] == "inferred" and "passage" not in unchecked and "checked_against" not in unchecked
+
+
+# ------------------------------------------------------------- corrections
+def test_a_claim_can_be_rejected_and_restored(graphs, kg):
+    cid = kg.search_claims("history", "steam engine railways")["claims"][0]["id"]
+    out = kg.reject_claim("history", cid)
+    assert out["status"] == "rejected" and out["claim"]["id"] == cid
+    assert cid not in {c["id"] for c in kg.search_claims("history", "steam engine railways")["claims"]}
+    assert cid in load_workspace(str(graphs / "history.json"))["overrides"]["rejected"]
+    assert kg.reject_claim("history", cid, restore=True)["status"] == "restored"
+    assert cid in {c["id"] for c in kg.search_claims("history", "steam engine railways")["claims"]}
+    with pytest.raises(ToolFailure, match="No claim with id"):
+        kg.reject_claim("history", "nope")
+
+
+def test_two_names_can_be_merged_and_the_merge_undone(graphs, kg):
+    out = kg.merge_entities("history", "eli whitney", "James Watt")   # names are matched without regard to case
+    assert (out["status"], out["source"], out["target"]) == ("merged", "Eli Whitney", "James Watt")
+    assert kg.get_entity("history", "Eli Whitney")["entity"] == "James Watt"   # the old name is an alias now
+    assert kg.merge_entities("history", "Eli Whitney", undo=True)["was_merged_into"] == "James Watt"
+    assert kg.get_entity("history", "Eli Whitney")["entity"] == "Eli Whitney"
+    with pytest.raises(ToolFailure, match="not merged"):
+        kg.merge_entities("history", "Eli Whitney", undo=True)
+    with pytest.raises(ToolFailure, match="same entity"):
+        kg.merge_entities("history", "Watt", "James Watt")           # an alias of the target
+    suggestions = kg.suggest_merges("history")
+    assert suggestions["count"] == len(suggestions["suggestions"])
+
+
+def test_corrections_are_refused_when_read_only(graphs):
+    locked = Collections(str(graphs), CFG, read_only=True)
+    cid = locked.search_claims("history", "steam engine")["claims"][0]["id"]
+    with pytest.raises(ToolFailure, match="--read-only"):
+        locked.reject_claim("history", cid)
+    with pytest.raises(ToolFailure, match="--read-only"):
+        locked.merge_entities("history", "Eli Whitney", "James Watt")
+
+
+def test_files_are_read_only_from_the_folders_the_server_was_given(graphs, tmp_path_factory, monkeypatch):
+    allowed, elsewhere = tmp_path_factory.mktemp("docs"), tmp_path_factory.mktemp("private")
+    (allowed / "ada.txt").write_text("Ada Lovelace wrote the first program.")
+    (elsewhere / "secret.txt").write_text("Do not read this.")
+    (allowed / "link.txt").symlink_to(elsewhere / "secret.txt")
+    with pytest.raises(ToolFailure, match="--allow-dir"):
+        Collections(str(graphs), CFG).read_file(str(allowed / "ada.txt"))
+    kg = Collections(str(graphs), CFG, allow_dirs=[str(allowed)])
+    assert kg.read_file(str(allowed / "ada.txt")) == ("ada.txt", "Ada Lovelace wrote the first program.")
+    for outside in (elsewhere / "secret.txt", allowed / ".." / elsewhere.name / "secret.txt", allowed / "link.txt"):
+        with pytest.raises(ToolFailure, match="outside the folders"):
+            kg.read_file(str(outside))
+    with pytest.raises(ToolFailure, match="no file"):
+        kg.read_file(str(allowed / "missing.txt"))
+    assert kg.preview_file("history", str(allowed / "ada.txt"))["change"] == "added"
+    monkeypatch.setattr(LLMClient, "from_config", classmethod(lambda cls, config: Fake()))
+    added = kg.add_file("history", str(allowed / "ada.txt"))
+    assert added["document"] == "ada.txt" and added["change"] == "added"
+
+
+def test_the_tools_offered_follow_the_server_options(graphs, tmp_path):
+    def names(collections):
+        async def scenario(client):
+            return {tool.name for tool in (await client.list_tools()).tools}
+        return run_client(collections, scenario)
+
+    plain = names(Collections(str(graphs), CFG))
+    assert {"kg_reject_claim", "kg_merge_entities", "kg_suggest_merges", "kg_add_document"} <= plain
+    assert not {"kg_add_file", "kg_preview_file"} & plain
+    assert {"kg_add_file", "kg_preview_file"} <= names(Collections(str(graphs), CFG, allow_dirs=[str(tmp_path)]))
+    locked = names(Collections(str(graphs), CFG, read_only=True, allow_dirs=[str(tmp_path)]))
+    assert "kg_suggest_merges" in locked and "kg_preview_file" in locked
+    assert not {"kg_reject_claim", "kg_merge_entities", "kg_add_document", "kg_add_file"} & locked

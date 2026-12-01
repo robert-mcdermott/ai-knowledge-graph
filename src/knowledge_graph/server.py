@@ -678,6 +678,33 @@ def create_app(config, graphs_dir, read_only=False):
             return JSONResponse(status_code=502, content={"error": str(e)})
         return result
 
+    @app.post("/api/chat/{name}/stream")
+    def api_chat_stream(name: str, body: dict):
+        """The same answer as /api/chat, sent as it is written: one JSON object per line.
+
+        ``context`` (the entities matched and the claim behind each fact number), then ``delta``
+        for each piece of text, then ``done`` with the full result, or ``error``.
+        """
+        from fastapi.responses import StreamingResponse
+        question = str(body.get("question", "")).strip()
+        if not question:
+            raise HTTPException(status_code=400, detail="question is required")
+        try:
+            chat = store.chat_for(name, str(body.get("session", "default"))[:80])
+        except KeyError:
+            raise HTTPException(status_code=404, detail=f"No graph named {name!r}") from None
+
+        def lines():
+            try:
+                for kind, value in chat.ask_stream(question, extracted_only=bool(body.get("extracted_only", False))):
+                    event = {"type": kind, "text": value} if kind == "delta" else {"type": kind, **({"result": value} if kind == "done" else value)}
+                    yield json.dumps(event, ensure_ascii=False) + "\n"
+            except LLMError as e:
+                yield json.dumps({"type": "error", "error": str(e)}) + "\n"
+
+        return StreamingResponse(lines(), media_type="application/x-ndjson",
+                                 headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
     @app.post("/api/chat/{name}/reset")
     def api_chat_reset(name: str, body: dict = None):
         try:
