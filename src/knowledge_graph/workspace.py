@@ -253,6 +253,11 @@ def validate_workspace(data):
         not isinstance(k, str) or not isinstance(v, str) for k, v in overrides.get("merges", {}).items()
     ):
         raise WorkspaceError("Invalid workspace correction identifiers")
+    separate = overrides.get("separate", [])
+    if not isinstance(separate, list) or any(
+        not isinstance(pair, list) or len(pair) != 2 or any(not isinstance(n, str) for n in pair) for pair in separate
+    ):
+        raise WorkspaceError("Invalid workspace separate pairs")
     data.setdefault("documents", [])
     data.setdefault("views", [])
     data.setdefault("runs", [])
@@ -407,5 +412,13 @@ def set_correction(workspace, action, body):
         if current in seen:
             raise WorkspaceError("This merge would create an alias cycle")
         overrides["merges"][source] = target
+    elif action == "separate":
+        # The reviewer says these two are different, so stop suggesting the merge.
+        source, target = body.get("source"), body.get("target")
+        if not isinstance(source, str) or not isinstance(target, str) or not source or not target or source == target:
+            raise WorkspaceError("Choose two different entities")
+        pair = sorted((source, target))
+        if pair not in overrides.setdefault("separate", []):
+            overrides["separate"].append(pair)
     else:
         raise WorkspaceError("Unknown correction action")

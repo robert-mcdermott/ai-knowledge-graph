@@ -32,10 +32,11 @@
 <aside class="panel hidden" id="review-panel">
  <h3>Corrections <button class="close" data-close="review-panel" aria-label="Close corrections">×</button></h3>
  <p class="muted">Rejected claims stay in the workspace and can be restored. Entity merges are reversible.</p>
+ <div id="corrections-list"></div>
+ <h4>Merge by hand</h4>
  <label class="field">Entity to merge<input id="merge-source" list="node-list" placeholder="Source name"></label>
  <label class="field">Keep this name<input id="merge-target" list="node-list" placeholder="Canonical name"></label>
  <button class="btn" id="merge-entities">Merge entities</button>
- <div id="corrections-list"></div>
 </aside>
 <aside class="panel hidden" id="tour-caption"><h3 id="tour-title"></h3><p id="tour-note" class="muted"></p><div class="compact-row"><button class="btn" id="tour-prev">Previous</button><span id="tour-count" class="muted"></span><button class="btn on" id="tour-next">Next</button><button class="btn" id="tour-close">Close</button></div></aside>
 <div id="run-banner" class="hidden" role="status"></div><div id="toast" class="hidden" role="status"></div>

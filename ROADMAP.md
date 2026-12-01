@@ -89,11 +89,12 @@ Most claims in the new samples carry a date (57 of 98 for Marie Curie). Use them
 
 Close the cross-document gap without giving up reversible, reviewed merges.
 
-- [ ] Candidate pairs from name similarity, shared neighbours and aliases
+- [x] Candidate pairs from name similarity, shared neighbours and naming claims
 - [ ] Optional embeddings from the configured endpoint's `/v1/embeddings`, stored in a sidecar,
       used for candidates when available
-- [ ] Review queue in the browser: accept, reject, or "keep separate", with keyboard shortcuts
-- [ ] "Keep separate" decisions stored so a pair is not suggested again
+- [x] Review queue in the browser: merge or "keep separate"
+- [ ] Keyboard shortcuts for the queue
+- [x] "Keep separate" decisions stored so a pair is not suggested again
 - [ ] Reuse the embeddings for semantic entity search and chat retrieval
 
 ## Phase 2: reach and depth
