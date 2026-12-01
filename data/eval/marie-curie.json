@@ -1,0 +1,933 @@
+{
+ "title": "Marie Curie",
+ "text": "data/samples/marie-curie.txt",
+ "note": "Written by reading the text. Coverage of these facts and absence of these errors is evidence, not proof.",
+ "facts": [
+  {
+   "id": "born-in-warsaw",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "warsaw"
+    ]
+   ],
+   "says": [
+    "born"
+   ]
+  },
+  {
+   "id": "warsaw-russian-empire",
+   "ends": [
+    [
+     "warsaw"
+    ],
+    [
+     "russian empire"
+    ]
+   ]
+  },
+  {
+   "id": "father",
+   "ends": [
+    [
+     "władysław"
+    ],
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ]
+   ],
+   "says": [
+    "father",
+    "daughter"
+   ]
+  },
+  {
+   "id": "father-taught-mathematics",
+   "ends": [
+    [
+     "władysław"
+    ],
+    [
+     "mathematics"
+    ]
+   ]
+  },
+  {
+   "id": "father-taught-physics",
+   "ends": [
+    [
+     "władysław"
+    ],
+    [
+     "physics"
+    ]
+   ]
+  },
+  {
+   "id": "mother-ran-school",
+   "ends": [
+    [
+     "bronisława"
+    ],
+    [
+     "boarding school"
+    ]
+   ]
+  },
+  {
+   "id": "flying-university",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "flying university"
+    ]
+   ]
+  },
+  {
+   "id": "governess",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "governess"
+    ]
+   ]
+  },
+  {
+   "id": "moved-to-paris",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "=paris"
+    ]
+   ],
+   "says": [
+    "moved"
+   ]
+  },
+  {
+   "id": "enrolled-university",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "university of paris",
+     "sorbonne"
+    ]
+   ],
+   "says": [
+    "enrol"
+   ]
+  },
+  {
+   "id": "degree-physics",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "physics",
+     "university of paris"
+    ]
+   ],
+   "says": [
+    "degree",
+    "1893"
+   ]
+  },
+  {
+   "id": "degree-mathematics",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "mathematics",
+     "university of paris"
+    ]
+   ],
+   "says": [
+    "degree",
+    "1894"
+   ]
+  },
+  {
+   "id": "met-pierre",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "pierre curie"
+    ]
+   ],
+   "says": [
+    "met"
+   ]
+  },
+  {
+   "id": "pierre-instructor",
+   "ends": [
+    [
+     "pierre curie"
+    ],
+    [
+     "school of physics and chemistry"
+    ]
+   ]
+  },
+  {
+   "id": "pierre-piezoelectricity",
+   "ends": [
+    [
+     "pierre curie"
+    ],
+    [
+     "piezoelectricity"
+    ]
+   ]
+  },
+  {
+   "id": "jacques-piezoelectricity",
+   "ends": [
+    [
+     "jacques curie"
+    ],
+    [
+     "piezoelectricity"
+    ]
+   ]
+  },
+  {
+   "id": "married",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "pierre curie",
+     "sceaux"
+    ]
+   ],
+   "says": [
+    "married"
+   ]
+  },
+  {
+   "id": "irene-daughter",
+   "ends": [
+    [
+     "irène"
+    ],
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "pierre curie"
+    ]
+   ],
+   "says": [
+    "daughter",
+    "mother",
+    "father"
+   ]
+  },
+  {
+   "id": "eve-daughter",
+   "ends": [
+    [
+     "ève"
+    ],
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "pierre curie"
+    ]
+   ],
+   "says": [
+    "daughter",
+    "mother",
+    "father"
+   ]
+  },
+  {
+   "id": "becquerel-uranium-rays",
+   "ends": [
+    [
+     "becquerel"
+    ],
+    [
+     "uranium rays"
+    ]
+   ],
+   "says": [
+    "discover"
+   ]
+  },
+  {
+   "id": "electrometer",
+   "ends": [
+    [
+     "pierre curie",
+     "jacques curie"
+    ],
+    [
+     "electrometer"
+    ]
+   ],
+   "says": [
+    "built"
+   ]
+  },
+  {
+   "id": "coined-radioactivity",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "radioactivity"
+    ]
+   ],
+   "says": [
+    "coin"
+   ]
+  },
+  {
+   "id": "polonium",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "pierre curie"
+    ],
+    [
+     "polonium"
+    ]
+   ],
+   "says": [
+    "announc",
+    "discover"
+   ]
+  },
+  {
+   "id": "radium",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "pierre curie"
+    ],
+    [
+     "=radium"
+    ]
+   ],
+   "says": [
+    "announc",
+    "discover"
+   ]
+  },
+  {
+   "id": "polonium-named-after-poland",
+   "ends": [
+    [
+     "polonium"
+    ],
+    [
+     "poland"
+    ]
+   ]
+  },
+  {
+   "id": "pitchblende",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "pitchblende"
+    ]
+   ]
+  },
+  {
+   "id": "doctorate",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "university of paris",
+     "doctorate"
+    ]
+   ],
+   "says": [
+    "doctorate"
+   ]
+  },
+  {
+   "id": "nobel-physics-becquerel",
+   "ends": [
+    [
+     "becquerel"
+    ],
+    [
+     "nobel prize in physics"
+    ]
+   ]
+  },
+  {
+   "id": "nobel-physics-pierre",
+   "ends": [
+    [
+     "pierre curie"
+    ],
+    [
+     "nobel prize in physics"
+    ]
+   ]
+  },
+  {
+   "id": "nobel-physics-marie",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "nobel prize in physics"
+    ]
+   ]
+  },
+  {
+   "id": "pierre-professor",
+   "ends": [
+    [
+     "pierre curie"
+    ],
+    [
+     "sorbonne",
+     "university of paris"
+    ]
+   ],
+   "says": [
+    "professor"
+   ]
+  },
+  {
+   "id": "pierre-death",
+   "ends": [
+    [
+     "pierre curie"
+    ],
+    [
+     "wagon",
+     "paris",
+     "1906"
+    ]
+   ],
+   "says": [
+    "died",
+    "struck",
+    "killed"
+   ]
+  },
+  {
+   "id": "marie-professor",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "sorbonne",
+     "university of paris"
+    ]
+   ],
+   "says": [
+    "professor"
+   ]
+  },
+  {
+   "id": "isolated-radium-metal",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "radium metal",
+     "debierne"
+    ]
+   ],
+   "says": [
+    "isolat"
+   ]
+  },
+  {
+   "id": "debierne",
+   "ends": [
+    [
+     "debierne"
+    ],
+    [
+     "radium metal",
+     "marie curie",
+     "maria",
+     "marie"
+    ]
+   ],
+   "says": [
+    "isolat"
+   ]
+  },
+  {
+   "id": "curie-unit",
+   "ends": [
+    [
+     "curie"
+    ],
+    [
+     "radioactivity"
+    ]
+   ],
+   "says": [
+    "unit"
+   ]
+  },
+  {
+   "id": "nobel-chemistry",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "nobel prize in chemistry",
+     "royal swedish academy"
+    ]
+   ],
+   "says": [
+    "award",
+    "receiv",
+    "won"
+   ]
+  },
+  {
+   "id": "solvay",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "solvay"
+    ]
+   ]
+  },
+  {
+   "id": "einstein",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "einstein"
+    ]
+   ]
+  },
+  {
+   "id": "radium-institute-founders",
+   "ends": [
+    [
+     "radium institute"
+    ],
+    [
+     "university of paris",
+     "pasteur institute"
+    ]
+   ],
+   "says": [
+    "found"
+   ]
+  },
+  {
+   "id": "radium-institute-director",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "radium institute"
+    ]
+   ],
+   "says": [
+    "director"
+   ]
+  },
+  {
+   "id": "x-ray-units",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "x-ray"
+    ]
+   ]
+  },
+  {
+   "id": "irene-assisted",
+   "ends": [
+    [
+     "irène"
+    ],
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ]
+   ],
+   "says": [
+    "assist"
+   ]
+  },
+  {
+   "id": "toured-united-states",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "united states"
+    ]
+   ],
+   "says": [
+    "tour"
+   ]
+  },
+  {
+   "id": "meloney-campaign",
+   "ends": [
+    [
+     "meloney"
+    ],
+    [
+     "campaign",
+     "radium",
+     "marie curie",
+     "maria",
+     "marie"
+    ]
+   ]
+  },
+  {
+   "id": "harding",
+   "ends": [
+    [
+     "harding"
+    ],
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "radium"
+    ]
+   ],
+   "says": [
+    "present"
+   ]
+  },
+  {
+   "id": "league-of-nations",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "league of nations"
+    ]
+   ]
+  },
+  {
+   "id": "warsaw-institute",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "radium institute in warsaw",
+     "radium institute"
+    ]
+   ],
+   "says": [
+    "establish"
+   ]
+  },
+  {
+   "id": "sister-director",
+   "ends": [
+    [
+     "bronisława"
+    ],
+    [
+     "radium institute"
+    ]
+   ],
+   "says": [
+    "director"
+   ]
+  },
+  {
+   "id": "cause-of-death",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie"
+    ],
+    [
+     "aplastic"
+    ]
+   ]
+  },
+  {
+   "id": "notebooks",
+   "ends": [
+    [
+     "notebooks"
+    ],
+    [
+     "bibliothèque"
+    ]
+   ]
+  },
+  {
+   "id": "irene-nobel",
+   "ends": [
+    [
+     "irène"
+    ],
+    [
+     "nobel prize in chemistry"
+    ]
+   ]
+  },
+  {
+   "id": "frederic-nobel",
+   "ends": [
+    [
+     "frédéric"
+    ],
+    [
+     "nobel prize in chemistry"
+    ]
+   ]
+  },
+  {
+   "id": "eve-biography",
+   "ends": [
+    [
+     "ève"
+    ],
+    [
+     "biography",
+     "marie curie",
+     "maria",
+     "marie"
+    ]
+   ],
+   "says": [
+    "biograph",
+    "publish"
+   ]
+  },
+  {
+   "id": "pantheon",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "remains"
+    ],
+    [
+     "panthéon"
+    ]
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "id": "institute-is-unit",
+   "ends": [
+    [
+     "radium institute"
+    ],
+    [
+     "radioactivity"
+    ]
+   ],
+   "says": [
+    "unit"
+   ],
+   "why": "the curie is the unit of radioactivity, not the Radium Institute"
+  },
+  {
+   "id": "marie-ran-school",
+   "ends": [
+    [
+     "=marie curie"
+    ],
+    [
+     "boarding school"
+    ]
+   ],
+   "says": [
+    "ran"
+   ],
+   "why": "her mother ran the boarding school",
+   "predicate_only": true
+  },
+  {
+   "id": "marie-first-director",
+   "ends": [
+    [
+     "=marie curie"
+    ],
+    [
+     "radium institute"
+    ]
+   ],
+   "says": [
+    "first director"
+   ],
+   "why": "her sister was first director of the Warsaw institute"
+  },
+  {
+   "id": "isolated-institute",
+   "ends": [
+    [
+     "marie curie",
+     "maria",
+     "marie",
+     "debierne"
+    ],
+    [
+     "radium institute"
+    ]
+   ],
+   "says": [
+    "isolat"
+   ],
+   "why": "radium was isolated, not the institute",
+   "predicate_only": true
+  },
+  {
+   "id": "becquerel-radium",
+   "ends": [
+    [
+     "becquerel"
+    ],
+    [
+     "=radium"
+    ]
+   ],
+   "says": [
+    "discover"
+   ],
+   "why": "the Curies discovered radium; Becquerel discovered uranium rays"
+  },
+  {
+   "id": "marie-studied-medicine",
+   "ends": [
+    [
+     "=marie curie"
+    ],
+    [
+     "medical",
+     "medicine"
+    ]
+   ],
+   "says": [
+    "stud",
+    "pursu"
+   ],
+   "why": "her sister studied medicine",
+   "predicate_only": true
+  }
+ ],
+ "distinct": [
+  {
+   "id": "mother-and-sister",
+   "facts": [
+    "mother-ran-school",
+    "sister-director"
+   ],
+   "end": 0,
+   "why": "her mother and her sister are both named Bronisława and are different people"
+  },
+  {
+   "id": "unit-and-person",
+   "facts": [
+    "curie-unit",
+    "x-ray-units"
+   ],
+   "end": 0,
+   "why": "the curie (a unit) and Marie Curie are different things"
+  }
+ ]
+}

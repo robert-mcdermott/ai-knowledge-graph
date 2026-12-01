@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Evaluation
+
+- `scripts/evaluate.py` scores a graph against a hand-written answer key, and `data/eval/marie-curie.json` is a key for the Marie Curie sample text: 55 expected facts, six known errors and two pairs of entities that must stay separate. The committed sample finds 54 of the 55 with no errors.
+
 ### Local app and languages
 
 - A pasted passage can be given a name, so a second passage adds a document instead of replacing the first.
