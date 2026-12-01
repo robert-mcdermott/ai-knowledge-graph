@@ -218,7 +218,7 @@ def validate_view(view):
     for field in ("selected", "pathTarget", "focusRoot", "document", "predicate", "edgeLabels"):
         if state.get(field) is not None and not isinstance(state[field], str):
             raise WorkspaceError(f"View {field} must be text")
-    for field in ("scale", "focusHops", "minDegree"):
+    for field in ("scale", "focusHops", "minDegree", "untilYear"):
         if field in state and (not isinstance(state[field], (int, float)) or not math.isfinite(state[field])):
             raise WorkspaceError(f"View {field} must be a finite number")
     if "position" in state and (not isinstance(state["position"], dict) or any(

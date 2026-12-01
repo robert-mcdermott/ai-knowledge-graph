@@ -77,12 +77,13 @@ Let Claude and other agents use a collection as a knowledge source.
 
 Most claims in the new samples carry a date (57 of 98 for Marie Curie). Use them.
 
-- [ ] Normalize `time` values ("July 1895", "before 1894", "1965 and 1966") to sortable ranges,
+- [x] Read a starting year from `time` values ("July 1895", "before 1894", "late 18th century"),
       keeping the original text
-- [ ] Time slider in the explorer that shows the graph as of a date, with play/pause
+- [x] Time slider in the explorer that shows the graph up to a year, with play and pause
+- [ ] Finer than a year: months and days, and ranges with an end ("1965–1966" ends in 1966)
 - [x] Source reader: the full document with each claim's passage highlighted, using the stored
       character offsets; clicking a passage lists its claims and selects them in the graph
-- [ ] Both work in the offline HTML page
+- [x] Both work in the offline HTML page
 
 ### 3. Merge suggestions
 

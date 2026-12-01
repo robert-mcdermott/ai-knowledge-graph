@@ -88,6 +88,13 @@ main { position: relative; flex: 1; min-height: 0; }
 #type-key button { border: 0; background: none; color: var(--muted); font-size: 11px; padding: 2px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
 #type-key button:hover { color: var(--fg); background: var(--panel); }
 #type-key button.off { opacity: .4; text-decoration: line-through; }
+#timeline { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 14; display: flex; align-items: center; gap: 10px;
+            width: min(680px, calc(100% - 140px)); padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 12px;
+            background: var(--panel); box-shadow: var(--shadow); font-size: 12px; }
+#timeline input[type=range] { flex: 1; min-width: 80px; accent-color: var(--accent); }
+#timeline output { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; min-width: 150px; text-align: right; }
+#timeline label { color: var(--muted); white-space: nowrap; }
+#timeline .close { border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
 #zoom { position: absolute; left: 12px; bottom: 12px; z-index: 15; display: flex; flex-direction: column; border: 1px solid var(--panel-border);
         border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
 #zoom button { width: 34px; height: 32px; border: 0; background: none; color: var(--fg); font-size: 17px; line-height: 1; cursor: pointer; }
@@ -133,6 +140,8 @@ footer a { color: inherit; text-decoration: none; }
   #stats, #physics { bottom: 8px; }
   #zoom { left: 8px; bottom: 8px; flex-direction: row; }
   #type-key { display: none; }
+  #timeline { left: 8px; right: 8px; bottom: 52px; transform: none; width: auto; flex-wrap: wrap; }
+  #timeline output { min-width: 0; }
   #zoom button + button { border-top: 0; border-left: 1px solid var(--panel-border); }
   footer { display: none; }
 }
@@ -149,6 +158,7 @@ footer a { color: inherit; text-decoration: none; }
     <button class="btn" id="btn-sources">Sources</button>
     <button class="btn" id="btn-stories">Stories</button>
     <button class="btn" id="btn-review">Review</button>
+    <button class="btn hidden" id="btn-timeline" title="Show the graph as it stood in a given year (t)">Timeline</button>
     <button class="btn" id="btn-share-view">Share view</button>
     <button class="btn" id="btn-legend" title="Communities and filters (c)">Communities</button>
     <details class="menu controls-menu"><summary class="btn">Display ▾</summary><div class="items">
@@ -174,6 +184,13 @@ footer a { color: inherit; text-decoration: none; }
 </header>
 <main>
   <div id="graph"></div>
+  <div id="timeline" class="hidden" role="group" aria-label="Timeline">
+    <button class="btn small" id="timeline-play" title="Play through the years">Play</button>
+    <input type="range" id="timeline-year" aria-label="Show relationships up to this year">
+    <output id="timeline-label" for="timeline-year"></output>
+    <label title="Also show relationships that have no year; they are on screen at every point in time"><input type="checkbox" id="timeline-undated"> with undated</label>
+    <button class="close" id="timeline-close" title="Close the timeline" aria-label="Close the timeline">×</button>
+  </div>
   <div id="type-key" aria-label="Entity types"></div>
   <div id="zoom" role="group" aria-label="Zoom">
     <button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
@@ -227,7 +244,7 @@ footer a { color: inherit; text-decoration: none; }
       <tr><td><kbd>l</kbd></td><td>Toggle node labels</td><td><kbd>e</kbd></td><td>Cycle edge labels</td></tr>
       <tr><td><kbd>i</kbd></td><td>Toggle inferred edges</td><td><kbd>p</kbd></td><td>Toggle physics</td></tr>
       <tr><td><kbd>s</kbd></td><td>Statistics</td><td><kbd>d</kbd></td><td>Toggle dark mode</td></tr>
-      <tr><td><kbd>a</kbd></td><td>Ask the graph (when served)</td><td></td><td></td></tr>
+      <tr><td><kbd>a</kbd></td><td>Ask the graph (when served)</td><td><kbd>t</kbd></td><td>Timeline (when claims are dated)</td></tr>
     </table>
     <p style="color: var(--muted); font-size: 12px; margin: 10px 0 0 0;">Click a node to highlight its neighbourhood and see its relationships. Double-click to zoom to it. Use "Path to another node" in the details panel to trace how two entities connect. Drag the canvas to pan, scroll to zoom.</p>
   </div>
@@ -287,7 +304,8 @@ const KG = {{ data_json }};
   const degree = new Map(KG.nodes.map(n => [n.id, n.degree || 0]));
   const labelOf = id => (base.node.get(id) || {}).label || id;
   const state = { labels: true, edgeLabels: meta.edgeLabels || 'auto', inferred: true, minDegree: 1,
-                  hiddenCommunities: new Set(), hiddenTypes: new Set(), selected: null, path: null, dark: false, physics: true };
+                  hiddenCommunities: new Set(), hiddenTypes: new Set(), selected: null, path: null, dark: false, physics: true,
+                  untilYear: null, undated: false };
   const TYPE_GLYPH = { diamond: '◆', square: '■', triangle: '▲', star: '★', hexagon: '⬢', triangleDown: '▼', dot: '●' };
 
   // ---------- theme ----------
@@ -554,8 +572,9 @@ const KG = {{ data_json }};
     hiddenRel.clear();
     relations.forEach(r => { if ((!state.inferred && r.inferred) || hiddenNodes.has(r.from) || hiddenNodes.has(r.to) ||
       (state.document && r.document!==state.document && !evidenceFor(r).some(e=>e.document===state.document) && !(r.triple.origins||[]).some(o=>o.document===state.document)) ||
-      (state.predicate && r.label!==state.predicate)) hiddenRel.add(r.id); });
-    if(state.document||state.predicate||!state.inferred){
+      (state.predicate && r.label!==state.predicate) ||
+      (state.untilYear != null && (r.year != null ? r.year > state.untilYear : !state.undated))) hiddenRel.add(r.id); });
+    if(state.document||state.predicate||!state.inferred||state.untilYear!=null){
       const connected=new Set(relations.filter(relVisible).flatMap(r=>[r.from,r.to]));
       nodeUpdates.forEach(n=>{if(!connected.has(n.id)){n.hidden=true;hiddenNodes.add(n.id);}});nodes.update(nodeUpdates);
     }
@@ -798,6 +817,7 @@ const KG = {{ data_json }};
       case 's': updateStats(); togglePanel('stats'); break;
       case '?': togglePanel('help'); break;
       case 'a': toggleChat(); break;
+      case 't': if (!$('btn-timeline').classList.contains('hidden')) toggleTimeline(); break;
     }
   });
 })();

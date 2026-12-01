@@ -147,3 +147,23 @@ def test_source_texts_travel_with_the_page_for_the_reader(tmp_path, monkeypatch)
     assert 'id="reader"' in html and "Show in the document" in html
     monkeypatch.setattr(vis, "MAX_EMBEDDED_TEXT", 10)
     assert vis.source_texts(workspace) == []                              # too large to embed: the reader is not offered
+
+
+def test_claim_years_are_read_from_the_ways_dates_are_written():
+    from knowledge_graph.visualization import claim_year
+    cases = {"7 November 1867": 1867, "1867-11-07": 1867, "1965–1966": 1965, "between 1965 and 1966": 1965,
+             "December 1898": 1898, "before 1894": 1894, "late 18th century": 1700, "mid-20th century": 1900,
+             "until the 2020s": 2020, "First World War": None, "three days": None, "at its peak": None,
+             "20 July": None, "about 25,400 dollars": None, "": None, None: None}
+    assert {k: claim_year(k) for k in cases} == cases
+
+
+def test_dated_relationships_carry_a_year_and_the_page_gets_a_timeline_span():
+    triples = [{"subject": "a", "predicate": "met", "object": "b", "time": "1894"},
+               {"subject": "a", "predicate": "married", "object": "b", "time": "July 1895"},
+               {"subject": "a", "predicate": "knows", "object": "c"},
+               {"subject": "c", "predicate": "wrote", "object": "d", "time": "during the war"}]
+    data = build_graph_data(triples)
+    assert [e.get("year") for e in data["edges"]] == [1894, 1895, None, None]
+    assert data["meta"]["timeline"] == {"first": 1894, "last": 1895, "dated": 2}
+    assert build_graph_data(triples[2:])["meta"]["timeline"] == {"dated": 0}
