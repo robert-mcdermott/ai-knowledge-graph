@@ -108,6 +108,8 @@ Static pages can save views in browser storage and export stories. Persistent cl
 
 ## Understand the evidence
 
+![A selected entity with its dated, source-linked claims](data/ai-knowledge-graph-evidence.png)
+
 Extraction first gives the model labeled passages and then checks its returned source IDs against those passages. It never guesses a citation by matching entity names. With `--strict-evidence`, any claim lacking a valid source reference fails its chunk, allowing an explicit retry. Without it, such claims are retained as **unverified**.
 
 Source references do not establish entailment: a model can still link a real passage to an incorrect claim. Review the passage before relying on a relationship. Inferred edges are dashed and record their method; a path through a graph is a connection, not proof of causation. Chat citation validation resolves fact numbers but does not independently verify the answer.
@@ -130,7 +132,7 @@ The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no acc
 
 ## Examples and development
 
-The five committed examples cover the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. They exercise legacy imports and can be explored offline. Chat and regenerating the examples require your model.
+The five committed examples cover the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. Each is a full collection: every extracted claim links to its source passage, and many carry a date. They can be explored offline. Chat and regenerating the examples require your model.
 
 ```bash
 uv sync --extra dev --extra all
@@ -141,7 +143,7 @@ uv run python scripts/build_docs.py
 
 The last command rebuilds the GitHub Pages gallery from existing sample JSON without model calls. Shared-library gallery pages export a self-contained story by embedding their loaded assets; when opened directly from disk, re-render with `--from-json` without `--library-path` if the browser blocks fetching those local assets.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture and validation, [CHANGELOG.md](CHANGELOG.md) for this release, and the [review roadmap](REVIEW_RECOMMENDATIONS.md) for follow-on ideas.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture and validation, [CHANGELOG.md](CHANGELOG.md) for this release, and the [roadmap](ROADMAP.md) for what comes next.
 
 ## Troubleshooting
 

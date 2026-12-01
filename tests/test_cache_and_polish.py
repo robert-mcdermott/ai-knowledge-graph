@@ -94,6 +94,10 @@ def test_display_name_title_cases_lowercase_names_only():
     assert display_name("mid-20th century") == "Mid-20th Century"
     assert display_name("self-driving cars") == "Self-Driving Cars"
     assert display_name("IBM") == "IBM" and display_name("Digital Revolution") == "Digital Revolution"
+    # Mixed-case names keep their spelling and only gain a leading capital, except brand-style names.
+    assert display_name("first Solvay Conference") == "First Solvay Conference"
+    assert display_name("mobile X-ray units") == "Mobile X-ray units"
+    assert display_name("iPhone") == "iPhone" and display_name("1965 and 1966") == "1965 and 1966"
     assert display_name("") == ""
 
 

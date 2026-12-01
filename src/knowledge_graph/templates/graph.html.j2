@@ -10,8 +10,10 @@
   --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --panel: #f6f8fa; --panel-border: #d0d7de;
   --accent: #0969da; --accent-fg: #ffffff; --graph-bg: #ffffff; --shadow: 0 2px 10px rgba(0,0,0,.12);
   --node-font: #000000; --edge-font: #333333; --edge-stroke: #ffffff; --danger: #cf222e;
+  color-scheme: light;
 }
 body[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --panel: #161b22; --panel-border: #30363d;
   --accent: #388bfd; --accent-fg: #ffffff; --graph-bg: #0d1117; --shadow: 0 2px 12px rgba(0,0,0,.6);
   --node-font: #ffffff; --edge-font: #f0c000; --edge-stroke: #0d1117;
@@ -38,7 +40,7 @@ main { position: relative; flex: 1; min-height: 0; }
          padding: 10px 12px; z-index: 20; max-height: calc(100% - 24px); overflow: auto; }
 .panel h3 { margin: 0 0 8px 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
 .panel h3 .close { cursor: pointer; color: var(--muted); border: 0; background: none; font-size: 16px; }
-#legend { left: 12px; top: 12px; width: 260px; }
+#legend { left: 12px; top: 12px; width: 260px; overflow-x: hidden; }
 #legend .row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
 #legend .row input { margin: 0; }
 #legend .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
@@ -64,8 +66,9 @@ main { position: relative; flex: 1; min-height: 0; }
 #details h4 { margin: 10px 0 4px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 #details .rel { display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
 #details .rel:hover { background: var(--bg); }
-#details .rel .pred { color: var(--muted); font-style: italic; white-space: nowrap; }
-#details .rel .other { font-weight: 550; flex: 1; }
+#details .rel .pred { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+#details .rel .other { font-weight: 550; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+#details .rel .rel-meta { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 #details .tag { font-size: 10px; padding: 1px 6px; border-radius: 10px; border: 1px dashed var(--muted); color: var(--muted); white-space: nowrap; }
 #details .tag.extracted { border-style: solid; }
 #stats { left: 12px; bottom: 12px; min-width: 240px; }
@@ -425,6 +428,8 @@ const KG = {{ data_json }};
 
   // ---------- details panel ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  // Qualifiers worth showing: a date, who said it, and polarity only when the claim is negated or uncertain.
+  const qualifiers = t => ['time','polarity','attribution'].filter(k => t && t[k] && !(k === 'polarity' && t[k] === 'positive'));
   function renderDetails(id) {
     const n = base.node.get(id);
     $('d-name').textContent = labelOf(id);
@@ -439,9 +444,9 @@ const KG = {{ data_json }};
     });
     const row = (e, other, arrow) => `<div class="rel" data-node="${esc(other)}" title="${esc(e.title || '')}">` +
       `<span class="pred">${arrow} ${esc(e.label)} ${arrow}</span><span class="other">${esc(labelOf(other))}</span>` +
-      `<span class="tag ${e.inferred ? '' : 'extracted'}">${e.inferred ? esc(e.method || 'inferred') : 'extracted'}</span>` +
+      `<span class="rel-meta"><span class="tag ${e.inferred ? '' : 'extracted'}">${e.inferred ? esc(e.method || 'inferred') : 'extracted'}</span>` +
       `<button class="evidence-link" data-evidence="${esc(e.claim_id)}">${e.evidence&&e.evidence.length?e.evidence.length+' source passage'+(e.evidence.length>1?'s':''):'Inspect claim'}</button>` +
-      ['time','polarity','attribution'].filter(k=>e.triple&&e.triple[k]).map(k=>`<span class="status-pill">${esc(k)}: ${esc(e.triple[k])}</span>`).join('') + `</div>`;
+      qualifiers(e.triple).map(k=>`<span class="status-pill">${esc(k)}: ${esc(e.triple[k])}</span>`).join('') + `</span></div>`;
     let html = '';
     if (out.length) html += '<h4>Outgoing</h4>' + out.map(e => row(e, e.to, '→')).join('');
     if (inc.length) html += '<h4>Incoming</h4>' + inc.map(e => row(e, e.from, '←')).join('');
@@ -450,6 +455,7 @@ const KG = {{ data_json }};
     $('d-relations').querySelectorAll('.rel').forEach(el => el.addEventListener('click', () => select(el.dataset.node, true)));
     $('d-relations').querySelectorAll('[data-evidence]').forEach(b=>b.onclick=event=>{event.stopPropagation();inspectClaim(b.dataset.evidence);});
     $('details').classList.remove('hidden');
+    soloOnNarrow('details');
   }
 
   // ---------- filters (communities, degree, inferred) ----------
@@ -526,6 +532,14 @@ const KG = {{ data_json }};
   }
   function setInferred(on) { state.inferred = on; setBtn('btn-inferred', on); $('show-inferred').checked = on; applyFilters(); }
   function togglePanel(id) { if($(id).classList.contains('hidden'))openPanel(id);else $(id).classList.add('hidden'); }
+  // Panels are bottom sheets on a phone, so only one can be open; on a wide screen they sit side by side.
+  const SHEETS = ['discover', 'evidence-panel', 'stories', 'review-panel', 'sources-panel', 'details', 'legend', 'stats', 'physics', 'help', 'chat'];
+  const isNarrow = () => window.matchMedia('(max-width: 760px)').matches;
+  function soloOnNarrow(id) {
+    if (!isNarrow()) return;
+    SHEETS.forEach(p => { if (p !== id) $(p).classList.add('hidden'); });
+    if (id !== 'chat') document.body.classList.remove('chat-open');
+  }
   $('btn-physics').addEventListener('click', () => setPhysics(!state.physics));
   $('btn-labels').addEventListener('click', () => setLabels(!state.labels));
   $('btn-edge-labels').addEventListener('click', cycleEdgeLabels);
@@ -625,7 +639,7 @@ const KG = {{ data_json }};
     if (!chatEndpoint) return;
     const open = $('chat').classList.toggle('hidden') === false;
     document.body.classList.toggle('chat-open', open);
-    if (open) $('chat-input').focus();
+    if (open) { soloOnNarrow('chat'); $('chat-input').focus(); }
   }
   // Minimal, safe rendering of the model's markdown: escape first, then bold and bullet lines.
   function renderAnswer(text) {

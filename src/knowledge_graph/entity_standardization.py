@@ -170,9 +170,16 @@ def standardize_entities(triples, config):
         all_entities.add(triple["object"].lower())
 
     counts = Counter()
+    spellings = defaultdict(Counter)  # lower-case name -> how often each original spelling was used
     for triple in valid_triples:
-        counts[triple["subject"].lower()] += 1
-        counts[triple["object"].lower()] += 1
+        for side in ("subject", "object"):
+            counts[triple[side].lower()] += 1
+            spellings[triple[side].lower()][triple[side]] += 1
+
+    def spelling(name):
+        """Most used original casing of a lower-case name; a capitalized form wins a tie ("NASA", not "nasa")."""
+        forms = spellings.get(name)
+        return max(forms, key=lambda form: (forms[form], form != form.lower(), form)) if forms else name
 
     # Pass 1: exact match after lower-casing and stop-word removal.
     stopwords = {"the", "a", "an", "of", "and", "or", "in", "on", "at", "to", "for", "with", "by", "as"}
@@ -215,10 +222,10 @@ def standardize_entities(triples, config):
     standardized = []
     for triple in valid_triples:
         new_triple = dict(triple)
-        new_triple["subject"] = mapping.get(triple["subject"].lower(), triple["subject"])
-        new_triple["object"] = mapping.get(triple["object"].lower(), triple["object"])
         for side in ("subject", "object"):
-            if new_triple[side] != triple[side]:
+            lowered = triple[side].lower()
+            new_triple[side] = spelling(mapping.get(lowered, lowered))
+            if new_triple[side].lower() != lowered:  # a different name, not just a different casing
                 new_triple[side + "_aliases"] = sorted(set(triple.get(side + "_aliases", [])) | {triple[side]})
         new_triple.setdefault("chunk", 0)
         standardized.append(new_triple)

@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Knowledge Graph – examples</title>
+<script>/* Same setting as the explorer's Dark/Light button; the configured theme applies until someone chooses. */
+(function(){var t='light';try{t=localStorage.getItem('kg-theme')||t}catch(_){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();</script>
 <style>
 :root { --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --panel: #f6f8fa; --border: #d0d7de; --accent: #0969da; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --panel: #161b22; --border: #30363d; --accent: #388bfd; } }
+:root { color-scheme: light; }
+html[data-theme=dark] { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --panel: #161b22; --border: #30363d; --accent: #388bfd; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 main { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
 h1 { font-size: 28px; margin: 0 0 6px; }
@@ -23,57 +26,62 @@ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: v
 code { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 13px; }
 a { color: var(--accent); }
 footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.top button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; }
 </style>
 </head>
 <body>
 <main>
-  <h1>AI Knowledge Graph</h1>
+  <div class="top"><h1>AI Knowledge Graph</h1><button id="theme" title="Switch between light and dark">Dark</button></div>
   <p class="lead">Interactive knowledge graphs extracted from plain text by an LLM. Each example below was generated from a short document with
-    <code>generate-graph</code>; click one to explore it: search, click a node for its relationships and source sentences, trace paths, filter by
-    community or entity type.</p>
+    <code>generate-graph</code>; click one to explore it: pick a theme to start from, click a node for its relationships, open the source passage behind
+    a claim, trace paths, and filter by community or entity type.</p>
   <div class="grid">
   
     <a class="card" href="samples/industrial-revolution.html">
       <div class="domain">Technology history</div>
       <div class="name">The Industrial Revolutions</div>
-      <div class="meta">236 entities · 355 relationships (82 inferred) · 15 communities</div>
-      <div class="communities">First Industrial Revolution · Electrification and computing industries · Internet and blockchain economy · Third Industrial Revolution · Fourth Industrial Revolution · British factory reform</div>
+      <div class="meta">167 entities · 218 relationships (59 inferred) · 12 communities</div>
+      <div class="communities">Fourth Industrial Revolution Ethics · First Industrial Revolution Urbanization · Computing and Hardware Pioneers · Modern AI and Quantum Computing · Steel and Communication Infrastructure · Political Economy and Capitalism</div>
     </a>
   
     <a class="card" href="samples/marie-curie.html">
       <div class="domain">Biography</div>
       <div class="name">Marie Curie</div>
-      <div class="meta">138 entities · 263 relationships (45 inferred) · 10 communities</div>
-      <div class="communities">Curie education and colleagues · Curie family Nobel chemistry · Radium institutes and Paris · Pierre Curie family biography · Early radioactivity research · Radioactive Curie notebooks</div>
+      <div class="meta">65 entities · 124 relationships (26 inferred) · 6 communities</div>
+      <div class="communities">Marie Curie&#39;s academic career · Radium and radioactivity research · Joliot-Curie and artificial radioactivity · Pierre Curie and burial · Early physics and education · Ève Curie and biography</div>
     </a>
   
     <a class="card" href="samples/apollo-program.html">
       <div class="domain">Program history</div>
       <div class="name">The Apollo Program</div>
-      <div class="meta">173 entities · 280 relationships (60 inferred) · 15 communities</div>
-      <div class="communities">Apollo program development · Apollo 11 moon landing · Apollo spacecraft and rockets · Final Apollo missions · Lunar orbit rendezvous · Apollo 1 fire</div>
+      <div class="meta">112 entities · 168 relationships (45 inferred) · 10 communities</div>
+      <div class="communities">Apollo 11 moon landing · Apollo program management · Late Apollo lunar missions · Apollo 8 and lunar exploration · Saturn V launch infrastructure · Command Module and Apollo 1</div>
     </a>
   
     <a class="card" href="samples/coffee-supply-chain.html">
       <div class="domain">Process description</div>
       <div class="name">Coffee, from farm to cup</div>
-      <div class="meta">178 entities · 279 relationships (85 inferred) · 14 communities</div>
-      <div class="communities">Coffee milling and roasting · Coffee processing methods · Coffee species and origins · Coffee brewing and caffeine · Coffee trade and producers · Coffee roasting chemistry</div>
+      <div class="meta">115 entities · 154 relationships (51 inferred) · 10 communities</div>
+      <div class="communities">Coffee cultivation and farming · Coffee bean properties · Espresso and brewing · Arabica and Colombian coffee · Coffee roasting process · Robusta and instant coffee</div>
     </a>
   
     <a class="card" href="samples/la-alhambra.html">
       <div class="domain">Spanish text</div>
       <div class="name">La Alhambra de Granada</div>
-      <div class="meta">118 entities · 185 relationships (46 inferred) · 11 communities</div>
-      <div class="communities">Origen de la Alhambra · Conquista de Granada · Generalife y UNESCO · Palacios y patios nazaríes · Arte nazarí y renacentista · Washington Irving y Alhambra</div>
+      <div class="meta">55 entities · 79 relationships (28 inferred) · 7 communities</div>
+      <div class="communities">Alhambra and Washington Irving · Nasrid Dynasty and Art · Renaissance Granada and Conquest · Alhambra UNESCO World Heritage · Alhambra Hydraulic Systems · Comares Palace Architecture</div>
     </a>
   
   </div>
   <h2>How these were made</h2>
   <p class="how">Texts and graphs live in <code>data/samples/</code> of the repository. Extraction, entity standardization, relationship inference and
-    community naming ran with <code>deepseek-v4.1-flash</code>; the pages were rendered with <code>generate-graph --from-json</code>. Solid lines are relationships
-    stated in the text (hover for the sentence); dashed lines were inferred and are labelled with their method.</p>
+    community naming ran with <code>gemma4:31b-cloud</code>; the pages were rendered with <code>generate-graph --from-json</code>. Solid lines are relationships
+    extracted from the text, each linked to the passage it came from; dashed lines were inferred and are labelled with their method.
+    A linked passage shows where a claim came from; it does not prove the claim.</p>
   <footer><a href="https://github.com/robert-mcdermott/ai-knowledge-graph">robert-mcdermott/ai-knowledge-graph</a> on GitHub · Apache 2.0</footer>
 </main>
+<script>(function(){var b=document.getElementById('theme'),root=document.documentElement;function show(){b.textContent=root.dataset.theme==='dark'?'Light':'Dark'}
+b.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kg-theme',root.dataset.theme)}catch(_){}show()};show()})();</script>
 </body>
 </html>

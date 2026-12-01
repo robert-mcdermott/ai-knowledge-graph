@@ -428,7 +428,8 @@ def create_app(config, graphs_dir):
     def library():
         template = env.get_template("library.html.j2")
         return template.render(graphs=store.list_graphs(), graphs_dir=store.graphs_dir,
-                               model=config.get("llm", {}).get("model", ""), active_job=jobs.active(), profiles=PROFILES)
+                               model=config.get("llm", {}).get("model", ""), active_job=jobs.active(), profiles=PROFILES,
+                               theme=config.get("visualization", {}).get("theme", "light"))
 
     @app.post("/api/ingest")
     async def api_ingest(name: str = Form(""), text: str = Form(""), files: list[UploadFile] = File(default=[]),  # noqa: B008
@@ -591,7 +592,8 @@ def create_app(config, graphs_dir):
         job = jobs.get(job_id)
         if job is None:
             raise HTTPException(status_code=404, detail="Unknown job")
-        return env.get_template("job.html.j2").render(job=job.status())
+        return env.get_template("job.html.j2").render(job=job.status(),
+                                                      theme=config.get("visualization", {}).get("theme", "light"))
 
     @app.get("/api/graphs")
     def api_graphs():

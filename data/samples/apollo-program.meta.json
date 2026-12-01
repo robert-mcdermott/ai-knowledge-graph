@@ -1,158 +1,108 @@
 {
   "community_names": {
-    "0": "Apollo program development",
-    "1": "Apollo 11 moon landing",
-    "2": "Apollo spacecraft and rockets",
-    "3": "Final Apollo missions",
-    "4": "Lunar orbit rendezvous",
-    "5": "Apollo 1 fire",
-    "6": "Apollo-Soyuz Test Project",
-    "7": "Apollo 8 lunar orbit",
-    "8": "Apollo 12 mission",
-    "9": "Apollo 13 rescue",
-    "10": "Apollo 15 lunar rover",
-    "11": "Kennedy moon landing goal",
-    "12": "Alan Shepard Apollo 14",
-    "13": "Apollo lunar samples",
-    "14": "Johnson Space Center"
+    "0": "Apollo 11 moon landing",
+    "1": "Apollo program management",
+    "2": "Late Apollo lunar missions",
+    "3": "Apollo 8 and lunar exploration",
+    "4": "Saturn V launch infrastructure",
+    "5": "Command Module and Apollo 1",
+    "6": "International space cooperation",
+    "7": "Apollo 14 and Alan Shepard",
+    "8": "Apollo 12 and Surveyor 3",
+    "9": "Mission Control Houston"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Apollo program development",
+      "name": "Apollo 11 moon landing",
       "top": [
-        "apollo program",
-        "project gemini",
-        "apollo 7"
+        "Apollo 11",
+        "Lunar Module",
+        "Apollo 11 crew"
       ]
     },
     {
       "id": 1,
-      "name": "Apollo 11 moon landing",
+      "name": "Apollo program management",
       "top": [
-        "moon",
-        "apollo 11",
-        "command module"
+        "Apollo program",
+        "lunar orbit rendezvous",
+        "Project Gemini"
       ]
     },
     {
       "id": 2,
-      "name": "Apollo spacecraft and rockets",
+      "name": "Late Apollo lunar missions",
       "top": [
-        "lunar module",
-        "saturn v",
-        "apollo 13"
+        "Apollo 13",
+        "Apollo 17",
+        "Lunar Roving Vehicle"
       ]
     },
     {
       "id": 3,
-      "name": "Final Apollo missions",
+      "name": "Apollo 8 and lunar exploration",
       "top": [
-        "apollo 17",
-        "harrison schmitt",
-        "gene cernan"
+        "Moon",
+        "Apollo 8",
+        "Earth orbit"
       ]
     },
     {
       "id": 4,
-      "name": "Lunar orbit rendezvous",
+      "name": "Saturn V launch infrastructure",
       "top": [
-        "apollo 10",
-        "lunar orbit rendezvous",
-        "mission mode"
+        "Saturn V",
+        "Kennedy Space Center",
+        "F-1 engines"
       ]
     },
     {
       "id": 5,
-      "name": "Apollo 1 fire",
+      "name": "Command Module and Apollo 1",
       "top": [
-        "fire",
-        "investigation",
-        "astronaut"
+        "Command Module",
+        "fire in the command module",
+        "Apollo 7"
       ]
     },
     {
       "id": 6,
-      "name": "Apollo-Soyuz Test Project",
+      "name": "International space cooperation",
       "top": [
-        "apollo-soyuz test project",
-        "apollo hardware",
-        "international crewed space mission"
+        "Apollo-Soyuz Test Project",
+        "space",
+        "Apollo hardware"
       ]
     },
     {
       "id": 7,
-      "name": "Apollo 8 lunar orbit",
+      "name": "Apollo 14 and Alan Shepard",
       "top": [
-        "apollo 8",
-        "earth orbit",
-        "jim lovell"
+        "Apollo 14",
+        "Alan Shepard",
+        "Fra Mauro highlands"
       ]
     },
     {
       "id": 8,
-      "name": "Apollo 12 mission",
+      "name": "Apollo 12 and Surveyor 3",
       "top": [
-        "apollo 12",
-        "parts",
-        "surveyor 3"
+        "Surveyor 3 probe",
+        "Apollo 12",
+        "Alan Bean"
       ]
     },
     {
       "id": 9,
-      "name": "Apollo 13 rescue",
+      "name": "Mission Control Houston",
       "top": [
-        "aquarius",
-        "apollo 13 crew",
-        "gene kranz"
-      ]
-    },
-    {
-      "id": 10,
-      "name": "Apollo 15 lunar rover",
-      "top": [
-        "lunar roving vehicle",
-        "apollo 15",
-        "david scott"
-      ]
-    },
-    {
-      "id": 11,
-      "name": "Kennedy moon landing goal",
-      "top": [
-        "moon landing",
-        "john f. kennedy",
-        "congress"
-      ]
-    },
-    {
-      "id": 12,
-      "name": "Alan Shepard Apollo 14",
-      "top": [
-        "alan shepard",
-        "apollo 14",
-        "first american"
-      ]
-    },
-    {
-      "id": 13,
-      "name": "Apollo lunar samples",
-      "top": [
-        "twelve astronauts",
-        "382 kilograms",
-        "21.5 kilograms"
-      ]
-    },
-    {
-      "id": 14,
-      "name": "Johnson Space Center",
-      "top": [
-        "manned spacecraft center",
-        "houston",
-        "johnson space center"
+        "Johnson Space Center",
+        "Mission Control",
+        "Houston"
       ]
     }
   ],
-  "generated": "2026-09-12 13:07",
-  "model": "deepseek-v4.1-flash:cloud"
+  "generated": "2026-11-30 21:10",
+  "model": "gemma4:31b-cloud"
 }

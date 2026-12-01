@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — evidence and knowledge workspaces
+## 0.9.0 — evidence and knowledge workspaces
 
 ### Added
 
@@ -25,6 +25,13 @@
 - Sample betweenness on large graphs and bound within-community inference candidate searches.
 - Default the local library to `out/`; keep internal sidecars out of the library and invalidate cached pages/chat when workspace metadata changes.
 - Keep source evidence and qualifiers in CSV, GraphML, and Cypher exports.
+- Keep the original casing of entity names during standardization ("NASA" no longer becomes "nasa"); the most used spelling wins.
+- Ask for one entity per subject and object, so a shared relationship no longer produces a combined "A, B and C" node.
+- Lay out relationship rows so long names no longer overlap their status labels; show polarity only when a claim is negated or uncertain.
+- Dark mode now covers native scrollbars and form controls, and the library, job and gallery pages follow the explorer's Dark/Light choice.
+- On narrow screens panels open one at a time as bottom sheets.
+- Regenerate the sample gallery with source passages and dates; the gallery page names the model recorded in each sample's sidecar.
+- Run CI on every branch and with the PDF and DOCX extras installed.
 
 ### Compatibility
 

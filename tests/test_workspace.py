@@ -248,3 +248,22 @@ def test_cli_regeneration_preserves_rejections_and_views(tmp_path, monkeypatch):
     assert updated['views'] == ws['views']
     assert projected_claims(updated) == [] and json.loads(path.read_text()) == []
     assert '0 relationships' in output.read_text()
+
+
+def test_flat_triples_file_from_an_older_release_still_loads_as_unverified(tmp_path):
+    """The committed samples are full collections now, so cover the old format explicitly."""
+    from knowledge_graph.main import load_triples_from_json
+    from knowledge_graph.visualization import build_graph_data
+    path = tmp_path / "old.json"
+    path.write_text(json.dumps([
+        {"subject": "steam engine", "predicate": "powered", "object": "mills", "chunk": 1,
+         "source": "The steam engine powered the mills.", "subject_type": "technology", "object_type": "place"},
+        {"subject": "mills", "predicate": "is a", "object": "factory", "inferred": True, "method": "taxonomy"},
+    ]), encoding="utf-8")
+    workspace = load_workspace(str(path))
+    assert len(workspace["claims"]) == 1 and len(workspace["inferred"]) == 1 and workspace["documents"] == []
+    triples = load_triples_from_json(str(path))
+    assert [t["predicate"] for t in triples] == ["powered", "is a"]
+    edges = {e["label"]: e for e in build_graph_data(triples)["edges"]}
+    assert [e["status"] for e in edges["powered"]["evidence"]] == ["unverified"]
+    assert not edges["is a"].get("evidence")

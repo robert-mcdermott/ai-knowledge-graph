@@ -41,8 +41,10 @@ body[data-theme=dark] { --accent:#a89bff; --accent-fg:#17132b; --bg:#10121d; --p
 #chat-log .citation { color:var(--accent); cursor:pointer; text-decoration:underline; background:none; border:0; padding:0; }
 @media(max-width:760px) {
  .brand .counts { display:none; } .topbar { padding:8px; gap:5px; } .actions { gap:3px; } .actions .btn { padding:5px 7px; font-size:11px; }
- #discover,#evidence-panel,#stories,#review-panel,#sources-panel,#details { left:8px; right:8px; width:auto; max-height:55%; }
- #discover { top:auto; bottom:8px; max-height:42%; } #chat { left:8px; right:8px; width:auto; }
+ /* Every panel is a bottom sheet; the script keeps one open at a time so the graph stays visible above it. */
+ #discover,#evidence-panel,#stories,#review-panel,#sources-panel,#details,#legend,#stats,#physics,#chat { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:50%; }
+ body.chat-open #details { max-height:50%; }
+ #tour-caption { top:8px; bottom:auto; }
  #details .path-form input { width:60%; } .panel { padding:13px; }
 }
 

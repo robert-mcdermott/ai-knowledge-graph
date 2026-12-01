@@ -7,13 +7,16 @@
     const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const data=await res.json(); if(!res.ok) throw new Error(data.detail||data.error||'Request failed'); return data;
   }
-  function openPanel(id) { ['discover','evidence-panel','stories','review-panel','sources-panel','details','legend','stats','physics','help'].forEach(p=>$(p).classList.toggle('hidden',p!==id)); }
+  function openPanel(id) {
+    ['discover','evidence-panel','stories','review-panel','sources-panel','details','legend','stats','physics','help'].forEach(p=>$(p).classList.toggle('hidden',p!==id));
+    soloOnNarrow(id);
+  }
   function evidenceFor(r) { return r.evidence || []; }
   function inspectClaim(id) {
     const r=relations.find(r=>r.claim_id===id); if(!r) return;
     const t=r.triple||{}, evidence=evidenceFor(r);
     $('evidence-content').innerHTML=`<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
-      ['time','polarity','attribution'].filter(k=>t[k]).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
+      qualifiers(t).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
       `<p class="muted">${r.inferred?'Inferred by '+esc(r.method||'an inference method')+'. A connection is not proof of causation.':evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
       evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote><span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
       (meta.reviewEndpoint?'<button class="btn" id="reject-claim">Reject this claim</button>':'<p class="muted">Open this graph in the local app to save corrections.</p>');

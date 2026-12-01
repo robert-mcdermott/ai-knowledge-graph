@@ -47,11 +47,15 @@ _SMALL_WORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "
 def display_name(name):
     """Title-case an all-lower-case entity name for display ("steam engine" -> "Steam Engine").
 
-    Names that already contain capitals (proper nouns, acronyms the model kept) are returned
-    unchanged; so are words with digits ("mid-20th century" keeps "20th").
+    Names that already contain capitals (proper nouns, acronyms the model kept) keep their
+    spelling and only gain a leading capital ("first Solvay Conference" -> "First Solvay
+    Conference"), unless the second letter is a capital ("iPhone", "eBay"). Words with digits
+    are left alone ("mid-20th century" keeps "20th").
     """
-    if not name or name != name.lower():
+    if not name:
         return name
+    if name != name.lower():
+        return name if name[1:2].isupper() else name[:1].upper() + name[1:]
 
     def cap(word):
         return "-".join(part if any(ch.isdigit() for ch in part) else part[:1].upper() + part[1:]

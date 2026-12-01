@@ -30,10 +30,22 @@ def test_cp1252_fallback(tmp_path, caplog):
     assert "decoded as cp1252" in caplog.text
 
 
-def test_pdf_rejected_with_hint(tmp_path):
+def test_pdf_rejected_with_hint(tmp_path, monkeypatch):
+    # The hint only applies when pypdf is missing, so simulate that whether or not it is installed.
+    monkeypatch.setitem(sys.modules, "pypdf", None)
     p = tmp_path / "doc.pdf"
     p.write_bytes(b"%PDF-1.4 \x80 binary")
     with pytest.raises(InputError, match="pdftotext"):
+        read_input_text(str(p))
+
+
+def test_unreadable_pdf_reports_the_reader_error(tmp_path, monkeypatch):
+    def broken_reader(path):
+        raise ValueError("Stream has ended unexpectedly")
+    monkeypatch.setitem(sys.modules, "pypdf", types.SimpleNamespace(PdfReader=broken_reader))
+    p = tmp_path / "doc.pdf"
+    p.write_bytes(b"%PDF-1.4 \x80 binary")
+    with pytest.raises(InputError, match="Could not read PDF .*Stream has ended"):
         read_input_text(str(p))
 
 
