@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0 — large graphs you can read, a timeline, and review tools
 
 ### Added
 
@@ -18,7 +18,6 @@
 
 ### Fixed
 
-- **Selecting an entity inside a grouped theme.** Searching for an entity in a theme that was still drawn as a circle opened the theme but left labels at their zoomed-out size and the physics running. The layout now settles on a timer and then restores the labels, the zoom and the physics setting.
 - **One statement read two ways is one claim.** Overlapping chunks could extract "Frank Borman | was one of | first humans to leave Earth orbit" and "Frank Borman | was among first humans to leave | Earth orbit" from the same sentence, drawing the statement twice and adding an entity that was only a longer phrase. Claims with the same subject and the same cited passage whose predicate and object read as the same words in the same order are now merged, keeping the object that other claims use. A different word anywhere ("supplies of uranium" / "supplies of thorium") keeps them apart. Claims from different passages are merged on a stricter reading that ignores only articles, auxiliaries and "about" before a number ("grew to | about 75,000 residents" and "grew to | 75,000 residents").
 
 ## 0.11.0 — accuracy, a clearer explorer and a larger example
