@@ -26,7 +26,10 @@
       "La Alhambra"
     ],
     "id": "claim_b9d3de3a119739b88b93",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alhambra",
@@ -55,7 +58,10 @@
       "La Alhambra"
     ],
     "id": "claim_ef704c8ec12baa799348",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Granada",
@@ -81,7 +87,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_45f009f742af0d53425c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "nombre de la Alhambra",
@@ -110,7 +119,10 @@
       "al-Hamra"
     ],
     "id": "claim_772deb3db30b098076a3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "construcción del recinto actual de la Alhambra",
@@ -137,7 +149,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_03585be3b6c0651cac6f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Muhammad I",
@@ -163,7 +178,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_721d04d92692be27f7aa",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Muhammad I",
@@ -193,7 +211,10 @@
       "La Alhambra"
     ],
     "id": "claim_02e9885d9921f5af5833",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alhambra",
@@ -223,7 +244,10 @@
       "La Alhambra"
     ],
     "id": "claim_b9b98153ca66593f085c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alhambra",
@@ -252,7 +276,10 @@
       "La Alhambra"
     ],
     "id": "claim_1fda67b900a6cb91b513",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Palacios Nazaríes",
@@ -281,7 +308,10 @@
       "La Alhambra"
     ],
     "id": "claim_9d0ec48ca87f129dc536",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Yusuf I",
@@ -308,7 +338,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_1f36345638153dec98b5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Palacio de Comares",
@@ -334,7 +367,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_45f8e1af34e471a6ef50",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Palacio de Comares",
@@ -360,7 +396,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_4ebaac8f894674f8b3ff",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cúpula de madera del Salón de Embajadores",
@@ -386,7 +425,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_c37dc4b52b26a4295ef4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Muhammad V",
@@ -412,7 +454,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_2c8b57f1bc534994141d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Muhammad V",
@@ -438,7 +483,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_1d0dc27bc8ea820e5342",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Palacio de los Leones",
@@ -464,7 +512,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_0cc44fd4c8f172e56561",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "fuente del Patio de los Leones",
@@ -490,7 +541,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_982d1b95d87bfc703e42",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alcazaba",
@@ -519,7 +573,10 @@
       "La Alhambra"
     ],
     "id": "claim_0e06318d428965ac8c31",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alcazaba",
@@ -545,7 +602,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_abde13140039abf78d12",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Torre de la Vela",
@@ -571,7 +631,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_3fc533814592360fe567",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Torre de la Vela",
@@ -597,7 +660,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_9a7c8124e9a35a99e4d3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Generalife",
@@ -626,7 +692,10 @@
       "La Alhambra"
     ],
     "id": "claim_f40d8da5d2e6539d0032",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Generalife",
@@ -652,7 +721,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_f1d344f4cb989bf1032c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Generalife",
@@ -678,7 +750,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_593fcfc118ab678394a2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Patio de la Acequia",
@@ -704,7 +779,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_08fdbf10460fd24566c9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Acequia Real",
@@ -730,7 +808,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_47e6191aab9667762442",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Boabdil",
@@ -757,7 +838,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_d02eded999e969a6cea2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Boabdil",
@@ -784,7 +868,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_e55a082a2e8f07caf096",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Isabel de Castilla",
@@ -810,7 +897,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_d1bec9ca389b000b5942",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fernando de Aragón",
@@ -836,7 +926,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_4ef51dcf7652b3f9a521",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Boabdil",
@@ -863,7 +956,11 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_2983322e746b3c53ba8f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "partly",
+      "reason": "The passage states that the act of delivering Granada to the Catholic Monarchs put an end to the kingdom, not Boabdil himself directly."
+    }
   },
   {
     "subject": "Reyes Católicos",
@@ -889,7 +986,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_2bceb8459896f4bdf36a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Carlos V",
@@ -916,7 +1016,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_a3191f0f53bb01830120",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Pedro Machuca",
@@ -942,7 +1045,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_371501fefa0e27e13265",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Carlos V",
@@ -968,7 +1074,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_ac22e0da249999b0359e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "palacio renacentista de la Alhambra",
@@ -994,7 +1103,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_eb634c15b5bf13f376d7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alhambra",
@@ -1024,7 +1136,10 @@
       "La Alhambra"
     ],
     "id": "claim_7cae75dd9d3b06a5f332",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "tropas francesas",
@@ -1054,7 +1169,10 @@
       "La Alhambra"
     ],
     "id": "claim_4df3e7cb045b8cae536c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Washington Irving",
@@ -1090,7 +1208,10 @@
       }
     ],
     "id": "claim_152b1833ba40c63f9201",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Washington Irving",
@@ -1123,7 +1244,10 @@
       }
     ],
     "id": "claim_c40dd1214fa36f5e99cd",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Cuentos de la Alhambra",
@@ -1158,7 +1282,10 @@
       }
     ],
     "id": "claim_546b532817c7079689d7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Cuentos de la Alhambra",
@@ -1185,7 +1312,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_2fb6e55e6634f1fb4e7e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "restauraciones de la Alhambra",
@@ -1213,7 +1343,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_65b1497f85659ebd0532",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alhambra",
@@ -1241,7 +1374,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_98b265be9f43150ab70a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Leopoldo Torres Balbás",
@@ -1269,7 +1405,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_1f1c7053e9ae166b0163",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "UNESCO",
@@ -1297,7 +1436,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_a42a2f62ed0f69844af9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "UNESCO",
@@ -1325,7 +1467,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_51a60261e783aafe5bb8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "conjunto de la Alhambra y el Generalife",
@@ -1352,7 +1497,10 @@
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
     "id": "claim_051169e5012ccb3aacd3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Boabdil",

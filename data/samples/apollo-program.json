@@ -23,7 +23,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_87ad36d8c51c2180e379",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -49,7 +52,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1408ea12fce9aea355da",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "NASA",
@@ -76,7 +82,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_6c47c3d76156ca7b4e21",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -103,7 +112,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_baba64ed38ab681263bd",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -130,7 +142,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_054875b68578ebe5c348",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -157,7 +172,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_2395ed5ba812b22c69e8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "John F. Kennedy",
@@ -184,7 +202,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_f467c5bb1c409fbd7f69",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "John F. Kennedy",
@@ -211,7 +232,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_a8f56e27c2bc16ccacdb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Yuri Gagarin",
@@ -237,7 +261,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7f01436ea53209a909fe",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Yuri Gagarin",
@@ -263,7 +290,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_5310433107d29bb1dc17",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alan Shepard",
@@ -289,7 +319,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_3d81972c2d398f11d1bd",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "NASA",
@@ -316,7 +349,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_59ddf9fce06fda47ab39",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "John Houbolt",
@@ -343,7 +379,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_b24358bf4b26095c103e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "John Houbolt",
@@ -369,7 +408,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d98a46916f0a77830380",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Saturn V",
@@ -395,7 +437,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_8f2854572d929d1e5d4a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Saturn V",
@@ -421,7 +466,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_917831de20314cb07f4b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "lunar module",
@@ -447,7 +495,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_859c1a3fe15a8e51c0ce",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module",
@@ -473,7 +524,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7023f9eaf21ea3ea79d0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Saturn V",
@@ -499,7 +553,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_423632f0e33aa24367ec",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Marshall Space Flight Center",
@@ -525,7 +582,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_9f8f108c8e27c9832331",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Saturn V",
@@ -551,7 +611,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7cdcbd15c215856425ef",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Wernher von Braun",
@@ -577,7 +640,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d9e5a06065911bf8b585",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "F-1 engines",
@@ -603,7 +669,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_04957924dbf5aaf06dcf",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Saturn V",
@@ -629,7 +698,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_747ba79a72634cf66a89",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "North American Aviation",
@@ -655,7 +727,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_9606e995f91a1e0562da",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Grumman",
@@ -681,7 +756,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_c59fa71a5e9aa94a0736",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Grumman",
@@ -707,7 +785,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_ed0114f0cde1b7dd1a1c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "MIT Instrumentation Laboratory",
@@ -733,7 +814,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_0044527305240713d4fe",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Margaret Hamilton",
@@ -759,7 +843,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_87e18da88b44ec058608",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo launches",
@@ -785,7 +872,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1143dc877bd811879925",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Launch Complex 39",
@@ -811,7 +901,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_ed5e77c4717365a40bbb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Kennedy Space Center",
@@ -837,7 +930,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1cab7192d5561c5e5c28",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo flights",
@@ -863,7 +959,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d1014dfa82f45d14165c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Mission Control",
@@ -892,7 +991,10 @@
       "Manned Spacecraft Center"
     ],
     "id": "claim_a267304bbc77e0b748d9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Johnson Space Center",
@@ -921,7 +1023,10 @@
       "Manned Spacecraft Center"
     ],
     "id": "claim_d0a64e347fa3498dadb7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Project Gemini",
@@ -948,7 +1053,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_4bdb0e55386d724fe257",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Project Gemini",
@@ -974,7 +1082,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_28ddda8ea22ff6bec8a8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Project Gemini",
@@ -1000,7 +1111,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_44dc472337a8e7d18173",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Project Gemini",
@@ -1026,7 +1140,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_3b1f68c8709525738e33",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -1052,7 +1169,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1a235c592129c6385afa",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -1078,7 +1198,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d1b49ef51f391586cb9d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -1104,7 +1227,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_528ef70b3038ce39dad3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -1131,7 +1257,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_868ec9c8b6d00010c6db",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module fire",
@@ -1158,7 +1287,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_3de145fc644edad89584",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module fire",
@@ -1185,7 +1317,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_39d6747dda5dcc3674ae",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module fire",
@@ -1212,7 +1347,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_c0ec93719107a069c3f9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module fire",
@@ -1239,7 +1377,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_6f5310ca5397f3d61045",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module fire",
@@ -1266,7 +1407,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_e4179f39d4a9cec18d60",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "command module fire",
@@ -1303,7 +1447,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7d5f7910d29a57dfb822",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 1 fire investigation",
@@ -1329,7 +1476,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_c8f3d33f3f1ab4fc637c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 1 fire investigation",
@@ -1355,7 +1505,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d8af98b2c18e41320b7a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 1 fire investigation",
@@ -1381,7 +1534,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_138c5ba69ee28123392c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cabin atmosphere",
@@ -1407,7 +1563,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7c22e9d12a7c9d8c1794",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Wally Schirra",
@@ -1434,7 +1593,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_6400775cb7769f0c2044",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 7",
@@ -1461,7 +1623,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d9440384ba96a63a845d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 7",
@@ -1488,7 +1653,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_a484f044c7dd3d1ac49f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 7",
@@ -1515,7 +1683,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_bfed33264d4620548a4b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 8",
@@ -1548,7 +1719,10 @@
       }
     ],
     "id": "claim_9f913b6eeac2718915a8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 8",
@@ -1581,7 +1755,10 @@
       }
     ],
     "id": "claim_84e3b3402149219ebf5e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 8",
@@ -1614,7 +1791,10 @@
       }
     ],
     "id": "claim_b0ed21e52d47f95eb8e6",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 8",
@@ -1641,7 +1821,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_55aaef23e570f29ffeb7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Frank Borman",
@@ -1674,7 +1857,10 @@
       }
     ],
     "id": "claim_679ec8cb0f8aa79393ff",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Jim Lovell",
@@ -1707,7 +1893,10 @@
       }
     ],
     "id": "claim_7d50076f594cc23fdbd1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "William Anders",
@@ -1740,7 +1929,10 @@
       }
     ],
     "id": "claim_32a1115479b97e16361f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Frank Borman",
@@ -1767,7 +1959,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_6a8af922a0176eac2088",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Jim Lovell",
@@ -1794,7 +1989,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_bc9ad0b9b04e6daf5894",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "William Anders",
@@ -1821,7 +2019,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_12147e19f1acedefae1d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "William Anders",
@@ -1854,7 +2055,10 @@
       }
     ],
     "id": "claim_9540e53b42e1d5b30d8b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 8",
@@ -1881,7 +2085,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_f4831f31ca34475a3bd8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Frank Borman",
@@ -1911,7 +2118,10 @@
       "far side of the Moon"
     ],
     "id": "claim_6d5650ec6e8ea6776c21",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Jim Lovell",
@@ -1941,7 +2151,10 @@
       "far side of the Moon"
     ],
     "id": "claim_d0ec37f48c1b82f97033",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "William Anders",
@@ -1971,7 +2184,10 @@
       "far side of the Moon"
     ],
     "id": "claim_6dd6f225912224ca3674",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 9",
@@ -1997,7 +2213,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_c3610ddd1d5077da81b6",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 9",
@@ -2023,7 +2242,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_968b74887bf5f69b8f26",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 10",
@@ -2050,7 +2272,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_c207972c096e8a1d87c4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 10",
@@ -2077,7 +2302,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7171d74e3ffd32da6d4d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 11",
@@ -2104,7 +2332,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_374b9eec04a40c0c613b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 11",
@@ -2131,7 +2362,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_9f8d24c8724a567588ee",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 11",
@@ -2158,7 +2392,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_220fad37f52b0866b8c6",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Eagle (lunar module)",
@@ -2185,7 +2422,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7b7f38933a1f801a5186",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Eagle (lunar module)",
@@ -2212,7 +2452,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_226eb12302518520d155",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Eagle (lunar module)",
@@ -2239,7 +2482,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_4397400aac1935b05ef1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Michael Collins",
@@ -2266,7 +2512,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_fbcca4ce08192773e5a0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Neil Armstrong",
@@ -2292,7 +2541,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_98079f75cf9a4bb1452a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Buzz Aldrin",
@@ -2318,7 +2570,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_343860c5d60d65e7e2c1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Neil Armstrong",
@@ -2344,7 +2599,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_d801a0859f55168728b0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Buzz Aldrin",
@@ -2370,7 +2628,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7936369f309d4988afa5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Neil Armstrong",
@@ -2396,7 +2657,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_0bf0108d1ba920067659",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Buzz Aldrin",
@@ -2422,7 +2686,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_fe790dbc03797d589cfc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Neil Armstrong",
@@ -2448,7 +2715,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_4a5f5772d87d7c44022b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Neil Armstrong",
@@ -2474,7 +2744,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_abe154fda36ad77aac62",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Buzz Aldrin",
@@ -2500,7 +2773,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_7fc3e7651c42259ce6b5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Buzz Aldrin",
@@ -2526,7 +2802,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_e6b8e126f6af62609f14",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 11 crew",
@@ -2553,7 +2832,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1f3d5fc69e212a7df764",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 11 crew",
@@ -2580,7 +2862,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_3c71f347d5c18c069a96",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 12",
@@ -2607,7 +2892,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_4e7ea8a67d2df003b9b1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Pete Conrad",
@@ -2634,7 +2922,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_24817a69ed52b84fc566",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alan Bean",
@@ -2661,7 +2952,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_f81294b9efc64732784e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 13",
@@ -2688,7 +2982,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_0c645f48fa1fb0d99196",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 13",
@@ -2715,7 +3012,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_28659eb5205094079c80",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 13",
@@ -2742,7 +3042,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_5894538bd35ffe56276c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 13",
@@ -2769,7 +3072,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_900aab8b694105c04f96",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "oxygen tank (Apollo 13)",
@@ -2796,7 +3102,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_0c8c4bcf0a5f6e7fe902",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 13 crew",
@@ -2822,7 +3131,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_42e5203dc142acb1a8bf",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Gene Kranz",
@@ -2848,7 +3160,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_be0c83da8c3ed3b48ec3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Mission Control team",
@@ -2874,7 +3189,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_b3f24023c28998cef387",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "improvised procedures",
@@ -2900,7 +3218,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1454a13c027936430619",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Gene Kranz",
@@ -2926,7 +3247,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_8286da97611c4c2b2c15",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alan Shepard",
@@ -2953,7 +3277,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_3e8d1bd17d7a73c8e9dc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 14",
@@ -2980,7 +3307,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_761787e26b2ba2eb6425",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 15",
@@ -3006,7 +3336,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_9fe454e2e3884a61c02e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Boeing",
@@ -3032,7 +3365,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_6e17998e609eea8d28b0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Lunar Roving Vehicle",
@@ -3058,7 +3394,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_b63787b40f746ec6a9ec",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Lunar Roving Vehicle",
@@ -3084,7 +3423,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_ee8b609468394c64e1d8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "David Scott",
@@ -3110,7 +3452,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_da7cbef17d227f53c058",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "James Irwin",
@@ -3136,7 +3481,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_5c6f6827d2099cf2e154",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 16",
@@ -3163,7 +3511,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_bbad890c838e566d5404",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo 17",
@@ -3190,7 +3541,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_28d353d612908296b860",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Gene Cernan",
@@ -3226,7 +3580,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_fc14e81a9382ff93054b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Harrison Schmitt",
@@ -3252,7 +3609,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_b92e4d5b5423716ba714",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Harrison Schmitt",
@@ -3278,7 +3638,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_f9620cebaef7ccecdb74",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Gene Cernan",
@@ -3305,7 +3668,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_2811e8f3d6ae67a830d1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Harrison Schmitt",
@@ -3332,7 +3698,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_b668e4e1669c525c2961",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Ronald Evans",
@@ -3359,7 +3728,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_328ee3eef1d69b79db50",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Gene Cernan",
@@ -3385,7 +3757,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_f03d6b19b86e2d59e899",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "twelve astronauts",
@@ -3417,7 +3792,10 @@
       }
     ],
     "id": "claim_d1d7c810c94f96f81ac1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "twelve astronauts",
@@ -3443,7 +3821,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_9fc21e1e0af2e2a4600f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "twelve astronauts",
@@ -3475,7 +3856,10 @@
       }
     ],
     "id": "claim_4085cf7d2c00c7c7b729",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo hardware",
@@ -3508,7 +3892,10 @@
       }
     ],
     "id": "claim_6ede9828b24117d10cb7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo hardware",
@@ -3541,7 +3928,10 @@
       }
     ],
     "id": "claim_bae4cae04cdcac13f06f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo-Soyuz Test Project",
@@ -3574,7 +3964,10 @@
       }
     ],
     "id": "claim_dde884c30f5c3cf4f7d4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo-Soyuz Test Project",
@@ -3607,7 +4000,10 @@
       }
     ],
     "id": "claim_f0251da8397331f21837",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -3633,7 +4029,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1bf8de41f392ab9dbc23",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -3660,7 +4059,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_f01435f925dff4141d09",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apollo program",
@@ -3686,7 +4088,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_1befe1c969964f266ab4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Saturn V",
@@ -3713,7 +4118,10 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "id": "claim_c51bcac637c9b5e5dd33",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Yuri Gagarin",

@@ -46,6 +46,21 @@ A run that skips failed chunks is visibly partial, and affected documents retain
 
 Cancellation stops further scheduled work and prevents publishing the result. An HTTP request already in flight may continue until its response or configured timeout; cancellation does not revoke a provider request or its usage. Jobs are kept in `.jobs/` inside the graphs folder, so a restart loses nothing that was finished: an update waiting to be applied can still be applied or discarded, and a finished job's page still opens. Work that was under way when the server stopped is shown as interrupted; **Retry** runs it again and takes the passages already read from the cache. The folder holds the text of documents that have not been applied yet; delete it to forget all jobs. A read-only server keeps no job records.
 
+## Check claims against their passages
+
+Every extracted claim cites a passage. That shows where the claim came from, not that the passage says it. The check asks the model a second time, with the claim and its passages in front of it:
+
+```bash
+uv run generate-graph --input notes.txt --output out/notes.html --verify    # with a new graph
+uv run generate-graph --collection out/research.json --verify               # for a collection as it is
+```
+
+Each claim gets a verdict: **supported**, **partly** (the passage relates the two things but the claim changes something: a date, a direction, a stronger statement) or **not supported**, with a one-line reason. The checker also sees the three sentences before the passage and the document's opening sentence, so "their daughter" or "that same year" can be resolved, and it is told which names were merged into the claim's entities. One request covers eight claims. Run it again after adding documents: only claims without a current verdict are sent, and a verdict is dropped when its claim or its passage changes.
+
+Nothing is removed. In `graph-serve`, the Review panel lists doubted claims first, under **Claims to read again**. Open one to read its passage, then **Reject** it or **Keep** it; a kept claim leaves the list and the evidence panel records that you kept it. **Check all claims** in the same panel runs the check from the browser in steps that each save, and **Check against the passage** in a claim's evidence checks that claim alone. The offline page shows the verdicts but cannot change them.
+
+Expect a few false alarms, mostly where a name was introduced far from the passage, and expect it to miss some errors. Chat is told which facts are doubted, and `graph-mcp` returns the verdict with each claim. Claims that cite no passage, and inferred claims, are not checked here; inferred claims have their own check when they are proposed.
+
 ## Summaries
 
 A summary is a few sentences about a theme or an entity, written by your model from the extracted claims and nothing else. Every sentence ends with numbers; each opens the claim behind it, and from there its source passage. A reply that cites nothing is refused.
@@ -69,7 +84,7 @@ Saved notes are plain text. HTML exports contain source evidence and review meta
 
 ## Storage and backup
 
-Back up `collection.json`, `collection.workspace.json`, and `collection.meta.json` together. The workspace sidecar is authoritative. It retains extracted source text, original claims, review overrides, saved views, summaries, and the latest 20 run summaries. The flat JSON remains compatible with other tools but is a projection of the workspace.
+Back up `collection.json`, `collection.workspace.json`, and `collection.meta.json` together. The workspace sidecar is authoritative. It retains extracted source text, original claims, review overrides, saved views, summaries, claim checks, and the latest 20 run summaries. The flat JSON remains compatible with other tools but is a projection of the workspace.
 
 Writes replace each JSON file atomically. Browser updates render to a temporary file before publication. This is not a multi-file database transaction: if interrupted between file replacements, re-render the authoritative workspace to refresh derived files. Do not run two server processes or simultaneous CLI writers against the same collection; revision checks coordinate edits within one server process.
 

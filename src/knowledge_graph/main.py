@@ -582,6 +582,36 @@ def add_theme_summaries(json_path, html_path, workspace, graph_data, config, lib
     return written
 
 
+def verify_collection(json_path, config, library_dir=None):
+    """Check a collection's claims against their passages, save the verdicts and render it again.
+
+    Returns the counts of :func:`knowledge_graph.verification.check_claims`. Claims that already
+    have a verdict for their current passages are not sent again.
+    """
+    from knowledge_graph.verification import check_claims, check_summary, pending_claims
+    workspace = load_workspace(json_path)
+    waiting = len(pending_claims(workspace))
+    print(f"Checking {waiting} claims against their passages" if waiting else "Every claim already has a current verdict")
+    counts = check_claims(workspace, config, progress=lambda done, total: print(f"  {done} / {total}", flush=True))
+    if counts["checked"] or waiting:
+        save_workspace(json_path, workspace)
+        html_path = os.path.splitext(json_path)[0] + ".html"
+        names = load_graph_meta(json_path).get("community_names") or None
+        render_knowledge_graph(projected_claims(workspace), html_path, config=config, community_names=names,
+                               library_dir=library_dir, workspace=workspace)
+    standing = check_summary(projected_claims(workspace))
+    print(f"Supported: {standing['supported']}  Partly: {standing['partly']}  Not supported: {standing['unsupported']}  "
+          f"Unchecked: {standing['unchecked']}" + (f"  (failed this run: {counts['failed']})" if counts["failed"] else ""))
+    for t in projected_claims(workspace):
+        check = t.get("check") or {}
+        if check.get("verdict") in ("partly", "unsupported") and not check.get("confirmed"):
+            print(f"  {'partly' if check['verdict'] == 'partly' else 'not supported'}: {t['subject']} | {t['predicate']} | {t['object']}"
+                  + (f"  ({check['reason']})" if check.get("reason") else ""))
+    if standing["doubted"]:
+        print("Review the doubted claims in graph-serve (Review panel): reject them or keep them.")
+    return counts
+
+
 def summarize_collection(json_path, config, library_dir=None):
     """Summarize the themes of an existing collection without reading any document again."""
     workspace = load_workspace(json_path)
@@ -675,6 +705,10 @@ def main():
     parser.add_argument("--summarize", action="store_true",
                         help="Write a short cited summary of each theme (one model request per theme). With --collection "
                              "and no documents, summarizes the collection as it is")
+    parser.add_argument("--verify", action="store_true",
+                        help="Ask the model whether each claim's cited passage supports it, and list the claims it doubts "
+                             "for review (one request per 8 claims). With --collection and no documents, checks the "
+                             "collection as it is; only claims without a current verdict are sent")
     parser.add_argument("--check", action="store_true", help="Check the configured model with a tiny request")
     parser.add_argument("--preview", action="store_true", help="Extract only a short sample of the first document")
     args = parser.parse_args()
@@ -739,13 +773,16 @@ def main():
         return
 
     # For normal processing, input file is required
-    if args.collection and args.summarize and not (args.input or args.url or args.remove_document):
+    if args.collection and (args.summarize or args.verify) and not (args.input or args.url or args.remove_document):
         if args.no_cache:
             config.setdefault("llm", {})["cache_dir"] = None
         try:
-            summarize_collection(args.collection, config, args.library_path)
+            if args.verify:
+                verify_collection(args.collection, config, args.library_path)
+            if args.summarize:
+                summarize_collection(args.collection, config, args.library_path)
         except (WorkspaceError, OSError, ValueError, LLMError) as e:
-            parser.exit(1, f"Could not summarize: {e}\n")
+            parser.exit(1, f"Could not {'check the claims' if args.verify else 'summarize'}: {e}\n")
         return
     if not args.input and not args.url and not (args.collection and args.remove_document):
         print("Error: --input or --url is required unless --test or --from-json is used")
@@ -836,6 +873,12 @@ def main():
             print(f"Saved community names to {meta_path_for(json_output)}")
         for path in export_graph(result, args.output, [f for f in export_formats if f != "json"], graph_data):
             print(f"Exported {path}")
+        if args.verify:
+            try:
+                verify_collection(json_output, config, args.library_path)
+                workspace = load_workspace(json_output)
+            except LLMError as e:
+                print(f"The claims were not checked: {e}")
         if args.summarize:
             try:
                 add_theme_summaries(json_output, args.output, workspace, graph_data, config, args.library_path)

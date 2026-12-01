@@ -24,12 +24,53 @@
       `<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
       qualifiers(t).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
       `<p class="muted">${r.inferred?(evidence.length?esc(METHOD_HELP[r.method]||'Inferred')+', and checked against the passage below. The check is made by a model and can be wrong.':esc(METHOD_HELP[r.method]||'Inferred')+'. No passage supports it directly; treat it as a suggestion.'):evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
+      checkHtml(r,evidence)+
       evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote>${sourceTexts.has(e.document)&&Number.isInteger(e.start)?`<button class="evidence-link" data-in-doc="${esc(e.document)}" data-at="${e.start}">Show in the document</button> `:''}<span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
       (meta.reviewEndpoint?'<button class="btn" id="reject-claim">Reject this claim</button>':'<p class="muted">Open this graph in the local app to save corrections.</p>');
     if($('reject-claim')) $('reject-claim').onclick=()=>correct('reject',{claim_id:id});
+    if($('keep-claim')) $('keep-claim').onclick=()=>correct('confirm',{claim_id:id});
+    if($('unkeep-claim')) $('unkeep-claim').onclick=()=>correct('unconfirm',{claim_id:id});
+    if($('check-claim')) $('check-claim').onclick=async()=>{
+      const b=$('check-claim'); b.disabled=true; b.textContent='Checking…';
+      try { const data=await post(meta.checkEndpoint,{claim_id:id}); applyChecks(data); inspectClaim(id); }
+      catch(e){ toast(e.message); b.disabled=false; b.textContent='Check against the passage'; }
+    };
     $('evidence-content').querySelectorAll('[data-in-doc]').forEach(b=>b.onclick=()=>openReader(b.dataset.inDoc,Number(b.dataset.at)));
     if($('evidence-back')) $('evidence-back').onclick=()=>{ if(state.selected) renderDetails(state.selected); openPanel('details'); };
     openPanel('evidence-panel');
+  }
+  // ---------- the check: does the cited passage support the claim? ----------
+  const CHECK_LABEL={supported:'Checked · supported',partly:'Checked · partly supported',unsupported:'Checked · not supported'};
+  function checkHtml(r, evidence) {
+    if(r.inferred) return '';
+    const c=(r.triple||{}).check, can=meta.checkEndpoint&&evidence.length;
+    let html='';
+    if(c) html+=`<div class="check-note ${esc(c.verdict)}"><span class="status-pill ${c.verdict==='supported'?'ok':'warning'}">${CHECK_LABEL[c.verdict]}</span>`+
+      (c.reason?` <span>${esc(c.reason)}</span>`:'')+
+      (c.verdict!=='supported'?`<small class="muted">${c.confirmed?'You kept this claim after reading it.'+(meta.reviewEndpoint?' <button class="evidence-link" id="unkeep-claim">Undo</button>':''):'A model compared the claim with its passage. It can be wrong: read the passage below and decide.'}</small>`:'')+
+      (c.verdict!=='supported'&&!c.confirmed&&meta.reviewEndpoint?'<button class="btn small" id="keep-claim" title="The claim is right: take it off the list of doubted claims">Keep this claim</button>':'')+'</div>';
+    if(can) html+=`<p><button class="evidence-link" id="check-claim" title="Ask the model whether the passage below supports this claim (one request)">${c?'Check again':'Check against the passage'}</button></p>`;
+    return html;
+  }
+  function applyChecks(data) {
+    Object.entries(data.checks||{}).forEach(([cid,check])=>relations.concat(facts).forEach(r=>{ if(r.claim_id===cid&&r.triple) r.triple.check=check; }));
+    if(data.summary) meta.checks=data.summary;
+    if(data.revision!=null) meta.revision=data.revision;
+    renderCorrections();
+  }
+  const doubtedClaims=()=>{ const seen=new Set(); return relations.concat(facts).filter(r=>doubted(r)&&!seen.has(r.claim_id)&&seen.add(r.claim_id)); };
+  async function checkAll(button) {
+    button.disabled=true;
+    try {
+      for(;;) {
+        const data=await post(meta.checkEndpoint,{limit:24});
+        meta.checks=data.summary; meta.revision=data.revision;
+        button.textContent=`Checking… ${data.remaining} to go`;
+        if(!data.remaining||!(data.counts||{}).checked) break;
+      }
+      try{sessionStorage.setItem('kg-reopen-review','1');}catch(_){}
+      location.reload();
+    } catch(e){ toast(e.message+' The claims checked so far are saved.'); renderCorrections(); }
   }
   async function correct(action, data) {
     if(!meta.reviewEndpoint) { toast(meta.readOnly?'This library is read-only, so corrections are not saved.':'Open this graph with graph-serve to save corrections.'); return; }
@@ -38,13 +79,21 @@
   }
   function renderCorrections() {
     const rejected=meta.reviewClaims||[], merges=(meta.corrections||{}).merges||{}, retyped=(meta.corrections||{}).types||{}, suggested=meta.mergeSuggestions||[];
-    const count=$('review-count'); if(count){count.textContent=suggested.length||'';count.classList.toggle('hidden',!suggested.length);}
-    $('corrections-list').innerHTML=(suggested.length?'<h4>Possible duplicates</h4><p class="muted">Names that may be the same thing. Merging can be undone below.<br>Keys for the outlined pair: <kbd>m</kbd> merge · <kbd>k</kbd> keep separate · <kbd>n</kbd> next</p>'+
+    const doubts=doubtedClaims(), standing=meta.checks||{checked:0,unchecked:0}, waiting=suggested.length+doubts.length;
+    const count=$('review-count'); if(count){count.textContent=waiting||'';count.classList.toggle('hidden',!waiting);}
+    const checkStatus=standing.checked||meta.checkEndpoint?`<p class="muted check-status">${standing.checked?`${standing.checked} of ${standing.checked+standing.unchecked} extracted claims have been checked against their passages.`:'No claim has been checked against its passage yet.'}`+
+      (meta.checkEndpoint&&standing.unchecked?` <button class="btn small" id="check-all" title="Ask the model, for each claim, whether its passage supports it (one request per 8 claims)">Check ${standing.checked?'the rest':'all '+standing.unchecked+' claims'}</button>`:'')+'</p>':'';
+    $('corrections-list').innerHTML=(doubts.length?'<h4>Claims to read again</h4><p class="muted">A check found that the cited passage does not fully support these. The check can be wrong: read the passage, then reject the claim or keep it.</p>'+
+      doubts.map(r=>`<div class="evidence-card doubt"><p><button class="evidence-link pair-name" data-inspect="${esc(r.claim_id)}">${esc(labelOf(r.from))} → ${esc(r.label)} → ${esc(base.node.get(r.to)?labelOf(r.to):r.to)}</button></p><small class="muted">${r.triple.check.verdict==='partly'?'Partly supported':'Not supported'}${r.triple.check.reason?' · '+esc(r.triple.check.reason):''}</small>${meta.reviewEndpoint?`<div class="compact-row"><button class="btn small" data-reject="${esc(r.claim_id)}">Reject</button><button class="btn small" data-keep="${esc(r.claim_id)}">Keep</button></div>`:''}</div>`).join(''):'')+checkStatus+(suggested.length?'<h4>Possible duplicates</h4><p class="muted">Names that may be the same thing. Merging can be undone below.<br>Keys for the outlined pair: <kbd>m</kbd> merge · <kbd>k</kbd> keep separate · <kbd>n</kbd> next</p>'+
       suggested.map((s,i)=>`<div class="evidence-card suggestion"><p><button class="evidence-link pair-name" data-show="${esc(s.source)}">${esc(labelOf(s.source))}</button> <span class="muted">and</span> <button class="evidence-link pair-name" data-show="${esc(s.target)}">${esc(labelOf(s.target))}</button></p><small class="muted">${esc(s.reason)}${s.shared.length?' · both linked to '+esc(s.shared.map(labelOf).join(', ')):''}</small><div class="compact-row"><button class="btn small on" data-accept="${i}">Merge</button><button class="btn small" data-separate="${i}">Keep separate</button></div></div>`).join(''):'')+
       '<h4>Rejected claims</h4>'+ (rejected.length?rejected.map(t=>`<div class="evidence-card"><p>${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}</p><button class="btn small" data-restore="${esc(t.id)}">Restore</button></div>`).join(''):'<p class="muted">No rejected claims.</p>')+
       '<h4>Entity merges</h4>'+(Object.entries(merges).map(([a,b])=>`<div class="evidence-card">${esc(a)} → ${esc(b)} <button class="btn small" data-unmerge="${esc(a)}">Undo merge</button></div>`).join('')||'<p class="muted">No merges yet.</p>')+
       '<h4>Type corrections</h4>'+(Object.entries(retyped).map(([a,b])=>`<div class="evidence-card">${esc(a)} is a ${esc(b)} <button class="btn small" data-untype="${esc(a)}">Undo</button></div>`).join('')||'<p class="muted">None. Select an entity and change its type in the details panel.</p>');
     const list=$('corrections-list');
+    list.querySelectorAll('[data-inspect]').forEach(b=>b.onclick=()=>inspectClaim(b.dataset.inspect));
+    list.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>correct('reject',{claim_id:b.dataset.reject}));
+    list.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>correct('confirm',{claim_id:b.dataset.keep}));
+    if($('check-all')) $('check-all').onclick=()=>checkAll($('check-all'));
     list.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>correct('restore',{claim_id:b.dataset.restore}));
     list.querySelectorAll('[data-untype]').forEach(b=>b.onclick=()=>correct('retype',{entity:b.dataset.untype,type:''}));
     list.querySelectorAll('[data-unmerge]').forEach(b=>b.onclick=()=>correct('unmerge',{source:b.dataset.unmerge}));
@@ -96,6 +145,18 @@
     if(meta.workspaceTitle){$('brand-title').textContent=meta.workspaceTitle;document.title=meta.workspaceTitle+' · Knowledge Graph';}
     $('discovery-list').innerHTML=meta.communities.slice(0,4).map(c=>`<button class="discovery" data-theme-id="${c.id}"><strong>${esc(c.name||'Explore '+labelOf(c.top[0]||''))}</strong><small>${c.size} entities · ${esc(c.top.slice(0,2).map(labelOf).join(' & '))}</small></button>`+summaryHtml('theme',c.top[0]||'',true)).join('') || '<p class="muted">This collection has no visible claims yet. Restore a claim or add a document.</p>';
     wireSummary($('discovery-list'),renderDiscoveries);
+    const missing=meta.summaryEndpoint?meta.communities.slice(0,12).filter(c=>c.top[0]&&c.size>=3&&!(summaries.themes[c.top[0]]&&!summaries.themes[c.top[0]].stale)):[];
+    $('summarize-all').classList.toggle('hidden',!missing.length);
+    $('summarize-all').textContent=`Summarize ${missing.length===1?'1 theme':missing.length+' themes'}`;
+    $('summarize-all').onclick=async()=>{
+      const b=$('summarize-all'); b.disabled=true; let n=0;
+      for(const c of missing) {
+        b.textContent=`Writing ${++n} of ${missing.length}…`;
+        try { const data=await post(meta.summaryEndpoint,{kind:'theme',key:c.top[0]}); summaries.themes[c.top[0]]=data.summary; meta.revision=data.revision; }
+        catch(e){ if(!/too few/.test(e.message)){ toast(e.message); break; } }
+      }
+      b.disabled=false; renderDiscoveries();
+    };
     $('discovery-list').querySelectorAll('[data-theme-id]').forEach(b=>b.onclick=()=>{
       const community=meta.communities.find(c=>c.id===Number(b.dataset.themeId));
       state.hiddenCommunities=new Set(meta.communities.filter(c=>c.id!==community.id).map(c=>c.id));
