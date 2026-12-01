@@ -4412,13 +4412,6 @@
       "method": "taxonomy"
     },
     {
-      "subject": "lunar orbit rendezvous",
-      "predicate": "involves",
-      "object": "lunar orbit",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "parts of Surveyor 3",
       "predicate": "involves",
       "object": "Surveyor 3",
@@ -4442,5 +4435,5 @@
       "elapsed_seconds": 0.02
     }
   ],
-  "updated": "2026-12-01T06:51:49.540160+00:00"
+  "updated": "2026-12-01T07:30:20.942240+00:00"
 }

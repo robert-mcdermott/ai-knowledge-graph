@@ -22980,20 +22980,6 @@
       "method": "taxonomy"
     },
     {
-      "subject": "Advisory Committee on Uranium first grant",
-      "predicate": "involves",
-      "object": "Advisory Committee on Uranium",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Army Corps of Engineers construction plan",
-      "predicate": "involves",
-      "object": "Army Corps of Engineers",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "Arrest of Harry Gold",
       "predicate": "involves",
       "object": "Harry Gold",
@@ -23015,44 +23001,9 @@
       "method": "taxonomy"
     },
     {
-      "subject": "British conclusion",
-      "predicate": "involves",
-      "object": "British",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "British research",
       "predicate": "is a",
       "object": "research",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "British research",
-      "predicate": "involves",
-      "object": "British",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Chicago Pile-1",
-      "predicate": "involves",
-      "object": "Chicago",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Chicago Pile-2",
-      "predicate": "involves",
-      "object": "Chicago",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Chicago Pile-3",
-      "predicate": "involves",
-      "object": "Chicago",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -23078,13 +23029,6 @@
       "method": "taxonomy"
     },
     {
-      "subject": "Interim Committee recommendation",
-      "predicate": "involves",
-      "object": "Interim Committee",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "J. Robert Oppenheimer's past associations with communists",
       "predicate": "involves",
       "object": "J. Robert Oppenheimer",
@@ -23092,44 +23036,9 @@
       "method": "taxonomy"
     },
     {
-      "subject": "K-25 plant engineering effort",
-      "predicate": "involves",
-      "object": "K-25 plant",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "Leo Szilard's experiments",
       "predicate": "involves",
       "object": "Leo Szilard",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Los Alamos Primer",
-      "predicate": "involves",
-      "object": "Los Alamos",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Manhattan Project funding",
-      "predicate": "involves",
-      "object": "Manhattan Project",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Manhattan Project plants, laboratories and weapons",
-      "predicate": "involves",
-      "object": "Manhattan Project",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "Manhattan Project's combination",
-      "predicate": "involves",
-      "object": "Manhattan Project",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -23190,13 +23099,6 @@
       "method": "taxonomy"
     },
     {
-      "subject": "atomic bomb use against Japan without prior warning",
-      "predicate": "involves",
-      "object": "Japan",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "atomic research",
       "predicate": "is a",
       "object": "research",
@@ -23207,13 +23109,6 @@
       "subject": "beam of uranium ions",
       "predicate": "involves",
       "object": "uranium",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "bombing of Hiroshima",
-      "predicate": "involves",
-      "object": "Hiroshima",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -23291,13 +23186,6 @@
       "subject": "few kilograms of pure uranium-235",
       "predicate": "involves",
       "object": "uranium-235",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "fifth-largest city in Tennessee",
-      "predicate": "involves",
-      "object": "Tennessee",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -23491,20 +23379,6 @@
       "method": "taxonomy"
     },
     {
-      "subject": "purpose of Manhattan Project",
-      "predicate": "involves",
-      "object": "Manhattan Project",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "reactions to news of Hiroshima",
-      "predicate": "involves",
-      "object": "Hiroshima",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "research on centrifuges",
       "predicate": "involves",
       "object": "research",
@@ -23515,13 +23389,6 @@
       "subject": "richest ore",
       "predicate": "is a",
       "object": "ore",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "science and organisation of the Manhattan Project",
-      "predicate": "involves",
-      "object": "Manhattan Project",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -23543,13 +23410,6 @@
       "subject": "steady supply of uranium",
       "predicate": "involves",
       "object": "uranium",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "surrender of Japan",
-      "predicate": "involves",
-      "object": "Japan",
       "inferred": true,
       "method": "taxonomy"
     },
@@ -23631,13 +23491,6 @@
       "method": "taxonomy"
     },
     {
-      "subject": "use of atomic bomb against Japan unless Japan refused public surrender terms",
-      "predicate": "involves",
-      "object": "Japan",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
       "subject": "wartime research",
       "predicate": "is a",
       "object": "research",
@@ -23672,8 +23525,8 @@
       "chunks_done": 21,
       "usage": {},
       "cache_hits": 21,
-      "elapsed_seconds": 148.32
+      "elapsed_seconds": 0.12
     }
   ],
-  "updated": "2026-12-01T07:18:25.415771+00:00"
+  "updated": "2026-12-01T07:29:42.480992+00:00"
 }

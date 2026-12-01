@@ -108,3 +108,11 @@ def test_graph_data_labels_are_display_names_but_ids_unchanged():
     assert by_id == {"steam engine": "Steam Engine", "railways": "Railways"}
     assert {n["label"] for n in build_graph_data(triples, title_case=False)["nodes"]} == {"steam engine", "railways"}
     assert data["edges"][0]["from"] == "steam engine"
+
+
+def test_file_style_collection_names_are_shown_as_titles():
+    from knowledge_graph.visualization import readable_title
+    assert readable_title("manhattan-project") == "Manhattan Project"
+    assert readable_title("la_alhambra") == "La Alhambra"
+    assert readable_title("My research notes") == "My research notes"   # typed by a person: left alone
+    assert readable_title("notes") == "notes" and readable_title("NASA-docs") == "NASA-docs" and readable_title("") == ""

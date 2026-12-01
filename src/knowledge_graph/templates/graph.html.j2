@@ -383,7 +383,7 @@ const KG = {{ data_json }};
   if (meta.showInferred === false) setTimeout(() => setInferred(false), 0);
   network.on('click', params => { if (params.nodes.length) select(params.nodes[0]); else clearSelection(); });
   network.on('doubleClick', params => { if (params.nodes.length) network.focus(params.nodes[0], { scale: 1.6, animation: true }); });
-  window.addEventListener('resize', () => { network.fit(); refreshStyles(); });
+  window.addEventListener('resize', () => refreshStyles());  // keep the reader's view; refitting on resize threw away their zoom
   window.addEventListener('hashchange', () => applyHash());  // a pasted #node= or #view= link in an open page
   // Re-label only when the zoom crosses a level of detail, not on every wheel tick.
   let zoomTimer = null;

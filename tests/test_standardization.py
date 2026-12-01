@@ -171,3 +171,19 @@ def test_a_lone_surname_joins_the_only_person_who_has_it():
     assert next(t for t in out if t["predicate"] == "resigned in")["subject_aliases"] == ["Oppenheimer"]
     assert ("Curie", "toured", "United States") in claims           # two Curies: it could be either
     assert ("Groves", "reported to", "Leslie R. Groves") in claims  # a claim relates them, so they stay apart
+
+
+def test_a_naming_claim_is_dropped_when_its_name_is_merged_away(monkeypatch):
+    from knowledge_graph import entity_standardization as es
+
+    class Client:
+        def complete(self, user, system=None):
+            return '{"Los Alamos National Laboratory": ["Project Y"]}'
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: Client()))
+    triples = [T("weapons laboratory", "was code-named", "Project Y"), T("Project Y", "opened in", "1943"),
+               T("Los Alamos National Laboratory", "is in", "New Mexico")]
+    out = standardize_entities(triples, {"standardization": {"use_llm_for_entities": True}, "llm": {}})
+    claims = {(t["subject"], t["predicate"], t["object"]) for t in out}
+    # The code name lives on as an alias; the sentence that only introduced it is gone.
+    assert claims == {("Los Alamos National Laboratory", "opened in", "1943"), ("Los Alamos National Laboratory", "is in", "New Mexico")}
+    assert next(t for t in out if t["predicate"] == "opened in")["subject_aliases"] == ["Project Y"]

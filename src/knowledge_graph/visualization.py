@@ -10,6 +10,7 @@ import datetime as _dt
 import json
 import logging
 import os
+import re
 import shutil
 from collections import defaultdict
 
@@ -283,9 +284,19 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
     }
 
 
+def readable_title(name):
+    """A collection name for display: a file-style name ("manhattan-project") becomes "Manhattan Project".
+
+    A title someone typed with spaces or capitals is left exactly as it is.
+    """
+    if not name or " " in name or name != name.lower() or not re.search(r"[-_]", name):
+        return name
+    return " ".join(part[:1].upper() + part[1:] for part in re.split(r"[-_]+", name) if part)
+
+
 def attach_workspace(graph_data, workspace):
     from knowledge_graph.workspace import projected_claims
-    graph_data["meta"].update({"workspaceTitle": workspace.get("title"), "revision": workspace.get("revision", 0),
+    graph_data["meta"].update({"workspaceTitle": readable_title(workspace.get("title")), "revision": workspace.get("revision", 0),
                               "views": workspace.get("views", []), "runs": workspace.get("runs", [])[-1:],
                               "sourceDocuments": [{k: d[k] for k in ("id", "name", "hash", "partial") if k in d}
                                                   for d in workspace.get("documents", [])],

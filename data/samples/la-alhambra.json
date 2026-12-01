@@ -1593,32 +1593,5 @@
     "evidence_status": "source-linked",
     "id": "claim_5be2dc5b8805dd4ef017",
     "rejected": false
-  },
-  {
-    "subject": "construcción del recinto actual de la Alhambra",
-    "predicate": "incluye",
-    "object": "Alhambra",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_b94b87bbbdcb9cb442ff",
-    "rejected": false
-  },
-  {
-    "subject": "cúpula de madera del Salón de Embajadores",
-    "predicate": "incluye",
-    "object": "Salón de Embajadores",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_076ec827061712e44e6d",
-    "rejected": false
-  },
-  {
-    "subject": "restauraciones de la Alhambra",
-    "predicate": "incluye",
-    "object": "Alhambra",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_e206682865ed5a2508bc",
-    "rejected": false
   }
 ]

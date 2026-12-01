@@ -4415,15 +4415,6 @@
     "rejected": false
   },
   {
-    "subject": "lunar orbit rendezvous",
-    "predicate": "involves",
-    "object": "lunar orbit",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_9cbc42a34dfcc2cee8a1",
-    "rejected": false
-  },
-  {
     "subject": "parts of Surveyor 3",
     "predicate": "involves",
     "object": "Surveyor 3",

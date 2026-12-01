@@ -1,26 +1,19 @@
 {
   "community_names": {
-    "0": "Historia de la Alhambra",
-    "1": "Fin del Reino Nazarí",
-    "2": "Palacios y patios nazaríes",
+    "0": "Fin del emirato nazarí",
+    "1": "Difusión histórica de la Alhambra",
+    "2": "Palacios nazaríes y patios",
     "3": "Generalife y patrimonio UNESCO",
-    "4": "Fundación de la Alhambra",
-    "5": "Alcazaba de la Alhambra",
-    "6": "Fuente de los Leones"
+    "4": "Origen nazarí alhambra",
+    "5": "Alcazaba y Torre Vela",
+    "6": "Fuente de los Leones",
+    "7": "Restauraciones del siglo XIX",
+    "8": "Cúpula y paraíso islámico"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Historia de la Alhambra",
-      "top": [
-        "Alhambra",
-        "Cuentos de la Alhambra",
-        "Washington Irving"
-      ]
-    },
-    {
-      "id": 1,
-      "name": "Fin del Reino Nazarí",
+      "name": "Fin del emirato nazarí",
       "top": [
         "Boabdil",
         "Granada",
@@ -28,8 +21,17 @@
       ]
     },
     {
+      "id": 1,
+      "name": "Difusión histórica de la Alhambra",
+      "top": [
+        "Alhambra",
+        "Cuentos de la Alhambra",
+        "Washington Irving"
+      ]
+    },
+    {
       "id": 2,
-      "name": "Palacios y patios nazaríes",
+      "name": "Palacios nazaríes y patios",
       "top": [
         "Palacio de Comares",
         "Muhammad V",
@@ -47,7 +49,7 @@
     },
     {
       "id": 4,
-      "name": "Fundación de la Alhambra",
+      "name": "Origen nazarí alhambra",
       "top": [
         "Muhammad I",
         "construcción del recinto actual de la Alhambra",
@@ -56,7 +58,7 @@
     },
     {
       "id": 5,
-      "name": "Alcazaba de la Alhambra",
+      "name": "Alcazaba y Torre Vela",
       "top": [
         "Alcazaba",
         "Torre de la Vela",
@@ -70,8 +72,24 @@
         "doce leones de mármol",
         "fuente del Patio de los Leones"
       ]
+    },
+    {
+      "id": 7,
+      "name": "Restauraciones del siglo XIX",
+      "top": [
+        "mediados del siglo XIX",
+        "restauraciones de la Alhambra"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Cúpula y paraíso islámico",
+      "top": [
+        "cúpula de madera del Salón de Embajadores",
+        "siete cielos del paraíso islámico"
+      ]
     }
   ],
-  "generated": "2026-11-30 22:56",
+  "generated": "2026-11-30 23:30",
   "model": "deepseek-v4.1-flash:cloud"
 }
