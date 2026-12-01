@@ -21,6 +21,7 @@ from knowledge_graph.visualization import TEMPLATE_DIR, build_graph_data, render
 
 SAMPLES = [
     # (file stem, title, domain)
+    ("manhattan-project", "The Manhattan Project", "Collection of eight documents"),
     ("industrial-revolution", "The Industrial Revolutions", "Technology history"),
     ("marie-curie", "Marie Curie", "Biography"),
     ("apollo-program", "The Apollo Program", "Program history"),

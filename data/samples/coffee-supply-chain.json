@@ -1,10 +1,10 @@
 [
   {
-    "subject": "coffee",
+    "subject": "Coffee",
     "predicate": "begins as",
-    "object": "the seed of a fruit",
+    "object": "seed of a fruit",
     "subject_type": "product",
-    "object_type": "concept",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_fbf45f1c11c7eb6fb07c",
@@ -22,14 +22,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_5446df4995fd6f9c23d1",
+    "id": "claim_24be6ddfc5b67f176944",
     "rejected": false
   },
   {
-    "subject": "The coffee plant",
+    "subject": "Coffee plant",
     "predicate": "is a shrub of",
     "object": "genus Coffea",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -48,14 +48,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_90cecb15becd34a03100",
+    "id": "claim_0ab26fbbc5a14ea8616e",
     "rejected": false
   },
   {
-    "subject": "The coffee plant",
+    "subject": "Coffee plant",
     "predicate": "produces",
-    "object": "Coffee cherries",
-    "subject_type": "technology",
+    "object": "coffee cherries",
+    "subject_type": "concept",
     "object_type": "product",
     "evidence": [
       {
@@ -74,46 +74,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "cherries"
-    ],
-    "id": "claim_2befc19adc7baf5d8510",
+    "id": "claim_d8b31c367f8bdcf485c3",
     "rejected": false
   },
   {
-    "subject": "Coffee cherries",
-    "predicate": "ripen from green to red over",
-    "object": "several months",
-    "subject_type": "product",
-    "object_type": "date",
-    "evidence": [
-      {
-        "id": "passage_98f930fa721a26540caf",
-        "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
-        "start": 38,
-        "end": 152,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "cherries"
-    ],
-    "id": "claim_3b480ed08b81dc434f0a",
-    "rejected": false
-  },
-  {
-    "subject": "Arabica",
+    "subject": "Coffea arabica",
     "predicate": "dominates",
     "object": "world production",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -132,17 +100,40 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea arabica"
-    ],
-    "id": "claim_1eaaf76740a976f53c9e",
+    "id": "claim_7c17fa8b6e29926e5688",
     "rejected": false
   },
   {
-    "subject": "Arabica",
+    "subject": "Coffea canephora",
+    "predicate": "dominates",
+    "object": "world production",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_0147335271881f775368",
+    "rejected": false
+  },
+  {
+    "subject": "Coffea arabica",
     "predicate": "is grown at",
     "object": "higher altitudes",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "place",
     "evidence": [
       {
@@ -161,17 +152,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea arabica"
-    ],
-    "id": "claim_ab3ab2c9616fba9d4db6",
+    "id": "claim_e4ee2f8e377bbcab707a",
     "rejected": false
   },
   {
-    "subject": "Arabica",
+    "subject": "Coffea arabica",
     "predicate": "is prized for",
     "object": "sweetness",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -190,17 +178,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea arabica"
-    ],
-    "id": "claim_f4494617d143b339e932",
+    "id": "claim_5c451ecdf4bb2ab01ba5",
     "rejected": false
   },
   {
-    "subject": "Arabica",
+    "subject": "Coffea arabica",
     "predicate": "is prized for",
-    "object": "acidity",
-    "subject_type": "technology",
+    "object": "Acidity",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -219,46 +204,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea arabica"
-    ],
-    "id": "claim_eed4baba487fbcdc788c",
+    "id": "claim_73f24954526164d57ba4",
     "rejected": false
   },
   {
-    "subject": "Robusta",
-    "predicate": "dominates",
-    "object": "world production",
-    "subject_type": "technology",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_1cf510d3d84b309d72e4",
-        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-        "start": 153,
-        "end": 457,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea canephora"
-    ],
-    "id": "claim_6877ee4612d56e2feace",
-    "rejected": false
-  },
-  {
-    "subject": "Robusta",
+    "subject": "Coffea canephora",
     "predicate": "tolerates",
     "object": "heat",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -277,17 +230,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea canephora"
-    ],
-    "id": "claim_2eb52a42ec8d992b192d",
+    "id": "claim_0ca9f7b9fa13d3eb57bc",
     "rejected": false
   },
   {
-    "subject": "Robusta",
+    "subject": "Coffea canephora",
     "predicate": "tolerates",
     "object": "disease",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -306,17 +256,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea canephora"
-    ],
-    "id": "claim_914ba1f6a7f2c221c71b",
+    "id": "claim_3309cf2a168bb2f24c69",
     "rejected": false
   },
   {
-    "subject": "Robusta",
-    "predicate": "contains roughly twice as much",
-    "object": "Caffeine",
-    "subject_type": "technology",
+    "subject": "Coffea canephora",
+    "predicate": "contains",
+    "object": "roughly twice as much caffeine",
+    "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
       {
@@ -335,17 +282,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea canephora"
-    ],
-    "id": "claim_04ed2b807636f67d8a65",
+    "id": "claim_70574cc465aaede5e362",
     "rejected": false
   },
   {
-    "subject": "Robusta",
-    "predicate": "supplies most",
-    "object": "instant coffee",
-    "subject_type": "technology",
+    "subject": "Coffea canephora",
+    "predicate": "supplies",
+    "object": "most instant coffee",
+    "subject_type": "concept",
     "object_type": "product",
     "evidence": [
       {
@@ -364,17 +308,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea canephora"
-    ],
-    "id": "claim_3b0d6efb067da2db6d93",
+    "id": "claim_e509ece24017d9e9fb88",
     "rejected": false
   },
   {
-    "subject": "Robusta",
-    "predicate": "supplies many",
-    "object": "espresso blends",
-    "subject_type": "technology",
+    "subject": "Coffea canephora",
+    "predicate": "supplies",
+    "object": "many espresso blends",
+    "subject_type": "concept",
     "object_type": "product",
     "evidence": [
       {
@@ -393,17 +334,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "Coffea canephora"
-    ],
-    "id": "claim_4b3b0d6f1d65d1011d3b",
+    "id": "claim_47d9622e7b7f02259446",
     "rejected": false
   },
   {
-    "subject": "Arabica",
+    "subject": "Coffea arabica",
     "predicate": "originated in",
-    "object": "the highlands of Ethiopia",
-    "subject_type": "technology",
+    "object": "highlands of Ethiopia",
+    "subject_type": "concept",
     "object_type": "place",
     "evidence": [
       {
@@ -422,15 +360,15 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_98e72d6d75a5eaef9c6d",
+    "id": "claim_4e3d963db1f7f0b24f84",
     "rejected": false
   },
   {
-    "subject": "the highlands of Ethiopia",
-    "predicate": "is regarded as the birthplace of",
-    "object": "coffee",
+    "subject": "Ethiopia",
+    "predicate": "is regarded as",
+    "object": "birthplace of coffee",
     "subject_type": "place",
-    "object_type": "product",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_7ce6e64470062775fd54",
@@ -448,14 +386,14 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_abdd898ed3dc03dcde14",
+    "id": "claim_55231c22d6681a04f5f4",
     "rejected": false
   },
   {
-    "subject": "Robusta",
+    "subject": "Coffea canephora",
     "predicate": "is native to",
-    "object": "central Africa",
-    "subject_type": "technology",
+    "object": "central and western Africa",
+    "subject_type": "concept",
     "object_type": "place",
     "evidence": [
       {
@@ -474,47 +412,15 @@
     "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "robusta"
-    ],
-    "id": "claim_1c898ff05b2a9834c4f5",
-    "rejected": false
-  },
-  {
-    "subject": "Robusta",
-    "predicate": "is native to",
-    "object": "western Africa",
-    "subject_type": "technology",
-    "object_type": "place",
-    "evidence": [
-      {
-        "id": "passage_7ce6e64470062775fd54",
-        "text": "Arabica originated in the highlands of Ethiopia, which is still regarded as the birthplace of coffee, while robusta is native to central and western Africa.",
-        "start": 458,
-        "end": 614,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Arabica originated in the highlands of Ethiopia, which is still regarded as the birthplace of coffee, while robusta is native to central and western Africa.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "robusta"
-    ],
-    "id": "claim_da15d9674683954a22fb",
+    "id": "claim_30c2820222bab431c551",
     "rejected": false
   },
   {
     "subject": "Brazil",
-    "predicate": "is the largest coffee producer",
-    "object": "coffee producer",
+    "predicate": "is largest producer of",
+    "object": "Coffee",
     "subject_type": "place",
-    "object_type": "concept",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_c0847691faadde301ff8",
@@ -529,18 +435,18 @@
     ],
     "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_fd12bb8503b17a30f9b1",
+    "id": "claim_72d8d88298ba1dfaa905",
     "rejected": false
   },
   {
     "subject": "Vietnam",
     "predicate": "grows mainly",
-    "object": "Robusta",
+    "object": "Coffea canephora",
     "subject_type": "place",
-    "object_type": "technology",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_c0847691faadde301ff8",
@@ -555,21 +461,18 @@
     ],
     "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "robusta"
-    ],
-    "id": "claim_2fc451ce0c87a8a72790",
+    "id": "claim_ae47b6e0304f6ed12ede",
     "rejected": false
   },
   {
-    "subject": "Colombian Coffee Growers Federation",
-    "predicate": "markets",
-    "object": "arabica from Colombia",
-    "subject_type": "organization",
-    "object_type": "technology",
+    "subject": "Colombian arabica",
+    "predicate": "is marketed by",
+    "object": "Colombian Coffee Growers Federation",
+    "subject_type": "product",
+    "object_type": "organization",
     "evidence": [
       {
         "id": "passage_c0847691faadde301ff8",
@@ -584,18 +487,18 @@
     ],
     "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_50f353f5b47781b59ac6",
+    "id": "claim_88d814931d50c4591ce0",
     "rejected": false
   },
   {
-    "subject": "Smallholders",
+    "subject": "smallholder farmers",
     "predicate": "grow",
     "object": "most of the world's coffee",
-    "subject_type": "person",
-    "object_type": "technology",
+    "subject_type": "group",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_b72e8fb3da5d4c4c053d",
@@ -610,20 +513,17 @@
     ],
     "source": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "smallholder farmers"
-    ],
-    "id": "claim_e3c959047a75e9d7989b",
+    "id": "claim_ee52932aa78d067ca303",
     "rejected": false
   },
   {
-    "subject": "Smallholders",
-    "predicate": "operate in",
+    "subject": "smallholder farmers",
+    "predicate": "are located in",
     "object": "tropical belt between the Tropic of Cancer and the Tropic of Capricorn",
-    "subject_type": "person",
+    "subject_type": "group",
     "object_type": "place",
     "evidence": [
       {
@@ -639,20 +539,17 @@
     ],
     "source": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "smallholder farmers"
-    ],
-    "id": "claim_6f612725c267c0b93552",
+    "id": "claim_4d57bcf9cc581bb93ac1",
     "rejected": false
   },
   {
-    "subject": "Smallholders",
+    "subject": "smallholder farmers",
     "predicate": "sell through",
     "object": "cooperatives",
-    "subject_type": "person",
+    "subject_type": "group",
     "object_type": "organization",
     "evidence": [
       {
@@ -668,19 +565,10 @@
     ],
     "source": "Many smallholders sell through cooperatives, which pool harvests, provide credit and negotiate with exporters.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "origins": [
-      {
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt"
-      }
-    ],
-    "subject_aliases": [
-      "smallholders"
-    ],
-    "id": "claim_eaf23fa081c6816577bb",
+    "id": "claim_af0bb9dbf80218a00ef4",
     "rejected": false
   },
   {
@@ -703,15 +591,9 @@
     ],
     "source": "Many smallholders sell through cooperatives, which pool harvests, provide credit and negotiate with exporters.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "origins": [
-      {
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt"
-      }
-    ],
     "id": "claim_a3523c9c2483c4937449",
     "rejected": false
   },
@@ -735,24 +617,18 @@
     ],
     "source": "Many smallholders sell through cooperatives, which pool harvests, provide credit and negotiate with exporters.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "origins": [
-      {
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt"
-      }
-    ],
     "id": "claim_56034b6355f76e2b3412",
     "rejected": false
   },
   {
     "subject": "cooperatives",
     "predicate": "negotiate with",
-    "object": "Exporters",
+    "object": "exporters",
     "subject_type": "organization",
-    "object_type": "organization",
+    "object_type": "group",
     "evidence": [
       {
         "id": "passage_3e018cf35de68b597a4e",
@@ -767,24 +643,18 @@
     ],
     "source": "Many smallholders sell through cooperatives, which pool harvests, provide credit and negotiate with exporters.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "origins": [
-      {
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt"
-      }
-    ],
     "id": "claim_b3ffdc21e07ea5dcbaff",
     "rejected": false
   },
   {
     "subject": "pickers",
-    "predicate": "take",
-    "object": "Coffee cherries",
-    "subject_type": "person",
-    "object_type": "concept",
+    "predicate": "take by hand",
+    "object": "only ripe cherries",
+    "subject_type": "group",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_32fb4de33fb04d121f33",
@@ -799,21 +669,71 @@
     ],
     "source": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "ripe cherries"
-    ],
-    "id": "claim_afe370733426da89fa44",
+    "id": "claim_9e25aafac8bb9cb7dabc",
     "rejected": false
   },
   {
-    "subject": "Processing",
+    "subject": "strip harvesting",
     "predicate": "removes",
-    "object": "fruit from the seed",
+    "object": "all cherries",
     "subject_type": "concept",
-    "object_type": "concept",
+    "object_type": "product",
+    "time": "at once",
+    "evidence": [
+      {
+        "id": "passage_32fb4de33fb04d121f33",
+        "text": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
+        "start": 1081,
+        "end": 1282,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_aa3b1f5bfcd45dca0162",
+    "rejected": false
+  },
+  {
+    "subject": "strip harvesting",
+    "predicate": "is sometimes done by machine on",
+    "object": "flat plantations of Brazil",
+    "subject_type": "concept",
+    "object_type": "place",
+    "evidence": [
+      {
+        "id": "passage_32fb4de33fb04d121f33",
+        "text": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
+        "start": 1081,
+        "end": 1282,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_6a5698a2edd039f013bf",
+    "rejected": false
+  },
+  {
+    "subject": "processing",
+    "predicate": "removes fruit from",
+    "object": "seed",
+    "subject_type": "concept",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_d6a982a17f8b2b1f69c9",
@@ -828,10 +748,10 @@
     ],
     "source": "Processing then removes the fruit from the seed.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_9b94bb7108e167a86525",
+    "id": "claim_d04798eaab09ab2bd733",
     "rejected": false
   },
   {
@@ -854,18 +774,18 @@
     ],
     "source": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_cd3ea22d6f2976eebd5a",
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
+    "subject": "coffee beans",
     "predicate": "ferment in",
     "object": "tanks",
-    "subject_type": "concept",
-    "object_type": "technology",
+    "subject_type": "product",
+    "object_type": "product",
     "time": "one to two days",
     "evidence": [
       {
@@ -881,12 +801,9 @@
     ],
     "source": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "beans"
-    ],
     "id": "claim_0df5f66d2b11d47dcd2e",
     "rejected": false
   },
@@ -910,18 +827,45 @@
     ],
     "source": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_8fa8acf566aedc909760",
     "rejected": false
   },
   {
-    "subject": "natural process",
-    "predicate": "dries",
-    "object": "Coffee cherries",
+    "subject": "washed process",
+    "predicate": "washes and dries",
+    "object": "coffee beans",
     "subject_type": "concept",
     "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_49f6f80952ced139c5ad",
+        "text": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
+        "start": 1332,
+        "end": 1538,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_9052860896d488aa27de",
+    "rejected": false
+  },
+  {
+    "subject": "natural process",
+    "predicate": "dries in the sun",
+    "object": "whole cherries",
+    "subject_type": "concept",
+    "object_type": "product",
+    "time": "several weeks",
     "evidence": [
       {
         "id": "passage_e53f7ef3a5e22ef835de",
@@ -936,13 +880,10 @@
     ],
     "source": "In the natural process, whole cherries are dried in the sun for several weeks, which imparts fruity flavours.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "whole cherries"
-    ],
-    "id": "claim_26b4bc9471f89a0ebbf5",
+    "id": "claim_5d9dda1d6916843337ed",
     "rejected": false
   },
   {
@@ -965,7 +906,7 @@
     ],
     "source": "In the natural process, whole cherries are dried in the sun for several weeks, which imparts fruity flavours.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_41b92c429be09f8a64d0",
@@ -991,7 +932,7 @@
     ],
     "source": "The honey process, common in Costa Rica, dries the beans with some mucilage still attached.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_85a69501ad54f10fe401",
@@ -1000,7 +941,7 @@
   {
     "subject": "honey process",
     "predicate": "dries",
-    "object": "Coffee beans",
+    "object": "coffee beans",
     "subject_type": "concept",
     "object_type": "product",
     "evidence": [
@@ -1017,17 +958,14 @@
     ],
     "source": "The honey process, common in Costa Rica, dries the beans with some mucilage still attached.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "beans"
-    ],
     "id": "claim_9942512b47da5e230273",
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
+    "subject": "dried coffee beans",
     "predicate": "are called",
     "object": "parchment coffee",
     "subject_type": "product",
@@ -1046,21 +984,18 @@
     ],
     "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "dried beans"
-    ],
-    "id": "claim_ec3bf140a3042b00ce71",
+    "id": "claim_73a4b861651c9fa80ad9",
     "rejected": false
   },
   {
-    "subject": "milling",
-    "predicate": "removes",
-    "object": "parchment layer",
-    "subject_type": "concept",
-    "object_type": "product",
+    "subject": "parchment coffee",
+    "predicate": "is stored until",
+    "object": "milling",
+    "subject_type": "product",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_9d19d825361cd12a4975",
@@ -1075,7 +1010,33 @@
     ],
     "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_2a8473a4213f079d0e74",
+    "rejected": false
+  },
+  {
+    "subject": "milling",
+    "predicate": "removes",
+    "object": "parchment layer",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_9d19d825361cd12a4975",
+        "text": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+        "start": 1741,
+        "end": 1856,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_5f37e3b1831bddb27a8d",
@@ -1084,7 +1045,7 @@
   {
     "subject": "milling",
     "predicate": "yield",
-    "object": "Coffee beans",
+    "object": "green coffee",
     "subject_type": "concept",
     "object_type": "product",
     "evidence": [
@@ -1101,17 +1062,14 @@
     ],
     "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_f2c3e23f7f8333ccd959",
+    "id": "claim_a4c9a1e410ebd22417f3",
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
+    "subject": "green coffee",
     "predicate": "is graded by",
     "object": "size",
     "subject_type": "product",
@@ -1130,17 +1088,14 @@
     ],
     "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_8fff62cf36a5c5c9b836",
+    "id": "claim_a72f1a8d12eed9bbeb3f",
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
+    "subject": "green coffee",
     "predicate": "is graded by",
     "object": "density",
     "subject_type": "product",
@@ -1159,17 +1114,14 @@
     ],
     "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_0dd3a419c2db84743bb1",
+    "id": "claim_5155ff500773689a5512",
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
+    "subject": "green coffee",
     "predicate": "is graded by",
     "object": "defect count",
     "subject_type": "product",
@@ -1188,21 +1140,18 @@
     ],
     "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_2c69fa045875801ec973",
+    "id": "claim_7d0e05782fb5f3f3dbdc",
     "rejected": false
   },
   {
     "subject": "cuppers",
-    "predicate": "evaluate samples for",
-    "object": "aroma",
-    "subject_type": "person",
-    "object_type": "concept",
+    "predicate": "evaluate",
+    "object": "coffee samples",
+    "subject_type": "group",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_2e47206ba7f4a0d82b68",
@@ -1217,95 +1166,17 @@
     ],
     "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_06010984f2eb81575368",
+    "id": "claim_04852d5a9a64f02d5761",
     "rejected": false
   },
   {
-    "subject": "cuppers",
-    "predicate": "evaluate samples for",
-    "object": "acidity",
-    "subject_type": "person",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_2e47206ba7f4a0d82b68",
-        "text": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
-        "start": 1858,
-        "end": 1982,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_b4470101651bdbb21f40",
-    "rejected": false
-  },
-  {
-    "subject": "cuppers",
-    "predicate": "evaluate samples for",
-    "object": "body",
-    "subject_type": "person",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_2e47206ba7f4a0d82b68",
-        "text": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
-        "start": 1858,
-        "end": 1982,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_feb9a0576c57ab108e72",
-    "rejected": false
-  },
-  {
-    "subject": "cuppers",
-    "predicate": "evaluate samples for",
-    "object": "flavour",
-    "subject_type": "person",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_2e47206ba7f4a0d82b68",
-        "text": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
-        "start": 1858,
-        "end": 1982,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Green coffee is graded by size, density and defect count, and cuppers evaluate samples for aroma, acidity, body and flavour.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_298344d0ea0ecb99d15e",
-    "rejected": false
-  },
-  {
-    "subject": "Exporters",
+    "subject": "exporters",
     "predicate": "ship",
-    "object": "Coffee beans",
-    "subject_type": "person",
+    "object": "green coffee",
+    "subject_type": "group",
     "object_type": "product",
     "evidence": [
       {
@@ -1321,17 +1192,66 @@
     ],
     "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_10faa9c31862baec1dfb",
+    "id": "claim_e3c9b1d4c795217993dc",
     "rejected": false
   },
   {
-    "subject": "port of Santos",
+    "subject": "Port of Santos",
+    "predicate": "handles",
+    "object": "large volumes",
+    "subject_type": "place",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_cb1a0f5c82ba5627b3bb",
+        "text": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
+        "start": 1983,
+        "end": 2152,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_06da627ca292e22bb33d",
+    "rejected": false
+  },
+  {
+    "subject": "Port of Antwerp",
+    "predicate": "handles",
+    "object": "large volumes",
+    "subject_type": "place",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_cb1a0f5c82ba5627b3bb",
+        "text": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
+        "start": 1983,
+        "end": 2152,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_47f8341c8a7785306f03",
+    "rejected": false
+  },
+  {
+    "subject": "Port of Santos",
     "predicate": "is in",
     "object": "Brazil",
     "subject_type": "place",
@@ -1350,14 +1270,14 @@
     ],
     "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_362fee1ebaa00fa04c86",
     "rejected": false
   },
   {
-    "subject": "port of Antwerp",
+    "subject": "Port of Antwerp",
     "predicate": "is in",
     "object": "Belgium",
     "subject_type": "place",
@@ -1376,75 +1296,17 @@
     ],
     "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
     "evidence_status": "source-linked",
-    "chunk": 4,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_b63c46c66dda3b05a138",
     "rejected": false
   },
   {
-    "subject": "port of Santos",
-    "predicate": "handle large volumes of",
-    "object": "Coffee beans",
-    "subject_type": "place",
-    "object_type": "product",
-    "evidence": [
-      {
-        "id": "passage_cb1a0f5c82ba5627b3bb",
-        "text": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
-        "start": 1983,
-        "end": 2152,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_ee365edfc1ce8b7f6f3a",
-    "rejected": false
-  },
-  {
-    "subject": "port of Antwerp",
-    "predicate": "handle large volumes of",
-    "object": "Coffee beans",
-    "subject_type": "place",
-    "object_type": "product",
-    "evidence": [
-      {
-        "id": "passage_cb1a0f5c82ba5627b3bb",
-        "text": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
-        "start": 1983,
-        "end": 2152,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Exporters ship green coffee in jute bags or bulk containers to importing countries; the port of Santos in Brazil and the port of Antwerp in Belgium handle large volumes.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "green coffee"
-    ],
-    "id": "claim_2afd3712a9bcb4426e8f",
-    "rejected": false
-  },
-  {
-    "subject": "Arabica",
-    "predicate": "commodity price is set on",
+    "subject": "arabica commodity price",
+    "predicate": "is set on",
     "object": "Intercontinental Exchange",
-    "subject_type": "product",
+    "subject_type": "concept",
     "object_type": "organization",
     "evidence": [
       {
@@ -1460,20 +1322,43 @@
     ],
     "source": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "Intercontinental Exchange in New York"
-    ],
-    "id": "claim_d865b6dd5c850ad13e35",
+    "id": "claim_e7156ff12a203f1b96db",
     "rejected": false
   },
   {
-    "subject": "Robusta",
+    "subject": "Intercontinental Exchange",
+    "predicate": "is in",
+    "object": "New York",
+    "subject_type": "organization",
+    "object_type": "place",
+    "evidence": [
+      {
+        "id": "passage_29c8ad555ab16652e358",
+        "text": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
+        "start": 2153,
+        "end": 2281,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_40672da4563db21d3d1e",
+    "rejected": false
+  },
+  {
+    "subject": "Coffea canephora",
     "predicate": "trades on",
-    "object": "Intercontinental Exchange",
-    "subject_type": "product",
+    "object": "London exchange",
+    "subject_type": "concept",
     "object_type": "organization",
     "evidence": [
       {
@@ -1489,22 +1374,42 @@
     ],
     "source": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "robusta"
+    "id": "claim_26ec7466317e4f3fde53",
+    "rejected": false
+  },
+  {
+    "subject": "Certification schemes",
+    "predicate": "set",
+    "object": "minimum prices or environmental standards",
+    "subject_type": "group",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_b3e217a9dc0dea653d85",
+        "text": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+        "start": 2282,
+        "end": 2490,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
     ],
-    "object_aliases": [
-      "London exchange"
-    ],
-    "id": "claim_54fe97f95327984c9bcc",
+    "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_10590e008f506e8fd1b1",
     "rejected": false
   },
   {
     "subject": "Fairtrade",
-    "predicate": "set",
-    "object": "minimum prices or environmental standards",
+    "predicate": "is a",
+    "object": "Certification schemes",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -1521,16 +1426,25 @@
     ],
     "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_bf80205962e158fd25aa",
+    "origins": [
+      {
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt"
+      }
+    ],
+    "object_aliases": [
+      "certification scheme"
+    ],
+    "id": "claim_a1215eaf49e2d2df5df4",
     "rejected": false
   },
   {
     "subject": "Rainforest Alliance",
-    "predicate": "set",
-    "object": "minimum prices or environmental standards",
+    "predicate": "is a",
+    "object": "Certification schemes",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -1547,18 +1461,27 @@
     ],
     "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_b79fd8f0c2558de6e129",
+    "origins": [
+      {
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt"
+      }
+    ],
+    "object_aliases": [
+      "certification scheme"
+    ],
+    "id": "claim_9833a08ccd43781f2fd2",
     "rejected": false
   },
   {
-    "subject": "specialty roasters",
+    "subject": "Specialty roasters",
     "predicate": "buy through direct trade relationships with",
-    "object": "individual farms",
-    "subject_type": "person",
-    "object_type": "organization",
+    "object": "Individual farms",
+    "subject_type": "group",
+    "object_type": "group",
     "evidence": [
       {
         "id": "passage_b3e217a9dc0dea653d85",
@@ -1573,16 +1496,16 @@
     ],
     "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_ac847b76a5dd2d2054bc",
     "rejected": false
   },
   {
-    "subject": "Roasting",
+    "subject": "roasting",
     "predicate": "transforms",
-    "object": "Coffee beans",
+    "object": "green coffee",
     "subject_type": "concept",
     "object_type": "product",
     "evidence": [
@@ -1599,21 +1522,102 @@
     ],
     "source": "Roasting transforms green coffee.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 1,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "object_aliases": [
-      "green coffee"
+    "origins": [
+      {
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt"
+      }
     ],
-    "id": "claim_1955b5a61ec7f70295a2",
+    "id": "claim_890bcc05662934f7c5b1",
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
-    "predicate": "reach temperatures between 180 and 250 degrees celsius in",
-    "object": "drum roaster",
-    "subject_type": "product",
-    "object_type": "technology",
+    "subject": "Certification schemes",
+    "predicate": "set",
+    "object": "Minimum prices",
+    "subject_type": "group",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_b3e217a9dc0dea653d85",
+        "text": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+        "start": 2282,
+        "end": 2490,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_709c5e0fef793ca40041",
+    "rejected": false
+  },
+  {
+    "subject": "Certification schemes",
+    "predicate": "set",
+    "object": "Environmental standards",
+    "subject_type": "group",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_b3e217a9dc0dea653d85",
+        "text": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+        "start": 2282,
+        "end": 2490,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_b7c73139e23f7d640c5a",
+    "rejected": false
+  },
+  {
+    "subject": "Specialty roasters",
+    "predicate": "buy via direct trade with",
+    "object": "Individual farms",
+    "subject_type": "group",
+    "object_type": "group",
+    "evidence": [
+      {
+        "id": "passage_b3e217a9dc0dea653d85",
+        "text": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+        "start": 2282,
+        "end": 2490,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_d3bf5d8d88741b88b002",
+    "rejected": false
+  },
+  {
+    "subject": "Drum roaster",
+    "predicate": "brings coffee beans to",
+    "object": "180 to 250 degrees Celsius",
+    "subject_type": "technology",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_33024d7ccdc51fb40bef",
@@ -1628,22 +1632,18 @@
     ],
     "source": "In a drum roaster the beans reach temperatures between 180 and 250 degrees Celsius.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "subject_aliases": [
-      "beans"
-    ],
-    "id": "claim_d723db6bcead61ee06f3",
+    "id": "claim_cca44ae10d73565702a9",
     "rejected": false
   },
   {
     "subject": "Maillard reaction",
-    "predicate": "occurs between",
-    "object": "sugars and amino acids",
+    "predicate": "occurs at",
+    "object": "Around 150 degrees Celsius",
     "subject_type": "concept",
     "object_type": "concept",
-    "time": "Around 150 degrees",
     "evidence": [
       {
         "id": "passage_32b736d0ebc1c15ddacc",
@@ -1658,19 +1658,70 @@
     ],
     "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_b6f0855b64a6af288de2",
+    "id": "claim_666914f4c7c2e015998a",
+    "rejected": false
+  },
+  {
+    "subject": "Maillard reaction",
+    "predicate": "involves",
+    "object": "Sugars",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_32b736d0ebc1c15ddacc",
+        "text": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+        "start": 2610,
+        "end": 2832,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_3daa3ec4bdf59c7ed85c",
+    "rejected": false
+  },
+  {
+    "subject": "Maillard reaction",
+    "predicate": "involves",
+    "object": "Amino acids",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_32b736d0ebc1c15ddacc",
+        "text": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+        "start": 2610,
+        "end": 2832,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_775d1dbc1263781e088a",
     "rejected": false
   },
   {
     "subject": "Maillard reaction",
     "predicate": "produces",
-    "object": "hundreds of aromatic compounds and the brown colour",
+    "object": "Hundreds of aromatic compounds",
     "subject_type": "concept",
     "object_type": "concept",
-    "time": "Around 150 degrees",
     "evidence": [
       {
         "id": "passage_32b736d0ebc1c15ddacc",
@@ -1685,19 +1736,18 @@
     ],
     "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_a61c17a04fd475e6fca9",
+    "id": "claim_cd689c0c5656c3521a5c",
     "rejected": false
   },
   {
-    "subject": "steam and carbon dioxide",
-    "predicate": "burst",
-    "object": "bean structure",
+    "subject": "Maillard reaction",
+    "predicate": "produces",
+    "object": "Brown colour",
     "subject_type": "concept",
-    "object_type": "product",
-    "time": "at the first crack, near 196 degrees",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_32b736d0ebc1c15ddacc",
@@ -1712,17 +1762,97 @@
     ],
     "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
     "evidence_status": "source-linked",
-    "chunk": 5,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_9abf8d913a469f4b03af",
+    "id": "claim_b2d4843513ae66f46139",
+    "rejected": false
+  },
+  {
+    "subject": "First crack",
+    "predicate": "occurs near",
+    "object": "196 degrees Celsius",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_32b736d0ebc1c15ddacc",
+        "text": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+        "start": 2610,
+        "end": 2832,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_3e9ef50483804b08ed6c",
+    "rejected": false
+  },
+  {
+    "subject": "Steam",
+    "predicate": "bursts",
+    "object": "Bean structure",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "time": "at first crack",
+    "evidence": [
+      {
+        "id": "passage_32b736d0ebc1c15ddacc",
+        "text": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+        "start": 2610,
+        "end": 2832,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_dd85d3edf28c886436f8",
+    "rejected": false
+  },
+  {
+    "subject": "Carbon dioxide",
+    "predicate": "bursts",
+    "object": "Bean structure",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "time": "at first crack",
+    "evidence": [
+      {
+        "id": "passage_32b736d0ebc1c15ddacc",
+        "text": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+        "start": 2610,
+        "end": 2832,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_f08d51153ab0a42c38c1",
     "rejected": false
   },
   {
     "subject": "Light roasts",
     "predicate": "preserve",
-    "object": "origin character",
-    "subject_type": "technology",
+    "object": "Origin character",
+    "subject_type": "product",
     "object_type": "concept",
     "evidence": [
       {
@@ -1738,7 +1868,7 @@
     ],
     "source": "Light roasts preserve origin character and acidity, while dark roasts develop bitterness and oils on the surface.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_3ef3ab4e19e55f7c1709",
@@ -1747,8 +1877,8 @@
   {
     "subject": "Light roasts",
     "predicate": "preserve",
-    "object": "acidity",
-    "subject_type": "technology",
+    "object": "Acidity",
+    "subject_type": "product",
     "object_type": "concept",
     "evidence": [
       {
@@ -1764,17 +1894,17 @@
     ],
     "source": "Light roasts preserve origin character and acidity, while dark roasts develop bitterness and oils on the surface.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_694ced415863b96f6443",
     "rejected": false
   },
   {
-    "subject": "dark roasts",
+    "subject": "Dark roasts",
     "predicate": "develop",
-    "object": "bitterness",
-    "subject_type": "technology",
+    "object": "Bitterness",
+    "subject_type": "product",
     "object_type": "concept",
     "evidence": [
       {
@@ -1790,17 +1920,17 @@
     ],
     "source": "Light roasts preserve origin character and acidity, while dark roasts develop bitterness and oils on the surface.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_c431c8b3c18a9a4dfb3f",
     "rejected": false
   },
   {
-    "subject": "dark roasts",
+    "subject": "Dark roasts",
     "predicate": "develop",
-    "object": "oils on the surface",
-    "subject_type": "technology",
+    "object": "Oils on surface",
+    "subject_type": "product",
     "object_type": "concept",
     "evidence": [
       {
@@ -1816,43 +1946,17 @@
     ],
     "source": "Light roasts preserve origin character and acidity, while dark roasts develop bitterness and oils on the surface.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_bd3c795eb472641f426a",
+    "id": "claim_e83fcdcbc10ca2d9d494",
     "rejected": false
   },
   {
-    "subject": "Roasted coffee",
-    "predicate": "stales quickly because",
-    "object": "carbon dioxide escapes and oils oxidise",
-    "subject_type": "product",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_76921e3c394f0ad558f5",
-        "text": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-        "start": 2947,
-        "end": 3077,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_5fa6901e989a504ae09e",
-    "rejected": false
-  },
-  {
-    "subject": "roasters",
-    "predicate": "pack beans in",
-    "object": "bags with one-way valves",
-    "subject_type": "person",
+    "subject": "Carbon dioxide",
+    "predicate": "escapes from",
+    "object": "Roasted coffee",
+    "subject_type": "concept",
     "object_type": "product",
     "evidence": [
       {
@@ -1868,17 +1972,43 @@
     ],
     "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_bcff6663093b01d14f7f",
+    "id": "claim_d00b62467d30152956e0",
+    "rejected": false
+  },
+  {
+    "subject": "Roasters",
+    "predicate": "pack coffee beans in",
+    "object": "Bags with one-way valves",
+    "subject_type": "group",
+    "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_76921e3c394f0ad558f5",
+        "text": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
+        "start": 2947,
+        "end": 3077,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_08a1568b237df122da8f",
     "rejected": false
   },
   {
     "subject": "Brewing",
     "predicate": "extracts soluble compounds from",
-    "object": "ground coffee",
-    "subject_type": "technology",
+    "object": "Ground coffee",
+    "subject_type": "concept",
     "object_type": "product",
     "evidence": [
       {
@@ -1894,7 +2024,7 @@
     ],
     "source": "Brewing extracts soluble compounds from ground coffee with hot water.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_1b934a211eae2be5ee01",
@@ -1903,9 +2033,9 @@
   {
     "subject": "Brewing",
     "predicate": "uses",
-    "object": "hot water",
-    "subject_type": "technology",
-    "object_type": "product",
+    "object": "Hot water",
+    "subject_type": "concept",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_7bdd37843f470f2290fe",
@@ -1920,7 +2050,7 @@
     ],
     "source": "Brewing extracts soluble compounds from ground coffee with hot water.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_a43c55ac6292b145442a",
@@ -1929,9 +2059,10 @@
   {
     "subject": "Espresso",
     "predicate": "forces water through",
-    "object": "finely ground coffee",
-    "subject_type": "technology",
+    "object": "Finely ground coffee",
+    "subject_type": "product",
     "object_type": "product",
+    "time": "under thirty seconds",
     "evidence": [
       {
         "id": "passage_d940c0ae84d11e6d74fe",
@@ -1946,17 +2077,17 @@
     ],
     "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_02dc91ac76436832c8e0",
+    "id": "claim_ca81fb99c31b8fa0e66c",
     "rejected": false
   },
   {
     "subject": "Espresso",
-    "predicate": "uses pressure of",
-    "object": "about nine bars",
-    "subject_type": "technology",
+    "predicate": "uses",
+    "object": "About nine bars of pressure",
+    "subject_type": "product",
     "object_type": "concept",
     "evidence": [
       {
@@ -1972,43 +2103,44 @@
     ],
     "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_48be7daea8e4a0b18e9b",
-    "rejected": false
-  },
-  {
-    "subject": "Espresso",
-    "predicate": "takes time of",
-    "object": "under thirty seconds",
-    "subject_type": "technology",
-    "object_type": "date",
-    "evidence": [
-      {
-        "id": "passage_d940c0ae84d11e6d74fe",
-        "text": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
-        "start": 3149,
-        "end": 3304,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_4848f90dad8041b98cdf",
+    "id": "claim_006d40653f267e5d1bd4",
     "rejected": false
   },
   {
     "subject": "Espresso",
     "predicate": "produces",
-    "object": "a concentrated shot topped with crema",
-    "subject_type": "technology",
+    "object": "Concentrated shot",
+    "subject_type": "product",
+    "object_type": "product",
+    "time": "under thirty seconds",
+    "evidence": [
+      {
+        "id": "passage_d940c0ae84d11e6d74fe",
+        "text": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
+        "start": 3149,
+        "end": 3304,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_d855c561a3cde4e171f5",
+    "rejected": false
+  },
+  {
+    "subject": "Concentrated shot",
+    "predicate": "is topped with",
+    "object": "Crema",
+    "subject_type": "product",
     "object_type": "product",
     "evidence": [
       {
@@ -2024,185 +2156,129 @@
     ],
     "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_db0c0770a339f3bee5ab",
+    "id": "claim_c2a030e441100139b802",
     "rejected": false
   },
   {
-    "subject": "pour-over",
-    "predicate": "uses",
-    "object": "coarser grounds",
-    "subject_type": "technology",
-    "object_type": "product",
-    "evidence": [
-      {
-        "id": "passage_716c7440bcbf1d91096b",
-        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-        "start": 3305,
-        "end": 3379,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_f7eafee9f511c153ecc8",
-    "rejected": false
-  },
-  {
-    "subject": "pour-over",
-    "predicate": "uses",
-    "object": "gravity",
-    "subject_type": "technology",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_716c7440bcbf1d91096b",
-        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-        "start": 3305,
-        "end": 3379,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_85d9723a37e5b48af1fd",
-    "rejected": false
-  },
-  {
-    "subject": "drip",
-    "predicate": "uses",
-    "object": "coarser grounds",
-    "subject_type": "technology",
-    "object_type": "product",
-    "evidence": [
-      {
-        "id": "passage_716c7440bcbf1d91096b",
-        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-        "start": 3305,
-        "end": 3379,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_bf1c9a71fe6d9219bca0",
-    "rejected": false
-  },
-  {
-    "subject": "drip",
-    "predicate": "uses",
-    "object": "gravity",
-    "subject_type": "technology",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_716c7440bcbf1d91096b",
-        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-        "start": 3305,
-        "end": 3379,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_49a44329e03aa3ef3aed",
-    "rejected": false
-  },
-  {
-    "subject": "French press",
-    "predicate": "steeps coffee for",
-    "object": "about four minutes",
-    "subject_type": "technology",
-    "object_type": "date",
-    "evidence": [
-      {
-        "id": "passage_ce124c8b5f0c109fb129",
-        "text": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
-        "start": 3380,
-        "end": 3476,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_9459854cc8a489307b0c",
-    "rejected": false
-  },
-  {
-    "subject": "metal mesh",
-    "predicate": "separates",
-    "object": "grounds",
+    "subject": "Pour-over",
+    "predicate": "is a",
+    "object": "Filter methods",
     "subject_type": "product",
-    "object_type": "product",
+    "object_type": "concept",
     "evidence": [
       {
-        "id": "passage_ce124c8b5f0c109fb129",
-        "text": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
-        "start": 3380,
-        "end": 3476,
+        "id": "passage_716c7440bcbf1d91096b",
+        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+        "start": 3305,
+        "end": 3379,
         "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
         "document": "coffee-supply-chain.txt",
         "status": "source-linked"
       }
     ],
-    "source": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
+    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "object_aliases": [
-      "the grounds"
+      "Filter method"
     ],
-    "origins": [
+    "id": "claim_5b2eec4b0d5b342ee503",
+    "rejected": false
+  },
+  {
+    "subject": "Drip",
+    "predicate": "is a",
+    "object": "Filter methods",
+    "subject_type": "product",
+    "object_type": "concept",
+    "evidence": [
       {
+        "id": "passage_716c7440bcbf1d91096b",
+        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+        "start": 3305,
+        "end": 3379,
+        "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt"
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
       }
     ],
-    "id": "claim_eed6897ab62622aac2e5",
+    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "object_aliases": [
+      "Filter method"
+    ],
+    "id": "claim_ba37120b919c2b022b34",
+    "rejected": false
+  },
+  {
+    "subject": "Filter methods",
+    "predicate": "use",
+    "object": "Coarser grounds",
+    "subject_type": "group",
+    "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_716c7440bcbf1d91096b",
+        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+        "start": 3305,
+        "end": 3379,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_874e113f775d0717bfe5",
+    "rejected": false
+  },
+  {
+    "subject": "Filter methods",
+    "predicate": "use",
+    "object": "Gravity",
+    "subject_type": "group",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_716c7440bcbf1d91096b",
+        "text": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+        "start": 3305,
+        "end": 3379,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Filter methods such as pour-over and drip use coarser grounds and gravity.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_91abd30a41b87f8d2668",
     "rejected": false
   },
   {
     "subject": "French press",
     "predicate": "steeps",
-    "object": "coffee",
+    "object": "Coffee",
     "subject_type": "product",
     "object_type": "product",
     "time": "about four minutes",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_ce124c8b5f0c109fb129",
@@ -2217,20 +2293,45 @@
     ],
     "source": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_7a1e15c99f8dfc18bd8d",
     "rejected": false
   },
   {
+    "subject": "Metal mesh",
+    "predicate": "separates",
+    "object": "Grounds",
+    "subject_type": "product",
+    "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_ce124c8b5f0c109fb129",
+        "text": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
+        "start": 3380,
+        "end": 3476,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_eed6897ab62622aac2e5",
+    "rejected": false
+  },
+  {
     "subject": "Cold brew",
     "predicate": "steeps",
-    "object": "coarse grounds",
+    "object": "Coarse grounds",
     "subject_type": "product",
     "object_type": "product",
     "time": "twelve to twenty-four hours",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_548b3d3aef5ef8723259",
@@ -2245,7 +2346,7 @@
     ],
     "source": "Cold brew steeps coarse grounds in cold water for twelve to twenty-four hours.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_8fdbd1b56795a29c91fa",
@@ -2253,12 +2354,10 @@
   },
   {
     "subject": "Cold brew",
-    "predicate": "steeps in",
-    "object": "cold water",
+    "predicate": "uses",
+    "object": "Cold water",
     "subject_type": "product",
-    "object_type": "product",
-    "time": "twelve to twenty-four hours",
-    "polarity": "positive",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_548b3d3aef5ef8723259",
@@ -2273,19 +2372,18 @@
     ],
     "source": "Cold brew steeps coarse grounds in cold water for twelve to twenty-four hours.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_64dd8637c7b2feda672a",
+    "id": "claim_40203225cc7e94e625a2",
     "rejected": false
   },
   {
     "subject": "Baristas",
     "predicate": "adjust",
-    "object": "grind size",
-    "subject_type": "person",
+    "object": "Grind size",
+    "subject_type": "group",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2300,7 +2398,7 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_9105778c878f8469f96b",
@@ -2309,10 +2407,9 @@
   {
     "subject": "Baristas",
     "predicate": "adjust",
-    "object": "dose",
-    "subject_type": "person",
+    "object": "Dose",
+    "subject_type": "group",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2327,7 +2424,7 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_77191f404f63b581326e",
@@ -2336,10 +2433,9 @@
   {
     "subject": "Baristas",
     "predicate": "adjust",
-    "object": "water temperature",
-    "subject_type": "person",
+    "object": "Water temperature",
+    "subject_type": "group",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2354,7 +2450,7 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0fea70bd6d29c292e4d1",
@@ -2363,10 +2459,9 @@
   {
     "subject": "Baristas",
     "predicate": "adjust",
-    "object": "contact time",
-    "subject_type": "person",
+    "object": "Contact time",
+    "subject_type": "group",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2381,7 +2476,7 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_791ba435fb2aaf4817ea",
@@ -2390,10 +2485,9 @@
   {
     "subject": "Baristas",
     "predicate": "control",
-    "object": "extraction",
-    "subject_type": "person",
+    "object": "Extraction",
+    "subject_type": "group",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2408,19 +2502,18 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_299323dd13e76b3d1166",
     "rejected": false
   },
   {
-    "subject": "under-extracted coffee",
+    "subject": "Under-extracted coffee",
     "predicate": "tastes",
-    "object": "sour",
+    "object": "Sour",
     "subject_type": "product",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2435,19 +2528,18 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e1e9436420d2cc90b863",
     "rejected": false
   },
   {
-    "subject": "over-extracted coffee",
+    "subject": "Over-extracted coffee",
     "predicate": "tastes",
-    "object": "bitter",
+    "object": "Bitter",
     "subject_type": "product",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_890f42bcc3f8d9419e40",
@@ -2462,7 +2554,7 @@
     ],
     "source": "Baristas adjust grind size, dose, water temperature and contact time to control extraction; under-extracted coffee tastes sour and over-extracted coffee tastes bitter.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_bc0fcc74557c150b6e59",
@@ -2470,11 +2562,10 @@
   },
   {
     "subject": "Caffeine",
-    "predicate": "is",
-    "object": "the alkaloid that makes coffee stimulating",
+    "predicate": "is an",
+    "object": "Alkaloid",
     "subject_type": "concept",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_a6cf00950f1b093c3689",
@@ -2489,10 +2580,36 @@
     ],
     "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_bdfbba554cd0987f8ed9",
+    "id": "claim_542ea1baa3948a8fece2",
+    "rejected": false
+  },
+  {
+    "subject": "Coffee",
+    "predicate": "is made stimulating by",
+    "object": "Caffeine",
+    "subject_type": "product",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_a6cf00950f1b093c3689",
+        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+        "start": 3725,
+        "end": 3915,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_92e8e052571683f5628b",
     "rejected": false
   },
   {
@@ -2501,7 +2618,6 @@
     "object": "Caffeine",
     "subject_type": "technology",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_a6cf00950f1b093c3689",
@@ -2516,46 +2632,18 @@
     ],
     "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e9eb33cc0ac6fe5042ed",
     "rejected": false
   },
   {
-    "subject": "Swiss Water process",
-    "predicate": "uses",
-    "object": "carbon filters",
-    "subject_type": "technology",
-    "object_type": "product",
-    "polarity": "positive",
-    "evidence": [
-      {
-        "id": "passage_a6cf00950f1b093c3689",
-        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-        "start": 3725,
-        "end": 3915,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-    "evidence_status": "source-linked",
-    "chunk": 7,
-    "document_id": "doc_032f36a985ef21056dea",
-    "document": "coffee-supply-chain.txt",
-    "id": "claim_08f4a7300af895a6b1ae",
-    "rejected": false
-  },
-  {
-    "subject": "supercritical carbon dioxide extraction",
+    "subject": "Supercritical carbon dioxide extraction",
     "predicate": "removes",
     "object": "Caffeine",
     "subject_type": "technology",
     "object_type": "concept",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_a6cf00950f1b093c3689",
@@ -2570,68 +2658,94 @@
     ],
     "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
     "evidence_status": "source-linked",
-    "chunk": 7,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_c9464e381776c880aec5",
     "rejected": false
   },
   {
-    "subject": "spent grounds",
-    "predicate": "are increasingly composted or used as fuel",
-    "object": "compost or fuel",
-    "subject_type": "concept",
-    "object_type": "concept",
+    "subject": "Swiss Water process",
+    "predicate": "uses",
+    "object": "Carbon filters",
+    "subject_type": "technology",
+    "object_type": "product",
     "evidence": [
       {
-        "id": "passage_58212ced832ca1701ccc",
-        "text": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
-        "start": 3916,
-        "end": 4111,
+        "id": "passage_a6cf00950f1b093c3689",
+        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+        "start": 3725,
+        "end": 3915,
         "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
         "document": "coffee-supply-chain.txt",
         "status": "source-linked"
       }
     ],
-    "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
+    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
     "evidence_status": "source-linked",
-    "chunk": 8,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_6bdc1b0c2365e097087e",
+    "id": "claim_08f4a7300af895a6b1ae",
     "rejected": false
   },
   {
-    "subject": "pulp from processing",
-    "predicate": "are increasingly composted or used as fuel",
-    "object": "compost or fuel",
-    "subject_type": "concept",
-    "object_type": "concept",
+    "subject": "Swiss Water process",
+    "predicate": "is used for",
+    "object": "Decaffeinated coffee",
+    "subject_type": "technology",
+    "object_type": "product",
     "evidence": [
       {
-        "id": "passage_58212ced832ca1701ccc",
-        "text": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
-        "start": 3916,
-        "end": 4111,
+        "id": "passage_a6cf00950f1b093c3689",
+        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+        "start": 3725,
+        "end": 3915,
         "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
         "document": "coffee-supply-chain.txt",
         "status": "source-linked"
       }
     ],
-    "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
+    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
     "evidence_status": "source-linked",
-    "chunk": 8,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_01d4dc33f552c8c8611d",
+    "id": "claim_35deb946c446cbb7fe89",
     "rejected": false
   },
   {
-    "subject": "shade-grown coffee",
-    "predicate": "planted under",
-    "object": "tree canopy",
+    "subject": "Supercritical carbon dioxide extraction",
+    "predicate": "is used for",
+    "object": "Decaffeinated coffee",
+    "subject_type": "technology",
+    "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_a6cf00950f1b093c3689",
+        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+        "start": 3725,
+        "end": 3915,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_8f7a933c3ccc953e799a",
+    "rejected": false
+  },
+  {
+    "subject": "Spent grounds",
+    "predicate": "are increasingly used as",
+    "object": "Fuel",
     "subject_type": "product",
     "object_type": "concept",
     "evidence": [
@@ -2648,18 +2762,44 @@
     ],
     "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
     "evidence_status": "source-linked",
-    "chunk": 8,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_f023d829fdfb2eee1468",
+    "id": "claim_850bc69ad1cebd9be41a",
     "rejected": false
   },
   {
-    "subject": "shade-grown coffee",
+    "subject": "Pulp from processing",
+    "predicate": "is increasingly used as",
+    "object": "Fuel",
+    "subject_type": "product",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_58212ced832ca1701ccc",
+        "text": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
+        "start": 3916,
+        "end": 4111,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_f430d378a5b6ab2e411b",
+    "rejected": false
+  },
+  {
+    "subject": "Shade-grown coffee",
     "predicate": "supports",
-    "object": "birds",
+    "object": "Birds",
     "subject_type": "product",
-    "object_type": "concept",
+    "object_type": "group",
     "evidence": [
       {
         "id": "passage_58212ced832ca1701ccc",
@@ -2674,16 +2814,16 @@
     ],
     "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
     "evidence_status": "source-linked",
-    "chunk": 8,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0b798c9a2f9c665af5ec",
     "rejected": false
   },
   {
-    "subject": "shade-grown coffee",
-    "predicate": "reduces the need for",
-    "object": "fertiliser",
+    "subject": "Shade-grown coffee",
+    "predicate": "reduces need for",
+    "object": "Fertiliser",
     "subject_type": "product",
     "object_type": "product",
     "evidence": [
@@ -2700,64 +2840,18 @@
     ],
     "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
     "evidence_status": "source-linked",
-    "chunk": 8,
+    "chunk": 2,
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
-    "id": "claim_b5c3fd3656fe6556cbdd",
+    "id": "claim_9aa099bc6a03663b11fb",
     "rejected": false
   },
   {
-    "subject": "Brewing",
-    "predicate": "processes",
-    "object": "coffee",
-    "inferred": true,
-    "method": "llm_bridge",
-    "evidence": [
-      {
-        "id": "passage_7bdd37843f470f2290fe",
-        "text": "Brewing extracts soluble compounds from ground coffee with hot water.",
-        "start": 3079,
-        "end": 3148,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Brewing extracts soluble compounds from ground coffee with hot water.",
-    "evidence_status": "source-linked",
-    "id": "claim_c69ddeacb925695f63d1",
-    "rejected": false
-  },
-  {
-    "subject": "Maillard reaction",
-    "predicate": "creates",
-    "object": "aroma",
-    "inferred": true,
-    "method": "llm_bridge",
-    "evidence": [
-      {
-        "id": "passage_32b736d0ebc1c15ddacc",
-        "text": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
-        "start": 2610,
-        "end": 2832,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Around 150 degrees the Maillard reaction between sugars and amino acids produces hundreds of aromatic compounds and the brown colour; at the first crack, near 196 degrees, steam and carbon dioxide burst the bean structure.",
-    "evidence_status": "source-linked",
-    "id": "claim_124d250a0eb2b186052d",
-    "rejected": false
-  },
-  {
-    "subject": "spent grounds",
-    "predicate": "derived from",
-    "object": "coffee",
-    "inferred": true,
-    "method": "llm_bridge",
+    "subject": "Shade-grown coffee",
+    "predicate": "is planted under",
+    "object": "Tree canopy",
+    "subject_type": "product",
+    "object_type": "place",
     "evidence": [
       {
         "id": "passage_58212ced832ca1701ccc",
@@ -2772,130 +2866,18 @@
     ],
     "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
     "evidence_status": "source-linked",
-    "id": "claim_bf68595b48fc0ddf2d02",
+    "chunk": 2,
+    "document_id": "doc_032f36a985ef21056dea",
+    "document": "coffee-supply-chain.txt",
+    "id": "claim_7c74a53c58170726dcb6",
     "rejected": false
   },
   {
-    "subject": "arabica from Colombia",
-    "predicate": "variety of",
-    "object": "Arabica",
+    "subject": "smallholder farmers",
+    "predicate": "contribute to",
+    "object": "world production",
     "inferred": true,
     "method": "llm_bridge",
-    "evidence": [
-      {
-        "id": "passage_c0847691faadde301ff8",
-        "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-        "start": 616,
-        "end": 787,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-    "evidence_status": "source-linked",
-    "id": "claim_3994cc24af623a3686ff",
-    "rejected": false
-  },
-  {
-    "subject": "Roasted coffee",
-    "predicate": "type of",
-    "object": "coffee",
-    "inferred": true,
-    "method": "llm_bridge",
-    "evidence": [
-      {
-        "id": "passage_76921e3c394f0ad558f5",
-        "text": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-        "start": 2947,
-        "end": 3077,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-    "evidence_status": "source-linked",
-    "id": "claim_b202dedf2599e9889f99",
-    "rejected": false
-  },
-  {
-    "subject": "roasters",
-    "predicate": "roast",
-    "object": "coffee",
-    "inferred": true,
-    "method": "llm_bridge",
-    "evidence": [
-      {
-        "id": "passage_76921e3c394f0ad558f5",
-        "text": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-        "start": 2947,
-        "end": 3077,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-    "evidence_status": "source-linked",
-    "id": "claim_8e01e28e9d5e72284343",
-    "rejected": false
-  },
-  {
-    "subject": "Brazil",
-    "predicate": "produces",
-    "object": "Coffee beans",
-    "inferred": true,
-    "method": "llm_hub",
-    "evidence": [
-      {
-        "id": "passage_c0847691faadde301ff8",
-        "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-        "start": 616,
-        "end": 787,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-    "evidence_status": "source-linked",
-    "id": "claim_79b95acce2ecb19fab33",
-    "rejected": false
-  },
-  {
-    "subject": "Cold brew",
-    "predicate": "requires",
-    "object": "coarser grounds",
-    "inferred": true,
-    "method": "llm_hub",
-    "evidence": [
-      {
-        "id": "passage_548b3d3aef5ef8723259",
-        "text": "Cold brew steeps coarse grounds in cold water for twelve to twenty-four hours.",
-        "start": 3477,
-        "end": 3555,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Cold brew steeps coarse grounds in cold water for twelve to twenty-four hours.",
-    "evidence_status": "source-linked",
-    "id": "claim_a79df5aed815ebb286bd",
-    "rejected": false
-  },
-  {
-    "subject": "Smallholders",
-    "predicate": "grow",
-    "object": "The coffee plant",
-    "inferred": true,
-    "method": "llm_hub",
     "evidence": [
       {
         "id": "passage_b72e8fb3da5d4c4c053d",
@@ -2910,107 +2892,15 @@
     ],
     "source": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
     "evidence_status": "source-linked",
-    "id": "claim_e0ea6eecc6c344e93edf",
+    "id": "claim_0f759359ae40509f3fa6",
     "rejected": false
   },
   {
-    "subject": "Coffee cherries",
-    "predicate": "yield",
-    "object": "compost or fuel",
+    "subject": "Coffee",
+    "predicate": "made from",
+    "object": "Coffea arabica",
     "inferred": true,
-    "method": "llm_hub",
-    "evidence": [
-      {
-        "id": "passage_58212ced832ca1701ccc",
-        "text": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
-        "start": 3916,
-        "end": 4111,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
-    "evidence_status": "source-linked",
-    "id": "claim_132e2336d6484912e4c6",
-    "rejected": false
-  },
-  {
-    "subject": "Brewing",
-    "predicate": "uses",
-    "object": "Coffee beans",
-    "inferred": true,
-    "method": "llm_hub",
-    "evidence": [
-      {
-        "id": "passage_7bdd37843f470f2290fe",
-        "text": "Brewing extracts soluble compounds from ground coffee with hot water.",
-        "start": 3079,
-        "end": 3148,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Brewing extracts soluble compounds from ground coffee with hot water.",
-    "evidence_status": "source-linked",
-    "id": "claim_b83136b4e1338a48901d",
-    "rejected": false
-  },
-  {
-    "subject": "carbon filters",
-    "predicate": "removes",
-    "object": "Caffeine",
-    "inferred": true,
-    "method": "llm_within",
-    "evidence": [
-      {
-        "id": "passage_a6cf00950f1b093c3689",
-        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-        "start": 3725,
-        "end": 3915,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-    "evidence_status": "source-linked",
-    "id": "claim_8a78a6c09216181e4fa0",
-    "rejected": false
-  },
-  {
-    "subject": "supercritical carbon dioxide extraction",
-    "predicate": "decaffeinates",
-    "object": "coffee",
-    "inferred": true,
-    "method": "llm_within",
-    "evidence": [
-      {
-        "id": "passage_a6cf00950f1b093c3689",
-        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-        "start": 3725,
-        "end": 3915,
-        "page": 1,
-        "document_id": "doc_032f36a985ef21056dea",
-        "document": "coffee-supply-chain.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-    "evidence_status": "source-linked",
-    "id": "claim_216a244d2564fbb88210",
-    "rejected": false
-  },
-  {
-    "subject": "instant coffee",
-    "predicate": "is a type of",
-    "object": "coffee",
-    "inferred": true,
-    "method": "llm_within",
+    "method": "llm_bridge",
     "evidence": [
       {
         "id": "passage_1cf510d3d84b309d72e4",
@@ -3025,44 +2915,215 @@
     ],
     "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
     "evidence_status": "source-linked",
-    "id": "claim_0bf284d5206167c1420e",
+    "id": "claim_2c2c1f99b4c8df8edff1",
     "rejected": false
   },
   {
-    "subject": "coffee",
-    "predicate": "contains",
-    "object": "Caffeine",
+    "subject": "Coffee",
+    "predicate": "made from",
+    "object": "Coffea canephora",
     "inferred": true,
-    "method": "llm_within",
+    "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_a6cf00950f1b093c3689",
-        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-        "start": 3725,
-        "end": 3915,
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
         "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
         "document": "coffee-supply-chain.txt",
         "status": "source-linked"
       }
     ],
-    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
     "evidence_status": "source-linked",
-    "id": "claim_3fbb0a8b7271141f5f51",
+    "id": "claim_3b0239759e84baefeb97",
     "rejected": false
   },
   {
-    "subject": "instant coffee",
-    "predicate": "contains",
-    "object": "Caffeine",
+    "subject": "Caffeine",
+    "predicate": "found in",
+    "object": "Coffea canephora",
     "inferred": true,
-    "method": "llm_within",
+    "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_a6cf00950f1b093c3689",
-        "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-        "start": 3725,
-        "end": 3915,
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "id": "claim_cebac758e881ec057e35",
+    "rejected": false
+  },
+  {
+    "subject": "Brazil",
+    "predicate": "leads",
+    "object": "world production",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c0847691faadde301ff8",
+        "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
+        "start": 616,
+        "end": 787,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
+    "evidence_status": "source-linked",
+    "id": "claim_61d52fb95a91f45cb72d",
+    "rejected": false
+  },
+  {
+    "subject": "Espresso",
+    "predicate": "often contains",
+    "object": "Coffea canephora",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "id": "claim_405f89f47a380f4857ff",
+    "rejected": false
+  },
+  {
+    "subject": "coffee beans",
+    "predicate": "come from",
+    "object": "Coffea arabica",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "id": "claim_22e8b6b2a711df58a518",
+    "rejected": false
+  },
+  {
+    "subject": "coffee beans",
+    "predicate": "come from",
+    "object": "Coffea canephora",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "id": "claim_99f52fed23bfafc83512",
+    "rejected": false
+  },
+  {
+    "subject": "Roasted coffee",
+    "predicate": "includes",
+    "object": "Light roasts",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_032acfbe444d3c98f7b7",
+        "text": "Light roasts preserve origin character and acidity, while dark roasts develop bitterness and oils on the surface.",
+        "start": 2833,
+        "end": 2946,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Light roasts preserve origin character and acidity, while dark roasts develop bitterness and oils on the surface.",
+    "evidence_status": "source-linked",
+    "id": "claim_5d9f1756904d505be762",
+    "rejected": false
+  },
+  {
+    "subject": "Coffee plant",
+    "predicate": "includes",
+    "object": "Coffea arabica",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_98f930fa721a26540caf",
+        "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
+        "start": 38,
+        "end": 152,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "id": "claim_3143b04c5fbd0391fec7",
+    "rejected": false
+  },
+  {
+    "subject": "Coffee plant",
+    "predicate": "includes",
+    "object": "Coffea canephora",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_98f930fa721a26540caf",
+        "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
+        "start": 38,
+        "end": 152,
         "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
         "document": "coffee-supply-chain.txt",
@@ -3079,32 +3140,180 @@
         "status": "source-linked"
       }
     ],
-    "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
+    "source": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
     "evidence_status": "source-linked",
-    "id": "claim_da0ea12120af49199431",
+    "id": "claim_471f3d63050962afd8e8",
     "rejected": false
   },
   {
-    "subject": "coffee producer",
-    "predicate": "produces",
-    "object": "Coffee beans",
+    "subject": "coffee cherries",
+    "predicate": "produced by",
+    "object": "Coffea arabica",
     "inferred": true,
-    "method": "llm_within",
+    "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_c0847691faadde301ff8",
-        "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-        "start": 616,
-        "end": 787,
+        "id": "passage_98f930fa721a26540caf",
+        "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
+        "start": 38,
+        "end": 152,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
         "page": 1,
         "document_id": "doc_032f36a985ef21056dea",
         "document": "coffee-supply-chain.txt",
         "status": "source-linked"
       }
     ],
-    "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
+    "source": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
     "evidence_status": "source-linked",
-    "id": "claim_d5550ee5a626c2f86226",
+    "id": "claim_2da78e6419ba736d5bcc",
+    "rejected": false
+  },
+  {
+    "subject": "Intercontinental Exchange",
+    "predicate": "trades",
+    "object": "Coffea arabica",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_29c8ad555ab16652e358",
+        "text": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
+        "start": 2153,
+        "end": 2281,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The commodity price of arabica is set on the Intercontinental Exchange in New York, while robusta trades on the London exchange.",
+    "evidence_status": "source-linked",
+    "id": "claim_3692f56e087eee79b0ad",
+    "rejected": false
+  },
+  {
+    "subject": "smallholder farmers",
+    "predicate": "grow",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_b72e8fb3da5d4c4c053d",
+        "text": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
+        "start": 788,
+        "end": 968,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Most of the world's coffee is grown by smallholder farmers in the tropical belt between the Tropic of Cancer and the Tropic of Capricorn, often on farms of less than five hectares.",
+    "evidence_status": "source-linked",
+    "id": "claim_1f8a7521a772fa64dd7e",
+    "rejected": false
+  },
+  {
+    "subject": "milling",
+    "predicate": "processes",
+    "object": "coffee beans",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_9d19d825361cd12a4975",
+        "text": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+        "start": 1741,
+        "end": 1856,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+    "evidence_status": "source-linked",
+    "id": "claim_3644653b9cea6132f91d",
+    "rejected": false
+  },
+  {
+    "subject": "Coffea arabica",
+    "predicate": "same genus",
+    "object": "Coffea canephora",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_1cf510d3d84b309d72e4",
+        "text": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+        "start": 153,
+        "end": 457,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Two species dominate world production: Coffea arabica, which is grown at higher altitudes and prized for its sweetness and acidity, and Coffea canephora, known as robusta, which tolerates heat and disease, contains roughly twice as much caffeine and supplies most instant coffee and many espresso blends.",
+    "evidence_status": "source-linked",
+    "id": "claim_c362949c6c5f5550ccdf",
+    "rejected": false
+  },
+  {
+    "subject": "dried coffee beans",
+    "predicate": "yield",
+    "object": "green coffee",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_9d19d825361cd12a4975",
+        "text": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+        "start": 1741,
+        "end": 1856,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+    "evidence_status": "source-linked",
+    "id": "claim_9be6aaa411b7e96a2cfa",
+    "rejected": false
+  },
+  {
+    "subject": "green coffee",
+    "predicate": "derived from",
+    "object": "parchment coffee",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_9d19d825361cd12a4975",
+        "text": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+        "start": 1741,
+        "end": 1856,
+        "page": 1,
+        "document_id": "doc_032f36a985ef21056dea",
+        "document": "coffee-supply-chain.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Dried beans, called parchment coffee, are stored until milling removes the parchment layer and yields green coffee.",
+    "evidence_status": "source-linked",
+    "id": "claim_01cddc956b8e832d0608",
     "rejected": false
   },
   {
@@ -3131,88 +3340,61 @@
     "rejected": false
   },
   {
-    "subject": "Coffee beans",
-    "predicate": "involves",
-    "object": "coffee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_7bdb7bba65add53c1ddc",
-    "rejected": false
-  },
-  {
-    "subject": "Coffee cherries",
-    "predicate": "involves",
-    "object": "coffee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_7701b440695527a0fa04",
-    "rejected": false
-  },
-  {
-    "subject": "The coffee plant",
-    "predicate": "involves",
-    "object": "coffee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_599b4b739842c35bb57d",
-    "rejected": false
-  },
-  {
-    "subject": "coarse grounds",
+    "subject": "Coarse grounds",
     "predicate": "is a",
-    "object": "grounds",
+    "object": "Grounds",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_7c564d438b77efd57b0c",
     "rejected": false
   },
   {
-    "subject": "coarser grounds",
+    "subject": "Coarser grounds",
     "predicate": "is a",
-    "object": "grounds",
+    "object": "Grounds",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_a1965a930f2c40d5c0ea",
     "rejected": false
   },
   {
-    "subject": "coffee producer",
+    "subject": "Coffee plant",
     "predicate": "involves",
-    "object": "coffee",
+    "object": "Coffee",
     "inferred": true,
     "method": "taxonomy",
-    "id": "claim_d3c1cca9f4009f647e9b",
+    "id": "claim_683bb53db2d09bd6d13a",
     "rejected": false
   },
   {
-    "subject": "espresso blends",
-    "predicate": "involves",
-    "object": "Espresso",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_449a929b0e0abe8519bc",
-    "rejected": false
-  },
-  {
-    "subject": "finely ground coffee",
+    "subject": "Decaffeinated coffee",
     "predicate": "is a",
-    "object": "ground coffee",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_63c350e0259e97a5c5ae",
+    "rejected": false
+  },
+  {
+    "subject": "Finely ground coffee",
+    "predicate": "is a",
+    "object": "Ground coffee",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_21952487dc2d2afbe1a1",
     "rejected": false
   },
   {
-    "subject": "finely ground coffee",
+    "subject": "Finely ground coffee",
     "predicate": "involves",
-    "object": "coffee",
+    "object": "Coffee",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_7ea20c1e2b01b90ab303",
     "rejected": false
   },
   {
-    "subject": "grind size",
+    "subject": "Grind size",
     "predicate": "is a",
     "object": "size",
     "inferred": true,
@@ -3221,93 +3403,210 @@
     "rejected": false
   },
   {
-    "subject": "ground coffee",
+    "subject": "Ground coffee",
     "predicate": "is a",
-    "object": "coffee",
+    "object": "Coffee",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_5394e8fc1ecc25875f44",
     "rejected": false
   },
   {
-    "subject": "most of the world's coffee",
-    "predicate": "involves",
-    "object": "coffee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_fa3f2888f6d291988779",
-    "rejected": false
-  },
-  {
-    "subject": "over-extracted coffee",
+    "subject": "Over-extracted coffee",
     "predicate": "is a",
-    "object": "coffee",
+    "object": "Coffee",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_0e30d14b841cec15cf22",
     "rejected": false
   },
   {
-    "subject": "parchment coffee",
-    "predicate": "is a",
-    "object": "coffee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_8501f464295eecc40b70",
-    "rejected": false
-  },
-  {
-    "subject": "pulp from processing",
+    "subject": "Pulp from processing",
     "predicate": "involves",
-    "object": "Processing",
+    "object": "processing",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_838efa7ed49361d881d8",
     "rejected": false
   },
   {
-    "subject": "shade-grown coffee",
+    "subject": "Roasted coffee",
     "predicate": "is a",
-    "object": "coffee",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_fb6c672e2d672f8747f2",
+    "rejected": false
+  },
+  {
+    "subject": "Shade-grown coffee",
+    "predicate": "is a",
+    "object": "Coffee",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_05fdb608d7b22901cc48",
     "rejected": false
   },
   {
-    "subject": "spent grounds",
+    "subject": "Spent grounds",
     "predicate": "is a",
-    "object": "grounds",
+    "object": "Grounds",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_9e76f2b9d01166424871",
     "rejected": false
   },
   {
-    "subject": "supercritical carbon dioxide extraction",
+    "subject": "Supercritical carbon dioxide extraction",
     "predicate": "is a",
-    "object": "extraction",
+    "object": "Extraction",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_a774e9ce9e5254cebc5e",
     "rejected": false
   },
   {
-    "subject": "the alkaloid that makes coffee stimulating",
+    "subject": "Supercritical carbon dioxide extraction",
     "predicate": "involves",
-    "object": "coffee",
+    "object": "Carbon dioxide",
     "inferred": true,
     "method": "taxonomy",
-    "id": "claim_051f749d5aa8e52ef938",
+    "id": "claim_354b8f1f1cb2d2e96b33",
     "rejected": false
   },
   {
-    "subject": "under-extracted coffee",
+    "subject": "Under-extracted coffee",
     "predicate": "is a",
-    "object": "coffee",
+    "object": "Coffee",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_2ebb94bbfb32cd8d19b2",
+    "rejected": false
+  },
+  {
+    "subject": "birthplace of coffee",
+    "predicate": "involves",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_03efe7423c58ad1e9648",
+    "rejected": false
+  },
+  {
+    "subject": "coffee beans",
+    "predicate": "involves",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_7bdb7bba65add53c1ddc",
+    "rejected": false
+  },
+  {
+    "subject": "coffee cherries",
+    "predicate": "involves",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_7701b440695527a0fa04",
+    "rejected": false
+  },
+  {
+    "subject": "coffee samples",
+    "predicate": "involves",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_c394bb76531f578ccedb",
+    "rejected": false
+  },
+  {
+    "subject": "dried coffee beans",
+    "predicate": "is a",
+    "object": "coffee beans",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_03544dbc22c3695fd0c0",
+    "rejected": false
+  },
+  {
+    "subject": "dried coffee beans",
+    "predicate": "involves",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_ff085a06c1e8ee656079",
+    "rejected": false
+  },
+  {
+    "subject": "green coffee",
+    "predicate": "is a",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_3cad8847ca79a759b9f7",
+    "rejected": false
+  },
+  {
+    "subject": "many espresso blends",
+    "predicate": "involves",
+    "object": "Espresso",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_f796bbf6bea8d859abc6",
+    "rejected": false
+  },
+  {
+    "subject": "minimum prices or environmental standards",
+    "predicate": "involves",
+    "object": "Environmental standards",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_2425a574ec06e11f3b7a",
+    "rejected": false
+  },
+  {
+    "subject": "minimum prices or environmental standards",
+    "predicate": "involves",
+    "object": "Minimum prices",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_c2ba49d9e6ce30060514",
+    "rejected": false
+  },
+  {
+    "subject": "most instant coffee",
+    "predicate": "is a",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_61229876088e5d1ccca1",
+    "rejected": false
+  },
+  {
+    "subject": "most of the world's coffee",
+    "predicate": "involves",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_fa3f2888f6d291988779",
+    "rejected": false
+  },
+  {
+    "subject": "parchment coffee",
+    "predicate": "is a",
+    "object": "Coffee",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_8501f464295eecc40b70",
+    "rejected": false
+  },
+  {
+    "subject": "roughly twice as much caffeine",
+    "predicate": "is a",
+    "object": "Caffeine",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_5c9853e9091213215aed",
     "rejected": false
   }
 ]

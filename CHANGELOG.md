@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased
+
+### Explorer
+
+- Labels follow the zoom level. With the whole graph on screen only the most connected entities are labelled, in a size that stays readable; zooming in brings the rest. Labels have a halo so they stay legible over edges.
+- Relationship labels appear when you zoom in and around a selected entity (`edge_labels = "auto"`, the new default). `"all"`, `"selection"` and `"none"` still work.
+- Plain zoom controls replace the library's navigation buttons, and edges are drawn lighter until selected.
+- A key for the node shapes sits under the graph; click a type to hide or show it.
+- The header shows the collection's title, and toolbar buttons toggle their panels and are lit while open.
+- The entity panel shows counts for outgoing and incoming relationships and a filter box when there are many.
+- Inferred relationships are labelled by what they mean ("inferred · checked", "from the name") with the method in the tooltip, and the evidence panel has a link back to the entity.
+- The page says "entities" and "themes" where it said "nodes" and "communities" in the header.
+
+### Extraction
+
+- The prompt now asks for short noun-phrase names, the fullest name every time, a description in parentheses when two things share a name ("Bronisława (mother)"), short predicates that do not repeat the object, and no pointing phrases such as "this revolution".
+- Claims about the same pair that differ only in wording ("was appointed professor at" and "appointed professor at") are merged, keeping the evidence of each.
+- A name inside a predicate keeps its capitals.
+- A chunk whose reply is cut off by the model's output limit is retried as two smaller chunks.
+- The taxonomy rule no longer says something "is a" person, place or organization, and links a possessive name to its owner ("Marie Curie's laboratory notebooks" to "Marie Curie").
+- A passage can support an inferred link to an entity it does not name, when that entity is discussed within a few sentences of it. "Her laboratory notebooks are stored at ..." now supports a link to Marie Curie; in 0.10.0 that link was dropped.
+- "group" is an entity type, for several people together ("astronauts", "smallholder farmers"). An entity whose type is not in the list is typed "concept" instead of being left untyped.
+
+### Defaults and samples
+
+- The shipped `config.toml` uses 400-word chunks (was 100) and `deepseek-v4.1-flash:cloud` with `reasoning_effort = "low"`. `docs/CONFIGURATION.md` has the comparison behind this.
+- The sample graphs are regenerated with that configuration.
+- A sixth, larger example: the Manhattan Project, from eight documents of about 750 words each (about 640 entities and 875 relationships).
+- A person named by surname alone is merged into the full name when exactly one person in the graph has that surname.
+
 ## 0.10.0 — MCP server and checked inference
 
 ### Added

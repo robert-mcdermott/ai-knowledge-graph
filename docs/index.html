@@ -38,45 +38,52 @@ footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
     a claim, trace paths, and filter by community or entity type.</p>
   <div class="grid">
   
+    <a class="card" href="samples/manhattan-project.html">
+      <div class="domain">Collection of eight documents</div>
+      <div class="name">The Manhattan Project</div>
+      <div class="meta">642 entities · 875 relationships (112 inferred) · 50 communities</div>
+      <div class="communities">Plutonium production technology · Manhattan Project leadership · Uranium enrichment program · British fission research · Postwar nuclear policy · Atomic energy legacy</div>
+    </a>
+  
     <a class="card" href="samples/industrial-revolution.html">
       <div class="domain">Technology history</div>
       <div class="name">The Industrial Revolutions</div>
-      <div class="meta">178 entities · 192 relationships (29 inferred) · 23 communities</div>
-      <div class="communities">Third Industrial Revolution · Fourth Industrial Revolution Ethics · Information Age Technologies · AI and Quantum Computing · Transportation and Logistics · Industrial Urbanization Centers</div>
+      <div class="meta">227 entities · 254 relationships (50 inferred) · 27 communities</div>
+      <div class="communities">Automation and robotics · AI and biotech ethics · Blockchain and digital revolutions · AI and quantum computing · Transport and market expansion · Steel and labor movements</div>
     </a>
   
     <a class="card" href="samples/marie-curie.html">
       <div class="domain">Biography</div>
       <div class="name">Marie Curie</div>
-      <div class="meta">76 entities · 127 relationships (23 inferred) · 8 communities</div>
-      <div class="communities">Marie Curie&#39;s physics research · Joliot-Curie and radioactivity · Pierre Curie and legacy · Curie&#39;s academic institutions · Ève Curie and biography · Radium isolation and campaigns</div>
+      <div class="meta">74 entities · 127 relationships (28 inferred) · 8 communities</div>
+      <div class="communities">Marie Curie life · Uranium radioactivity Nobel · Curie family science · Paris Curie institutions · Joliot-Curie radioactivity · Radium procurement campaign</div>
     </a>
   
     <a class="card" href="samples/apollo-program.html">
       <div class="domain">Program history</div>
       <div class="name">The Apollo Program</div>
-      <div class="meta">124 entities · 157 relationships (30 inferred) · 14 communities</div>
-      <div class="communities">Early Apollo program missions · Lunar exploration and personnel · Apollo 11 moon landing · Saturn V launch infrastructure · Apollo 7 and 1 crews · Lunar module and recovery</div>
+      <div class="meta">130 entities · 167 relationships (28 inferred) · 15 communities</div>
+      <div class="communities">Apollo 11 Moon landing · Lunar orbit rendezvous · First lunar orbit · Apollo 13 rescue · Apollo 1 fire · Saturn V development</div>
     </a>
   
     <a class="card" href="samples/coffee-supply-chain.html">
       <div class="domain">Process description</div>
       <div class="name">Coffee, from farm to cup</div>
-      <div class="meta">120 entities · 136 relationships (38 inferred) · 16 communities</div>
-      <div class="communities">Coffee brewing and caffeine · Coffee bean processing and trade · Coffee varieties and global production · Coffee plant and cherry processing · Coffee tasting and roasting chemistry · Filter and cold brew methods</div>
+      <div class="meta">140 entities · 158 relationships (49 inferred) · 22 communities</div>
+      <div class="communities">Coffee extraction and origins · Green coffee processing · Grounds and filter brewing · Caffeine and decaffeination · Robusta and espresso · Arabica coffee commodity</div>
     </a>
   
     <a class="card" href="samples/la-alhambra.html">
       <div class="domain">Spanish text</div>
       <div class="name">La Alhambra de Granada</div>
-      <div class="meta">79 entities · 94 relationships (31 inferred) · 11 communities</div>
-      <div class="communities">Alhambra fortress and walls · Nasrid art and decoration · Alhambra history and literature · Fall of the Nasrid Kingdom · Generalife and UNESCO site · Palace of Charles V</div>
+      <div class="meta">53 entities · 62 relationships (13 inferred) · 7 communities</div>
+      <div class="communities">Historia de la Alhambra · Fin del Reino Nazarí · Palacios y patios nazaríes · Generalife y patrimonio UNESCO · Fundación de la Alhambra · Alcazaba de la Alhambra</div>
     </a>
   
   </div>
   <h2>How these were made</h2>
   <p class="how">Texts and graphs live in <code>data/samples/</code> of the repository. Extraction, entity standardization, relationship inference and
-    community naming ran with <code>gemma4:31b-cloud</code>; the pages were rendered with <code>generate-graph --from-json</code>. Solid lines are relationships
+    community naming ran with <code>deepseek-v4.1-flash:cloud</code>; the pages were rendered with <code>generate-graph --from-json</code>. Solid lines are relationships
     extracted from the text, each linked to the passage it came from; dashed lines were inferred and are labelled with their method.
     A linked passage shows where a claim came from; it does not prove the claim.</p>
   <footer><a href="https://github.com/robert-mcdermott/ai-knowledge-graph">robert-mcdermott/ai-knowledge-graph</a> on GitHub · Apache 2.0</footer>

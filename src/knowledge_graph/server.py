@@ -139,7 +139,7 @@ class GraphStore:
         stored_names = load_graph_meta(path).get("community_names") or None
         graph_data = build_graph_data(triples, vis.get("edge_smooth", False), community_names=stored_names,
                                       show_inferred=vis.get("show_inferred", True),
-                                      theme=vis.get("theme", "light"), edge_labels=vis.get("edge_labels", "all"),
+                                      theme=vis.get("theme", "light"), edge_labels=vis.get("edge_labels", "auto"),
                                       title_case=vis.get("title_case", True),
                                       collapse_parallel_edges=vis.get("collapse_parallel_edges", True))
         attach_workspace(graph_data, workspace)

@@ -69,7 +69,7 @@ edge_smooth = false              # or "dynamic", "continuous", "curvedCW", ... (
 name_communities = true          # ask the LLM for a short name per community (one call)
 show_inferred = true             # whether inferred (dashed) relationships are visible when the page opens
 theme = "light"                  # initial theme: "light" or "dark"
-edge_labels = "all"              # initial edge label mode: "all", "selection" or "none"
+edge_labels = "auto"             # "auto" (shown when zoomed in or around a selection), "all", "selection" or "none"
 title_case = true                # show "Steam Engine" for the entity "steam engine" (ids are unchanged)
 collapse_parallel_edges = true   # draw one edge per node pair with a "+N" badge; all predicates stay in the tooltip
 ```
@@ -87,6 +87,31 @@ roughly 70 % of all edges and hid the relationships actually found in the text. 
 Collections preserve extracted entity names and use reversible manual merges; automatic standardization settings apply to ordinary single-run generation. Inference is optional in both workflows.
 
 Use `generate-graph --check` or **Check connection** to make a small uncached request. The check has a 30-second request timeout and no retries; a reasoning model may need a larger budget for actual extraction. Request limits and model parameters depend on your configured endpoint.
+
+## Choosing a model and a chunk size
+
+Both matter more for correctness than any other setting. These are results from one test, a 700-word
+biography of Marie Curie run through Ollama, read claim by claim against the text:
+
+| Model | Chunk size | Claims | Time | What went wrong |
+|---|---|---|---|---|
+| `deepseek-v4.1-flash:cloud` | 400 words | 92 | 56 s | Nothing found. Told Marie Curie's mother and sister, both named Bronisława, apart. |
+| `gemma4:31b-cloud` | 400 words | 59 | 13 s | Three wrong claims, such as "Marie Curie isolated Radium Institute in Paris". Missed about a third of what DeepSeek found. |
+| `gemma4:31b-cloud` | 100 words | 106 | 22 s | "Curie" became one entity for both the person and the unit of radioactivity. |
+
+- **Chunk size.** Use 300 to 500 words. In a 100-word chunk a surname or a pronoun often has nothing
+  to refer to, so the model either invents a separate entity ("Curie") or attaches the claim to the
+  wrong one. Larger chunks also produce fewer duplicate claims at chunk boundaries.
+- **Reasoning models** such as DeepSeek need `reasoning_effort = "low"` and a large `max_tokens`, and
+  can take a minute or more per chunk. Lower `concurrency` if the server rate-limits.
+- **Smaller or faster models** are fine for a first look. Read the claims of a text you know before
+  trusting a large run.
+
+- **Text that is not in English.** Set `extraction.language` (for example `"Spanish"`). With `"auto"`,
+  DeepSeek mixed English names and predicates into a graph of a Spanish text.
+
+One text and two models is not a benchmark; it is the evidence behind the defaults in the shipped
+`config.toml`.
 
 Extraction profiles guide the model; they are not rigid ontologies. Custom entity types are accepted and shown with a default shape. Preferred predicates never truncate a more precise relationship.
 

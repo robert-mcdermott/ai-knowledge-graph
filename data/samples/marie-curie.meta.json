@@ -1,86 +1,88 @@
 {
   "community_names": {
-    "0": "Marie Curie's physics research",
-    "1": "Joliot-Curie and radioactivity",
-    "2": "Pierre Curie and legacy",
-    "3": "Curie's academic institutions",
-    "4": "Ève Curie and biography",
-    "5": "Radium isolation and campaigns",
-    "6": "Curie's laboratory archives",
-    "7": "Women at University of Warsaw"
+    "0": "Marie Curie life",
+    "1": "Uranium radioactivity Nobel",
+    "2": "Curie family science",
+    "3": "Paris Curie institutions",
+    "4": "Joliot-Curie radioactivity",
+    "5": "Radium procurement campaign",
+    "6": "Polish Curie roots",
+    "7": "Curie X-ray units"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Marie Curie's physics research",
+      "name": "Marie Curie life",
       "top": [
         "Marie Curie",
-        "Nobel Prize in Physics",
-        "Nobel Prize"
-      ]
-    },
-    {
-      "id": 1,
-      "name": "Joliot-Curie and radioactivity",
-      "top": [
-        "Curie",
-        "Irène Joliot-Curie",
-        "Nobel Prize in Chemistry"
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Pierre Curie and legacy",
-      "top": [
-        "Pierre Curie",
-        "Jacques Curie",
-        "Panthéon"
-      ]
-    },
-    {
-      "id": 3,
-      "name": "Curie's academic institutions",
-      "top": [
-        "Radium Institute",
-        "Paris",
-        "Bronisława"
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Ève Curie and biography",
-      "top": [
-        "Ève Curie",
-        "Marie and Pierre marriage",
-        "Marie and Pierre"
-      ]
-    },
-    {
-      "id": 5,
-      "name": "Radium isolation and campaigns",
-      "top": [
-        "radium",
-        "radium metal",
-        "campaign"
-      ]
-    },
-    {
-      "id": 6,
-      "name": "Curie's laboratory archives",
-      "top": [
-        "Bibliothèque nationale de France",
+        "polonium",
         "Marie Curie's laboratory notebooks"
       ]
     },
     {
-      "id": 7,
-      "name": "Women at University of Warsaw",
+      "id": 1,
+      "name": "Uranium radioactivity Nobel",
       "top": [
-        "University of Warsaw",
-        "women"
+        "Nobel Prize in Physics",
+        "Nobel Prize",
+        "Władysław Skłodowski"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Curie family science",
+      "top": [
+        "Pierre Curie",
+        "Jacques Curie",
+        "Ève Curie"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Paris Curie institutions",
+      "top": [
+        "Paris",
+        "Radium Institute in Paris",
+        "Panthéon in Paris"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Joliot-Curie radioactivity",
+      "top": [
+        "Irène Joliot-Curie",
+        "Nobel Prize in Chemistry",
+        "Frédéric Joliot-Curie"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Radium procurement campaign",
+      "top": [
+        "radium",
+        "campaign",
+        "radium metal"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Polish Curie roots",
+      "top": [
+        "Bronisława (sister)",
+        "Bronisława (mother)",
+        "Radium Institute in Warsaw"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Curie X-ray units",
+      "top": [
+        "curie (unit)",
+        "Curies",
+        "mobile X-ray units"
       ]
     }
   ],
-  "generated": "2026-11-30 21:47",
-  "model": "gemma4:31b-cloud"
+  "generated": "2026-11-30 22:51",
+  "model": "deepseek-v4.1-flash:cloud"
 }

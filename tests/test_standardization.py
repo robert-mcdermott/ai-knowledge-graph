@@ -121,3 +121,53 @@ def test_model_proposed_merge_of_relatives_does_not_move_their_claims(monkeypatc
     claims = {(t["subject"], t["predicate"], t["object"]) for t in out}
     assert ("Marie Curie", "moved to", "Paris") in claims  # a spelling variant is merged
     assert ("Bronisława", "ran", "boarding school") in claims and ("Jacques Curie", "built", "electrometer") in claims
+
+
+def test_reworded_claims_about_the_same_pair_are_merged_and_keep_all_evidence():
+    from knowledge_graph.entity_standardization import merge_reworded_claims
+    first = {"id": "p1", "text": "Pierre was appointed professor at the Sorbonne in 1904."}
+    second = {"id": "p2", "text": "He was appointed professor in 1904."}
+    triples = [
+        dict(T("Pierre Curie", "was appointed professor at", "Sorbonne"), time="1904", evidence=[first]),
+        dict(T("Pierre Curie", "appointed professor at", "Sorbonne"), time="1904", evidence=[second]),
+        dict(T("Pierre Curie", "appointed professor at", "Sorbonne"), evidence=[second]),          # undated: joins the dated claim
+        dict(T("Irène", "is the daughter of", "Marie Curie")), dict(T("Irène", "is daughter of", "Marie Curie")),
+        # Not rewordings: a different pair, the opposite direction, a different date, a denial.
+        dict(T("Academy", "awarded", "Marie Curie")), dict(T("Marie Curie", "was awarded", "Nobel Prize")),
+        dict(T("Marie Curie", "visited", "Paris"), time="1891"), dict(T("Marie Curie", "has visited", "Paris"), time="1903"),
+        dict(T("Hopper", "designed", "ENIAC"), polarity="negative"), dict(T("Hopper", "has designed", "ENIAC")),
+    ]
+    out = merge_reworded_claims(triples)
+    said = [(t["subject"], t["predicate"], t["object"], t.get("time")) for t in out]
+    assert said.count(("Pierre Curie", "appointed professor at", "Sorbonne", "1904")) == 1 and len([c for c in said if c[0] == "Pierre Curie"]) == 1
+    merged = next(t for t in out if t["subject"] == "Pierre Curie")
+    assert {e["id"] for e in merged["evidence"]} == {"p1", "p2"}
+    assert len([c for c in said if c[0] == "Irène"]) == 1
+    assert ("Academy", "awarded", "Marie Curie", None) in said and ("Marie Curie", "was awarded", "Nobel Prize", None) in said
+    assert len([c for c in said if c[2] == "Paris"]) == 2 and len([c for c in said if c[0] == "Hopper"]) == 2
+    assert merge_reworded_claims(out) is out  # nothing left to merge
+    # The same wording with and without a date is one claim, dated.
+    twice = merge_reworded_claims([dict(T("curie", "named after", "the Curies"), time="later"), T("curie", "named after", "the Curies")])
+    assert [(t["predicate"], t.get("time")) for t in twice] == [("named after", "later")]
+
+
+def test_predicates_are_lower_cased_except_for_names_inside_them():
+    from knowledge_graph.entity_standardization import _tidy_pred, normalize_predicates
+    assert _tidy_pred("Was  Born In") == "was born in" and _tidy_pred("INVENTED") == "invented"
+    assert _tidy_pred("Offered Pierre Curie's chair to") == "offered Pierre Curie's chair to"
+    assert _tidy_pred("NASA funded") == "NASA funded"
+    triples = [T("a", "Was born in", "b"), T("c", "was born in", "d"), T("e", "was born in", "f")]
+    normalize_predicates(triples)
+    assert {t["predicate"] for t in triples} == {"was born in"}
+
+
+def test_a_lone_surname_joins_the_only_person_who_has_it():
+    triples = [P("J. Robert Oppenheimer", "directed", "Los Alamos", o_type="place"), P("Oppenheimer", "resigned in", "1945", o_type="date"),
+               P("Marie Curie", "married", "Pierre Curie"), P("Curie", "toured", "United States", o_type="place"),
+               P("Groves", "reported to", "Leslie R. Groves")]
+    out = standardize_entities(triples, {"standardization": {}})
+    claims = {(t["subject"], t["predicate"], t["object"]) for t in out}
+    assert ("J. Robert Oppenheimer", "resigned in", "1945") in claims
+    assert next(t for t in out if t["predicate"] == "resigned in")["subject_aliases"] == ["Oppenheimer"]
+    assert ("Curie", "toured", "United States") in claims           # two Curies: it could be either
+    assert ("Groves", "reported to", "Leslie R. Groves") in claims  # a claim relates them, so they stay apart

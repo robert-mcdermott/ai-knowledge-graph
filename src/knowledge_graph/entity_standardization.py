@@ -128,6 +128,19 @@ def _norm_pred(predicate):
     return re.sub(r"\s+", " ", predicate.strip().lower())
 
 
+def _tidy_pred(predicate):
+    """A predicate as stored: single spaces, and lower-case unless a word carries a capital of its own.
+
+    "Was Born In" and "was born in" become one wording, while a name inside a predicate keeps its
+    capitals ("offered Pierre Curie's chair to"). A word counts as a name when the same predicate
+    also has lower-case words, so a predicate written entirely in title case is lowered as a whole.
+    """
+    words = re.sub(r"\s+", " ", predicate.strip()).split(" ")
+    if not any(w == w.lower() and any(c.isalpha() for c in w) for w in words[1:]):
+        return " ".join(words).lower()
+    return " ".join([words[0].lower() if words[0][1:] == words[0][1:].lower() else words[0], *words[1:]])
+
+
 def _degrees(triples):
     degree = Counter()
     for t in triples:
@@ -234,11 +247,13 @@ def standardize_entities(triples, config):
     if std_cfg.get("use_llm_for_entities", False):
         standardized = _resolve_entities_with_llm(standardized, config)
         _merge_case_variants(standardized)
+    _merge_lone_surnames(standardized)
 
     filtered = [t for t in standardized if t["subject"] != t["object"]]
     if len(filtered) < len(standardized):
         log.info(f"Removed {len(standardized) - len(filtered)} self-referencing triples")
     normalize_predicates(filtered)
+    filtered = merge_reworded_claims(filtered)
 
     log.info(f"Standardized {len(all_entities)} entities into {len(set(mapping.values()))} standard forms")
     return filtered
@@ -250,11 +265,11 @@ def normalize_predicates(triples):
     keeping the more frequent form."""
     counts = Counter()
     for t in triples:
-        t["predicate"] = _norm_pred(t["predicate"])
+        t["predicate"] = _tidy_pred(t["predicate"])
         counts[t["predicate"]] += 1
 
     def key(pred):
-        words = pred.split()
+        words = pred.lower().split()
         if not words:
             return pred
         first = words[0]
@@ -272,7 +287,7 @@ def normalize_predicates(triples):
     canonical = {}
     merged = 0
     for variants in groups.values():
-        best = max(variants, key=lambda v: (counts[v], -len(v)))
+        best = max(variants, key=lambda v: (counts[v], -len(v), v))
         for v in variants:
             canonical[v] = best
             if v != best:
@@ -281,6 +296,51 @@ def normalize_predicates(triples):
         for t in triples:
             t["predicate"] = canonical[t["predicate"]]
         log.info(f"Merged {merged} predicate variants (e.g. tense forms)")
+    return triples
+
+
+_FILLER_WORDS = {"is", "are", "was", "were", "be", "been", "being", "has", "have", "had", "a", "an", "the", "jointly", "also"}
+
+
+def merge_reworded_claims(triples):
+    """Merge claims about the same pair of entities that say the same thing in slightly different words.
+
+    Overlapping chunks often yield "was appointed professor at" and "appointed professor at", or
+    "is the daughter of" and "is daughter of", for one subject and object. Predicates that are equal
+    once auxiliaries and articles are removed are merged, but only for the same ordered pair, the
+    same polarity and a compatible time: "awarded" and "was awarded" between different pairs mean
+    opposite things and are left alone. The most used wording is kept (the longer one on a tie) and
+    the evidence of all of them is combined.
+    """
+    def key(t):
+        words = [w for w in _norm_pred(t["predicate"]).split() if w not in _FILLER_WORDS]
+        return (t["subject"], t["object"], t.get("polarity", "positive") or "positive", bool(t.get("inferred")),
+                (t.get("attribution") or "").casefold(), " ".join(words) or _norm_pred(t["predicate"]))
+
+    usage = Counter(_norm_pred(t["predicate"]) for t in triples)
+    groups = defaultdict(list)
+    for t in triples:
+        groups[key(t)].append(t)
+    result, merged = [], 0
+    for members in groups.values():
+        by_time = defaultdict(list)
+        for t in members:
+            by_time[(t.get("time") or "").casefold()].append(t)
+        # Claims without a date join the dated ones only when there is a single date to join.
+        dated = [k for k in by_time if k]
+        if "" in by_time and len(dated) == 1:
+            by_time[dated[0]].extend(by_time.pop(""))
+        for same in by_time.values():
+            wordings = {(_norm_pred(t["predicate"]), t.get("time") or "") for t in same}
+            if len(wordings) > 1:
+                best = max((t["predicate"] for t in same), key=lambda p: (usage[_norm_pred(p)], len(p), p))
+                time = next((t["time"] for t in same if t.get("time")), None)
+                merged += len(wordings) - 1
+                same = [dict(t, predicate=best, **({"time": time} if time else {})) for t in same]
+            result.extend(same)
+    if merged:
+        log.info(f"Merged {merged} claims that repeated another claim in different words")
+        return merge_claims(result)
     return triples
 
 
@@ -321,6 +381,38 @@ def _merge_case_variants(triples):
                     t[side + "_aliases"] = sorted(set(t.get(side + "_aliases", [])) | {old})
         log.info(f"Merged {len(canonical) - len(set(canonical.values()))} case variants of entity names")
     return triples
+
+
+def _merge_lone_surnames(triples):
+    """Merge a person named by surname alone into the one person in the graph who has that surname.
+
+    "Oppenheimer" joins "J. Robert Oppenheimer" when no other person's name ends in Oppenheimer.
+    "Curie" is left alone when the graph has Marie, Pierre and Ève Curie, because it could be any
+    of them. Only names typed as a person (or untyped) are considered on either side.
+    """
+    types = _entity_types(triples)
+    names = {t[side] for t in triples for side in ("subject", "object")}
+    people = [n for n in names if types.get(n) in ("person", None)]
+    by_surname = defaultdict(list)
+    for name in people:
+        tokens = _name_tokens(name)
+        if len(name.split()) >= 2 and tokens and types.get(name) == "person" and "(" not in name:
+            by_surname[name.split()[-1].casefold()].append(name)
+    mapping = {}
+    for name in people:
+        owners = by_surname.get(name.casefold(), []) if len(name.split()) == 1 else []
+        if len(owners) == 1 and (owners[0], name) not in mapping.items():
+            mapping[name] = owners[0]
+    related = {(t["subject"], t["object"]) for t in triples} | {(t["object"], t["subject"]) for t in triples}
+    mapping = {short: full for short, full in mapping.items() if (short, full) not in related}
+    for t in triples:
+        for side in ("subject", "object"):
+            if t[side] in mapping:
+                t[side + "_aliases"] = sorted(set(t.get(side + "_aliases", [])) | {t[side]})
+                t[side] = mapping[t[side]]
+    if mapping:
+        log.info(f"Merged {len(mapping)} people named by surname alone into their full names")
+    return mapping
 
 
 def _word_subset_merges(standard_forms):
@@ -723,16 +815,30 @@ def _passages_for(claim, index):
     return [(key, both[key]) for key in dict.fromkeys(ranked)][:_PASSAGES_PER_CLAIM]
 
 
+_NEARBY_CHARS = 600  # about three sentences: how far back a "she" or "its" usually reaches
+
+
 def _mentions(passage, key, name, index):
-    """True when a passage has something to do with an entity: a claim about the entity cites it, or it
-    contains the name or one of the name's significant words."""
-    if key in index.get(name, {}):
+    """True when a passage has something to do with an entity.
+
+    Either a claim about the entity cites the passage, or the passage contains the name or one of
+    its significant words, or the entity is discussed within a few sentences of it in the same
+    document. The last case is what lets "Her laboratory notebooks are stored in ..." support a
+    claim about Marie Curie, who is named only in the sentence before.
+    """
+    about = index.get(name, {})
+    if key in about:
         return True
     text = passage["text"].casefold()
     if name.casefold() in text:
         return True
     words = [w for w in re.findall(r"\w+", name.casefold()) if len(w) >= 4 and w not in _PHRASE_BREAKERS]
-    return any(re.search(rf"\b{re.escape(word)}", text) for word in words)
+    if any(re.search(rf"\b{re.escape(word)}", text) for word in words):
+        return True
+    start, document = passage.get("start"), passage.get("document_id")
+    return isinstance(start, int) and bool(document) and any(
+        other.get("document_id") == document and isinstance(other.get("start"), int)
+        and abs(other["start"] - start) <= _NEARBY_CHARS for other in about.values())
 
 
 def check_proposals(candidates, triples, config):
@@ -888,7 +994,7 @@ def _infer_hub_relationships_with_llm(triples, degree, config):
     return found
 
 
-_NAMED_TYPES = {"person", "organization", "place", "date"}
+_NAMED_TYPES = {"person", "group", "organization", "place", "date"}
 
 
 def _entity_types(triples):
@@ -929,7 +1035,8 @@ def _infer_taxonomy(entities, triples, predicates=("is a", "involves"), head_fir
             # A head-first phrase may continue with a preposition ("moteur à vapeur" is a moteur).
             # In a head-last phrase nothing after a preposition or article is the head:
             # "developments in electronics" is not electronics, "remains of marie curie" is not a curie.
-            if head in by_lower and by_lower[head] != entity and not after_breaker:
+            if (head in by_lower and by_lower[head] != entity and not after_breaker
+                    and types.get(by_lower[head]) not in _NAMED_TYPES):  # nothing "is a" person, place or organization
                 linked = by_lower[head]
                 if _pair_key(entity, linked) not in connected:
                     new_triples.append(_make_inferred(entity, predicates[0], linked, "taxonomy"))
@@ -937,7 +1044,8 @@ def _infer_taxonomy(entities, triples, predicates=("is a", "involves"), head_fir
                 break
         # 2. Another entity appears as a whole phrase inside this one (not as its head).
         #    Longest first, so "remains of marie curie" involves "marie curie" and not also "curie".
-        padded = f" {' '.join(words)} "
+        #    A possessive counts: "marie curie's laboratory notebooks" involves "marie curie".
+        padded = " " + " ".join(re.sub(r"['’]s$", "", w) for w in words) + " "
         contained = []
         for other_lower, other in sorted(by_lower.items(), key=lambda kv: (-len(kv[0]), kv[0])):
             if other == entity or other == linked or len(other_lower) < 5 or f" {other_lower} " not in padded:

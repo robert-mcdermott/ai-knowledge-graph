@@ -34,8 +34,9 @@ def test_normalize_triple_validates_types_and_attaches_source():
     chunk = "James Watt refined the steam engine. It changed factories."
     t = m.normalize_triple({"subject": " James Watt ", "predicate": "refined", "object": "steam engine",
                             "subject_type": "Person", "object_type": "gadget"}, chunk)
+    # "gadget" is not a listed type, so the entity is typed as a plain concept rather than left untyped.
     assert t == {"subject": "James Watt", "predicate": "refined", "object": "steam engine", "subject_type": "person",
-                 "evidence_status": "unverified"}
+                 "object_type": "concept", "evidence_status": "unverified"}
 
 
 def test_process_with_llm_keeps_types_and_drops_bad_items(monkeypatch):

@@ -10,17 +10,24 @@
   function openPanel(id) {
     ['discover','evidence-panel','stories','review-panel','sources-panel','details','legend','stats','physics','help'].forEach(p=>$(p).classList.toggle('hidden',p!==id));
     soloOnNarrow(id);
+    syncNav();
   }
+  // A toolbar button is lit while its panel is open.
+  const NAV = {'btn-discover':'discover','btn-sources':'sources-panel','btn-stories':'stories','btn-review':'review-panel','btn-legend':'legend','btn-chat':'chat'};
+  function syncNav() { Object.entries(NAV).forEach(([button,panel])=>$(button).classList.toggle('on',!$(panel).classList.contains('hidden'))); }
+  new MutationObserver(syncNav).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});
   function evidenceFor(r) { return r.evidence || []; }
   function inspectClaim(id) {
     const r=relations.find(r=>r.claim_id===id); if(!r) return;
     const t=r.triple||{}, evidence=evidenceFor(r);
-    $('evidence-content').innerHTML=`<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
+    $('evidence-content').innerHTML=(state.selected?`<button class="evidence-link" id="evidence-back">← Back to ${esc(labelOf(state.selected))}</button>`:'')+
+      `<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
       qualifiers(t).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
-      `<p class="muted">${r.inferred?(evidence.length?'Proposed by '+esc(r.method||'an inference method')+' and checked against the passage below. The check is made by a model and can be wrong.':'Inferred by '+esc(r.method||'an inference method')+'. A connection is not proof of causation.'):evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
+      `<p class="muted">${r.inferred?(evidence.length?esc(METHOD_HELP[r.method]||'Inferred')+', and checked against the passage below. The check is made by a model and can be wrong.':esc(METHOD_HELP[r.method]||'Inferred')+'. No passage supports it directly; treat it as a suggestion.'):evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
       evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote><span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
       (meta.reviewEndpoint?'<button class="btn" id="reject-claim">Reject this claim</button>':'<p class="muted">Open this graph in the local app to save corrections.</p>');
     if($('reject-claim')) $('reject-claim').onclick=()=>correct('reject',{claim_id:id});
+    if($('evidence-back')) $('evidence-back').onclick=()=>{ if(state.selected) renderDetails(state.selected); openPanel('details'); };
     openPanel('evidence-panel');
   }
   async function correct(action, data) {
@@ -39,6 +46,7 @@
   $('merge-entities').onclick=()=>correct('merge',{source:resolveName($('merge-source').value),target:resolveName($('merge-target').value)});
   function renderDiscoveries() {
     $('collection-title').textContent=meta.workspaceTitle||'Follow your curiosity.';
+    if(meta.workspaceTitle){$('brand-title').textContent=meta.workspaceTitle;document.title=meta.workspaceTitle+' · Knowledge Graph';}
     $('discovery-list').innerHTML=meta.communities.slice(0,4).map(c=>`<button class="discovery" data-theme-id="${c.id}"><strong>${esc(c.name||'Explore '+labelOf(c.top[0]||''))}</strong><small>${c.size} entities · ${esc(c.top.slice(0,2).map(labelOf).join(' & '))}</small></button>`).join('') || '<p class="muted">This collection has no visible claims yet. Restore a claim or add a document.</p>';
     $('discovery-list').querySelectorAll('[data-theme-id]').forEach(b=>b.onclick=()=>{
       const community=meta.communities.find(c=>c.id===Number(b.dataset.themeId));
@@ -75,7 +83,7 @@
     state.hiddenCommunities=new Set(Array.isArray(view.hiddenCommunities)?view.hiddenCommunities:[]);state.hiddenTypes=new Set(Array.isArray(view.hiddenTypes)?view.hiddenTypes:[]);
     state.minDegree=Number(view.minDegree)||1;state.inferred=view.inferred!==false;state.document=view.document||'';
     state.predicate=view.predicate||'';state.focusHops=Math.min(Number(view.focusHops)||0,5);state.focusRoot=view.focusRoot;
-    state.edgeLabels=['all','none','selection'].includes(view.edgeLabels)?view.edgeLabels:'selection';
+    state.edgeLabels=['auto','all','none','selection'].includes(view.edgeLabels)?view.edgeLabels:'auto';
     $('min-degree').value=state.minDegree;$('min-degree-value').textContent=state.minDegree;
     $('predicate-filter').value=state.predicate;$('show-inferred').checked=state.inferred;setBtn('btn-inferred',state.inferred);
     renderLegend();renderTypeLegend();showEdgeLabelMode();applyFilters();
@@ -140,7 +148,7 @@
     $('source-list').querySelectorAll('[data-document]').forEach(b=>b.onclick=()=>{state.document=b.dataset.document;applyFilters();toast(state.document?'Showing '+state.document:'Showing all documents');});
     if(meta.manageUrl){$('manage-collection').href=meta.manageUrl;$('manage-collection').classList.remove('hidden');}
   }
-  $('btn-discover').onclick=()=>openPanel('discover');$('btn-stories').onclick=()=>openPanel('stories');$('btn-sources').onclick=()=>openPanel('sources-panel');$('btn-review').onclick=()=>openPanel('review-panel');
+  $('btn-discover').onclick=()=>togglePanel('discover');$('btn-stories').onclick=()=>togglePanel('stories');$('btn-sources').onclick=()=>togglePanel('sources-panel');$('btn-review').onclick=()=>togglePanel('review-panel');
   $('discover-story').onclick=()=>openPanel('stories');$('discover-overview').onclick=()=>{state.hiddenCommunities.clear();state.focusHops=0;state.focusRoot=null;state.document='';renderLegend();applyFilters();togglePanel('legend');};
   $('focus-nearby').onclick=()=>focusNeighborhood(1);$('expand-nearby').onclick=()=>focusNeighborhood(Math.min(5,(state.focusHops||1)+1));
   $('clear-focus').onclick=()=>{state.focusHops=0;state.focusRoot=null;applyFilters();network.fit({animation:true});};

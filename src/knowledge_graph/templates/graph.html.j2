@@ -68,6 +68,7 @@ main { position: relative; flex: 1; min-height: 0; }
 #details .rel:hover { background: var(--bg); }
 #details .rel .pred { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 #details .rel .other { font-weight: 550; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+#details #rel-filter { width: 100%; margin: 4px 0 2px; }
 #details .rel .rel-meta { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 #details .tag { font-size: 10px; padding: 1px 6px; border-radius: 10px; border: 1px dashed var(--muted); color: var(--muted); white-space: nowrap; }
 #details .tag.extracted { border-style: solid; }
@@ -82,6 +83,16 @@ main { position: relative; flex: 1; min-height: 0; }
             background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px; box-shadow: var(--shadow); text-align: center; }
 #progress .bar { height: 6px; background: var(--panel-border); border-radius: 3px; overflow: hidden; margin-top: 8px; }
 #progress .bar div { height: 100%; width: 0; background: var(--accent); transition: width .1s; }
+#type-key { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 12; display: flex; gap: 2px; flex-wrap: wrap;
+            justify-content: center; max-width: calc(100% - 240px); padding: 3px 6px; border-radius: 9px; background: color-mix(in srgb, var(--graph-bg) 82%, transparent); }
+#type-key button { border: 0; background: none; color: var(--muted); font-size: 11px; padding: 2px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+#type-key button:hover { color: var(--fg); background: var(--panel); }
+#type-key button.off { opacity: .4; text-decoration: line-through; }
+#zoom { position: absolute; left: 12px; bottom: 12px; z-index: 15; display: flex; flex-direction: column; border: 1px solid var(--panel-border);
+        border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+#zoom button { width: 34px; height: 32px; border: 0; background: none; color: var(--fg); font-size: 17px; line-height: 1; cursor: pointer; }
+#zoom button + button { border-top: 1px solid var(--panel-border); }
+#zoom button:hover { background: var(--bg); color: var(--accent); }
 #help { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, 90%); }
 #chat { right: 12px; bottom: 12px; width: 380px; max-height: 55%; display: flex; flex-direction: column; }
 #chat.hidden { display: none; }
@@ -103,8 +114,7 @@ body.chat-open #details { max-height: 40%; }
 #help table { font-size: 13px; }
 #help td { padding: 2px 10px 2px 0; }
 #help kbd { border: 1px solid var(--panel-border); border-radius: 4px; padding: 0 5px; background: var(--bg); }
-footer { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); z-index: 10;
-         background: var(--panel); padding: 2px 8px; border-radius: 4px; opacity: .85; }
+footer { position: absolute; bottom: 8px; left: 58px; font-size: 11px; color: var(--muted); z-index: 10; opacity: .7; }
 footer a { color: inherit; text-decoration: none; }
 .hidden { display: none !important; }
 .menu { position: relative; }
@@ -121,6 +131,9 @@ footer a { color: inherit; text-decoration: none; }
   #legend { top: auto; bottom: 8px; }
   #details { top: 8px; }
   #stats, #physics { bottom: 8px; }
+  #zoom { left: 8px; bottom: 8px; flex-direction: row; }
+  #type-key { display: none; }
+  #zoom button + button { border-top: 0; border-left: 1px solid var(--panel-border); }
   footer { display: none; }
 }
 {% include "workspace.css.j2" %}
@@ -129,10 +142,10 @@ footer a { color: inherit; text-decoration: none; }
 <body>
 <header class="topbar">
   <a class="back hidden" id="library-link" href="/" title="Back to the graph library">◀ Library</a>
-  <div class="brand">Knowledge Graph<span class="counts" id="counts"></span></div>
-  <div class="search"><input id="search" list="node-list" placeholder="Search nodes  ( / )" autocomplete="off"><datalist id="node-list"></datalist></div>
+  <div class="brand"><span id="brand-title">Knowledge Graph</span><span class="counts" id="counts"></span></div>
+  <div class="search"><input id="search" list="node-list" placeholder="Search entities  ( / )" autocomplete="off"><datalist id="node-list"></datalist></div>
   <div class="actions">
-    <button class="btn on" id="btn-discover">Explore</button>
+    <button class="btn" id="btn-discover">Explore</button>
     <button class="btn" id="btn-sources">Sources</button>
     <button class="btn" id="btn-stories">Stories</button>
     <button class="btn" id="btn-review">Review</button>
@@ -141,7 +154,7 @@ footer a { color: inherit; text-decoration: none; }
     <details class="menu controls-menu"><summary class="btn">Display ▾</summary><div class="items">
     <button class="btn on" id="btn-physics" title="Toggle physics (p)">Physics</button>
     <button class="btn on" id="btn-labels" title="Toggle node labels (l)">Labels</button>
-    <button class="btn" id="btn-edge-labels" title="Edge labels: all / none / on selection (e)">Edge labels</button>
+    <button class="btn" id="btn-edge-labels" title="Edge labels: when zoomed in / all / none / on selection (e)">Edge labels</button>
     <button class="btn on" id="btn-inferred" title="Toggle inferred relationships (i)">Inferred</button>
     <button class="btn" id="btn-fit" title="Fit graph to view (f)">Fit</button>
     <button class="btn" id="btn-stats" title="Statistics (s)">Stats</button>
@@ -161,6 +174,12 @@ footer a { color: inherit; text-decoration: none; }
 </header>
 <main>
   <div id="graph"></div>
+  <div id="type-key" aria-label="Entity types"></div>
+  <div id="zoom" role="group" aria-label="Zoom">
+    <button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+    <button id="zoom-fit" title="Fit the graph to the view (f)" aria-label="Fit the graph to the view">⤢</button>
+  </div>
   <div id="progress"><div>Laying out the graph…</div><div class="bar"><div id="progress-bar"></div></div></div>
 
   <aside class="panel hidden" id="legend">
@@ -174,13 +193,13 @@ footer a { color: inherit; text-decoration: none; }
   </aside>
 
   <aside class="panel hidden" id="details">
-    <h3>Node <button class="close" data-close="details" title="Close (Esc)">×</button></h3>
+    <h3><span id="d-kind">Entity</span> <button class="close" data-close="details" title="Close (Esc)">×</button></h3>
     <div class="name" id="d-name"></div>
     <div class="meta" id="d-meta"></div>
     <div class="compact-row"><button class="btn small" id="focus-nearby">Focus nearby</button><button class="btn small" id="expand-nearby">Expand</button><button class="btn small" id="clear-focus">Full map</button></div>
     <div id="d-relations"></div>
-    <h4>Path to another node</h4>
-    <div class="path-form"><input id="path-target" list="node-list" placeholder="node name…" autocomplete="off"><button class="btn small" id="path-go">Find</button></div>
+    <h4>Path to another entity</h4>
+    <div class="path-form"><input id="path-target" list="node-list" placeholder="entity name…" autocomplete="off"><button class="btn small" id="path-go">Find</button></div>
     <label class="note"><input type="checkbox" id="path-extracted-only"> extracted relationships only</label>
     <div id="path-result"></div>
   </aside>
@@ -267,7 +286,7 @@ const KG = {{ data_json }};
   const base = { node: new Map(KG.nodes.map(n => [n.id, n])), edge: new Map(visualEdges.map(e => [e.id, e])) };
   const degree = new Map(KG.nodes.map(n => [n.id, n.degree || 0]));
   const labelOf = id => (base.node.get(id) || {}).label || id;
-  const state = { labels: true, edgeLabels: meta.edgeLabels || 'all', inferred: true, minDegree: 1,
+  const state = { labels: true, edgeLabels: meta.edgeLabels || 'auto', inferred: true, minDegree: 1,
                   hiddenCommunities: new Set(), hiddenTypes: new Set(), selected: null, path: null, dark: false, physics: true };
   const TYPE_GLYPH = { diamond: '◆', square: '■', triangle: '▲', star: '★', hexagon: '⬢', triangleDown: '▼', dot: '●' };
 
@@ -282,8 +301,28 @@ const KG = {{ data_json }};
   // Every node/edge style (opacity, colour, width, label size) is derived from `state` here and
   // written per item. Per-item font settings override vis-network's global options, so this is the
   // only place that touches them; all toggles call refreshStyles().
+  // How much to label at the current zoom: every label on a small or zoomed-in graph, only the
+  // most connected entities when the whole graph is on screen. Returns how many nodes get a label.
+  const byDegree = KG.nodes.slice().sort((a, b) => (b.degree || 0) - (a.degree || 0)).map(n => n.id);
+  const degreeRank = new Map(byDegree.map((id, i) => [id, i]));
+  const sizes = KG.nodes.map(n => n.size || 10), minSize = Math.min(...sizes, 10), maxSize = Math.max(...sizes, 11);
+  function labelBudget() {
+    const scale = window.network ? network.getScale() : 1;
+    if (KG.nodes.length <= 40 || scale >= 0.85) return Infinity;
+    if (scale >= 0.6) return 60;
+    if (scale >= 0.4) return 30;
+    return 15;
+  }
+  const edgeLabelsFit = () => !window.network || network.getScale() >= 1.05;
+  // Labels are drawn in graph units, so a zoomed-out graph would shrink them to nothing; the few
+  // labels that remain are enlarged to stay readable.
+  const labelBoost = () => { const scale = window.network ? network.getScale() : 1; return scale >= 0.85 ? 1 : Math.min(3.4, 0.85 / Math.max(scale, 0.2)); };
+  const currentDetail = () => labelBudget() + '|' + edgeLabelsFit() + '|' + labelBoost().toFixed(1) + '|' + (window.network && network.getScale() >= 1.6);
+  let detailLevel = '';
   function refreshStyles() {
     const t = theme();
+    const budget = labelBudget(), roomForEdgeLabels = edgeLabelsFit(), boost = labelBoost();
+    detailLevel = currentDetail();
     let nodeSet = null, edgeSet = null, onPath = false;
     if (state.path) {
       nodeSet = new Set([state.path[0].from].concat(state.path.map(st => st.to)));
@@ -296,11 +335,19 @@ const KG = {{ data_json }};
     const focused = nodeSet !== null;
     nodes.update(nodes.get().map(n => {
       const on = !focused || nodeSet.has(n.id);
-      return { id: n.id, opacity: on ? 1 : 0.15, font: { color: t.node, size: state.labels && on ? 14 : 0, strokeWidth: 0 } };
+      const b = base.node.get(n.id);
+      const labelled = state.labels && on && (focused || degreeRank.get(n.id) < budget);
+      const size = Math.round((12 + 5 * ((b.size || minSize) - minSize) / (maxSize - minSize)) * boost);
+      return { id: n.id, opacity: on ? 1 : 0.15,
+               font: { color: t.node, size: labelled ? size : 0, strokeWidth: 3, strokeColor: t.stroke,
+                       bold: { color: t.node, size: labelled ? size : 0 } } };
     }));
     edges.update(edges.get().map(e => {
       const on = !focused || edgeSet.has(e.id);
-      const showLabel = state.edgeLabels !== 'none' && on && (state.edgeLabels === 'all' || focused);
+      // Around a selection the labels are the point, unless there are too many to read at this zoom.
+      const crowded = state.edgeLabels === 'auto' && focused && !onPath && edgeSet.size > 16 && network.getScale() < 1.6;
+      const showLabel = state.edgeLabels !== 'none' && on && !crowded &&
+                        (focused || state.edgeLabels === 'all' || (state.edgeLabels === 'auto' && roomForEdgeLabels));
       const active=e.members.map(id=>relationById.get(id)).filter(relVisible);
       const first=active.find(r=>!r.inferred)||active[0]||base.edge.get(e.id);
       let color = first.color, width = 1;
@@ -308,7 +355,7 @@ const KG = {{ data_json }};
       const label=(fullLabel.length>70?fullLabel.slice(0,67)+'…':fullLabel)+(active.length>1?' +'+(active.length-1):'');
       if (focused && !on) color = { color: '#999999', opacity: 0.08 };
       else if (onPath) { color = { color: '#f5a623', opacity: 1 }; width = 3; }
-      else if (focused) width = 2;
+      else if (focused) { width = 2; color = Object.assign({}, color, { opacity: 1 }); }
       return { id: e.id, color, width, label, title:active.map(r=>r.title).join('\n\n'), dashes:active.length>0&&active.every(r=>r.inferred), font: { size: showLabel ? 11 : 0, color: t.edge, strokeColor: t.stroke, strokeWidth: 3 } };
     }));
   }
@@ -318,7 +365,7 @@ const KG = {{ data_json }};
 
   // ---------- network ----------
   const options = KG.options;
-  options.interaction = Object.assign({ hover: true, navigationButtons: true, keyboard: false, tooltipDelay: 150, multiselect: false }, options.interaction || {});
+  options.interaction = Object.assign({ hover: true, keyboard: false, tooltipDelay: 150, multiselect: false }, options.interaction || {}, { navigationButtons: false });
   const network = new vis.Network($('graph'), { nodes, edges }, options);
   window.network = network;
   applyFonts();
@@ -327,6 +374,7 @@ const KG = {{ data_json }};
   network.once('stabilizationIterationsDone', () => {
     $('progress').classList.add('hidden');
     network.fit();
+    refreshStyles();  // the fit sets the zoom, and the zoom decides how much is labelled
     if (KG.nodes.length > meta.freezePhysicsAbove) setPhysics(false);
     updateStats();
     applyHash();
@@ -335,7 +383,18 @@ const KG = {{ data_json }};
   if (meta.showInferred === false) setTimeout(() => setInferred(false), 0);
   network.on('click', params => { if (params.nodes.length) select(params.nodes[0]); else clearSelection(); });
   network.on('doubleClick', params => { if (params.nodes.length) network.focus(params.nodes[0], { scale: 1.6, animation: true }); });
-  window.addEventListener('resize', () => network.fit());
+  window.addEventListener('resize', () => { network.fit(); refreshStyles(); });
+  window.addEventListener('hashchange', () => applyHash());  // a pasted #node= or #view= link in an open page
+  // Re-label only when the zoom crosses a level of detail, not on every wheel tick.
+  let zoomTimer = null;
+  network.on('zoom', () => { clearTimeout(zoomTimer); zoomTimer = setTimeout(() => {
+    if (currentDetail() !== detailLevel) refreshStyles();
+  }, 120); });
+  network.on('animationFinished', () => { if (currentDetail() !== detailLevel) refreshStyles(); });
+  const zoomBy = factor => network.moveTo({ scale: network.getScale() * factor, animation: { duration: 180, easingFunction: 'easeInOutQuad' } });
+  $('zoom-in').addEventListener('click', () => zoomBy(1.35));
+  $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
+  $('zoom-fit').addEventListener('click', () => network.fit({ animation: true }));
 
   // ---------- selection & highlighting ----------
   function neighbourhood(id) {
@@ -374,7 +433,11 @@ const KG = {{ data_json }};
   function applyHash() {
     if(location.hash.startsWith('#view=')){try{restoreView(JSON.parse(decodeURIComponent(location.hash.slice(6))));}catch(_){toast('This view link could not be restored.');}return;}
     const m = location.hash.match(/^#node=(.+)$/);
-    if (m) { const id = decodeURIComponent(m[1]); if (nodes.get(id)) select(id, true); }
+    if (m) {
+      const wanted = decodeURIComponent(m[1]);  // links survive a change of capitalisation in the name
+      const id = nodes.get(wanted) ? wanted : (KG.nodes.find(n => n.id.toLowerCase() === wanted.toLowerCase()) || {}).id;
+      if (id && id !== state.selected) select(id, true);
+    }
   }
 
   // ---------- shortest path ----------
@@ -411,7 +474,7 @@ const KG = {{ data_json }};
     const target = $('path-target').value.trim();
     if (!state.selected || !target) return;
     const id = KG.nodes.map(n => n.id).find(i => i.toLowerCase() === target.toLowerCase());
-    if (!id) { $('path-result').innerHTML = '<p class="note">No node with that name.</p>'; return; }
+    if (!id) { $('path-result').innerHTML = '<p class="note">No entity with that name.</p>'; return; }
     const steps = findPath(state.selected, id, $('path-extracted-only').checked);
     if (!steps) { $('path-result').innerHTML = '<p class="note">No path found with the current filters.</p>'; return; }
     state.path = steps;
@@ -428,14 +491,25 @@ const KG = {{ data_json }};
 
   // ---------- details panel ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  // What a reader needs to know about an inferred relationship, not the name of the method.
+  const METHOD_LABEL = { llm_bridge: 'inferred', llm_hub: 'inferred', llm_within: 'inferred', taxonomy: 'from the name',
+                         transitive: 'by chain', lexical: 'similar name' };
+  const METHOD_HELP = { llm_bridge: 'Proposed by a model to connect a separate group of entities',
+                        llm_hub: 'Proposed by a model between central entities',
+                        llm_within: 'Proposed by a model between entities with similar names',
+                        taxonomy: 'Follows from the names: one name contains the other',
+                        transitive: 'Follows from a chain of two relationships of the same kind',
+                        lexical: 'The two names share a significant word' };
+  const methodLabel = r => (METHOD_LABEL[r.method] || 'inferred') + (r.evidence && r.evidence.length ? ' · checked' : '');
+  const methodHelp = r => (METHOD_HELP[r.method] || 'Inferred') + (r.evidence && r.evidence.length ? '; a model judged that the linked passage supports it' : '') + (r.method ? ' (' + r.method + ')' : '');
   // Qualifiers worth showing: a date, who said it, and polarity only when the claim is negated or uncertain.
   const qualifiers = t => ['time','polarity','attribution'].filter(k => t && t[k] && !(k === 'polarity' && t[k] === 'positive'));
   function renderDetails(id) {
     const n = base.node.get(id);
     $('d-name').textContent = labelOf(id);
+    $('d-kind').textContent = n.type ? n.type.charAt(0).toUpperCase() + n.type.slice(1) : 'Entity';
     const comm = meta.communities[n.community] || {};
-    $('d-meta').innerHTML = (n.type ? `<span>${esc(TYPE_GLYPH[n.shape] || '●')} ${esc(n.type)}</span>` : '') +
-                            `<span><span class="dot" style="background:${esc(n.color)}"></span>${esc(comm.name || ('Community ' + (n.community + 1)))}</span>` +
+    $('d-meta').innerHTML = `<span><span class="dot" style="background:${esc(n.color)}"></span>${esc(comm.name || ('Community ' + (n.community + 1)))}</span>` +
                             `<span>${degree.get(id)} connection${degree.get(id) === 1 ? '' : 's'}</span>`;
     const out = [], inc = [];
     relations.forEach(e => {
@@ -444,14 +518,23 @@ const KG = {{ data_json }};
     });
     const row = (e, other, arrow) => `<div class="rel" data-node="${esc(other)}" title="${esc(e.title || '')}">` +
       `<span class="pred">${arrow} ${esc(e.label)} ${arrow}</span><span class="other">${esc(labelOf(other))}</span>` +
-      `<span class="rel-meta"><span class="tag ${e.inferred ? '' : 'extracted'}">${e.inferred ? esc(e.method || 'inferred') : 'extracted'}</span>` +
+      `<span class="rel-meta"><span class="tag ${e.inferred ? '' : 'extracted'}" title="${e.inferred ? esc(methodHelp(e)) : 'Stated in a source document'}">${e.inferred ? esc(methodLabel(e)) : 'extracted'}</span>` +
       `<button class="evidence-link" data-evidence="${esc(e.claim_id)}">${e.evidence&&e.evidence.length?e.evidence.length+' source passage'+(e.evidence.length>1?'s':''):'Inspect claim'}</button>` +
       qualifiers(e.triple).map(k=>`<span class="status-pill">${esc(k)}: ${esc(e.triple[k])}</span>`).join('') + `</span></div>`;
     let html = '';
-    if (out.length) html += '<h4>Outgoing</h4>' + out.map(e => row(e, e.to, '→')).join('');
-    if (inc.length) html += '<h4>Incoming</h4>' + inc.map(e => row(e, e.from, '←')).join('');
-    if (!html) html = '<p style="color: var(--muted)">No visible relationships (check the filters).</p>';
+    if (out.length + inc.length > 12) html += '<input id="rel-filter" type="search" placeholder="Filter these relationships…" autocomplete="off" aria-label="Filter these relationships">';
+    if (out.length) html += `<div class="rel-group"><h4>Outgoing · ${out.length}</h4>` + out.map(e => row(e, e.to, '→')).join('') + '</div>';
+    if (inc.length) html += `<div class="rel-group"><h4>Incoming · ${inc.length}</h4>` + inc.map(e => row(e, e.from, '←')).join('') + '</div>';
+    if (!out.length && !inc.length) html = '<p style="color: var(--muted)">No visible relationships (check the filters).</p>';
     $('d-relations').innerHTML = html;
+    if ($('rel-filter')) $('rel-filter').addEventListener('input', () => {
+      const q = $('rel-filter').value.trim().toLowerCase();
+      $('d-relations').querySelectorAll('.rel-group').forEach(group => {
+        let shown = 0;
+        group.querySelectorAll('.rel').forEach(el => { const hit = !q || el.textContent.toLowerCase().includes(q); el.classList.toggle('hidden', !hit); if (hit) shown++; });
+        group.classList.toggle('hidden', !shown);
+      });
+    });
     $('d-relations').querySelectorAll('.rel').forEach(el => el.addEventListener('click', () => select(el.dataset.node, true)));
     $('d-relations').querySelectorAll('[data-evidence]').forEach(b=>b.onclick=event=>{event.stopPropagation();inspectClaim(b.dataset.evidence);});
     $('details').classList.remove('hidden');
@@ -493,6 +576,7 @@ const KG = {{ data_json }};
     }));
   }
   function renderTypeLegend() {
+    renderTypeKey();
     if (!meta.types || !meta.types.length) { $('type-legend').innerHTML = ''; return; }
     $('type-legend').innerHTML = '<h4>Entity types</h4>' + meta.types.map(t =>
       `<label class="row"><input type="checkbox" data-type="${esc(t.type)}" ${state.hiddenTypes.has(t.type) ? '' : 'checked'}>` +
@@ -500,6 +584,14 @@ const KG = {{ data_json }};
     $('type-legend').querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
       if (cb.checked) state.hiddenTypes.delete(cb.dataset.type); else state.hiddenTypes.add(cb.dataset.type);
       applyFilters();
+    }));
+  }
+  function renderTypeKey() {
+    $('type-key').innerHTML = (meta.types || []).map(t =>
+      `<button data-type="${esc(t.type)}" class="${state.hiddenTypes.has(t.type) ? 'off' : ''}" title="${state.hiddenTypes.has(t.type) ? 'Show' : 'Hide'} ${esc(t.type)} entities (${t.count})">${t.glyph} ${esc(t.type)}</button>`).join('');
+    $('type-key').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      if (state.hiddenTypes.has(b.dataset.type)) state.hiddenTypes.delete(b.dataset.type); else state.hiddenTypes.add(b.dataset.type);
+      renderTypeLegend(); applyFilters();
     }));
   }
   renderLegend();
@@ -514,8 +606,8 @@ const KG = {{ data_json }};
   // ---------- toolbar ----------
   function setBtn(id, on) { $(id).classList.toggle('on', on); }
   function showEdgeLabelMode() {
-    $('btn-edge-labels').textContent = 'Edge labels: ' + state.edgeLabels;
-    setBtn('btn-edge-labels', state.edgeLabels === 'all');
+    $('btn-edge-labels').textContent = 'Edge labels: ' + ({ auto: 'when zoomed in', selection: 'on selection' }[state.edgeLabels] || state.edgeLabels);
+    setBtn('btn-edge-labels', state.edgeLabels === 'all' || state.edgeLabels === 'auto');
   }
   showEdgeLabelMode();
   function setPhysics(on) {
@@ -526,7 +618,7 @@ const KG = {{ data_json }};
   }
   function setLabels(on) { state.labels = on; setBtn('btn-labels', on); refreshStyles(); }
   function cycleEdgeLabels() {
-    state.edgeLabels = { all: 'none', none: 'selection', selection: 'all' }[state.edgeLabels];
+    state.edgeLabels = { auto: 'all', all: 'none', none: 'selection', selection: 'auto' }[state.edgeLabels] || 'auto';
     showEdgeLabelMode();
     refreshStyles();
   }
@@ -584,7 +676,7 @@ const KG = {{ data_json }};
       .concat(meta.types && meta.types.length ? [['Typed entities', meta.types.reduce((a, t) => a + t.count, 0)]] : [])
       .concat([['Communities', meta.communities.length], ['Generated', meta.generated || '']]);
     $('stats-table').innerHTML = rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-    $('counts').textContent = ` ${KG.nodes.length} nodes · ${KG.edges.length} relationships · ${meta.communities.length} communities`;
+    $('counts').textContent = ` ${KG.nodes.length} entities · ${KG.edges.length} relationships · ${meta.communities.length} themes`;
   }
   updateStats();
 
