@@ -219,6 +219,9 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
         edge = {"id": f"e{index}", "claim_id": triple.get("id") or claim_id(triple),
                 "triple": triple, "evidence": evidence_for(triple), "from": triple["subject"], "to": triple["object"], "label": triple["predicate"],
                 "title": title, "inferred": is_inferred, "arrows": "to"}
+        year = claim_year(triple.get("time"))
+        if year is not None:
+            edge["year"] = year
         display_label = triple["predicate"]
         if triple.get("polarity") and triple["polarity"] != "positive":
             display_label = f"[{triple['polarity']}] " + display_label
@@ -271,6 +274,7 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
         "meta": {
             "title": title,
             "stats": stats,
+            "timeline": _timeline(edges),
             "documents": sorted({e.get("document", "") for t in triples for e in evidence_for(t)} | {t["document"] for t in triples if t.get("document")}),
             "communities": communities,
             "types": type_legend,
@@ -294,6 +298,25 @@ def readable_title(name):
     return " ".join(part[:1].upper() + part[1:] for part in re.split(r"[-_]+", name) if part)
 
 
+_CENTURY = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)[ -]century\b", re.IGNORECASE)
+_YEAR = re.compile(r"(?<![\d.,])(1\d{3}|20\d{2})(?![\d])")
+
+
+def claim_year(time):
+    """The year a claim's ``time`` starts in, for the timeline, or ``None`` when it names no year.
+
+    "7 November 1867" and "1867-11-07" give 1867, "1965–1966" gives 1965, "late 18th century"
+    gives 1700. A time such as "First World War" or "three days" has no year and stays undated.
+    """
+    if not isinstance(time, str):
+        return None
+    years = [int(y) for y in _YEAR.findall(time)]
+    if years:
+        return min(years)
+    century = _CENTURY.search(time)
+    return (int(century.group(1)) - 1) * 100 if century else None
+
+
 MAX_EMBEDDED_TEXT = 2_000_000  # characters of source text a page may carry for the reader
 
 
@@ -302,6 +325,13 @@ def source_texts(workspace):
     documents = [{"name": d["name"], "text": d["text"]} for d in workspace.get("documents", [])
                  if isinstance(d.get("text"), str) and d["text"].strip()]
     return documents if sum(len(d["text"]) for d in documents) <= MAX_EMBEDDED_TEXT else []
+
+
+def _timeline(edges):
+    """First and last year among dated relationships, and how many there are; the page offers a
+    timeline when enough of the graph is dated to make one worthwhile."""
+    years = [e["year"] for e in edges if "year" in e]
+    return {"first": min(years), "last": max(years), "dated": len(years)} if years else {"dated": 0}
 
 
 def attach_workspace(graph_data, workspace):

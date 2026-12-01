@@ -319,3 +319,11 @@ def test_a_chunk_cut_off_by_the_output_limit_is_retried_in_halves(monkeypatch, c
     install(monkeypatch, Never())
     with pytest.raises(LLMError, match="Chunk 1/1 failed"):
         process_documents(dict(CFG, chunking={"chunk_size": 500, "overlap": 0}), [("a.txt", text)])
+
+
+def test_a_saved_view_may_carry_a_timeline_year_but_not_a_broken_one():
+    from knowledge_graph.workspace import validate_view
+    validate_view({"title": "1903", "state": {"untilYear": 1903, "undated": True}})
+    validate_view({"title": "no timeline", "state": {"selected": "a"}})
+    with pytest.raises(WorkspaceError, match="untilYear"):
+        validate_view({"title": "bad", "state": {"untilYear": "1903"}})
