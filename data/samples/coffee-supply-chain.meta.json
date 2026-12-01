@@ -1,113 +1,106 @@
 {
   "community_names": {
-    "0": "Coffee roasting and processing",
-    "1": "Coffee trade and logistics",
-    "2": "Espresso and brewing techniques",
-    "3": "Coffee tasting and chemistry",
-    "4": "Coffee cultivation and economics",
-    "5": "Coffee cherry processing",
-    "6": "Arabica coffee production",
-    "7": "Robusta coffee production",
-    "8": "Filter and drip brewing",
-    "9": "Decaffeination processes",
-    "10": "Shade-grown coffee ecology",
-    "11": "Coffee filtration components",
-    "12": "Specialty coffee supply chain",
-    "13": "Under-extracted coffee flavors"
+    "0": "Coffee brewing and caffeine",
+    "1": "Coffee bean processing and trade",
+    "2": "Coffee varieties and global production",
+    "3": "Coffee plant and cherry processing",
+    "4": "Coffee tasting and roasting chemistry",
+    "5": "Filter and cold brew methods",
+    "6": "Coffee farming and supply chain",
+    "7": "Barista extraction variables",
+    "8": "Espresso preparation",
+    "9": "Shade-grown coffee ecology",
+    "10": "Dark roast characteristics",
+    "11": "Coffee certifications and standards",
+    "12": "Depulping equipment",
+    "13": "Specialty coffee producers",
+    "14": "Bean physical properties",
+    "15": "Mucilage and enzymes"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Coffee roasting and processing",
+      "name": "Coffee brewing and caffeine",
       "top": [
         "coffee",
-        "dark roasts",
-        "Fairtrade"
+        "Caffeine",
+        "Brewing"
       ]
     },
     {
       "id": 1,
-      "name": "Coffee trade and logistics",
+      "name": "Coffee bean processing and trade",
       "top": [
         "Coffee beans",
         "Brazil",
-        "world production"
+        "coffee producer"
       ]
     },
     {
       "id": 2,
-      "name": "Espresso and brewing techniques",
+      "name": "Coffee varieties and global production",
       "top": [
-        "Brewing",
-        "Baristas",
-        "Espresso"
+        "Robusta",
+        "Arabica",
+        "Intercontinental Exchange"
       ]
     },
     {
       "id": 3,
-      "name": "Coffee tasting and chemistry",
+      "name": "Coffee plant and cherry processing",
       "top": [
-        "cuppers",
-        "Maillard reaction",
-        "Light roasts"
+        "Coffee cherries",
+        "The coffee plant",
+        "compost or fuel"
       ]
     },
     {
       "id": 4,
-      "name": "Coffee cultivation and economics",
+      "name": "Coffee tasting and roasting chemistry",
       "top": [
-        "The coffee plant",
-        "Smallholders",
-        "cooperatives"
+        "cuppers",
+        "Maillard reaction",
+        "acidity"
       ]
     },
     {
       "id": 5,
-      "name": "Coffee cherry processing",
+      "name": "Filter and cold brew methods",
       "top": [
-        "Coffee cherries",
-        "compost or fuel",
-        "natural process"
+        "coarser grounds",
+        "grounds",
+        "Cold brew"
       ]
     },
     {
       "id": 6,
-      "name": "Arabica coffee production",
+      "name": "Coffee farming and supply chain",
       "top": [
-        "Arabica",
-        "Intercontinental Exchange",
-        "arabica from Colombia"
+        "Smallholders",
+        "cooperatives",
+        "Exporters"
       ]
     },
     {
       "id": 7,
-      "name": "Robusta coffee production",
+      "name": "Barista extraction variables",
       "top": [
-        "Robusta",
-        "central Africa",
-        "instant coffee"
+        "Baristas",
+        "extraction",
+        "grind size"
       ]
     },
     {
       "id": 8,
-      "name": "Filter and drip brewing",
+      "name": "Espresso preparation",
       "top": [
-        "French press",
-        "coarser grounds",
-        "pour-over"
+        "Espresso",
+        "espresso blends",
+        "a concentrated shot topped with crema"
       ]
     },
     {
       "id": 9,
-      "name": "Decaffeination processes",
-      "top": [
-        "Caffeine",
-        "Swiss Water process",
-        "carbon filters"
-      ]
-    },
-    {
-      "id": 10,
       "name": "Shade-grown coffee ecology",
       "top": [
         "shade-grown coffee",
@@ -116,30 +109,56 @@
       ]
     },
     {
-      "id": 11,
-      "name": "Coffee filtration components",
+      "id": 10,
+      "name": "Dark roast characteristics",
       "top": [
-        "grounds",
-        "metal mesh"
+        "dark roasts",
+        "bitterness",
+        "oils on the surface"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Coffee certifications and standards",
+      "top": [
+        "minimum prices or environmental standards",
+        "Fairtrade",
+        "Rainforest Alliance"
       ]
     },
     {
       "id": 12,
-      "name": "Specialty coffee supply chain",
+      "name": "Depulping equipment",
+      "top": [
+        "depulper",
+        "skin"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Specialty coffee producers",
       "top": [
         "individual farms",
         "specialty roasters"
       ]
     },
     {
-      "id": 13,
-      "name": "Under-extracted coffee flavors",
+      "id": 14,
+      "name": "Bean physical properties",
       "top": [
-        "sour",
-        "under-extracted coffee"
+        "bean structure",
+        "steam and carbon dioxide"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Mucilage and enzymes",
+      "top": [
+        "enzymes",
+        "sticky mucilage"
       ]
     }
   ],
-  "generated": "2026-11-30 21:37",
+  "generated": "2026-11-30 21:47",
   "model": "gemma4:31b-cloud"
 }

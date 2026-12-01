@@ -24,10 +24,11 @@ Known gaps, in rough order of how much they limit people:
   fixed phrase list.
 - **Communities created by an update are not named.** Corrections and updates keep the names of
   communities that still match, but make no model call to name new ones.
-- **Inferred claims are often wrong or trivial.** The regenerated Marie Curie sample includes
-  "Henri Becquerel discovered radium" (a model's general knowledge, and false), "University of
-  Warsaw located in Bronisława", and "remains of Marie Curie is a Curie" from the taxonomy rule.
-  They are drawn dashed and labelled inferred, but they are in the published examples.
+- **Checked inference is only as good as the checking model.** A model's proposal is now kept
+  only when it cites a supporting passage, which removed the false claims from the samples. Some
+  loose ones remain ("The Industrial Revolution triggered migration"), and dropping unsupported
+  links left more of each graph disconnected (83 to 98 % of a sample is reachable from its hub,
+  down from 96 to 100 %).
 - **Inference is recomputed from scratch** whenever a document in a collection changes.
 - **A linked passage is not a verified claim.** Extraction checks that the cited passage exists,
   not that it supports the claim.
@@ -79,9 +80,11 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] Cited, model-written summaries per entity and per community, stored in the workspace
 - [ ] Obsidian vault export (one note per entity with wikilinks and source passages)
 - [ ] Ingest a web page by URL
-- [ ] Make inference trustworthy: ask the model to check each proposed claim against the
-      passages of the entities involved, limit the taxonomy rule to names that really are a kind
-      of their last word, and drop "is" and "related to" proposals
+- [x] Make inference trustworthy: check each model-proposed claim against the passages about its
+      entities, stop the taxonomy rule treating a word after a preposition as the head, and drop
+      "is" and "related to" proposals
+- [ ] Give the proposing prompts the passages too, so fewer proposals are wasted, and try a
+      quoted-span requirement for the check
 - [ ] Carry the entity names seen so far into each chunk's prompt, so naming stays consistent
       at extraction time
 - [ ] Recompute inference only for the part of the graph a document change touched

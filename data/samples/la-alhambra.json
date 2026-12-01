@@ -1681,30 +1681,26 @@
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "is",
-    "object": "al-Hamra",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_45a2054476482af4248a",
-    "rejected": false
-  },
-  {
     "subject": "la Alhambra y el Generalife",
     "predicate": "includes",
     "object": "Generalife",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d398da40abec9afcf7d5",
+        "text": "En 1984 la UNESCO inscribió la Alhambra y el Generalife en la lista del Patrimonio Mundial, y hoy el conjunto, gestionado por el Patronato de la Alhambra y Generalife, recibe más de dos millones de visitantes al año, lo que lo convierte en uno de los monumentos más visitados de España.",
+        "start": 2553,
+        "end": 2839,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "En 1984 la UNESCO inscribió la Alhambra y el Generalife en la lista del Patrimonio Mundial, y hoy el conjunto, gestionado por el Patronato de la Alhambra y Generalife, recibe más de dos millones de visitantes al año, lo que lo convierte en uno de los monumentos más visitados de España.",
+    "evidence_status": "source-linked",
     "id": "claim_7fb3929a6b0cc8455ace",
-    "rejected": false
-  },
-  {
-    "subject": "El Palacio de Comares",
-    "predicate": "part of",
-    "object": "palacios",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_379d11c139c341a3fcfc",
     "rejected": false
   },
   {
@@ -1713,6 +1709,30 @@
     "object": "dinastía nazarí",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_517e4a0dbb8a3bb7e58f",
+        "text": "Su hijo Muhammad V construyó el Palacio de los Leones, organizado en torno al Patio de los Leones, donde una fuente sostenida por doce leones de mármol distribuye el agua hacia cuatro canales.",
+        "start": 827,
+        "end": 1019,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_c48de8888e0c94d23b12",
+        "text": "La construcción del recinto actual comenzó en 1238, cuando Muhammad I, fundador de la dinastía nazarí, estableció allí su corte tras la conquista cristiana de Córdoba y Sevilla.",
+        "start": 222,
+        "end": 399,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Su hijo Muhammad V construyó el Palacio de los Leones, organizado en torno al Patio de los Leones, donde una fuente sostenida por doce leones de mármol distribuye el agua hacia cuatro canales.",
+    "evidence_status": "source-linked",
     "id": "claim_b4a5910f61f8a19d8cd5",
     "rejected": false
   },
@@ -1722,34 +1742,21 @@
     "object": "palacios",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+    "evidence_status": "source-linked",
     "id": "claim_1716afb8429c0f8fbfd9",
-    "rejected": false
-  },
-  {
-    "subject": "Carlos V",
-    "predicate": "grandson of",
-    "object": "Isabel de Castilla",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_2efc3dded2073441faf8",
-    "rejected": false
-  },
-  {
-    "subject": "palacio renacentista",
-    "predicate": "located in",
-    "object": "La Alhambra",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_b8900c8a9f35bd466763",
-    "rejected": false
-  },
-  {
-    "subject": "El sistema hidráulico",
-    "predicate": "serves",
-    "object": "Generalife",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_13a1c7c93b43a2941848",
     "rejected": false
   },
   {
@@ -1758,6 +1765,20 @@
     "object": "La Alhambra",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d398da40abec9afcf7d5",
+        "text": "En 1984 la UNESCO inscribió la Alhambra y el Generalife en la lista del Patrimonio Mundial, y hoy el conjunto, gestionado por el Patronato de la Alhambra y Generalife, recibe más de dos millones de visitantes al año, lo que lo convierte en uno de los monumentos más visitados de España.",
+        "start": 2553,
+        "end": 2839,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "En 1984 la UNESCO inscribió la Alhambra y el Generalife en la lista del Patrimonio Mundial, y hoy el conjunto, gestionado por el Patronato de la Alhambra y Generalife, recibe más de dos millones de visitantes al año, lo que lo convierte en uno de los monumentos más visitados de España.",
+    "evidence_status": "source-linked",
     "id": "claim_fa185a4b1b7164917b74",
     "rejected": false
   },
@@ -1767,6 +1788,20 @@
     "object": "Generalife",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_d398da40abec9afcf7d5",
+        "text": "En 1984 la UNESCO inscribió la Alhambra y el Generalife en la lista del Patrimonio Mundial, y hoy el conjunto, gestionado por el Patronato de la Alhambra y Generalife, recibe más de dos millones de visitantes al año, lo que lo convierte en uno de los monumentos más visitados de España.",
+        "start": 2553,
+        "end": 2839,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "En 1984 la UNESCO inscribió la Alhambra y el Generalife en la lista del Patrimonio Mundial, y hoy el conjunto, gestionado por el Patronato de la Alhambra y Generalife, recibe más de dos millones de visitantes al año, lo que lo convierte en uno de los monumentos más visitados de España.",
+    "evidence_status": "source-linked",
     "id": "claim_f694428a38c03ba8f2de",
     "rejected": false
   },
@@ -1776,52 +1811,31 @@
     "object": "colina de la Sabika",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_1389a8beebc3c6150abf",
+        "text": "La Alcazaba, en el extremo occidental de la colina, es la parte militar más antigua y desde su Torre de la Vela se vigilaba la vega de Granada.",
+        "start": 1123,
+        "end": 1266,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+    "evidence_status": "source-linked",
     "id": "claim_4daf591ec728a5621b23",
-    "rejected": false
-  },
-  {
-    "subject": "La Alcazaba",
-    "predicate": "es",
-    "object": "fortalezas",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_2df7980e1c9bbe19ed78",
-    "rejected": false
-  },
-  {
-    "subject": "el río Darro",
-    "predicate": "fluye por",
-    "object": "Granada",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_13539ceae6813f80c114",
-    "rejected": false
-  },
-  {
-    "subject": "construcción del recinto actual de la Alhambra",
-    "predicate": "se refiere a",
-    "object": "La Alhambra",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_ff88d0a819a4b8ae8f4b",
-    "rejected": false
-  },
-  {
-    "subject": "Los Palacios Nazaríes",
-    "predicate": "son",
-    "object": "palacios",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_73b824daaf80369cb18e",
-    "rejected": false
-  },
-  {
-    "subject": "Los Palacios Nazaríes",
-    "predicate": "están en",
-    "object": "La Alhambra",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_39ad2c80e6e0cb12f88f",
     "rejected": false
   },
   {
@@ -1830,25 +1844,31 @@
     "object": "La Alhambra",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1389a8beebc3c6150abf",
+        "text": "La Alcazaba, en el extremo occidental de la colina, es la parte militar más antigua y desde su Torre de la Vela se vigilaba la vega de Granada.",
+        "start": 1123,
+        "end": 1266,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alcazaba, en el extremo occidental de la colina, es la parte militar más antigua y desde su Torre de la Vela se vigilaba la vega de Granada.",
+    "evidence_status": "source-linked",
     "id": "claim_362e2212c036761c8864",
-    "rejected": false
-  },
-  {
-    "subject": "la vega de Granada",
-    "predicate": "located in",
-    "object": "Granada",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_34cde1cdfe658dc567ed",
-    "rejected": false
-  },
-  {
-    "subject": "una fuente sostenida por doce leones de mármol",
-    "predicate": "located in",
-    "object": "palacios",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_af939c78cf9df0e24ac4",
     "rejected": false
   },
   {
@@ -1857,6 +1877,30 @@
     "object": "último reino musulmán de la península ibérica",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_1f0554a527fc76c5fd8f",
+        "text": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+        "start": 1562,
+        "end": 1723,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_03727a01f207afcd0f05",
+        "text": "Durante más de dos siglos la Alhambra fue la residencia de los sultanes nazaríes y el centro del último reino musulmán de la península ibérica.",
+        "start": 400,
+        "end": 543,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+    "evidence_status": "source-linked",
     "id": "claim_9ede6400b5239079f3e6",
     "rejected": false
   },
@@ -1866,6 +1910,20 @@
     "object": "dinastía nazarí",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c48de8888e0c94d23b12",
+        "text": "La construcción del recinto actual comenzó en 1238, cuando Muhammad I, fundador de la dinastía nazarí, estableció allí su corte tras la conquista cristiana de Córdoba y Sevilla.",
+        "start": 222,
+        "end": 399,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La construcción del recinto actual comenzó en 1238, cuando Muhammad I, fundador de la dinastía nazarí, estableció allí su corte tras la conquista cristiana de Córdoba y Sevilla.",
+    "evidence_status": "source-linked",
     "id": "claim_670122cd893ea5f8ae1e",
     "rejected": false
   },
@@ -1875,6 +1933,30 @@
     "object": "La Alhambra",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c5abfb2287689d4d4f99",
+        "text": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+        "start": 606,
+        "end": 826,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+    "evidence_status": "source-linked",
     "id": "claim_49a9fcdb97c7f9398a16",
     "rejected": false
   },
@@ -1884,6 +1966,20 @@
     "object": "La Alhambra",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_468814e35f5f0d7e4f09",
+        "text": "Las restauraciones comenzaron a mediados del siglo XIX, y en 1870 la Alhambra fue declarada monumento nacional.",
+        "start": 2335,
+        "end": 2446,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Las restauraciones comenzaron a mediados del siglo XIX, y en 1870 la Alhambra fue declarada monumento nacional.",
+    "evidence_status": "source-linked",
     "id": "claim_2bb32f0be4d3436baaed",
     "rejected": false
   },
@@ -1894,6 +1990,20 @@
     "inferred": true,
     "method": "llm_bridge",
     "time": "1812",
+    "evidence": [
+      {
+        "id": "passage_6994255247704d01ee2a",
+        "text": "En el siglo XVIII la Alhambra quedó abandonada y sufrió daños durante la ocupación napoleónica, cuando las tropas francesas volaron varias torres al retirarse en 1812.",
+        "start": 1958,
+        "end": 2125,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "En el siglo XVIII la Alhambra quedó abandonada y sufrió daños durante la ocupación napoleónica, cuando las tropas francesas volaron varias torres al retirarse en 1812.",
+    "evidence_status": "source-linked",
     "id": "claim_8920ac178d893bd9792f",
     "rejected": false
   },
@@ -1903,16 +2013,21 @@
     "object": "La Alhambra",
     "inferred": true,
     "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_6994255247704d01ee2a",
+        "text": "En el siglo XVIII la Alhambra quedó abandonada y sufrió daños durante la ocupación napoleónica, cuando las tropas francesas volaron varias torres al retirarse en 1812.",
+        "start": 1958,
+        "end": 2125,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "En el siglo XVIII la Alhambra quedó abandonada y sufrió daños durante la ocupación napoleónica, cuando las tropas francesas volaron varias torres al retirarse en 1812.",
+    "evidence_status": "source-linked",
     "id": "claim_419ef489a0e3f5402ec3",
-    "rejected": false
-  },
-  {
-    "subject": "La Alhambra",
-    "predicate": "contiene",
-    "object": "La Alcazaba",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_e817809c6b3828a453e1",
     "rejected": false
   },
   {
@@ -1921,16 +2036,21 @@
     "object": "El Palacio de Comares",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+    "evidence_status": "source-linked",
     "id": "claim_96ac324797080d476032",
-    "rejected": false
-  },
-  {
-    "subject": "La Alhambra",
-    "predicate": "contiene",
-    "object": "el Palacio de los Leones",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_2dfb4d8ccffcdc9c4421",
     "rejected": false
   },
   {
@@ -1939,25 +2059,361 @@
     "object": "Granada",
     "inferred": true,
     "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+    "evidence_status": "source-linked",
     "id": "claim_d2625d9694628db6cb5f",
     "rejected": false
   },
   {
-    "subject": "La Alhambra",
+    "subject": "Alhambra",
+    "predicate": "es",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+    "evidence_status": "source-linked",
+    "id": "claim_db3e57211e827feec682",
+    "rejected": false
+  },
+  {
+    "subject": "arte nazarí",
+    "predicate": "caracteriza",
+    "object": "El Palacio de Comares",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_c5abfb2287689d4d4f99",
+        "text": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+        "start": 606,
+        "end": 826,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+    "evidence_status": "source-linked",
+    "id": "claim_74614a75018b0cc5aa12",
+    "rejected": false
+  },
+  {
+    "subject": "arte nazarí",
+    "predicate": "caracteriza",
+    "object": "el Palacio de los Leones",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_517e4a0dbb8a3bb7e58f",
+        "text": "Su hijo Muhammad V construyó el Palacio de los Leones, organizado en torno al Patio de los Leones, donde una fuente sostenida por doce leones de mármol distribuye el agua hacia cuatro canales.",
+        "start": 827,
+        "end": 1019,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Su hijo Muhammad V construyó el Palacio de los Leones, organizado en torno al Patio de los Leones, donde una fuente sostenida por doce leones de mármol distribuye el agua hacia cuatro canales.",
+    "evidence_status": "source-linked",
+    "id": "claim_1f7557f3bd3da4b26b05",
+    "rejected": false
+  },
+  {
+    "subject": "Generalife",
+    "predicate": "está en",
+    "object": "Granada",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_d36a8d12c82595b635ae",
+        "text": "Junto al recinto se encuentra el Generalife, la finca de recreo de los sultanes, con sus jardines, huertas y el Patio de la Acequia, alimentado por la Acequia Real, que trae el agua desde el río Darro.",
+        "start": 1267,
+        "end": 1468,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Junto al recinto se encuentra el Generalife, la finca de recreo de los sultanes, con sus jardines, huertas y el Patio de la Acequia, alimentado por la Acequia Real, que trae el agua desde el río Darro.",
+    "evidence_status": "source-linked",
+    "id": "claim_df0862b33b49185ac45f",
+    "rejected": false
+  },
+  {
+    "subject": "La Alcazaba",
+    "predicate": "está en",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_1389a8beebc3c6150abf",
+        "text": "La Alcazaba, en el extremo occidental de la colina, es la parte militar más antigua y desde su Torre de la Vela se vigilaba la vega de Granada.",
+        "start": 1123,
+        "end": 1266,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+    "evidence_status": "source-linked",
+    "id": "claim_18cc1268a7238fa02651",
+    "rejected": false
+  },
+  {
+    "subject": "el Patio de los Arrayanes",
     "predicate": "estilo",
     "object": "arte nazarí",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_8f0b6490d116e7b06dc7",
+    "evidence": [
+      {
+        "id": "passage_c5abfb2287689d4d4f99",
+        "text": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+        "start": 606,
+        "end": 826,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+    "evidence_status": "source-linked",
+    "id": "claim_00d8288c52508848c80f",
     "rejected": false
   },
   {
-    "subject": "el conjunto de la Alhambra y el Generalife",
-    "predicate": "incluye",
-    "object": "El sistema hidráulico",
+    "subject": "La Alhambra",
+    "predicate": "fue construida en",
+    "object": "1238",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_091b1ac72a9ad6850833",
+    "evidence": [
+      {
+        "id": "passage_c48de8888e0c94d23b12",
+        "text": "La construcción del recinto actual comenzó en 1238, cuando Muhammad I, fundador de la dinastía nazarí, estableció allí su corte tras la conquista cristiana de Córdoba y Sevilla.",
+        "start": 222,
+        "end": 399,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La construcción del recinto actual comenzó en 1238, cuando Muhammad I, fundador de la dinastía nazarí, estableció allí su corte tras la conquista cristiana de Córdoba y Sevilla.",
+    "evidence_status": "source-linked",
+    "id": "claim_3c88b81f3392d752dc27",
+    "rejected": false
+  },
+  {
+    "subject": "la finca de recreo de los sultanes",
+    "predicate": "perteneció a",
+    "object": "sultanes nazaríes",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_d36a8d12c82595b635ae",
+        "text": "Junto al recinto se encuentra el Generalife, la finca de recreo de los sultanes, con sus jardines, huertas y el Patio de la Acequia, alimentado por la Acequia Real, que trae el agua desde el río Darro.",
+        "start": 1267,
+        "end": 1468,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_03727a01f207afcd0f05",
+        "text": "Durante más de dos siglos la Alhambra fue la residencia de los sultanes nazaríes y el centro del último reino musulmán de la península ibérica.",
+        "start": 400,
+        "end": 543,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Junto al recinto se encuentra el Generalife, la finca de recreo de los sultanes, con sus jardines, huertas y el Patio de la Acequia, alimentado por la Acequia Real, que trae el agua desde el río Darro.",
+    "evidence_status": "source-linked",
+    "id": "claim_30648561095f52a74e70",
+    "rejected": false
+  },
+  {
+    "subject": "último sultán",
+    "predicate": "gobernó",
+    "object": "último reino musulmán de la península ibérica",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_1f0554a527fc76c5fd8f",
+        "text": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+        "start": 1562,
+        "end": 1723,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_03727a01f207afcd0f05",
+        "text": "Durante más de dos siglos la Alhambra fue la residencia de los sultanes nazaríes y el centro del último reino musulmán de la península ibérica.",
+        "start": 400,
+        "end": 543,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+    "evidence_status": "source-linked",
+    "id": "claim_6752773703c565d3fc64",
+    "rejected": false
+  },
+  {
+    "subject": "Cuentos de la Alhambra",
+    "predicate": "involves",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_2213fc922661ddd80a11",
+    "rejected": false
+  },
+  {
+    "subject": "construcción del recinto actual de la Alhambra",
+    "predicate": "involves",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_49798cc989280c42d35b",
+    "rejected": false
+  },
+  {
+    "subject": "entrega de Granada",
+    "predicate": "involves",
+    "object": "Granada",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_c474a9801d309f30f3c9",
+    "rejected": false
+  },
+  {
+    "subject": "las yeserías de estos palacios",
+    "predicate": "involves",
+    "object": "las yeserías",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_4e9ea272744f440c16ff",
+    "rejected": false
+  },
+  {
+    "subject": "las yeserías de estos palacios",
+    "predicate": "involves",
+    "object": "palacios",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_0d3cd73256cd274353b5",
+    "rejected": false
+  },
+  {
+    "subject": "los azulejos de estos palacios",
+    "predicate": "involves",
+    "object": "los azulejos",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_748e01db29004c52e748",
+    "rejected": false
+  },
+  {
+    "subject": "los azulejos de estos palacios",
+    "predicate": "involves",
+    "object": "palacios",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_8f2093a3db1485bca527",
     "rejected": false
   }
 ]

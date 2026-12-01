@@ -40,6 +40,7 @@ use_llm_for_entities = true      # extra LLM pass that groups remaining variants
 [inference]
 enabled = true                   # master switch
 use_llm_for_inference = true     # master switch for the LLM methods below
+#require_support = true          # keep a model's proposal only if a source passage supports it (extra requests)
 #llm_bridge = true               # link every isolated component to the main graph
 #max_bridge_components = 20      # ...for up to this many components, batched
 #bridge_groups_per_call = 5
@@ -72,6 +73,11 @@ edge_labels = "all"              # initial edge label mode: "all", "selection" o
 title_case = true                # show "Steam Engine" for the entity "steam engine" (ids are unchanged)
 collapse_parallel_edges = true   # draw one edge per node pair with a "+N" badge; all predicates stay in the tooltip
 ```
+
+With `require_support` on, each relationship a model proposes is put to the model again with the source
+passages about its two entities, about ten proposals per request, and dropped unless the model cites a
+passage that supports it. Proposals with a vague predicate ("is", "related to") are always dropped. Set
+it to `false` to keep general-knowledge links the documents do not state; they are then unchecked.
 
 Rule-based inference (`apply_transitive`, `lexical`) is off by default because in testing it generated
 roughly 70 % of all edges and hid the relationships actually found in the text. Local overrides such as

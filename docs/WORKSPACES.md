@@ -30,7 +30,7 @@ A claim can include `time`, `polarity`, and `attribution`. These fields qualify 
 
 - **Source linked:** the referenced passage exists in the supplied text.
 - **Unverified:** the model omitted a valid reference, or a legacy graph supplied only a source snippet.
-- **Inferred:** a model or rule proposed a connection; its inference method is retained separately.
+- **Inferred:** a model or rule proposed a connection; its inference method is retained separately. A model's proposal is kept only if the model, given the source passages about both entities, cites one that supports it. That passage is stored as the claim's evidence. Proposals with no supporting passage are dropped.
 
 None of these labels independently proves the claim. The strict-reference option validates source linkage, not semantic entailment. A malformed triple or missing strict reference fails the whole affected chunk so a partially valid reply cannot silently look complete.
 

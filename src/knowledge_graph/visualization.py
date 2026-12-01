@@ -207,6 +207,8 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             title += f"\nInferred ({method or 'unknown'})"
             if triple.get("via"):
                 title += f" via {triple['via']}"
+            if triple.get("source"):
+                title += f"\nChecked against: “{triple['source']}”"
         elif triple.get("source"):
             title += f"\n“{triple['source']}”"
         elif triple.get("chunk"):

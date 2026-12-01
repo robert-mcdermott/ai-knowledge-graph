@@ -12,10 +12,12 @@ from .inference_prompts import (
     BRIDGE_INFERENCE_SYSTEM_PROMPT,
     HUB_INFERENCE_SYSTEM_PROMPT,
     RELATIONSHIP_INFERENCE_SYSTEM_PROMPT,
+    SUPPORT_CHECK_SYSTEM_PROMPT,
     WITHIN_COMMUNITY_INFERENCE_SYSTEM_PROMPT,
     get_bridge_inference_user_prompt,
     get_hub_inference_user_prompt,
     get_relationship_inference_user_prompt,
+    get_support_check_user_prompt,
     get_within_community_inference_user_prompt,
 )
 from .main_prompts import MAIN_SYSTEM_PROMPT, MAIN_USER_PROMPT
@@ -78,6 +80,8 @@ class PromptFactory:
             "bridge_inference_user": get_bridge_inference_user_prompt,
             "hub_inference_system": HUB_INFERENCE_SYSTEM_PROMPT,
             "hub_inference_user": get_hub_inference_user_prompt,
+            "support_check_system": SUPPORT_CHECK_SYSTEM_PROMPT,
+            "support_check_user": get_support_check_user_prompt,
             "community_naming_system": COMMUNITY_NAMING_SYSTEM_PROMPT,
             "community_naming_user": get_community_naming_user_prompt,
             "query_system": QUERY_SYSTEM_PROMPT,

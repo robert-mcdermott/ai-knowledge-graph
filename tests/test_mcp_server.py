@@ -318,3 +318,18 @@ def test_check_describes_collections_and_tools_without_serving(graphs, kg, capsy
     assert "kg_add_document will ask for a configuration" in out.out and "no usable configuration" in out.err
     main(["--graphs", str(graphs), "--read-only", "--check"])
     assert "kg_add_document is off" in capsys.readouterr().out
+
+
+def test_inferred_claims_that_were_checked_carry_their_passage(graphs, kg):
+    path = str(graphs / "history.json")
+    workspace = load_workspace(path)
+    passage = workspace["claims"][1]["evidence"][0]
+    workspace["inferred"].append({"subject": "James Watt", "predicate": "enabled", "object": "railways", "inferred": True,
+                                  "method": "llm_hub", "evidence": [passage], "source": passage["text"]})
+    save_workspace(path, workspace)
+    claims = {c["predicate"]: c for c in kg.get_entity("history", "railways")["claims"]}
+    assert claims["enabled"]["kind"] == "inferred" and claims["enabled"]["checked_against"] == "source passage"
+    assert claims["enabled"]["passage"] == "Steam engines powered railways." and "evidence" not in claims["enabled"]
+    assert kg.get_claim("history", claims["enabled"]["id"])["passages"][0]["document"] == "a.txt"
+    unchecked = kg.get_entity("history", "engine")["claims"][0]
+    assert unchecked["kind"] == "inferred" and "passage" not in unchecked and "checked_against" not in unchecked

@@ -4482,340 +4482,379 @@
   ],
   "inferred": [
     {
-      "subject": "Birmingham",
-      "predicate": "located in",
-      "object": "Britain",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Blockchain technology",
-      "predicate": "part of",
-      "object": "AI development",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "food and raw material production",
-      "predicate": "enabled",
-      "object": "Manufacturing",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Internet",
-      "predicate": "enabled",
-      "object": "e-commerce",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
       "subject": "Fourth Industrial Revolution",
       "predicate": "follows",
       "object": "Third Industrial Revolution",
       "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_c1ea22fbc790095ef4bd",
+          "text": "In recent decades, humanity has begun experiencing the Fourth Industrial Revolution, distinguished by the fusion of physical, digital, and biological domains.",
+          "start": 5076,
+          "end": 5234,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_44e4aab09ae99e4413f7",
+          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+          "start": 3347,
+          "end": 3537,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In recent decades, humanity has begun experiencing the Fourth Industrial Revolution, distinguished by the fusion of physical, digital, and biological domains.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "The Second Industrial Revolution",
       "predicate": "followed",
       "object": "The Industrial Revolution",
       "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Apple",
-      "predicate": "contributes to",
-      "object": "AI development",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Personal computing",
-      "predicate": "enabled",
-      "object": "e-commerce",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Biotechnology advancements",
-      "predicate": "part of",
-      "object": "Third Industrial Revolution",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "ethical dimensions of artificial intelligence",
-      "predicate": "relates to",
-      "object": "AI development",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "automation’s impact on employment",
-      "predicate": "relates to",
-      "object": "automation",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Railways",
-      "predicate": "evolved from",
-      "object": "Steam-powered locomotives",
-      "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_6695683c55559440bab0",
+          "text": "The Industrial Revolution, originating in Great Britain during the late 18th century, represented one of the most significant turning points in human history.",
+          "start": 0,
+          "end": 158,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_81406648f25b785841b2",
+          "text": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+          "start": 1956,
+          "end": 2160,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The Industrial Revolution, originating in Great Britain during the late 18th century, represented one of the most significant turning points in human history.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "successive industrial revolutions",
-      "predicate": "includes",
+      "predicate": "include",
       "object": "The Industrial Revolution",
       "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "The Communist Manifesto",
-      "predicate": "critiqued",
-      "object": "Manufacturing",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "New Lanark",
-      "predicate": "influenced",
-      "object": "Factory Acts",
-      "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_c2ac8ef053019d5353c6",
+          "text": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+          "start": 7313,
+          "end": 7546,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_6695683c55559440bab0",
+          "text": "The Industrial Revolution, originating in Great Britain during the late 18th century, represented one of the most significant turning points in human history.",
+          "start": 0,
+          "end": 158,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "robotic assembly lines",
       "predicate": "utilize",
       "object": "robotics",
       "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "topics to manage technological progress responsibly",
-      "predicate": "concerns",
-      "object": "AI development",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "modern computing devices",
-      "predicate": "enable",
-      "object": "Machine learning algorithms",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Bessemer Process",
-      "predicate": "advanced",
-      "object": "Manufacturing",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Electrification",
-      "predicate": "enabled",
-      "object": "automation",
-      "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_bridge",
+      "evidence": [
+        {
+          "id": "passage_f75f456ca5be75cf73e5",
+          "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+          "start": 4349,
+          "end": 4560,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "The Second Industrial Revolution",
       "predicate": "preceded",
       "object": "Third Industrial Revolution",
       "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "The Steam Engine",
-      "predicate": "powered",
-      "object": "Railways",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Railways",
-      "predicate": "transformed",
-      "object": "Transportation",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Internet",
-      "predicate": "enabled",
-      "object": "Personal computing",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "cellular technologies",
-      "predicate": "enabled",
-      "object": "Internet",
-      "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_81406648f25b785841b2",
+          "text": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+          "start": 1956,
+          "end": 2160,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_44e4aab09ae99e4413f7",
+          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+          "start": 3347,
+          "end": 3537,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Fourth Industrial Revolution",
-      "predicate": "includes",
-      "object": "AI development",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Fourth Industrial Revolution",
-      "predicate": "includes",
-      "object": "Blockchain technology",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Fourth Industrial Revolution",
-      "predicate": "includes",
-      "object": "Biotechnology advancements",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Fourth Industrial Revolution",
-      "predicate": "includes",
+      "predicate": "include",
       "object": "Quantum computing",
       "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "AI development",
-      "predicate": "depends on",
-      "object": "Machine learning algorithms",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "automation",
-      "predicate": "enabled",
-      "object": "production",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "robotics",
-      "predicate": "enabled",
-      "object": "production",
-      "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_7675400a45f1569c5e29",
+          "text": "This revolution centers around groundbreaking technologies such as artificial intelligence (AI), machine learning, robotics, biotechnology, quantum computing, blockchain, and the Internet of Things (IoT).",
+          "start": 5235,
+          "end": 5439,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "This revolution centers around groundbreaking technologies such as artificial intelligence (AI), machine learning, robotics, biotechnology, quantum computing, blockchain, and the Internet of Things (IoT).",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Fourth Industrial Revolution",
       "predicate": "sparks",
       "object": "Debates on how best to manage technological progress",
       "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_599dad107e88028ebaf7",
+          "text": "As the Fourth Industrial Revolution unfolds, critical questions emerge concerning economic inequality, ethics, data privacy, and employment.",
+          "start": 6751,
+          "end": 6891,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_5fd20b4cfea2fb1ecb8a",
+          "text": "Debates on how best to manage technological progress are shaped by concerns around automation’s impact on employment, privacy implications of pervasive data collection, and the ethical dimensions of artificial intelligence and biotechnology.",
+          "start": 6892,
+          "end": 7133,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "As the Fourth Industrial Revolution unfolds, critical questions emerge concerning economic inequality, ethics, data privacy, and employment.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "The Industrial Revolution",
       "predicate": "triggered",
       "object": "migration",
       "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_47cf242ee70a923eaba6",
+          "text": "Industrial cities such as Manchester, Birmingham, Pittsburgh, and Lowell became epicenters of production, trade, and migration, although often suffering from overcrowded and unsanitary conditions.",
+          "start": 1003,
+          "end": 1199,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Industrial cities such as Manchester, Birmingham, Pittsburgh, and Lowell became epicenters of production, trade, and migration, although often suffering from overcrowded and unsanitary conditions.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "successive industrial revolutions",
-      "predicate": "includes",
+      "predicate": "include",
       "object": "The Second Industrial Revolution",
       "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_c2ac8ef053019d5353c6",
+          "text": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+          "start": 7313,
+          "end": 7546,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "successive industrial revolutions",
-      "predicate": "includes",
+      "predicate": "include",
       "object": "Third Industrial Revolution",
       "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_c2ac8ef053019d5353c6",
+          "text": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+          "start": 7313,
+          "end": 7546,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "successive industrial revolutions",
-      "predicate": "includes",
+      "predicate": "include",
       "object": "Fourth Industrial Revolution",
       "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "This revolution",
-      "predicate": "is",
-      "object": "Fourth Industrial Revolution",
-      "inferred": true,
-      "method": "llm_hub"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_c2ac8ef053019d5353c6",
+          "text": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+          "start": 7313,
+          "end": 7546,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Collectively, these successive industrial revolutions have profoundly transformed society, reshaped global economic systems, altered cultural norms, and significantly influenced human interactions with technology and the environment.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Personal computing",
       "predicate": "characterized",
       "object": "Third Industrial Revolution",
       "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "production",
-      "predicate": "driven by",
-      "object": "Manufacturing",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Machine learning algorithms",
-      "predicate": "part of",
-      "object": "machine learning",
-      "inferred": true,
-      "method": "llm_within"
+      "method": "llm_hub",
+      "evidence": [
+        {
+          "id": "passage_44e4aab09ae99e4413f7",
+          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+          "start": 3347,
+          "end": 3537,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        },
+        {
+          "id": "passage_82554d707c6009746db1",
+          "text": "Personal computing, popularized by pioneers like Steve Jobs, Steve Wozniak, and Bill Gates, democratized access to information technology, transforming societal interactions and business practices.",
+          "start": 3876,
+          "end": 4073,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Manufacturing",
       "predicate": "result of",
       "object": "a transition from manual labor and agrarian economies to machine-based manufacturing",
       "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Quantum computing",
-      "predicate": "type of",
-      "object": "computing",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Steam-powered locomotives",
-      "predicate": "similar to",
-      "object": "Steam-powered ships",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "a transition from manual labor and agrarian economies to machine-based manufacturing",
-      "predicate": "associated with",
-      "object": "child labor",
-      "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_ece145e2878bb89bbc09",
+          "text": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+          "start": 159,
+          "end": 329,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "late 20th century",
       "predicate": "follows",
       "object": "mid-20th century",
       "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "predictive analytics",
-      "predicate": "equivalent to",
-      "object": "predictive modeling",
-      "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_44e4aab09ae99e4413f7",
+          "text": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+          "start": 3347,
+          "end": 3537,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Following World War II, humanity entered the Third Industrial Revolution, often termed the Digital Revolution, beginning around the mid-20th century and extending into the late 20th century.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "decentralized financial systems",
       "predicate": "challenge",
       "object": "traditional financial and legal institutions",
       "inferred": true,
-      "method": "llm_within"
+      "method": "llm_within",
+      "evidence": [
+        {
+          "id": "passage_b4a5c3d78ce57b5e90cb",
+          "text": "Blockchain technology, exemplified by cryptocurrencies like Bitcoin and Ethereum, has challenged traditional financial and legal institutions by introducing decentralized financial systems and smart contracts.",
+          "start": 6070,
+          "end": 6279,
+          "page": 1,
+          "document_id": "doc_f504b8b9c7dd5fd04731",
+          "document": "industrial-revolution.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Blockchain technology, exemplified by cryptocurrencies like Bitcoin and Ethereum, has challenged traditional financial and legal institutions by introducing decentralized financial systems and smart contracts.",
+      "evidence_status": "source-linked"
     },
     {
       "subject": "Biotechnology advancements",
@@ -4839,7 +4878,21 @@
       "method": "taxonomy"
     },
     {
+      "subject": "Machine learning algorithms",
+      "predicate": "involves",
+      "object": "machine learning",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
       "subject": "Personal computing",
+      "predicate": "is a",
+      "object": "computing",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "Quantum computing",
       "predicate": "is a",
       "object": "computing",
       "inferred": true,
@@ -4861,7 +4914,7 @@
     },
     {
       "subject": "food and raw material production",
-      "predicate": "is a",
+      "predicate": "involves",
       "object": "production",
       "inferred": true,
       "method": "taxonomy"
@@ -4915,8 +4968,8 @@
       "chunks_done": 12,
       "usage": {},
       "cache_hits": 12,
-      "elapsed_seconds": 0.02
+      "elapsed_seconds": 8.71
     }
   ],
-  "updated": "2026-12-01T05:37:27.413257+00:00"
+  "updated": "2026-12-01T05:48:17.799744+00:00"
 }
