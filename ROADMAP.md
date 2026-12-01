@@ -43,15 +43,15 @@ application shows is right and reads well.
 - [x] Compare models and chunk sizes on a text read claim by claim; set defaults from the result
 - [x] Stricter naming and predicate rules in the extraction prompt; merge reworded duplicate claims
 - [x] Explorer: zoom-dependent labels, readable overview, own controls, shape key, relationship filter
-- [ ] Detect the language of a text, so a Spanish document is not extracted partly in English
-      when `extraction.language` is left on "auto"
+- [x] Detect the language of a text, so a Spanish document is not extracted partly in English
+      when `extraction.language` is left on "auto" (five languages; others still need the setting)
 - [ ] Reconnect small groups of entities honestly: DeepSeek's source check leaves 8 to 17
       separate groups in the larger samples
 - [ ] Merge claims that say the same thing with different objects across a chunk boundary
       ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit")
 - [x] Library and review flow of `graph-serve` checked on the 640-entity collection: reject,
       restore and merge each save in well under a second and keep nearly all theme names
-- [ ] Job and update-review pages of `graph-serve` still need the same look
+- [x] Browser flow tested against a live model: paste, preview, build, update, review and apply
 - [ ] A hand-checked evaluation text per sample, so a prompt or model change can be scored
 - [ ] Dates as values, not entities: stop "1897" and "April 1906" appearing as nodes
 - [ ] Entity types the model gets wrong ("Apollo 11" as technology) and a way to correct a type in review

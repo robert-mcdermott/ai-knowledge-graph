@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Local app and languages
+
+- A pasted passage can be given a name, so a second passage adds a document instead of replacing the first.
+- Collections built or updated in the browser get names for their new themes (one model request, when `visualization.name_communities` is on). Corrections and saved views still make no model calls.
+- The job page stops its timer when the work stops, says "1 chunk", and labels its counts "Relationships" and "Extracted claims".
+- With `extraction.language = "auto"`, a document clearly written in Spanish, French, German, Portuguese or Italian is detected and extracted in that language.
+
 ### Changed and fixed
 
 - The name rule no longer links a name to a place, organization or date inside it ("Chicago Pile-3" to "Chicago").

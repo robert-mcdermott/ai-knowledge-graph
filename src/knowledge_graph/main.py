@@ -24,6 +24,7 @@ from knowledge_graph.llm import LLMClient, LLMError, LLMTruncatedError, extract_
 from knowledge_graph.logging_utils import configure_logging, level_from_flags
 from knowledge_graph.profiles import profile_prompt
 from knowledge_graph.prompts import prompt_factory, system_prompt_for
+from knowledge_graph.text_utils import detect_language
 from knowledge_graph.visualization import ENTITY_TYPES, render_knowledge_graph, sample_data_visualization
 from knowledge_graph.workspace import (
     WorkspaceError,
@@ -161,14 +162,23 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
     chunk_size = config.get("chunking", {}).get("chunk_size", 500)
     overlap = config.get("chunking", {}).get("overlap", 50)
 
-    text_chunks, chunk_docs, chunk_passages = [], [], []
+    text_chunks, chunk_docs, chunk_passages, chunk_configs = [], [], [], []
+    auto_language = str(config.get("extraction", {}).get("language", "auto")).strip().lower() in ("auto", "")
     for name, text in documents:
         doc = document_record(name, text)
         batches = passage_chunks(doc["passages"], chunk_size, overlap)
+        # With language = "auto", a document that is clearly not in English is extracted in its own
+        # language; otherwise a model answering an English prompt mixes English into the graph.
+        scoped, language = config, detect_language(text) if auto_language else None
+        if language:
+            scoped = copy.deepcopy(config)
+            scoped.setdefault("extraction", {})["language"] = language
+            log.info(f"{name or 'The text'} looks like {language}; names and predicates will be kept in {language}")
         for batch in batches:
             text_chunks.append(" ".join(p["text"] for p in batch))
             chunk_docs.append(name)
             chunk_passages.append(batch)
+            chunk_configs.append(scoped)
     run.total = len(text_chunks)
     multi_doc = len(documents) > 1
 
@@ -186,28 +196,30 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
     if concurrency > 1:
         log.info(f"Extracting with {concurrency} parallel requests")
 
-    def extract(batch, label, depth=0):
+    def extract(batch, label, depth=0, chunk_config=None):
         """Extract one batch of passages; if the reply was cut off, halve the batch and try each half.
 
         A reasoning model can spend its whole output budget thinking about a long chunk. Two
         smaller requests usually succeed where the large one could not, and no text is skipped.
         """
         try:
-            return process_with_llm(config, " ".join(p["text"] for p in batch), debug, client=client, source_passages=batch)
+            return process_with_llm(chunk_config or config, " ".join(p["text"] for p in batch), debug, client=client,
+                                    source_passages=batch)
         except LLMTruncatedError:
             if len(batch) < 2 or depth >= 2:
                 raise
             log.warning(f"chunk {label} was cut off by the model's output limit; retrying it as two smaller chunks")
             middle = len(batch) // 2
             run.check()
-            return extract(batch[:middle], label, depth + 1) + extract(batch[middle:], label, depth + 1)
+            return (extract(batch[:middle], label, depth + 1, chunk_config)
+                    + extract(batch[middle:], label, depth + 1, chunk_config))
 
     def run_chunk(index_chunk):
         i, chunk = index_chunk
         log.info(f"Processing chunk {i+1}/{len(text_chunks)} ({len(chunk.split())} words)")
         try:
             run.check()
-            results = extract(chunk_passages[i], i + 1)
+            results = extract(chunk_passages[i], i + 1, chunk_config=chunk_configs[i])
         except LLMError as e:
             return i, None, e
         return i, results, None
@@ -264,6 +276,11 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
 
     run.check()
     all_results = merge_reworded_claims(merge_claims(all_results))
+    # When every document is in the same detected language, the later phases (name merging,
+    # inference, the name rule's wording) use it too.
+    languages = {c.get("extraction", {}).get("language") for c in chunk_configs}
+    if auto_language and len(languages) == 1 and chunk_configs and chunk_configs[0] is not config:
+        config = chunk_configs[0]
     # Apply entity standardization if enabled
     if config.get("standardization", {}).get("enabled", False):
         log.info("\n" + "="*50)

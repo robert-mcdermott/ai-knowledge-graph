@@ -107,8 +107,10 @@ biography of Marie Curie run through Ollama, read claim by claim against the tex
 - **Smaller or faster models** are fine for a first look. Read the claims of a text you know before
   trusting a large run.
 
-- **Text that is not in English.** Set `extraction.language` (for example `"Spanish"`). With `"auto"`,
-  DeepSeek mixed English names and predicates into a graph of a Spanish text.
+- **Text that is not in English.** With `extraction.language = "auto"`, a document that is clearly in
+  Spanish, French, German, Portuguese or Italian is detected and extracted in that language. Set the
+  language yourself for any other language, or when a text is short or mixed. Before detection was
+  added, DeepSeek mixed English names and predicates into a graph of a Spanish text.
 
 One text and two models is not a benchmark; it is the evidence behind the defaults in the shipped
 `config.toml`.

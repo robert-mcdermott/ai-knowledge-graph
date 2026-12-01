@@ -33,6 +33,7 @@ from knowledge_graph.main import (
     RunContext,
     carry_community_names,
     load_graph_meta,
+    make_community_namer,
     process_documents,
     read_documents,
     save_graph_meta,
@@ -187,7 +188,9 @@ class GraphStore:
                 if key[0] == name:
                     self._chats.pop(key, None)
 
-    def save(self, name, workspace, expected_revision=None):
+    def save(self, name, workspace, expected_revision=None, name_new_themes=False):
+        """Publish a workspace. ``name_new_themes`` asks the model to name themes that have no name
+        yet (one request); jobs set it, corrections and saved views do not."""
         with self.mutation_lock:
             path = os.path.join(self.graphs_dir, f"{name}.json")
             if expected_revision is not None and load_workspace(path).get("revision", 0) != expected_revision:
@@ -199,9 +202,20 @@ class GraphStore:
                 rendered_workspace = dict(workspace, revision=workspace.get("revision", 0) + 1)
                 # Corrections and updates make no model calls, so keep the names already paid for.
                 stored = load_graph_meta(path).get("communities") if os.path.exists(path) else None
+                fresh = make_community_namer(self.config) if name_new_themes else None
+
+                def namer(communities):
+                    names = carry_community_names(stored, communities)
+                    unnamed = [c for c in communities if c["id"] not in names]
+                    if fresh and unnamed:
+                        # The namer numbers the list it is given, so map its answers back to ids.
+                        renumbered = [dict(c, id=i) for i, c in enumerate(unnamed)]
+                        names.update({unnamed[i]["id"]: label for i, label in fresh(renumbered).items()})
+                    return names
+
                 stats, graph_data = render_knowledge_graph(
                     triples, html_path, config=self.config, workspace=rendered_workspace,
-                    community_namer=(lambda communities: carry_community_names(stored, communities)) if stored else None)
+                    community_namer=namer if (stored or fresh) else None)
                 save_workspace(path, workspace)
                 os.replace(html_path, os.path.splitext(path)[0] + ".html")
                 save_graph_meta(path, graph_data, self.config)
@@ -271,6 +285,7 @@ class IngestJob:
         self.stats = None
         self.started = datetime.now()
         self.finished = None
+        self.finished_at = None  # monotonic time the work stopped, so the page stops counting
         self._lock = threading.Lock()
 
     def progress(self, snapshot):
@@ -299,7 +314,7 @@ class IngestJob:
                 "documents": [d for d, _ in self.documents],
                 "graph_url": f"/graph/{quote(self.name)}" if self.state in ("done", "partial") else None,
                 "run": self.run_context.snapshot(), "diff": self.diff, "target": self.target,
-                "elapsed_seconds": round(time.monotonic() - self.run_context.started, 1),
+                "elapsed_seconds": round((self.finished_at or time.monotonic()) - self.run_context.started, 1),
             }
 
     def run(self):
@@ -328,7 +343,7 @@ class IngestJob:
                 workspace["inferred"] = [t for t in triples if t.get("inferred")]
                 with self.store.mutation_lock:
                     self.run_context.check()
-                    self.stats = self.store.save(self.name, workspace)
+                    self.stats = self.store.save(self.name, workspace, name_new_themes=True)
                 self.state = "partial" if self.run_context.failures else "done"
                 self.phase = self.state
         except Exception as e:  # surfaced to the user in the status page
@@ -338,6 +353,7 @@ class IngestJob:
         finally:
             pipeline_logger.removeHandler(handler)
             self.finished = datetime.now()
+            self.finished_at = time.monotonic()
 
 
 class JobManager:
@@ -370,14 +386,17 @@ class JobManager:
         return self.jobs.get(job_id)
 
 
-def documents_from_upload(text, uploads):
+def documents_from_upload(text, uploads, text_name=""):
     """Build (name, text) pairs from pasted text and uploaded (filename, bytes) pairs.
 
+    Pasted text is a document called ``text_name`` ("pasted text" when none is given), so a
+    second passage can be added under its own name instead of replacing the first.
     Uploads are written to a temporary directory so the normal format readers handle them.
     """
     documents = []
     if text and text.strip():
-        documents.append(("pasted text", text))
+        name = re.sub(r"[\\/\x00-\x1f]+", " ", text_name or "").strip()[:80] or "pasted text"
+        documents.append((name, text))
     if uploads:
         with tempfile.TemporaryDirectory(prefix="kg-upload-") as tmp:
             paths = []
@@ -441,6 +460,7 @@ def create_app(config, graphs_dir):
     @app.post("/api/ingest")
     async def api_ingest(name: str = Form(""), text: str = Form(""), files: list[UploadFile] = File(default=[]),  # noqa: B008
                          target: str = Form(""), remove: str = Form("[]"), profile: str = Form("general"),
+                         text_name: str = Form(""),
                          dry_run: bool = Form(False), strict: bool = Form(False)):  # noqa: B008
         uploads = []
         for upload in files:
@@ -455,7 +475,7 @@ def create_app(config, graphs_dir):
                 raise InputError("remove must be a JSON list of document names") from None
             if not isinstance(removed, list) or any(not isinstance(n, str) for n in removed):
                 raise InputError("remove must be a JSON list of document names")
-            documents = documents_from_upload(text, uploads) if text.strip() or uploads else []
+            documents = documents_from_upload(text, uploads, text_name) if text.strip() or uploads else []
             if not documents and not (target and removed):
                 raise InputError("Add text, upload documents, or choose documents to remove.")
             workspace = load_workspace(store.path_for(target)) if target else empty_workspace(name)
@@ -568,7 +588,7 @@ def create_app(config, graphs_dir):
         with store.mutation_lock:
             if job is None or job.state != "ready" or job.pending is None:
                 raise HTTPException(status_code=409, detail="No pending change to apply")
-            job.stats = store.save(job.name, job.pending, job.base_revision)
+            job.stats = store.save(job.name, job.pending, job.base_revision, name_new_themes=True)
             job.pending = None
             job.state = job.phase = "partial" if job.run_context.failures else "done"
         return job.status()

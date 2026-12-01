@@ -195,3 +195,39 @@ def test_saving_a_correction_keeps_community_names_that_still_fit(tmp_path):
              {'id': 3, 'top': ['new', 'things']}]
     assert carry_community_names(stored, fresh) == {0: 'Other', 2: 'Old'}
     assert carry_community_names(None, fresh) == {}
+
+
+def test_pasted_text_can_be_named_so_a_second_passage_adds_a_document():
+    assert server.documents_from_upload("First.", [], "")[0][0] == "pasted text"
+    assert server.documents_from_upload("First.", [], "  Meeting notes ")[0][0] == "Meeting notes"
+    assert server.documents_from_upload("First.", [], "a/b\\c")[0][0] == "a b c"   # never a path
+
+
+def test_a_job_names_new_themes_and_a_correction_does_not(tmp_path, monkeypatch):
+    from knowledge_graph.main import load_graph_meta
+    from knowledge_graph.workspace import set_correction
+
+    pairs = [('Alice', 'Acme'), ('Alice', 'Bob'), ('Bob', 'Acme'), ('Zoe', 'Zenith'), ('Zoe', 'Yan'), ('Yan', 'Zenith')]
+    doc = document_record('a.txt', 'Text.')
+    triples = [{'subject': s, 'predicate': 'knows', 'object': o, 'document': 'a.txt', 'document_id': doc['id'],
+                'evidence': doc['passages']} for s, o in pairs]
+    ws, _ = apply_document_update(empty_workspace('two'), [('a.txt', 'Text.')], triples)
+    calls = []
+
+    def fake_namer(config):
+        def name(communities):
+            calls.append([c['id'] for c in communities])
+            return {c['id']: f"Theme {c['top'][0]}" for c in communities}
+        return name
+    monkeypatch.setattr(server, 'make_community_namer', fake_namer)
+    store = server.GraphStore(str(tmp_path), CFG)
+    path = str(tmp_path / 'two.json')
+    store.save('two', ws, name_new_themes=True)
+    assert len(calls) == 1 and len(load_graph_meta(path)['community_names']) == 2
+
+    ws = load_workspace(path)
+    set_correction(ws, 'reject', {'claim_id': claim_id(triples[2])})
+    store.save('two', ws)                      # a correction keeps the names and asks the model nothing
+    assert len(calls) == 1 and len(load_graph_meta(path)['community_names']) == 2
+    store.save('two', load_workspace(path), name_new_themes=True)   # nothing is unnamed, so nothing is asked
+    assert len(calls) == 1
