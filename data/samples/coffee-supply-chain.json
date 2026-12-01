@@ -634,7 +634,8 @@
     "id": "claim_af0bb9dbf80218a00ef4",
     "rejected": false,
     "check": {
-      "verdict": "supported"
+      "verdict": "partly",
+      "reason": "The claim states smallholder farmers sell through cooperatives, but the passage specifies that 'many' smallholders do so."
     }
   },
   {
@@ -1536,8 +1537,7 @@
     "id": "claim_26ec7466317e4f3fde53",
     "rejected": false,
     "check": {
-      "verdict": "unsupported",
-      "reason": "The passage mentions 'robusta', not 'Coffea canephora'."
+      "verdict": "supported"
     }
   },
   {

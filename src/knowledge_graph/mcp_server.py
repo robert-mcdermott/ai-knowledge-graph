@@ -67,7 +67,8 @@ been independently verified) or "inferred" (proposed by a rule or a model; treat
 certain). An inferred claim with a passage was checked against it by a model, which can be wrong.
 Say which kind you relied on, and quote the passage when accuracy matters.
 
-When the server allows changes, kg_reject_claim removes a claim its passage does not support and
+When the server allows changes, kg_edit_claim corrects a claim's wording to match its passage,
+kg_reject_claim removes a claim its passage does not support and
 kg_merge_entities folds one name into another; both are reversible. Make such a correction only
 when the user asks for it or agrees to it."""
 
@@ -188,6 +189,8 @@ class Collections:
             claim["checked_against"] = "source passage"  # a model judged that the passage supports it
         else:
             claim["kind"] = "extracted"
+            if t.get("edited"):  # a reviewer changed the wording; these are the extracted values
+                claim["edited_from"] = t["edited"]
             if t.get("check"):  # a model's second opinion on whether the passage supports the claim
                 claim["passage_check"] = t["check"]["verdict"]
                 if t["check"].get("reason"):
@@ -454,6 +457,26 @@ class Collections:
                 raise ToolFailure(str(e)) from e
         return self._load(collection)
 
+    def edit_claim(self, collection, claim_id, fields=None, undo=False):
+        claim_id = (claim_id or "").strip()
+        if not undo and not fields:
+            raise ToolFailure("Give at least one of subject, predicate, object, time or polarity, or undo=true.")
+        try:
+            after = self._correct(collection, "unedit", claim_id=claim_id) if undo else \
+                self._correct(collection, "edit", claim_id=claim_id, fields=fields)
+        except ToolFailure as e:
+            if "Only an extracted claim" in str(e):
+                raise ToolFailure(f"No extracted claim with id {claim_id!r}. Inferred claims cannot be edited; "
+                                  f"reject them with kg_reject_claim instead.") from None
+            raise
+        shown = after.by_id.get(claim_id)
+        out = {"collection": collection, "claim_id": claim_id, "status": "restored to the extracted wording" if undo else "edited",
+               "claim": self._claim(shown) if shown else None,
+               "note": "The extracted claim is kept; undo=true shows it again. An earlier passage check no longer applies."}
+        if shown and shown.get("edited"):
+            out["was"] = shown["edited"]
+        return out
+
     def reject_claim(self, collection, claim_id, restore=False):
         claim_id = (claim_id or "").strip()
         before = self._load(collection)
@@ -650,6 +673,26 @@ def create_server(collections: Collections):
             in the workspace, so this can be undone. Use it when the source passage does not support the
             claim; read the passage with kg_get_claim first."""
             return call(collections.reject_claim, collection, claim_id, restore)
+
+        @server.tool(annotations=change("Correct a claim's wording"))
+        def kg_edit_claim(
+            collection: Collection,
+            claim_id: Annotated[str, Field(description="Claim id from kg_search_claims, kg_get_entity or kg_find_path.")],
+            predicate: Annotated[str, Field(description="New predicate; leave empty to keep it.")] = "",
+            object: Annotated[str, Field(description="New object; leave empty to keep it.")] = "",  # noqa: A002
+            subject: Annotated[str, Field(description="New subject; leave empty to keep it.")] = "",
+            time: Annotated[str | None, Field(description="New date as the passage writes it; \"\" removes the date; omit to keep it.")] = None,
+            polarity: Annotated[str, Field(description="positive, negative or uncertain; leave empty to keep it.")] = "",
+            undo: Annotated[bool, Field(description="Remove the edit and show the claim as it was extracted.")] = False,
+        ) -> dict[str, Any]:
+            """Correct what an extracted claim says so that it matches its source passage, or undo that.
+            The extracted claim is kept in the workspace and the edit lies over it. Read the passage with
+            kg_get_claim first, change as little as possible, and prefer kg_reject_claim when the passage
+            does not make the claim at all."""
+            fields = {k: v for k, v in (("subject", subject), ("predicate", predicate), ("object", object), ("polarity", polarity)) if v}
+            if time is not None:
+                fields["time"] = time
+            return call(collections.edit_claim, collection, claim_id, fields, undo)
 
         @server.tool(annotations=change("Merge two entity names"))
         def kg_merge_entities(

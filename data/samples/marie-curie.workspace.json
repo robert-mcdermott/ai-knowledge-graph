@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "marie-curie",
-  "revision": 5,
+  "revision": 6,
   "documents": [
     {
       "id": "doc_a01d34647dde35484b79",
@@ -3373,7 +3373,7 @@
       "elapsed_seconds": 0.02
     }
   ],
-  "updated": "2026-12-01T22:08:02.410389+00:00",
+  "updated": "2026-12-01T22:20:03.283320+00:00",
   "summaries": {
     "themes": {
       "Marie Curie": {
@@ -3641,693 +3641,693 @@
       "reason": "",
       "basis": "checked_d5137212918143195cdb",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_ce9eaceb3726f638b86c": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_85ddf5cb1b7100d75d8f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_075f45dd0e436f29fade": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_51e09997c64f536f3f28",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_23a48e06366a38a5f1f5": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_6c551a6eda67897836b8",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0fc0570e8c7d00a251e0": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_b5c1265594c90db7ebf4",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0f9d7fa777362da455b7": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_adae721a75c74c970343",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0b6731d8ad419e8c91ad": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_61ceba1929cf89776264",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_e208e15f1068487e9319": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_d98a3a57c6c70c1b81e2",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:53+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_ad5e9978aad71087f83d": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_6efd94178e4b1df8650e",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_3a082c5f04f54c1ef223": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_0efa4a2bc75c448e8ea9",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_46642f8d6cea8080a076": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_311dbaafa5782a0882f0",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_52fe0b223182a3ce34f5": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_94cc94c204d2431f875f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_d515d5eef113714a4db5": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_36a50bb33a78c7226fee",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0ca52b1e2d33a8be6fd0": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_8eec5a17bc2c22663f7c",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_9f58eacebce867226136": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_eb215dbcac1994b545d5",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6d1dd4cab5819088f781": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_2a4581762e02ed88d66c",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:54+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_9b78f0b56e98526f5f3c": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_9d71f4cd60258e084704",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_ec37ea4158530929d833": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_af9953587e6e43335899",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_25d573394ac37c801f1c": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_85dae907db00c039bf9c",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_c005f7be010631179352": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_23cb8c29fc9b8e1842e0",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_5c8555f8d90de3392718": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_15885d116bc8177c2033",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_b740bb8bf33cc5e1336f": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_090c5946670eaedcdd6b",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_f50299b6b09fb72252df": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_0234f2aede6e590da3c1",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_c0ead6eb7b3503ae59a6": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_e9052ad26ea131cf771f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:55+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_9cbad537cc2e2b266c67": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_3e4b44fed8781f5868d9",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_900e2e6fc926741584b0": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_afbec136b595c537bd6f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_38cb5395f0deaf89ce54": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_e640249291e6949ed15b",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_cccdbca4e499b670a3d2": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_871178b3e78d948f0fc1",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_953c1f65b0afac35c3b8": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_e5dd49209dbad0bda429",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_b120a78cec4555751d54": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_0a80c08c27a774ce38ea",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6aef225084d84cb2e65b": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_dcc01f5752068bf0c7bd",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_86e6291c8198cd138510": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_4cea60b51c2c79b4d866",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_1beb7d8ad9022718a7c9": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_26be51b7a24fd08c95fe",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_d85f67a33343f5bbdba5": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_92ee2e201312d1609f8f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6a6092880ab89de6c20c": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_acc5441b05691c6787ae",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_cc184605803af2f5d813": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_402d302b9ce238a7bc31",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_50e5360f2fd7747c0b22": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_a0c1a0db264575efd700",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_3ece4f591cecc741fc2c": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_7a6db57fce42e8ca5d6e",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_558e969be0d94255c8a1": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_b018d075ff6c1cee1745",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_3c453d13345ef41e077b": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_b5c5daf5e54ccee6a614",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:56+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_66935c68a299d9219168": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_ef6259f143dd659a92eb",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6f08f90b36f32cc66fe5": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_ea36324a41943968a2df",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_209b4c9e3826b766f5e1": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_757376a01a6221b31358",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_2437b620b088ce676f6b": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_2771b3426919d14ecfce",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_98eee0ea7cc43e7292c4": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_be461971ec2c5b03d87a",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_cbe0962820ca817b6236": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_8b99c4c17e798f9d9ed5",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_d3a2e0c64baad6975489": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_53ca6b695fbd06e93d27",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_5cb74b27c0c7ce6f59ce": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_f4a3a5c25ceab4cc0e7e",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:57+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_3f479cd383269c63a89b": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_5c423fbcf7a176be3e3d",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_00f4e9f0808a0289d48d": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_3264bcdb68ea19e3fea9",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_f1c5d9a1b4947ed07bb1": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_13479fca6bb594823bf0",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_5e6d8e47a26b28b33bfc": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_043830af326bd7071273",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_72cef9555a0d24d4b9ea": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_a4a254685b74602b3c9a",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_b984560dd6a3da805a2d": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_73ea40ff872aa0a258f3",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_962581d4adab44203716": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_404aa6c355c68cd30837",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0bfd0a648d84f5fff649": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_d52f3e7629f6f2f6e5d9",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:58+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6255b87ded47be7e8d89": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_ac7b3ac862abefd46a59",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_bf27eeb92c669e659f48": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_bbb6d05255501137e3fd",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6da1bf2765edcb65975b": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_561f612948ed61ad4794",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_709646d6c22f64f709f8": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_fae8585e0242d575a9dd",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_b900988670e0cd79ff93": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_592074535dfbe78e2eb5",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_8452eb7c8c04eab6f466": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_a70294a2592e44666647",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_4e618660a791390de356": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_26e2333bafb9ad408aaf",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_64357eb4dffecdd047f0": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_c63c0c4fd8257d503d77",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6c22a827294022ee4cfa": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_bb55952121c1d59fce3a",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_51dba42ceba2c61095c9": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_5e7ac3930b3997753881",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0afe6f8c742d41b70811": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_911d97d29f938a6a77e0",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_963d3e636667be4b4ba1": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_09a5a0357c4fc4c123d6",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_1c6deb4f21dcd79a7d04": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_0ba2db2f086332c6036e",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_fec7a08208e317e78d94": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_05e76f7fadafb98520cf",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_23d7db895c588776b4f7": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_b54235cfb1fc59d9e9e4",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_63107f4c80875b2f506e": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_9bd160ff35ff738dfb77",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:07:59+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0f4b26b04715ee6b910f": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_b66d125499db448e60cd",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_aedc64b0874bcc61bd9c": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_7ff4115127f2a94b94cc",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_be449fd741d1ab1ac368": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_478939d0d909f39c5cda",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_b619902132d48c14657d": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_860bf0d0df67417f3e8f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_1fd2ea2390551ba28864": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_325a69755e93539b490d",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_d6c1dedbe50955e6c2a0": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_9a3a62f69635d9454e6f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_7e105bb8bdf229166e86": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_21d75b42facffbd18272",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_123c06e937bc30819427": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_a706f5c003a9239ccd79",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:00+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_10c9959c892164d33f26": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_a537f5aa5168505e8698",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_27ab7dc98af207a9f5c1": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_9c0ace28770ffc0e2d31",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_d8bbe118a3b1df413196": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_834027f6cdf8abfa00f5",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_a979e7795c3cb962b5cd": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_f3bb5ba31f7f02256f6f",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_b16af00a2fae3ded9265": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_c60c6de633fee84ea958",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_5999fa0ee093e8b650af": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_a5182e249de416905788",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_e4acadf1db36cf8f6d1e": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_f71635661c76f7220201",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_48bb3f30c98749b404c3": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_9f90d675ebc417a7a834",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_f1e598582e08a18e8303": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_ad3dfed206ea63e6262c",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_816035a2a1e9f78c6602": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_22dfc4ab863ff162c665",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_6c130c903fdd6da881ab": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_94e33c5e7689be4387f1",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_38ec2f0836d5a8142144": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_f0a63c312eac242349e3",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_76efb4601828a87b6251": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_4a10734cbd3804e2fb7d",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_0f5d00dfafd1339e4179": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_4fff55a2d73f169990ca",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_1f0e262dbd53b913b327": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_debf012dfa1993855b56",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_15fc6c2dfdb5f8b141c0": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_3693d0af54ad4d405f97",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:01+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_dea0be8cec5b1b59d4ad": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_f2d87d78f8f218203e44",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:02+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_74e6d55c6f23385d56ce": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_2d5dc1a1c22f9a8679ce",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:02+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     },
     "claim_234ee2de06634e0e0238": {
       "verdict": "supported",
       "reason": "",
       "basis": "checked_b1bb9740e1a9f804c531",
       "model": "gemma4:31b-cloud",
-      "checked": "2026-12-01T22:08:02+00:00"
+      "checked": "2026-12-01T22:20:03+00:00"
     }
   }
 }

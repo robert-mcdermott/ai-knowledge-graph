@@ -53,7 +53,7 @@ Add the server to the client's MCP configuration (for Claude Desktop, `claude_de
 |---|---|
 | `--graphs DIR` | Directory of collections to serve. Default `out`. |
 | `--config FILE` | Configuration file. Default `config.toml`. Only its `[llm]` section matters, and only for `kg_add_document`. |
-| `--read-only` | Do not offer the tools that change a collection: `kg_add_document`, `kg_add_file`, `kg_reject_claim`, `kg_merge_entities`. |
+| `--read-only` | Do not offer the tools that change a collection: `kg_add_document`, `kg_add_file`, `kg_reject_claim`, `kg_edit_claim`, `kg_merge_entities`. |
 | `--allow-dir DIR` | A folder whose `.txt`, `.md`, `.pdf` and `.docx` files may be added by path. Repeatable. Without it, documents can only be passed as text. |
 
 Without a usable configuration file the server still starts and serves the read tools.
@@ -74,6 +74,7 @@ Without a usable configuration file the server still starts and serves the read 
 | `kg_preview_file`, `kg_add_file` | The same for a file given by path. Offered only with `--allow-dir`. |
 | `kg_suggest_merges` | Pairs of names that are probably the same thing, with the reason. No model call. |
 | `kg_reject_claim` | Removes a claim from the graph, or restores one. The claim stays in the workspace. |
+| `kg_edit_claim` | Corrects a claim's subject, predicate, object, date or polarity to match its passage, or undoes that. The extracted claim stays in the workspace. |
 | `kg_merge_entities` | Folds one name into another, keeping the old name as an alias, or undoes a merge. |
 
 Each claim is marked `extracted` or `inferred`. An extracted claim says whether its evidence is `source-linked` or `unverified`. An inferred claim that a model proposed carries the passage it was checked against (`checked_against`); a rule-based one has none. Lists carry the first 300 characters of the first passage; `kg_get_claim` returns passages in full. Entity names are matched without regard to case, and aliases are accepted.
@@ -108,6 +109,7 @@ As in the browser, collections keep entity names as extracted. Merging names acr
 Unless the server is read-only, the agent can make the same reversible corrections as the Review panel:
 
 - `kg_reject_claim` takes a claim id and removes that claim from the graph; `restore=true` brings it back.
+- `kg_edit_claim` takes a claim id and the fields to change; `undo=true` shows the extracted wording again. An edited claim carries `edited_from` with the extracted values.
 - `kg_merge_entities` takes the name to fold in and the name to keep; `undo=true` with the folded name reverses it.
 - `kg_suggest_merges` lists likely duplicates to consider. It changes nothing.
 

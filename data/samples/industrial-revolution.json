@@ -2482,8 +2482,7 @@
     "id": "claim_e90911d213e28349d8f7",
     "rejected": false,
     "check": {
-      "verdict": "unsupported",
-      "reason": "The passages refer to 'This period', but neither the passages nor the provided context explicitly name it as the 'Second Industrial Revolution'."
+      "verdict": "supported"
     }
   },
   {
@@ -2512,8 +2511,7 @@
     "id": "claim_f3a2db57fc6b413a05a5",
     "rejected": false,
     "check": {
-      "verdict": "unsupported",
-      "reason": "The passages refer to 'This period', but neither the passages nor the provided context explicitly name it as the 'Second Industrial Revolution'."
+      "verdict": "supported"
     }
   },
   {

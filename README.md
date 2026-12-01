@@ -10,7 +10,7 @@ Turn documents into a knowledge map you can explore, question, correct, and grow
 
 - **Inspect the evidence.** Relationships carry exact source passages, document names, character offsets, and PDF page numbers. Claims repeated across documents retain all supporting passages.
 - **Build a lasting collection.** Add, update, or remove documents without re-extracting unchanged files. Preview document changes before generation and inspect claim changes before applying a browser update.
-- **Correct your graph.** Reject and restore claims, merge entity names, and undo merges. Corrections and saved views live alongside the original claims.
+- **Correct your graph.** Reject and restore claims, edit what a claim says (or let the model suggest the wording from the passage), merge entity names, and undo any of it. Corrections and saved views live alongside the original claims.
 - **Follow a story.** Start with community discovery cards, focus on a neighborhood, expand outward, trace a path, and save annotated views. Export a sequence of views as an offline interactive story.
 - **Find the claims worth a second look.** `--verify` asks the model whether each claim's passage really supports it, and lists the ones it doubts for you to reject or keep.
 - **Read a summary you can check.** Themes and entities can carry a few model-written sentences, each ending with numbers that open the claims behind it. They are marked when the claims they were written from change.
@@ -122,7 +122,7 @@ Then ask, for example, "What does my research collection say about radium, and w
 1. Pick a theme in **Explore**, or search for an entity with `/`.
 2. Select **Focus nearby**, then **Expand** to grow the visible neighborhood. **Full map** clears the neighborhood restriction; other filters still apply.
 3. Open a **source passage** to inspect a claim. Source-linked means the cited passage exists, not that the claim has been independently verified. Legacy source text is explicitly marked unverified.
-4. Use **Review** in the local app to reject/restore claims or merge/unmerge names. Claims a check doubted are listed there first.
+4. Use **Review** in the local app to reject/restore claims or merge/unmerge names, and **Edit this claim** in a claim's evidence to correct its wording. Claims a check doubted are listed in Review first.
 5. Save a title and note in **Stories**. Saved views retain selection, filters, path, and camera position. **Play story** walks through the views; **Export HTML** packages them for offline viewing.
 
 **Share view** copies a link with the current view in its URL. Recipients need access to the same graph URL; a localhost link only works on your machine. For a portable result, export the HTML story instead.
