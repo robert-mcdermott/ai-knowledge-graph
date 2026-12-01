@@ -1,59 +1,58 @@
 {
   "community_names": {
-    "0": "Automation and robotics",
-    "1": "AI and biotech ethics",
-    "2": "Blockchain and digital revolutions",
+    "0": "Emerging technology ethics",
+    "1": "Steam-powered industrialization",
+    "2": "Electrification and labor",
     "3": "AI and quantum computing",
-    "4": "Transport and market expansion",
-    "5": "Steel and labor movements",
-    "6": "Steam engine revolution",
-    "7": "Electrification and daily life",
-    "8": "Telecom and global connectivity",
+    "4": "Industrial production advances",
+    "5": "Third Industrial Revolution",
+    "6": "Automation and employment",
+    "7": "E-commerce and autonomous vehicles",
+    "8": "Telecommunications and connectivity",
     "9": "Capitalism and its critics",
     "10": "Industrial urban conditions",
     "11": "Internet and Information Age",
-    "12": "Machine learning applications",
-    "13": "Personal computing pioneers",
-    "14": "Industrialization and society",
-    "15": "Factory reform laws",
+    "12": "Personal computing pioneers",
+    "13": "Data privacy and ethics",
+    "14": "Machine learning applications",
+    "15": "Factory reform legislation",
     "16": "Mobile phone industry",
     "17": "Assembly line mass production",
-    "18": "Railways and urbanization",
-    "19": "Utopian worker communities",
-    "20": "Transistor and integrated circuits",
-    "21": "Early industrial labor conditions",
-    "22": "Mechanical reaper invention",
-    "23": "Cotton gin innovation",
-    "24": "Robotic automotive assembly",
-    "25": "Civilization and technological change",
-    "26": "Cottage textile industries"
+    "18": "Railway expansion and urbanization",
+    "19": "Utopian industrial community",
+    "20": "Transistor and integrated circuit",
+    "21": "Industrial labor reform",
+    "22": "Agricultural mechanization",
+    "23": "Cotton gin",
+    "24": "Technology and civilization",
+    "25": "Early textile innovations"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Automation and robotics",
+      "name": "Emerging technology ethics",
       "top": [
-        "Automation and robotics technologies",
-        "manufacturing",
-        "production"
+        "Fourth Industrial Revolution",
+        "Blockchain technology",
+        "Biotechnology advancements"
       ]
     },
     {
       "id": 1,
-      "name": "AI and biotech ethics",
+      "name": "Steam-powered industrialization",
       "top": [
-        "Biotechnology advancements",
-        "Debates on managing technological progress",
-        "ethical dimensions"
+        "Industrial Revolution",
+        "manufacturing",
+        "steam engine refinement"
       ]
     },
     {
       "id": 2,
-      "name": "Blockchain and digital revolutions",
+      "name": "Electrification and labor",
       "top": [
-        "Fourth Industrial Revolution",
-        "Third Industrial Revolution",
-        "Blockchain technology"
+        "electrification",
+        "Second Industrial Revolution",
+        "conditions in industrial enterprises"
       ]
     },
     {
@@ -67,43 +66,43 @@
     },
     {
       "id": 4,
-      "name": "Transport and market expansion",
+      "name": "Industrial production advances",
       "top": [
-        "Autonomous vehicles",
-        "E-commerce",
-        "transportation"
+        "production",
+        "Bessemer Process",
+        "agricultural advances"
       ]
     },
     {
       "id": 5,
-      "name": "Steel and labor movements",
+      "name": "Third Industrial Revolution",
       "top": [
-        "Second Industrial Revolution",
-        "Bessemer Process",
-        "steel production"
+        "Third Industrial Revolution",
+        "Successive industrial revolutions",
+        "Humanity"
       ]
     },
     {
       "id": 6,
-      "name": "Steam engine revolution",
+      "name": "Automation and employment",
       "top": [
-        "Industrial Revolution",
-        "steam engine refinement",
-        "First Industrial Revolution"
+        "Automation and robotics technologies",
+        "Automation",
+        "manufacturing industries"
       ]
     },
     {
       "id": 7,
-      "name": "Electrification and daily life",
+      "name": "E-commerce and autonomous vehicles",
       "top": [
-        "electrification",
-        "Nikola Tesla",
-        "Thomas Edison"
+        "Autonomous vehicles",
+        "E-commerce",
+        "Tesla"
       ]
     },
     {
       "id": 8,
-      "name": "Telecom and global connectivity",
+      "name": "Telecommunications and connectivity",
       "top": [
         "radio",
         "telephone",
@@ -139,15 +138,6 @@
     },
     {
       "id": 12,
-      "name": "Machine learning applications",
-      "top": [
-        "Machine learning algorithms",
-        "machine learning",
-        "predictive modeling"
-      ]
-    },
-    {
-      "id": 13,
       "name": "Personal computing pioneers",
       "top": [
         "Personal computing",
@@ -156,17 +146,26 @@
       ]
     },
     {
-      "id": 14,
-      "name": "Industrialization and society",
+      "id": 13,
+      "name": "Data privacy and ethics",
       "top": [
-        "Successive industrial revolutions",
-        "cultural norms",
-        "global economic systems"
+        "Critical questions",
+        "Pervasive data collection",
+        "concerns about privacy implications of pervasive data collection"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Machine learning applications",
+      "top": [
+        "Machine learning algorithms",
+        "machine learning",
+        "predictive modeling"
       ]
     },
     {
       "id": 15,
-      "name": "Factory reform laws",
+      "name": "Factory reform legislation",
       "top": [
         "Factory Acts",
         "Britain",
@@ -193,7 +192,7 @@
     },
     {
       "id": 18,
-      "name": "Railways and urbanization",
+      "name": "Railway expansion and urbanization",
       "top": [
         "railways",
         "Liverpool-Manchester Railway",
@@ -202,7 +201,7 @@
     },
     {
       "id": 19,
-      "name": "Utopian worker communities",
+      "name": "Utopian industrial community",
       "top": [
         "New Lanark",
         "Robert Owen",
@@ -211,7 +210,7 @@
     },
     {
       "id": 20,
-      "name": "Transistor and integrated circuits",
+      "name": "Transistor and integrated circuit",
       "top": [
         "Transistor",
         "modern computing devices",
@@ -220,7 +219,7 @@
     },
     {
       "id": 21,
-      "name": "Early industrial labor conditions",
+      "name": "Industrial labor reform",
       "top": [
         "harsh labor conditions",
         "initial industrial boom",
@@ -229,7 +228,7 @@
     },
     {
       "id": 22,
-      "name": "Mechanical reaper invention",
+      "name": "Agricultural mechanization",
       "top": [
         "Cyrus McCormick",
         "mechanical reaper"
@@ -237,7 +236,7 @@
     },
     {
       "id": 23,
-      "name": "Cotton gin innovation",
+      "name": "Cotton gin",
       "top": [
         "Eli Whitney",
         "cotton gin"
@@ -245,29 +244,21 @@
     },
     {
       "id": 24,
-      "name": "Robotic automotive assembly",
-      "top": [
-        "Toyota",
-        "robotic assembly lines"
-      ]
-    },
-    {
-      "id": 25,
-      "name": "Civilization and technological change",
+      "name": "Technology and civilization",
       "top": [
         "Understanding the narrative",
         "interplay between technological innovation, socioeconomic shifts, global politics, and human civilization"
       ]
     },
     {
-      "id": 26,
-      "name": "Cottage textile industries",
+      "id": 25,
+      "name": "Early textile innovations",
       "top": [
         "cottage industries",
         "early textile innovations"
       ]
     }
   ],
-  "generated": "2026-11-30 23:30",
+  "generated": "2026-12-01 00:59",
   "model": "deepseek-v4.1-flash:cloud"
 }

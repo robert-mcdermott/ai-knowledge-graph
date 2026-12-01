@@ -10,11 +10,13 @@ from .entity_prompts import (
 )
 from .inference_prompts import (
     BRIDGE_INFERENCE_SYSTEM_PROMPT,
+    GROUNDED_BRIDGE_SYSTEM_PROMPT,
     HUB_INFERENCE_SYSTEM_PROMPT,
     RELATIONSHIP_INFERENCE_SYSTEM_PROMPT,
     SUPPORT_CHECK_SYSTEM_PROMPT,
     WITHIN_COMMUNITY_INFERENCE_SYSTEM_PROMPT,
     get_bridge_inference_user_prompt,
+    get_grounded_bridge_user_prompt,
     get_hub_inference_user_prompt,
     get_relationship_inference_user_prompt,
     get_support_check_user_prompt,
@@ -42,7 +44,9 @@ __all__ = [
     "WITHIN_COMMUNITY_INFERENCE_SYSTEM_PROMPT",
     "get_within_community_inference_user_prompt",
     "BRIDGE_INFERENCE_SYSTEM_PROMPT",
+    "GROUNDED_BRIDGE_SYSTEM_PROMPT",
     "get_bridge_inference_user_prompt",
+    "get_grounded_bridge_user_prompt",
     "HUB_INFERENCE_SYSTEM_PROMPT",
     "get_hub_inference_user_prompt",
     "COMMUNITY_NAMING_SYSTEM_PROMPT",
@@ -78,6 +82,8 @@ class PromptFactory:
 
             "bridge_inference_system": BRIDGE_INFERENCE_SYSTEM_PROMPT,
             "bridge_inference_user": get_bridge_inference_user_prompt,
+            "grounded_bridge_system": GROUNDED_BRIDGE_SYSTEM_PROMPT,
+            "grounded_bridge_user": get_grounded_bridge_user_prompt,
             "hub_inference_system": HUB_INFERENCE_SYSTEM_PROMPT,
             "hub_inference_user": get_hub_inference_user_prompt,
             "support_check_system": SUPPORT_CHECK_SYSTEM_PROMPT,

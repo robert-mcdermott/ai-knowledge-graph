@@ -43,7 +43,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "max_inferred_ratio": 0.5,
         "taxonomy": True,
         "llm_bridge": True,
-        "max_bridge_components": 20,
+        "max_bridge_components": 40,
         "bridge_groups_per_call": 5,
         "llm_hub": True,
         "hub_entities": 25,

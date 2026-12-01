@@ -20773,26 +20773,92 @@
     "rejected": false
   },
   {
-    "subject": "Oak Ridge plants",
-    "predicate": "located in",
+    "subject": "material for the Cold War arsenal",
+    "predicate": "produced at",
     "object": "Oak Ridge",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_e166f178bc972d5acb62",
-        "text": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
-        "start": 2317,
-        "end": 2434,
+        "id": "passage_2e1672e4bd99d1da2e8b",
+        "text": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
+        "start": 4421,
+        "end": 4542,
         "page": 1,
-        "document_id": "doc_0859dc7c98552e2a39ba",
-        "document": "02-organization.txt",
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
         "status": "source-linked"
       }
     ],
-    "source": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
+    "source": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
     "evidence_status": "source-linked",
-    "id": "claim_f391bec383182a4a0c01",
+    "id": "claim_6f1257cc69c058790eda",
+    "rejected": false
+  },
+  {
+    "subject": "later programmes",
+    "predicate": "modeled on",
+    "object": "Manhattan Project",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_828618c7914e4dd717cb",
+        "text": "The Manhattan Project also shaped how governments organise science.",
+        "start": 4652,
+        "end": 4719,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_9c1af60474fe8e38096d",
+        "text": "Its combination of public money, university researchers, industrial contractors and military management became the model for later programmes, a pattern often called big science.",
+        "start": 4720,
+        "end": 4898,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Manhattan Project also shaped how governments organise science.",
+    "evidence_status": "source-linked",
+    "id": "claim_dc75eff3adcc6fac353d",
+    "rejected": false
+  },
+  {
+    "subject": "Manhattan Project",
+    "predicate": "included",
+    "object": "industrial contractors",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_828618c7914e4dd717cb",
+        "text": "The Manhattan Project also shaped how governments organise science.",
+        "start": 4652,
+        "end": 4719,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_9c1af60474fe8e38096d",
+        "text": "Its combination of public money, university researchers, industrial contractors and military management became the model for later programmes, a pattern often called big science.",
+        "start": 4720,
+        "end": 4898,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Manhattan Project also shaped how governments organise science.",
+    "evidence_status": "source-linked",
+    "id": "claim_6e0a2b49636d7691108c",
     "rejected": false
   },
   {
@@ -20819,8 +20885,156 @@
     "rejected": false
   },
   {
-    "subject": "demon core",
-    "predicate": "contained",
+    "subject": "Union Minière",
+    "predicate": "stored",
+    "object": "uranium ore",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_f18a9c3a103b66add3a3",
+        "text": "Within days of his appointment Groves bought about 1,200 tons of uranium ore that the Belgian company Union Minière had stored on Staten Island, obtained the highest wartime priority rating for the project, and approved the purchase of a site in Tennessee.",
+        "start": 709,
+        "end": 965,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Within days of his appointment Groves bought about 1,200 tons of uranium ore that the Belgian company Union Minière had stored on Staten Island, obtained the highest wartime priority rating for the project, and approved the purchase of a site in Tennessee.",
+    "evidence_status": "source-linked",
+    "id": "claim_ca4f17532cdc99b343c0",
+    "rejected": false
+  },
+  {
+    "subject": "Edgar Sengier",
+    "predicate": "shipped",
+    "object": "ore",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_7344370edbc3f22e3b40",
+        "text": "Edgar Sengier, the director of Union Minière, had shipped the ore to Staten Island in 1940 to keep it out of German hands.",
+        "start": 4235,
+        "end": 4357,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Edgar Sengier, the director of Union Minière, had shipped the ore to Staten Island in 1940 to keep it out of German hands.",
+    "evidence_status": "source-linked",
+    "id": "claim_2f2d5f5e90b676575943",
+    "rejected": false
+  },
+  {
+    "subject": "Rehearsal",
+    "predicate": "preceded",
+    "object": "Gadget",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_10933c3bf86e425d08f5",
+        "text": "A rehearsal on 7 May 1945 exploded 108 tons of conventional explosive to calibrate the instruments.",
+        "start": 743,
+        "end": 842,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_2343bd971b92ce658e2b",
+        "text": "The Gadget was detonated at 5:29 in the morning on 16 July 1945.",
+        "start": 843,
+        "end": 907,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "A rehearsal on 7 May 1945 exploded 108 tons of conventional explosive to calibrate the instruments.",
+    "evidence_status": "source-linked",
+    "id": "claim_dc1af3e353f9c1512d78",
+    "rejected": false
+  },
+  {
+    "subject": "ten German scientists",
+    "predicate": "reacted to",
+    "object": "Hiroshima",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_aad0d31c88e3caf774ed",
+        "text": "The British held ten of the German scientists at Farm Hall, a country house near Cambridge, where hidden microphones recorded their reactions to the news of Hiroshima.",
+        "start": 2709,
+        "end": 2876,
+        "page": 1,
+        "document_id": "doc_61775be38bd5fc957703",
+        "document": "07-allies-and-espionage.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The British held ten of the German scientists at Farm Hall, a country house near Cambridge, where hidden microphones recorded their reactions to the news of Hiroshima.",
+    "evidence_status": "source-linked",
+    "id": "claim_35cc3f4c099de112a354",
+    "rejected": false
+  },
+  {
+    "subject": "Eger Murphree",
+    "predicate": "oversaw",
+    "object": "research",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_10b0c9858c614f77b6e9",
+        "text": "Eger Murphree, a chemical engineer from Standard Oil, oversaw engineering studies and research on centrifuges.",
+        "start": 4076,
+        "end": 4186,
+        "page": 1,
+        "document_id": "doc_89369284cd887ecd7649",
+        "document": "01-origins.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Eger Murphree, a chemical engineer from Standard Oil, oversaw engineering studies and research on centrifuges.",
+    "evidence_status": "source-linked",
+    "id": "claim_9da7b05900ef5d2f79d0",
+    "rejected": false
+  },
+  {
+    "subject": "Harry Daghlian",
+    "predicate": "died in",
+    "object": "September 1945",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_e35ae9cb6b085cee19b8",
+        "text": "The physicist Harry Daghlian died in September 1945 after an accident with a plutonium core in August 1945.",
+        "start": 3849,
+        "end": 3956,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The physicist Harry Daghlian died in September 1945 after an accident with a plutonium core in August 1945.",
+    "evidence_status": "source-linked",
+    "id": "claim_f2ef007b163114e76e12",
+    "rejected": false
+  },
+  {
+    "subject": "Louis Slotin",
+    "predicate": "had accident with",
     "object": "Plutonium",
     "inferred": true,
     "method": "llm_bridge",
@@ -20838,7 +21052,7 @@
     ],
     "source": "Louis Slotin died in May 1946 after a similar accident with the same plutonium core, which became known as the demon core.",
     "evidence_status": "source-linked",
-    "id": "claim_b5a5da3b5b517fde01b7",
+    "id": "claim_68fe3c0d6a2e898e7942",
     "rejected": false
   },
   {
@@ -20865,9 +21079,75 @@
     "rejected": false
   },
   {
+    "subject": "Gadget",
+    "predicate": "released",
+    "object": "energy equivalent to about 21,000 tons of TNT",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_2343bd971b92ce658e2b",
+        "text": "The Gadget was detonated at 5:29 in the morning on 16 July 1945.",
+        "start": 843,
+        "end": 907,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_e13f5c03f3ca9824c148",
+        "text": "The explosion released energy equivalent to about 21,000 tons of TNT, vaporised the tower and fused the desert sand into a green glass that was later named trinitite.",
+        "start": 908,
+        "end": 1074,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Gadget was detonated at 5:29 in the morning on 16 July 1945.",
+    "evidence_status": "source-linked",
+    "id": "claim_0d55b26eab8a3098bdf8",
+    "rejected": false
+  },
+  {
     "subject": "Formal surrender",
-    "predicate": "occurred under",
-    "object": "Harry S. Truman",
+    "predicate": "was surrender of",
+    "object": "Japan",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_6a10862094f282d429ce",
+        "text": "Emperor Hirohito announced the surrender of Japan in a radio broadcast on 15 August 1945.",
+        "start": 3825,
+        "end": 3914,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_abddabb810ffd10ad4f2",
+        "text": "The formal surrender was signed aboard the battleship USS Missouri in Tokyo Bay on 2 September 1945.",
+        "start": 3915,
+        "end": 4015,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Emperor Hirohito announced the surrender of Japan in a radio broadcast on 15 August 1945.",
+    "evidence_status": "source-linked",
+    "id": "claim_013146c98f7e64ca8eb1",
+    "rejected": false
+  },
+  {
+    "subject": "USS Missouri",
+    "predicate": "hosted surrender in",
+    "object": "September 1945",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
@@ -20880,21 +21160,712 @@
         "document_id": "doc_f35a5dd227ca0d06a821",
         "document": "06-trinity-and-the-bombings.txt",
         "status": "source-linked"
+      }
+    ],
+    "source": "The formal surrender was signed aboard the battleship USS Missouri in Tokyo Bay on 2 September 1945.",
+    "evidence_status": "source-linked",
+    "id": "claim_c82b4969b690e084c0f4",
+    "rejected": false
+  },
+  {
+    "subject": "hydrogen bomb",
+    "predicate": "was designed by",
+    "object": "Edward Teller",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c3d9d3456bcd156458cc",
+        "text": "Truman ordered the hydrogen bomb programme to proceed in January 1950, and Edward Teller and Stanislaw Ulam devised the design that made the weapon possible.",
+        "start": 3612,
+        "end": 3769,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Truman ordered the hydrogen bomb programme to proceed in January 1950, and Edward Teller and Stanislaw Ulam devised the design that made the weapon possible.",
+    "evidence_status": "source-linked",
+    "id": "claim_ade35d938a5bb72a7982",
+    "rejected": false
+  },
+  {
+    "subject": "hydrogen bomb",
+    "predicate": "was designed by",
+    "object": "Stanislaw Ulam",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c3d9d3456bcd156458cc",
+        "text": "Truman ordered the hydrogen bomb programme to proceed in January 1950, and Edward Teller and Stanislaw Ulam devised the design that made the weapon possible.",
+        "start": 3612,
+        "end": 3769,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Truman ordered the hydrogen bomb programme to proceed in January 1950, and Edward Teller and Stanislaw Ulam devised the design that made the weapon possible.",
+    "evidence_status": "source-linked",
+    "id": "claim_b0d6a61c7a2f5f3de28c",
+    "rejected": false
+  },
+  {
+    "subject": "Manhattan Project scientists",
+    "predicate": "were scientists of",
+    "object": "Manhattan Project",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_fe675ab7609a46017773",
+        "text": "The Smyth Report, written by the Princeton University physicist Henry DeWolf Smyth and published on 12 August 1945, described the science and organisation of the Manhattan Project while leaving out the details needed to build a weapon.",
+        "start": 1403,
+        "end": 1638,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
       },
       {
-        "id": "passage_551eb8971cbf9a157afa",
-        "text": "After Roosevelt died on 12 April 1945, Henry Stimson briefed the new president, Harry S. Truman, who as vice president had not been told about the bomb.",
-        "start": 1476,
-        "end": 1628,
+        "id": "passage_51610995fa5d1f54d559",
+        "text": "The May-Johnson bill, which would have kept the military in a strong position, was opposed by many of the project's scientists.",
+        "start": 1719,
+        "end": 1846,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Smyth Report, written by the Princeton University physicist Henry DeWolf Smyth and published on 12 August 1945, described the science and organisation of the Manhattan Project while leaving out the details needed to build a weapon.",
+    "evidence_status": "source-linked",
+    "id": "claim_dd2f56341ea2855dcade",
+    "rejected": false
+  },
+  {
+    "subject": "1,000 families",
+    "predicate": "were moved off",
+    "object": "59,000 acres",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_bf0300e08cbffb49a43e",
+        "text": "The Clinton Engineer Works occupied about 59,000 acres along the Clinch River in eastern Tennessee, west of Knoxville.",
+        "start": 41,
+        "end": 159,
+        "page": 1,
+        "document_id": "doc_95f804d1f950a0d25a53",
+        "document": "04-oak-ridge.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_2b99517dd06a9d268ad7",
+        "text": "About 1,000 families were moved off the land.",
+        "start": 368,
+        "end": 413,
+        "page": 1,
+        "document_id": "doc_95f804d1f950a0d25a53",
+        "document": "04-oak-ridge.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Clinton Engineer Works occupied about 59,000 acres along the Clinch River in eastern Tennessee, west of Knoxville.",
+    "evidence_status": "source-linked",
+    "id": "claim_881f1b0aa8e67a5c2575",
+    "rejected": false
+  },
+  {
+    "subject": "land",
+    "predicate": "was occupied by",
+    "object": "Clinton Engineer Works",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_bf0300e08cbffb49a43e",
+        "text": "The Clinton Engineer Works occupied about 59,000 acres along the Clinch River in eastern Tennessee, west of Knoxville.",
+        "start": 41,
+        "end": 159,
+        "page": 1,
+        "document_id": "doc_95f804d1f950a0d25a53",
+        "document": "04-oak-ridge.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Clinton Engineer Works occupied about 59,000 acres along the Clinch River in eastern Tennessee, west of Knoxville.",
+    "evidence_status": "source-linked",
+    "id": "claim_635d7e83f79d0dc26bdc",
+    "rejected": false
+  },
+  {
+    "subject": "45,000 workers",
+    "predicate": "worked at",
+    "object": "Hanford Engineer Works",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_753f1e2ae245d68398f3",
+        "text": "The site was named the Hanford Engineer Works.",
+        "start": 2319,
+        "end": 2365,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_b92ec5b8ec1da00d5ab2",
+        "text": "At the peak of construction in 1944 about 45,000 workers lived in a temporary camp at Hanford, and the town of Richland was rebuilt to house the operating staff.",
+        "start": 2366,
+        "end": 2527,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The site was named the Hanford Engineer Works.",
+    "evidence_status": "source-linked",
+    "id": "claim_0d1c1310332a51017559",
+    "rejected": false
+  },
+  {
+    "subject": "temporary camp at Hanford",
+    "predicate": "was located at",
+    "object": "Hanford Engineer Works",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_753f1e2ae245d68398f3",
+        "text": "The site was named the Hanford Engineer Works.",
+        "start": 2319,
+        "end": 2365,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_b92ec5b8ec1da00d5ab2",
+        "text": "At the peak of construction in 1944 about 45,000 workers lived in a temporary camp at Hanford, and the town of Richland was rebuilt to house the operating staff.",
+        "start": 2366,
+        "end": 2527,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The site was named the Hanford Engineer Works.",
+    "evidence_status": "source-linked",
+    "id": "claim_7d735f49dc14d9a1555c",
+    "rejected": false
+  },
+  {
+    "subject": "Allied armies",
+    "predicate": "advanced through",
+    "object": "Germany",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_7c6e9087d73f96f7bc71",
+        "text": "Alsos teams followed the Allied armies through Italy, France and Germany.",
+        "start": 2260,
+        "end": 2333,
+        "page": 1,
+        "document_id": "doc_61775be38bd5fc957703",
+        "document": "07-allies-and-espionage.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Alsos teams followed the Allied armies through Italy, France and Germany.",
+    "evidence_status": "source-linked",
+    "id": "claim_f12782f50fb1c9457af2",
+    "rejected": false
+  },
+  {
+    "subject": "American officials",
+    "predicate": "curtailed cooperation with",
+    "object": "Britain",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_98da35dfe2e6a65f3d44",
+        "text": "After the United States entered the war, American officials were at first reluctant to share information, and cooperation almost stopped in early 1943.",
+        "start": 302,
+        "end": 453,
+        "page": 1,
+        "document_id": "doc_61775be38bd5fc957703",
+        "document": "07-allies-and-espionage.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_7488c63eceb8e813efe1",
+        "text": "Winston Churchill and Franklin D. Roosevelt restored the partnership with the Quebec Agreement, which they signed on 19 August 1943.",
+        "start": 455,
+        "end": 587,
+        "page": 1,
+        "document_id": "doc_61775be38bd5fc957703",
+        "document": "07-allies-and-espionage.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "After the United States entered the war, American officials were at first reluctant to share information, and cooperation almost stopped in early 1943.",
+    "evidence_status": "source-linked",
+    "id": "claim_e8d57356e12920714b0a",
+    "rejected": false
+  },
+  {
+    "subject": "Army budget",
+    "predicate": "belonged to",
+    "object": "Army",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_db69160b16f8f595d254",
+        "text": "The money was hidden in the Army's budget under vague headings, and only a handful of members of Congress were told what it was for.",
+        "start": 3808,
+        "end": 3940,
         "page": 1,
         "document_id": "doc_0859dc7c98552e2a39ba",
         "document": "02-organization.txt",
         "status": "source-linked"
       }
     ],
+    "source": "The money was hidden in the Army's budget under vague headings, and only a handful of members of Congress were told what it was for.",
+    "evidence_status": "source-linked",
+    "id": "claim_a67803dfef741a21e401",
+    "rejected": false
+  },
+  {
+    "subject": "group led by Emilio Segrè",
+    "predicate": "found isotope in",
+    "object": "Plutonium",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_e5eeaa1c3fa246609868",
+        "text": "In 1944 the group led by Emilio Segrè found that plutonium made in reactors contained plutonium-240, an isotope that fissions spontaneously.",
+        "start": 1665,
+        "end": 1805,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "In 1944 the group led by Emilio Segrè found that plutonium made in reactors contained plutonium-240, an isotope that fissions spontaneously.",
+    "evidence_status": "source-linked",
+    "id": "claim_366951124e18103ee7a5",
+    "rejected": false
+  },
+  {
+    "subject": "surrender of Japan",
+    "predicate": "was signed in",
+    "object": "September 1945",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_abddabb810ffd10ad4f2",
+        "text": "The formal surrender was signed aboard the battleship USS Missouri in Tokyo Bay on 2 September 1945.",
+        "start": 3915,
+        "end": 4015,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      }
+    ],
     "source": "The formal surrender was signed aboard the battleship USS Missouri in Tokyo Bay on 2 September 1945.",
     "evidence_status": "source-linked",
-    "id": "claim_ec2d9ceb21c7be79b8c9",
+    "id": "claim_772deec0a5a959918f9d",
+    "rejected": false
+  },
+  {
+    "subject": "Emperor Hirohito",
+    "predicate": "announced surrender of",
+    "object": "Japan",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_6a10862094f282d429ce",
+        "text": "Emperor Hirohito announced the surrender of Japan in a radio broadcast on 15 August 1945.",
+        "start": 3825,
+        "end": 3914,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Emperor Hirohito announced the surrender of Japan in a radio broadcast on 15 August 1945.",
+    "evidence_status": "source-linked",
+    "id": "claim_dbf7045f8d5469605114",
+    "rejected": false
+  },
+  {
+    "subject": "Espionage",
+    "predicate": "saved time for",
+    "object": "Soviet Union",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c3bc274e11ec8a72b527",
+        "text": "Historians generally conclude that espionage saved the Soviet programme one to two years.",
+        "start": 4540,
+        "end": 4629,
+        "page": 1,
+        "document_id": "doc_61775be38bd5fc957703",
+        "document": "07-allies-and-espionage.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Historians generally conclude that espionage saved the Soviet programme one to two years.",
+    "evidence_status": "source-linked",
+    "id": "claim_1d93dd1f109494198e40",
+    "rejected": false
+  },
+  {
+    "subject": "laboratory of Ernest Lawrence at Berkeley",
+    "predicate": "belonged to",
+    "object": "Ernest Lawrence",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_a892462a336f1935abe7",
+        "text": "Los Alamos National Laboratory, Oak Ridge National Laboratory and Argonne National Laboratory grew out of the wartime sites, and the laboratory of Ernest Lawrence at Berkeley became the Lawrence Berkeley National Laboratory.",
+        "start": 4196,
+        "end": 4420,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Los Alamos National Laboratory, Oak Ridge National Laboratory and Argonne National Laboratory grew out of the wartime sites, and the laboratory of Ernest Lawrence at Berkeley became the Lawrence Berkeley National Laboratory.",
+    "evidence_status": "source-linked",
+    "id": "claim_4b46bfcb38f543b98204",
+    "rejected": false
+  },
+  {
+    "subject": "Lawrence Berkeley National Laboratory",
+    "predicate": "located in",
+    "object": "Berkeley",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_a892462a336f1935abe7",
+        "text": "Los Alamos National Laboratory, Oak Ridge National Laboratory and Argonne National Laboratory grew out of the wartime sites, and the laboratory of Ernest Lawrence at Berkeley became the Lawrence Berkeley National Laboratory.",
+        "start": 4196,
+        "end": 4420,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Los Alamos National Laboratory, Oak Ridge National Laboratory and Argonne National Laboratory grew out of the wartime sites, and the laboratory of Ernest Lawrence at Berkeley became the Lawrence Berkeley National Laboratory.",
+    "evidence_status": "source-linked",
+    "id": "claim_26792f3fddc1828c83f5",
+    "rejected": false
+  },
+  {
+    "subject": "Robert Serber",
+    "predicate": "gave",
+    "object": "introductory lectures",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_f885177b861200cc4fe1",
+        "text": "Robert Serber gave a series of introductory lectures to new arrivals in April 1943, and the lectures were printed as the Los Alamos Primer.",
+        "start": 1011,
+        "end": 1150,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Robert Serber gave a series of introductory lectures to new arrivals in April 1943, and the lectures were printed as the Los Alamos Primer.",
+    "evidence_status": "source-linked",
+    "id": "claim_094f1002cfc24828c12c",
+    "rejected": false
+  },
+  {
+    "subject": "Manhattan Project workers",
+    "predicate": "learned purpose after",
+    "object": "bombing of Hiroshima",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_b845a416eb96bf112802",
+        "text": "Most of the people who worked on the project did not learn its purpose until the bombing of Hiroshima was announced.",
+        "start": 2950,
+        "end": 3066,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Most of the people who worked on the project did not learn its purpose until the bombing of Hiroshima was announced.",
+    "evidence_status": "source-linked",
+    "id": "claim_f0678ff66936fead0fd4",
+    "rejected": false
+  },
+  {
+    "subject": "Manhattan Project workers",
+    "predicate": "worked under",
+    "object": "compartmentalisation",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_e72cb13485839a6d729a",
+        "text": "Groves insisted on compartmentalisation, under which workers were told only what they needed to know to do their own jobs.",
+        "start": 2827,
+        "end": 2949,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Groves insisted on compartmentalisation, under which workers were told only what they needed to know to do their own jobs.",
+    "evidence_status": "source-linked",
+    "id": "claim_b6090420e07e986a7d98",
+    "rejected": false
+  },
+  {
+    "subject": "Richland",
+    "predicate": "housed staff for",
+    "object": "Hanford Engineer Works",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_753f1e2ae245d68398f3",
+        "text": "The site was named the Hanford Engineer Works.",
+        "start": 2319,
+        "end": 2365,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_b92ec5b8ec1da00d5ab2",
+        "text": "At the peak of construction in 1944 about 45,000 workers lived in a temporary camp at Hanford, and the town of Richland was rebuilt to house the operating staff.",
+        "start": 2366,
+        "end": 2527,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The site was named the Hanford Engineer Works.",
+    "evidence_status": "source-linked",
+    "id": "claim_43024f325b3a4c02e564",
+    "rejected": false
+  },
+  {
+    "subject": "United States Treasury",
+    "predicate": "lent silver to",
+    "object": "Manhattan Project",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_3efd27b3486e6032f3f0",
+        "text": "Copper was scarce in wartime, so the United States Treasury lent the project about 14,700 tons of silver to wind the magnet coils.",
+        "start": 1341,
+        "end": 1471,
+        "page": 1,
+        "document_id": "doc_95f804d1f950a0d25a53",
+        "document": "04-oak-ridge.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Copper was scarce in wartime, so the United States Treasury lent the project about 14,700 tons of silver to wind the magnet coils.",
+    "evidence_status": "source-linked",
+    "id": "claim_f32f915f6bc06e8e2882",
+    "rejected": false
+  },
+  {
+    "subject": "hearing",
+    "predicate": "concerned",
+    "object": "J. Robert Oppenheimer",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_bb7f91e2c7d3e77b976b",
+        "text": "In 1954, after a hearing before a board of the Atomic Energy Commission, the security clearance of J. Robert Oppenheimer was revoked.",
+        "start": 3844,
+        "end": 3977,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_edbd11d6996353720070",
+        "text": "Edward Teller testified against Oppenheimer at the hearing.",
+        "start": 3978,
+        "end": 4037,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "In 1954, after a hearing before a board of the Atomic Energy Commission, the security clearance of J. Robert Oppenheimer was revoked.",
+    "evidence_status": "source-linked",
+    "id": "claim_09fe2c3b8fc543138543",
+    "rejected": false
+  },
+  {
+    "subject": "gun-type weapon",
+    "predicate": "used in",
+    "object": "Little Boy",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_cd53827cdce93d414fb7",
+        "text": "The first design was a gun-type weapon, in which one piece of fissile material is fired down a gun barrel into another piece to form a critical mass.",
+        "start": 1415,
+        "end": 1564,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_1411ed4e9b4a24080742",
+        "text": "The laboratory planned a uranium gun, later called Little Boy, and a plutonium gun called Thin Man.",
+        "start": 1565,
+        "end": 1664,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The first design was a gun-type weapon, in which one piece of fissile material is fired down a gun barrel into another piece to form a critical mass.",
+    "evidence_status": "source-linked",
+    "id": "claim_f8ca39b532c020910788",
+    "rejected": false
+  },
+  {
+    "subject": "installations of the Manhattan Project",
+    "predicate": "part of",
+    "object": "Manhattan Project",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_38625ce8261511d2aff7",
+        "text": "The installations of the Manhattan Project became permanent institutions.",
+        "start": 4122,
+        "end": 4195,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The installations of the Manhattan Project became permanent institutions.",
+    "evidence_status": "source-linked",
+    "id": "claim_c56dae803769f3a8ee79",
+    "rejected": false
+  },
+  {
+    "subject": "plutonium-240",
+    "predicate": "isotope of",
+    "object": "Plutonium",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_e5eeaa1c3fa246609868",
+        "text": "In 1944 the group led by Emilio Segrè found that plutonium made in reactors contained plutonium-240, an isotope that fissions spontaneously.",
+        "start": 1665,
+        "end": 1805,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "In 1944 the group led by Emilio Segrè found that plutonium made in reactors contained plutonium-240, an isotope that fissions spontaneously.",
+    "evidence_status": "source-linked",
+    "id": "claim_8d9856c71bd463de47f0",
+    "rejected": false
+  },
+  {
+    "subject": "scientists of the Manhattan Project",
+    "predicate": "worked on",
+    "object": "Manhattan Project",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_c88c0d28104081a0f283",
+        "text": "Many of the project's scientists turned to public debate.",
+        "start": 3037,
+        "end": 3094,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Many of the project's scientists turned to public debate.",
+    "evidence_status": "source-linked",
+    "id": "claim_5c4d54431884f6cd1c53",
+    "rejected": false
+  },
+  {
+    "subject": "public maps",
+    "predicate": "omitted",
+    "object": "Oak Ridge",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_8a6e8a7dbba7ac2e817b",
+        "text": "Oak Ridge grew to about 75,000 residents by 1945, and none of the three towns appeared on public maps.",
+        "start": 2676,
+        "end": 2778,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Oak Ridge grew to about 75,000 residents by 1945, and none of the three towns appeared on public maps.",
+    "evidence_status": "source-linked",
+    "id": "claim_3d886c83c7da157dd9c9",
     "rejected": false
   },
   {
@@ -20918,6 +21889,29 @@
     "source": "After Roosevelt died on 12 April 1945, Henry Stimson briefed the new president, Harry S. Truman, who as vice president had not been told about the bomb.",
     "evidence_status": "source-linked",
     "id": "claim_bd917debd3e54263a07e",
+    "rejected": false
+  },
+  {
+    "subject": "DuPont",
+    "predicate": "operated",
+    "object": "Hanford Engineer Works",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_8cb03afc970304c56e45",
+        "text": "The DuPont company designed, built and operated the plutonium works at Hanford, and accepted a fee of one dollar.",
+        "start": 1769,
+        "end": 1882,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The DuPont company designed, built and operated the plutonium works at Hanford, and accepted a fee of one dollar.",
+    "evidence_status": "source-linked",
+    "id": "claim_e253f115b82ed9b7c9af",
     "rejected": false
   },
   {
@@ -20958,16 +21952,6 @@
         "page": 1,
         "document_id": "doc_459e76bbef83a6aa56b4",
         "document": "05-chicago-and-hanford.txt",
-        "status": "source-linked"
-      },
-      {
-        "id": "passage_f6fbbf67fb57e76c3f7b",
-        "text": "The Hanford Engineer Works on the Columbia River in Washington State, selected in January 1943, produced plutonium.",
-        "start": 2435,
-        "end": 2550,
-        "page": 1,
-        "document_id": "doc_0859dc7c98552e2a39ba",
-        "document": "02-organization.txt",
         "status": "source-linked"
       }
     ],
@@ -21033,39 +22017,6 @@
     "rejected": false
   },
   {
-    "subject": "electromagnetic separation of uranium-235",
-    "predicate": "enriches",
-    "object": "fissile uranium-235",
-    "inferred": true,
-    "method": "llm_within",
-    "evidence": [
-      {
-        "id": "passage_c592a49f427306f7f3cf",
-        "text": "The purpose of Oak Ridge was to enrich uranium, that is, to raise the proportion of fissile uranium-235 above the 0.7 percent found in natural uranium.",
-        "start": 629,
-        "end": 780,
-        "page": 1,
-        "document_id": "doc_95f804d1f950a0d25a53",
-        "document": "04-oak-ridge.txt",
-        "status": "source-linked"
-      },
-      {
-        "id": "passage_ec5d5ea804686ab47432",
-        "text": "Ernest Lawrence at Berkeley pursued the electromagnetic separation of uranium-235.",
-        "start": 3929,
-        "end": 4011,
-        "page": 1,
-        "document_id": "doc_89369284cd887ecd7649",
-        "document": "01-origins.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The purpose of Oak Ridge was to enrich uranium, that is, to raise the proportion of fissile uranium-235 above the 0.7 percent found in natural uranium.",
-    "evidence_status": "source-linked",
-    "id": "claim_68acb1b3aef948ccc6aa",
-    "rejected": false
-  },
-  {
     "subject": "material for the Cold War arsenal",
     "predicate": "intended for",
     "object": "Cold War arsenal",
@@ -21086,6 +22037,52 @@
     "source": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
     "evidence_status": "source-linked",
     "id": "claim_3cb04beb6744a8c1ccd4",
+    "rejected": false
+  },
+  {
+    "subject": "Hanford plants",
+    "predicate": "same as",
+    "object": "plants at Hanford",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_2e1672e4bd99d1da2e8b",
+        "text": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
+        "start": 4421,
+        "end": 4542,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
+    "evidence_status": "source-linked",
+    "id": "claim_3a232fbac2fd3610e854",
+    "rejected": false
+  },
+  {
+    "subject": "Oak Ridge plants",
+    "predicate": "same as",
+    "object": "plants at Oak Ridge",
+    "inferred": true,
+    "method": "llm_within",
+    "evidence": [
+      {
+        "id": "passage_2e1672e4bd99d1da2e8b",
+        "text": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
+        "start": 4421,
+        "end": 4542,
+        "page": 1,
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
+    "evidence_status": "source-linked",
+    "id": "claim_1feb0bb6901e4cfa8464",
     "rejected": false
   },
   {

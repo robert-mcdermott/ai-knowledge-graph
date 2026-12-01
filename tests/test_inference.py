@@ -292,3 +292,66 @@ def test_a_passage_supports_a_claim_about_an_entity_named_in_the_sentence_before
     # "Her" in the notebooks passage reaches the sentence before; the shed passage is far from any mention of her.
     assert [(t["subject"], t["object"]) for t in out["llm_hub"]] == [("laboratory notebooks", "Marie Curie")]
     assert out["llm_hub"][0]["evidence"][0]["id"] == "p_notebooks"
+
+
+# --- Isolated groups are linked from the passages they were extracted from ------------------------
+
+def sentence(pid, start, text):
+    return {**passage(pid, text), "start": start, "end": start + len(text)}
+
+
+OPENING = sentence("s0", 0, "The Apollo program landed the first people on the Moon.")
+GEMINI = sentence("s1", 60, "Project Gemini tested the docking that Apollo would depend on.")
+TWELVE = sentence("s2", 130, "Apollo 12 landed near the Surveyor 3 probe.")
+COFFEE = sentence("s3", 180, "Coffee is grown in Brazil.")
+ISLANDS = [T("Apollo program", "landed people on", "Moon", evidence=[OPENING]),
+           T("Project Gemini", "tested", "docking", evidence=[GEMINI]),
+           T("Apollo program", "followed", "Project Gemini", evidence=[GEMINI]),
+           T("Apollo 12", "landed near", "Surveyor 3", evidence=[TWELVE]),
+           T("coffee", "grown in", "Brazil")]  # a group with no passage cannot be grounded
+
+
+def grounded(reply, monkeypatch):
+    model = Checker(reply)
+    monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg: model))
+    graph = {}
+    for t in ISLANDS:
+        graph.setdefault(t["subject"], set()).add(t["object"])
+    found, unlinked = es._infer_grounded_bridges(ISLANDS, _identify_communities(graph), es._degrees(ISLANDS), {})
+    return found, unlinked, model
+
+
+def test_an_isolated_group_is_linked_through_the_passages_that_name_both_ends(monkeypatch):
+    found, unlinked, model = grounded(
+        '[{"subject": "Apollo 12", "predicate": "was mission of", "object": "Apollo program", "source_ids": ["P1", "P3"]}]',
+        monkeypatch)
+    assert [(t["subject"], t["predicate"], t["object"], t["method"]) for t in found] == [
+        ("Apollo 12", "was mission of", "Apollo program", "llm_bridge")]
+    assert found[0]["evidence"] == [OPENING, TWELVE] and found[0]["inferred"] and found[0]["evidence_status"] == "source-linked"
+    assert [sorted(g) for g in unlinked] == [["Brazil", "coffee"]]  # left for the name-only bridge
+    shown = model.prompts[0]
+    # The group's sentence, its neighbour and the document's opening are shown; the group with no passage is not.
+    assert f"[P1] {OPENING['text']}" in shown and f"[P3] {TWELVE['text']}" in shown and "coffee" not in shown
+    assert "entities: Apollo 12; Surveyor 3" in shown and "Apollo program" in shown.split("candidates:")[1]
+    # The usual check then gives a second opinion, shown only the passages the proposal cited.
+    for verdict, kept in (("true", found), ("false", [])):
+        second = Checker('{"results": [{"claim": 1, "supported": ' + verdict + ', "source_ids": ["P1", "P2"]}]}')
+        monkeypatch.setattr(es.LLMClient, "from_config", classmethod(lambda cls, cfg, second=second: second))
+        checked = es.check_proposals({"llm_bridge": list(found), "llm_hub": [], "llm_within": []}, ISLANDS, {})
+        assert checked["llm_bridge"] == kept
+        assert f"[P1] {OPENING['text']}" in second.prompts[0] and GEMINI["text"] not in second.prompts[0]
+
+
+def test_a_grounded_link_must_cite_passages_that_name_both_entities(monkeypatch):
+    for reply in (
+        # the cited sentence does not name the Apollo program, and "Apollo" alone is not enough
+        '[{"subject": "Apollo 12", "predicate": "was mission of", "object": "Apollo program", "source_ids": ["P3"]}]',
+        '[{"subject": "Apollo 12", "predicate": "was mission of", "object": "Apollo program", "source_ids": ["P9"]}]',
+        '[{"subject": "Apollo 12", "predicate": "was mission of", "object": "Apollo program"}]',
+        '[{"subject": "Apollo 12", "predicate": "related to", "object": "Apollo program", "source_ids": ["P1", "P3"]}]',
+        '[{"subject": "Apollo 12", "predicate": "visited", "object": "Surveyor 3", "source_ids": ["P3"]}]',  # both in the group
+        '[{"subject": "Apollo 12", "predicate": "orbited", "object": "Mars", "source_ids": ["P3"]}]',
+        "not json", RuntimeError("down"),
+    ):
+        found, unlinked, _ = grounded(reply, monkeypatch)
+        assert found == [] and len(unlinked) == 2

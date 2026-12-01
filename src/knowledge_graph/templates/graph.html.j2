@@ -518,7 +518,7 @@ const KG = {{ data_json }};
   // What a reader needs to know about an inferred relationship, not the name of the method.
   const METHOD_LABEL = { llm_bridge: 'inferred', llm_hub: 'inferred', llm_within: 'inferred', taxonomy: 'from the name',
                          transitive: 'by chain', lexical: 'similar name' };
-  const METHOD_HELP = { llm_bridge: 'Proposed by a model to connect a separate group of entities',
+  const METHOD_HELP = { llm_bridge: 'Proposed by a model to connect a separate group of entities, from the passages around it',
                         llm_hub: 'Proposed by a model between central entities',
                         llm_within: 'Proposed by a model between entities with similar names',
                         taxonomy: 'Follows from the names: one name contains the other',

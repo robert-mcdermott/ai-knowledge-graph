@@ -1,37 +1,46 @@
 {
   "community_names": {
-    "0": "Fin del emirato nazarí",
-    "1": "Difusión histórica de la Alhambra",
-    "2": "Palacios nazaríes y patios",
-    "3": "Generalife y patrimonio UNESCO",
-    "4": "Origen nazarí alhambra",
-    "5": "Alcazaba y Torre Vela",
+    "0": "Alhambra patrimonial y literaria",
+    "1": "Palacio renacentista cristiano",
+    "2": "Generalife y agua nazarí",
+    "3": "Comares y Leones",
+    "4": "Muhammad I fundador nazarí",
+    "5": "Fortaleza de la Alcazaba",
     "6": "Fuente de los Leones",
     "7": "Restauraciones del siglo XIX",
-    "8": "Cúpula y paraíso islámico"
+    "8": "Cúpula de madera islámica"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Fin del emirato nazarí",
+      "name": "Alhambra patrimonial y literaria",
       "top": [
-        "Boabdil",
-        "Granada",
-        "Reyes Católicos"
+        "Alhambra",
+        "Cuentos de la Alhambra",
+        "UNESCO"
       ]
     },
     {
       "id": 1,
-      "name": "Difusión histórica de la Alhambra",
+      "name": "Palacio renacentista cristiano",
       "top": [
-        "Alhambra",
-        "Cuentos de la Alhambra",
-        "Washington Irving"
+        "Boabdil",
+        "palacio renacentista de la Alhambra",
+        "Reyes Católicos"
       ]
     },
     {
       "id": 2,
-      "name": "Palacios nazaríes y patios",
+      "name": "Generalife y agua nazarí",
+      "top": [
+        "Generalife",
+        "Granada",
+        "sultanes nazaríes"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Comares y Leones",
       "top": [
         "Palacio de Comares",
         "Muhammad V",
@@ -39,26 +48,17 @@
       ]
     },
     {
-      "id": 3,
-      "name": "Generalife y patrimonio UNESCO",
-      "top": [
-        "Generalife",
-        "Patronato de la Alhambra y Generalife",
-        "Acequia Real"
-      ]
-    },
-    {
       "id": 4,
-      "name": "Origen nazarí alhambra",
+      "name": "Muhammad I fundador nazarí",
       "top": [
         "Muhammad I",
         "construcción del recinto actual de la Alhambra",
-        "1238"
+        "dinastía nazarí"
       ]
     },
     {
       "id": 5,
-      "name": "Alcazaba y Torre Vela",
+      "name": "Fortaleza de la Alcazaba",
       "top": [
         "Alcazaba",
         "Torre de la Vela",
@@ -83,13 +83,13 @@
     },
     {
       "id": 8,
-      "name": "Cúpula y paraíso islámico",
+      "name": "Cúpula de madera islámica",
       "top": [
         "cúpula de madera del Salón de Embajadores",
         "siete cielos del paraíso islámico"
       ]
     }
   ],
-  "generated": "2026-11-30 23:30",
+  "generated": "2026-12-01 01:03",
   "model": "deepseek-v4.1-flash:cloud"
 }

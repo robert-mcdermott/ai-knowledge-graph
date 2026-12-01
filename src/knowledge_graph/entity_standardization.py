@@ -628,7 +628,10 @@ def infer_relationships(triples, config):
     candidates: dict[str, list] = {m: [] for m in INFERENCE_PRIORITY}
     if inf_cfg.get("use_llm_for_inference", True):
         if inf_cfg.get("llm_bridge", True):
-            candidates["llm_bridge"] = _infer_bridges_with_llm(valid_triples, communities, degree, config)
+            grounded, unlinked = _infer_grounded_bridges(valid_triples, communities, degree, config)
+            main = max(communities, key=len) if communities else set()
+            candidates["llm_bridge"] = grounded + (
+                _infer_bridges_with_llm(valid_triples, [main] + unlinked, degree, config) if unlinked else [])
         if inf_cfg.get("llm_hub", True):
             candidates["llm_hub"] = _infer_hub_relationships_with_llm(valid_triples, degree, config)
         candidates["llm_within"] = _infer_within_community_relationships(valid_triples, communities, config)
@@ -887,6 +890,10 @@ def check_proposals(candidates, triples, config):
         for proposal in candidates[method]:
             if proposal["subject"] == proposal["object"] or _pair_key(proposal["subject"], proposal["object"]) in connected:
                 continue  # would be dropped anyway; do not spend a request on it
+            if proposal.get("evidence"):
+                # Proposed from passages it already cites: the check is a second opinion on those alone.
+                pending.append((method, proposal, [(p.get("id") or p["text"], p) for p in proposal["evidence"]]))
+                continue
             pending.append((method, proposal, _passages_for(proposal, index)))
     supported = {method: [] for method in LLM_METHODS}
     system_prompt = system_prompt_for("support_check_system", config)
@@ -930,6 +937,9 @@ def check_proposals(candidates, triples, config):
             evidence = [dict(passages[i]) for i in cited]
             proposal.update(evidence=evidence, source=evidence[0]["text"], evidence_status="source-linked")
             supported[method].append(proposal)
+    for method, proposal, _ in pending:
+        if not any(proposal is kept for kept in supported[method]):
+            log.debug(f"Unsupported ({method}): {proposal['subject']} | {proposal['predicate']} | {proposal['object']}")
     kept_total = sum(len(v) for v in supported.values())
     log.info(f"Checked {len(pending)} proposed relationships against their source passages: "
              f"kept {kept_total}, dropped {len(pending) - kept_total} without support")
@@ -962,7 +972,7 @@ def _infer_bridges_with_llm(triples, communities, degree, config):
         log.info("Only one connected component found, skipping LLM bridging")
         return []
     inf_cfg = config.get("inference", {})
-    max_components = int(inf_cfg.get("max_bridge_components", 20))
+    max_components = int(inf_cfg.get("max_bridge_components", 40))
     per_call = max(1, int(inf_cfg.get("bridge_groups_per_call", 5)))
 
     ordered = sorted(communities, key=len, reverse=True)
@@ -986,6 +996,129 @@ def _infer_bridges_with_llm(triples, communities, degree, config):
         new_triples.extend(found)
     log.info(f"LLM bridging proposed {len(new_triples)} relationships for {len(others)} isolated components")
     return new_triples
+
+
+_BRIDGE_PASSAGES = 8      # passages shown for one isolated group, neighbours included
+_BRIDGE_CANDIDATES = 12   # entities from the rest of the graph offered as possible links
+
+
+def _infer_grounded_bridges(triples, communities, degree, config):
+    """Link isolated groups to the main graph from the passages they were extracted from.
+
+    A group is usually isolated because the sentence that ties it to the rest named the other
+    side with a pronoun or in the sentence before. So each group is shown to the model with its
+    own passages, the passages next to them, and the main-graph entities those passages name or
+    sit beside. A proposal must cite passages that between them name both entities; they become the
+    claim's evidence, and :func:`check_proposals` then asks for a second opinion on those passages alone. Groups with no nearby main-graph entity are left to
+    :func:`_infer_bridges_with_llm`. Returns ``(proposals, groups still unlinked)``.
+    """
+    index = _passage_index(triples)
+    ordered = sorted(communities, key=lambda c: (-len(c), sorted(c)))
+    if len(ordered) <= 1 or not index:
+        return [], ordered[1:]
+    inf_cfg = config.get("inference", {})
+    main, others = ordered[0], ordered[1:1 + int(inf_cfg.get("max_bridge_components", 40))]
+    per_call = max(1, int(inf_cfg.get("bridge_groups_per_call", 5)))
+    by_document = defaultdict(dict)
+    for passages in index.values():
+        for key, passage in passages.items():
+            if isinstance(passage.get("start"), int) and passage.get("document_id"):
+                by_document[passage["document_id"]][key] = passage
+    sequence = {doc: sorted(found.items(), key=lambda kv: kv[1]["start"]) for doc, found in by_document.items()}
+
+    def context(group):
+        own = {key: p for name in sorted(group) for key, p in index.get(name, {}).items()}
+        shown = dict(list(own.items())[:_BRIDGE_PASSAGES // 2])
+        for passage in list(shown.values()):  # the sentence before and after each one
+            line = sequence.get(passage.get("document_id"), [])
+            at = next((i for i, (_, p) in enumerate(line) if p is passage or p.get("id") == passage.get("id")), None)
+            for i in ([] if at is None else (at - 1, at + 1)):
+                if 0 <= i < len(line) and len(shown) < _BRIDGE_PASSAGES:
+                    shown.setdefault(*line[i])
+        # The opening sentence of a document usually says what it is about, and a group is often
+        # tied to the rest only through that subject ("Apollo 12" to "the Apollo program").
+        for document in dict.fromkeys(p.get("document_id") for p in own.values()):
+            if sequence.get(document):
+                shown.setdefault(*sequence[document][0])
+        return shown
+
+    def named_in(name, passage):
+        return len(name) >= 3 and re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", passage["text"].casefold())
+
+    def grounded(name, cited):
+        """A cited passage names the entity in full, or is one a claim about it was drawn from."""
+        return any(key in index.get(name, {}) or named_in(name, passage) for key, passage in cited)
+
+    def candidates(shown):
+        text = " ".join(p["text"] for p in shown.values()).casefold()
+        scored = []
+        for name in main:
+            named = len(name) >= 3 and re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", text)
+            beside = any(key in shown for key in index.get(name, {}))
+            if named or beside:
+                scored.append((0 if named else 1, -degree.get(name, 0), name))
+        return [name for _, _, name in sorted(scored)[:_BRIDGE_CANDIDATES]]
+
+    prepared, unlinked = [], list(ordered[1 + len(others):])
+    for group in others:
+        shown = context(group)
+        offered = candidates(shown) if shown else []
+        if offered:
+            prepared.append((group, shown, offered))
+        else:
+            unlinked.append(group)
+
+    known = _known_entities(triples)
+    system_prompt = system_prompt_for("grounded_bridge_system", config)
+    proposals = []
+    for start in range(0, len(prepared), per_call):
+        batch = prepared[start:start + per_call]
+        labels, passages = {}, {}
+        for _, shown, _ in batch:
+            for key, passage in sorted(shown.items(), key=lambda kv: (kv[1].get("document_id") or "", kv[1].get("start") or 0)):
+                if key not in labels:
+                    labels[key] = f"P{len(labels) + 1}"
+                    passages[labels[key]] = (key, passage)
+        passages_text = "\n".join(f"[{label}] {passage['text']}" for label, (_, passage) in passages.items())
+        groups_text = "\n".join(
+            f"Group {n}:\n  entities: {'; '.join(sorted(group, key=lambda e: (-degree.get(e, 0), e))[:8])}\n"
+            f"  candidates: {'; '.join(offered)}\n  passages: {', '.join(labels[k] for k in shown)}"
+            for n, (group, shown, offered) in enumerate(batch, start=1))
+        try:
+            reply = LLMClient.from_config(config).complete(
+                prompt_factory.get_prompt("grounded_bridge_user", passages_text, groups_text), system_prompt)
+            parsed = extract_json_from_text(reply, expect="array") or []
+        except Exception as e:  # optional phase: never abort the run
+            log.error(f"Error linking isolated groups from their passages: {e}")
+            parsed = []
+        linked = set()
+        for item in parsed:
+            if not (isinstance(item, dict) and all(isinstance(item.get(k), str) and item[k].strip() for k in REQUIRED_KEYS)):
+                continue
+            subject, obj = known.get(item["subject"].strip().lower()), known.get(item["object"].strip().lower())
+            ids = item.get("source_ids")
+            if not subject or not obj or subject == obj or not isinstance(ids, list):
+                continue
+            home = next((n for n, (group, _, offered) in enumerate(batch)
+                         if (subject in group and obj in offered) or (obj in group and subject in offered)), None)
+            if home is None or _norm_pred(item["predicate"]) in VAGUE_PREDICATES:
+                log.debug(f"Grounded link not between a group and its candidates: {subject} | {item['predicate']} | {obj}")
+                continue
+            allowed = {labels[key] for key in batch[home][1]}  # only this group's passages count
+            cited = [i for i in dict.fromkeys(ids) if isinstance(i, str) and i in allowed]
+            if not cited or not all(grounded(side, [passages[i] for i in cited]) for side in (subject, obj)):
+                log.debug(f"Grounded link without passages naming both ends: {subject} | {item['predicate']} | {obj} {ids}")
+                continue  # stricter than the usual check: a shared word or a nearby sentence is not enough
+            evidence = [dict(passages[i][1]) for i in cited]
+            qualifiers = {k: item[k] for k in ("polarity", "time", "attribution") if isinstance(item.get(k), str)}
+            proposal = _make_inferred(subject, item["predicate"], obj, "llm_bridge", **qualifiers)
+            proposal.update(evidence=evidence, source=evidence[0]["text"], evidence_status="source-linked")
+            proposals.append(proposal)
+            linked.add(home)
+        unlinked.extend(group for n, (group, _, _) in enumerate(batch) if n not in linked)
+    log.info(f"Proposed {len(proposals)} links for {len(ordered) - 1 - len(unlinked)} of {len(ordered) - 1} "
+             f"isolated groups from their source passages")
+    return proposals, unlinked
 
 
 def _infer_hub_relationships_with_llm(triples, degree, config):

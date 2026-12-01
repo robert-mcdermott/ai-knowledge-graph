@@ -45,8 +45,10 @@ application shows is right and reads well.
 - [x] Explorer: zoom-dependent labels, readable overview, own controls, shape key, relationship filter
 - [x] Detect the language of a text, so a Spanish document is not extracted partly in English
       when `extraction.language` is left on "auto" (five languages; others still need the setting)
-- [ ] Reconnect small groups of entities honestly: DeepSeek's source check leaves 8 to 17
-      separate groups in the larger samples
+- [x] Reconnect small groups of entities honestly: links proposed from the group's own passages and
+      their neighbours, then checked (Manhattan Project 40 groups to 20, Apollo 8 to 5)
+- [ ] The groups still separate: coffee has 13 and the Industrial Revolutions 14, mostly pairs the
+      text never ties to anything else; run the passage step again after the taxonomy rule
 - [ ] Merge claims that say the same thing with different objects across a chunk boundary
       ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit")
 - [x] Library and review flow of `graph-serve` checked on the 640-entity collection: reject,
@@ -108,8 +110,8 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [x] Make inference trustworthy: check each model-proposed claim against the passages about its
       entities, stop the taxonomy rule treating a word after a preposition as the head, and drop
       "is" and "related to" proposals
-- [ ] Give the proposing prompts the passages too, so fewer proposals are wasted, and try a
-      quoted-span requirement for the check
+- [x] Give the bridging prompt the passages, so its proposals start from the text
+- [ ] Do the same for the hub and within-community prompts, and try a quoted-span requirement for the check
 - [ ] Carry the entity names seen so far into each chunk's prompt, so naming stays consistent
       at extraction time
 - [ ] Recompute inference only for the part of the graph a document change touched

@@ -103,6 +103,45 @@ skip a group if no plausible link exists.
 """
 
 
+GROUNDED_BRIDGE_SYSTEM_PROMPT = """
+You connect small isolated groups of entities to the rest of a knowledge graph, using only what
+the source passages say. You never use outside knowledge: a relationship that no passage states
+or clearly implies must not be proposed.
+CRITICAL: predicates MUST be 1-3 words. Subject and object MUST be different entities taken verbatim from the lists given.
+"""
+
+
+def get_grounded_bridge_user_prompt(passages_text, groups_text):
+    return f"""
+A knowledge graph was extracted from the source passages below. Some small groups of entities ended
+up with no link to the rest of the graph, although the passages they come from mention other entities.
+
+Source passages (in reading order; consecutive numbers are usually neighbouring sentences):
+{passages_text}
+
+Isolated groups. Each lists its own entities and candidate entities from the rest of the graph:
+{groups_text}
+
+For each group, find relationships between ONE OF ITS ENTITIES and ONE OF ITS CANDIDATES that a
+passage states or clearly implies. A pronoun or a phrase such as "the mission" or "the program" may
+be resolved from the neighbouring passages. Give at most 2 per group, the most informative first.
+If no passage supports a link for a group, give none for it: an empty answer is correct.
+
+Return ONLY a JSON array. Each item cites every passage the link rests on. Between them the cited
+passages must name BOTH entities, so a link that needs two sentences cites both:
+
+[
+  {{"subject": "entity", "predicate": "landed on", "object": "other entity", "source_ids": ["P3"]}},
+  {{"subject": "entity", "predicate": "was mission of", "object": "other entity", "source_ids": ["P1", "P7"]}},
+  ...
+]
+
+Rules: use the entity names exactly as written above; one end from the group's entities and the other
+from its candidates, in whichever direction reads correctly; predicates are 1-3 words and specific
+(not "related to"); do not invent entity names.
+"""
+
+
 HUB_INFERENCE_SYSTEM_PROMPT = """
 You are an expert in knowledge representation with broad general knowledge.
 Your task is to add well known relationships between the most important entities of a knowledge graph
