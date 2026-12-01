@@ -18,7 +18,7 @@
   new MutationObserver(syncNav).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});
   function evidenceFor(r) { return r.evidence || []; }
   function inspectClaim(id) {
-    const r=relations.find(r=>r.claim_id===id); if(!r) return;
+    const r=relations.find(r=>r.claim_id===id)||facts.find(r=>r.claim_id===id); if(!r) return;
     const t=r.triple||{}, evidence=evidenceFor(r);
     $('evidence-content').innerHTML=(state.selected?`<button class="evidence-link" id="evidence-back">← Back to ${esc(labelOf(state.selected))}</button>`:'')+
       `<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
@@ -162,7 +162,7 @@
   let readerDoc=null;
   function passagesOf(name) {
     const spans=new Map();
-    relations.forEach(r=>evidenceFor(r).forEach(e=>{
+    relations.concat(facts).forEach(r=>evidenceFor(r).forEach(e=>{
       if(e.document!==name||!Number.isInteger(e.start)||!Number.isInteger(e.end))return;
       const key=e.start+':'+e.end; if(!spans.has(key))spans.set(key,{start:e.start,end:e.end,claims:[]});
       if(!spans.get(key).claims.includes(r))spans.get(key).claims.push(r);

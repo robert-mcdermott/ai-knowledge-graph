@@ -63,7 +63,7 @@ def write_csv(triples, path):
 
 
 def _node_attrs(graph_data):
-    return {n["id"]: n for n in graph_data["nodes"]}
+    return {n["id"]: n for n in graph_data["nodes"] + graph_data.get("valueNodes", [])}
 
 
 def _community_names(graph_data):
