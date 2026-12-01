@@ -93,11 +93,17 @@ Use `generate-graph --check` or **Check connection** to make a small uncached re
 Both matter more for correctness than any other setting. These are results from one test, a 700-word
 biography of Marie Curie run through Ollama, read claim by claim against the text:
 
-| Model | Chunk size | Claims | Time | What went wrong |
-|---|---|---|---|---|
-| `deepseek-v4.1-flash:cloud` | 400 words | 92 | 56 s | Nothing found. Told Marie Curie's mother and sister, both named Bronisława, apart. |
-| `gemma4:31b-cloud` | 400 words | 59 | 13 s | Three wrong claims, such as "Marie Curie isolated Radium Institute in Paris". Missed about a third of what DeepSeek found. |
-| `gemma4:31b-cloud` | 100 words | 106 | 22 s | "Curie" became one entity for both the person and the unit of radioactivity. |
+| Model | Chunk size | Claims | Time | Expected facts found | What went wrong |
+|---|---|---|---|---|---|
+| `deepseek-v4.1-flash:cloud` | 400 words | 92 | 56 s | 53 of 55 | Nothing found. Told Marie Curie's mother and sister, both named Bronisława, apart. |
+| `gemma4:31b-cloud` | 400 words | 59 | 13 s | 41 of 55 | Wrong claims such as "Marie Curie isolated Radium Institute in Paris". |
+| `gemma4:31b-cloud` | 100 words | 106 | 22 s | 52 of 55 | Mother and sister merged into one person; "Curie" became one entity for the person and the unit of radioactivity. |
+
+The "expected facts" column comes from `python scripts/evaluate.py <graph.json> data/eval/marie-curie.json`,
+which scores a graph of `data/samples/marie-curie.txt` against a hand-written answer key: 55 facts a
+careful reader would expect, six claims that would be wrong, and two pairs of entities that must stay
+separate. Run it on your own model's output of that text before a large job. It measures coverage of
+known facts and catches known mistakes; it does not prove the other claims are right.
 
 - **Chunk size.** Use 300 to 500 words. In a 100-word chunk a surname or a pronoun often has nothing
   to refer to, so the model either invents a separate entity ("Curie") or attaches the claim to the
