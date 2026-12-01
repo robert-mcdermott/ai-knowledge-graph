@@ -294,8 +294,19 @@ def readable_title(name):
     return " ".join(part[:1].upper() + part[1:] for part in re.split(r"[-_]+", name) if part)
 
 
+MAX_EMBEDDED_TEXT = 2_000_000  # characters of source text a page may carry for the reader
+
+
+def source_texts(workspace):
+    """``[{name, text}]`` for the source reader, or ``[]`` when the documents are too large to embed."""
+    documents = [{"name": d["name"], "text": d["text"]} for d in workspace.get("documents", [])
+                 if isinstance(d.get("text"), str) and d["text"].strip()]
+    return documents if sum(len(d["text"]) for d in documents) <= MAX_EMBEDDED_TEXT else []
+
+
 def attach_workspace(graph_data, workspace):
     from knowledge_graph.workspace import projected_claims
+    graph_data["meta"]["sourceTexts"] = source_texts(workspace)
     graph_data["meta"].update({"workspaceTitle": readable_title(workspace.get("title")), "revision": workspace.get("revision", 0),
                               "views": workspace.get("views", []), "runs": workspace.get("runs", [])[-1:],
                               "sourceDocuments": [{k: d[k] for k in ("id", "name", "hash", "partial") if k in d}

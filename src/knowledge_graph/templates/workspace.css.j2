@@ -34,6 +34,18 @@ body[data-theme=dark] { --accent:#a89bff; --accent-fg:#17132b; --bg:#10121d; --p
 #details .rel .source { margin:3px 0; width:100%; }
 #details .rel .other { min-width:70px; }
 #view-note { min-height:65px; resize:vertical; }
+#reader { top:16px; right:16px; bottom:16px; width:min(560px,calc(100% - 32px)); z-index:27; display:flex; flex-direction:column; max-height:none; }
+#reader.hidden { display:none; }
+#reader h3 { gap:10px; } #reader h3 select { max-width:220px; width:auto; }
+#reader-text { flex:1; overflow:auto; white-space:pre-wrap; font:15px/1.75 Georgia,"Iowan Old Style","Times New Roman",serif; padding:6px 4px 30px; }
+#reader-text mark { background:color-mix(in srgb,var(--accent) 16%,transparent); color:inherit; border-radius:3px; cursor:pointer; padding:1px 0; }
+#reader-text mark:hover { background:color-mix(in srgb,var(--accent) 30%,transparent); }
+#reader-text mark.on { background:color-mix(in srgb,var(--accent) 42%,transparent); outline:1px solid var(--accent); }
+#reader-claims { border:1px solid var(--panel-border); border-radius:9px; background:var(--bg); padding:8px 10px; margin-bottom:8px; max-height:32%; overflow:auto; }
+#reader-claims .claim { display:block; width:100%; text-align:left; border:0; background:none; color:var(--fg); padding:4px 2px; cursor:pointer; font-size:13px; border-radius:6px; }
+#reader-claims .claim:hover { background:var(--panel); }
+#reader-claims .claim i { color:var(--muted); }
+.source-row { display:flex; gap:6px; align-items:stretch; } .source-row .discovery { flex:1; } .source-row .btn { align-self:center; }
 #tour-caption { bottom:20px; left:50%; transform:translateX(-50%); width:min(450px,90%); z-index:26; }
 #tour-caption h3 { margin:0 0 6px; }
 #run-banner { position:absolute; top:12px; left:50%; transform:translateX(-50%); border-radius:8px; padding:6px 12px; font-size:11px; background:#fff4d9; color:#865600; z-index:21; }
@@ -45,6 +57,7 @@ body[data-theme=dark] { --accent:#a89bff; --accent-fg:#17132b; --bg:#10121d; --p
  #discover,#evidence-panel,#stories,#review-panel,#sources-panel,#details,#legend,#stats,#physics,#chat { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:50%; }
  body.chat-open #details { max-height:50%; }
  #tour-caption { top:8px; bottom:auto; }
+ #reader { left:8px; right:8px; top:8px; bottom:8px; width:auto; }
  #details .path-form input { width:60%; } .panel { padding:13px; }
 }
 

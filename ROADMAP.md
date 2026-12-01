@@ -80,8 +80,8 @@ Most claims in the new samples carry a date (57 of 98 for Marie Curie). Use them
 - [ ] Normalize `time` values ("July 1895", "before 1894", "1965 and 1966") to sortable ranges,
       keeping the original text
 - [ ] Time slider in the explorer that shows the graph as of a date, with play/pause
-- [ ] Source reader: the full document with each claim's passage highlighted, using the stored
-      character offsets; clicking a passage selects its claims in the graph
+- [x] Source reader: the full document with each claim's passage highlighted, using the stored
+      character offsets; clicking a passage lists its claims and selects them in the graph
 - [ ] Both work in the offline HTML page
 
 ### 3. Merge suggestions
