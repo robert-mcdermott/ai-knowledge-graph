@@ -2,7 +2,7 @@
 
 Turn documents into a knowledge map you can explore, question, correct, and grow. Use your choice of LLM, keep your collections in local files, and share interactive stories as portable HTML.
 
-[Explore the live examples](https://robert-mcdermott.github.io/ai-knowledge-graph/) · [Workspace guide](docs/WORKSPACES.md) · [Configuration](docs/CONFIGURATION.md) · [Contributing](CONTRIBUTING.md)
+[Explore the live examples](https://robert-mcdermott.github.io/ai-knowledge-graph/) · [Workspace guide](docs/WORKSPACES.md) · [Use from Claude (MCP)](docs/MCP.md) · [Configuration](docs/CONFIGURATION.md) · [Contributing](CONTRIBUTING.md)
 
 ![Knowledge graph example](data/ai-knowledge-graph-example.png)
 
@@ -90,7 +90,19 @@ uv run generate-graph --from-json out/notes.json --output out/notes.html --expor
 uv run graph-chat out/notes.json "What connections does this document describe?"
 ```
 
-Use `generate-graph --help`, `graph-chat --help`, and `graph-serve --help` for every option. `--preview` limits ordinary generation to the first 2,000 characters of the first document; choose a separate output name for that trial.
+Use `generate-graph --help`, `graph-chat --help`, `graph-serve --help`, and `graph-mcp --help` for every option. `--preview` limits ordinary generation to the first 2,000 characters of the first document; choose a separate output name for that trial.
+
+## Use a collection from Claude
+
+`graph-mcp` is an MCP server that lets Claude Code, Claude Desktop and other agents search your collections, trace connections, quote the source passage behind a claim, and add documents. Reading makes no model calls; the agent writes the answer from the claims it retrieves.
+
+```bash
+uv sync --extra mcp
+uv run graph-mcp --graphs data/samples --read-only --check    # what a client would see
+claude mcp add knowledge-graph -- uv run --directory /path/to/ai-knowledge-graph --extra mcp graph-mcp --graphs out
+```
+
+Then ask, for example, "What does my research collection say about radium, and where does it say it?" See the [MCP guide](docs/MCP.md) for Claude Desktop setup, the tool list, and what `--read-only` turns off.
 
 ## Explore, review, and share
 

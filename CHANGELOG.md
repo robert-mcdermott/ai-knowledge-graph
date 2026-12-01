@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `graph-mcp`, an MCP server (the `[mcp]` extra) that lets Claude and other agents use collections: list them, get an overview, search entities and claims, trace a path, read the source passages behind a claim, preview a document, and add one. Read tools make no model calls. `--read-only` removes the write tool and `--check` prints what a client would see. See [docs/MCP.md](docs/MCP.md).
+
 ### Fixed
 
 - Entity standardization no longer applies a model-proposed merge of different people, of a pronoun with a name, or of two entities that a claim relates to each other. In the 0.9.0 Marie Curie sample this had put her mother's and sister's claims on Marie Curie and Jacques Curie's on Pierre Curie. The merge prompt now asks only for spelling variants of the same thing.
