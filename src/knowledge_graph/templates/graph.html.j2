@@ -68,6 +68,8 @@ main { position: relative; flex: 1; min-height: 0; }
 #details h4 { margin: 10px 0 4px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 #details .rel { display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
 #details .rel:hover { background: var(--bg); }
+#details .rel.fact { cursor: default; }
+#details .rel.fact:hover { background: transparent; }
 #details .rel .pred { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 #details .rel .other { font-weight: 550; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 #details #rel-filter { width: 100%; margin: 4px 0 2px; }
@@ -273,6 +275,8 @@ const KG = {{ data_json }};
   // `relations` is every relationship (used by the details panel, paths, stats and exports).
   // `edges` is what is drawn: with collapseParallelEdges, one edge per (from, to) pair with a "+N" badge.
   const relations = KG.edges;
+  // Dated facts: claims whose object is a date, listed on the entity instead of drawn as a node.
+  const facts = KG.facts || [];
   const relationById = new Map(relations.map(r=>[r.id,r]));
   const hiddenRel = new Set();                 // relation ids hidden by the filters
   const relVisible = r => !hiddenRel.has(r.id);
@@ -550,11 +554,16 @@ const KG = {{ data_json }};
       `<span class="rel-meta"><span class="tag ${e.inferred ? '' : 'extracted'}" title="${e.inferred ? esc(methodHelp(e)) : 'Stated in a source document'}">${e.inferred ? esc(methodLabel(e)) : 'extracted'}</span>` +
       `<button class="evidence-link" data-evidence="${esc(e.claim_id)}">${e.evidence&&e.evidence.length?e.evidence.length+' source passage'+(e.evidence.length>1?'s':''):'Inspect claim'}</button>` +
       qualifiers(e.triple).map(k=>`<span class="status-pill">${esc(k)}: ${esc(e.triple[k])}</span>`).join('') + `</span></div>`;
+    const dated = facts.filter(f => f.from === id && (state.inferred || !f.inferred));
     let html = '';
+    if (dated.length) html += `<div class="rel-group"><h4>Dates · ${dated.length}</h4>` + dated.map(f => `<div class="rel fact" title="${esc(f.title || '')}">` +
+      `<span class="pred">${esc(f.label)}</span><span class="other">${esc(f.to)}</span>` +
+      `<span class="rel-meta"><span class="tag ${f.inferred ? '' : 'extracted'}">${f.inferred ? esc(methodLabel(f)) : 'extracted'}</span>` +
+      `<button class="evidence-link" data-evidence="${esc(f.claim_id)}">${f.evidence&&f.evidence.length?f.evidence.length+' source passage'+(f.evidence.length>1?'s':''):'Inspect claim'}</button></span></div>`).join('') + '</div>';
     if (out.length + inc.length > 12) html += '<input id="rel-filter" type="search" placeholder="Filter these relationships…" autocomplete="off" aria-label="Filter these relationships">';
     if (out.length) html += `<div class="rel-group"><h4>Outgoing · ${out.length}</h4>` + out.map(e => row(e, e.to, '→')).join('') + '</div>';
     if (inc.length) html += `<div class="rel-group"><h4>Incoming · ${inc.length}</h4>` + inc.map(e => row(e, e.from, '←')).join('') + '</div>';
-    if (!out.length && !inc.length) html = '<p style="color: var(--muted)">No visible relationships (check the filters).</p>';
+    if (!out.length && !inc.length && !dated.length) html = '<p style="color: var(--muted)">No visible relationships (check the filters).</p>';
     $('d-relations').innerHTML = html;
     if ($('rel-filter')) $('rel-filter').addEventListener('input', () => {
       const q = $('rel-filter').value.trim().toLowerCase();
@@ -564,7 +573,7 @@ const KG = {{ data_json }};
         group.classList.toggle('hidden', !shown);
       });
     });
-    $('d-relations').querySelectorAll('.rel').forEach(el => el.addEventListener('click', () => select(el.dataset.node, true)));
+    $('d-relations').querySelectorAll('.rel[data-node]').forEach(el => el.addEventListener('click', () => select(el.dataset.node, true)));
     $('d-relations').querySelectorAll('[data-evidence]').forEach(b=>b.onclick=event=>{event.stopPropagation();inspectClaim(b.dataset.evidence);});
     $('details').classList.remove('hidden');
     soloOnNarrow('details');
@@ -692,7 +701,9 @@ const KG = {{ data_json }};
 
   // ---------- stats ----------
   function visibleTriples() {
-    return relations.filter(relVisible).map(e => Object.assign({}, e.triple || {subject:e.from,predicate:e.label,object:e.to}));
+    const shown = new Set(nodes.get().filter(n => !n.hidden).map(n => n.id));
+    return relations.filter(relVisible).concat(facts.filter(f => shown.has(f.from) && (state.inferred || !f.inferred)))
+      .map(e => Object.assign({}, e.triple || {subject:e.from,predicate:e.label,object:e.to}));
   }
 
   function updateStats() {
@@ -790,7 +801,7 @@ const KG = {{ data_json }};
       const replyNode=document.createElement("div");
       replyNode.innerHTML = `<div class="a">${answerHtml}</div><p class="muted">${data.citation_status==='linked'?'Citations linked to graph evidence.':data.citation_status==='invalid'?'Some citations could not be resolved. Treat this answer as unverified.':'No citations supplied. Treat this answer as unverified.'}</p>` + (data.facts || []).map(factRow).join('');
       thinking.replaceWith(replyNode);
-      replyNode.querySelectorAll('[data-citation]').forEach(b=>b.onclick=()=>{const t=data.citations[b.dataset.citation];const r=relations.find(r=>t.id?r.claim_id===t.id:r.from===t.subject&&r.to===t.object&&r.label===t.predicate); if(r)inspectClaim(r.claim_id);});
+      replyNode.querySelectorAll('[data-citation]').forEach(b=>b.onclick=()=>{const t=data.citations[b.dataset.citation];const r=relations.concat(facts).find(r=>t.id?r.claim_id===t.id:r.from===t.subject&&r.to===t.object&&r.label===t.predicate); if(r)inspectClaim(r.claim_id);});
       replyNode.querySelectorAll('.fact[data-node]').forEach(el => el.onclick = () => select(el.dataset.node, true));
     } catch (e) {
       thinking.outerHTML = `<div class="err">Error: ${esc(e.message || e)}</div>`;

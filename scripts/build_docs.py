@@ -49,7 +49,7 @@ def build(samples_dir=None, docs_dir=None, model=None):
         meta = load_graph_meta(json_path)
         if meta.get("model") and meta["model"] not in models:
             models.append(meta["model"])
-        graph_data = build_graph_data(triples, community_names=meta.get("community_names"))
+        graph_data = build_graph_data(triples, community_names=meta.get("community_names"), dates_as_values=True)
         graph_data["meta"]["workspaceTitle"] = title  # heading of the page's "A place to start" panel
         graph_data["meta"]["sourceTexts"] = source_texts(load_workspace(json_path))  # for the source reader
         page_path = os.path.join(pages_dir, f"{stem}.html")

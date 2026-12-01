@@ -72,6 +72,7 @@ theme = "light"                  # initial theme: "light" or "dark"
 edge_labels = "auto"             # "auto" (shown when zoomed in or around a selection), "all", "selection" or "none"
 title_case = true                # show "Steam Engine" for the entity "steam engine" (ids are unchanged)
 collapse_parallel_edges = true   # draw one edge per node pair with a "+N" badge; all predicates stay in the tooltip
+dates_as_values = true           # list a date ("died on 12 April 1945") on its entity instead of drawing it as a node
 ```
 
 With `require_support` on, each relationship a model proposes is put to the model again with the source

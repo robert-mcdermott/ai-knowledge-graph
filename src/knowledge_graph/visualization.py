@@ -118,7 +118,8 @@ def render_knowledge_graph(triples, output_file="knowledge_graph.html", edge_smo
                                   show_inferred=vis_cfg.get("show_inferred", True),
                                   theme=vis_cfg.get("theme", "light"), edge_labels=vis_cfg.get("edge_labels", "auto"),
                                   title_case=vis_cfg.get("title_case", True),
-                                  collapse_parallel_edges=vis_cfg.get("collapse_parallel_edges", True))
+                                  collapse_parallel_edges=vis_cfg.get("collapse_parallel_edges", True),
+                                  dates_as_values=vis_cfg.get("dates_as_values", True))
     stats = graph_data["meta"]["stats"]
     log.info(f"Found {stats['nodes']} unique nodes")
     log.info(f"Found {stats['inferred_edges']} inferred relationships")
@@ -149,8 +150,14 @@ def render_knowledge_graph(triples, output_file="knowledge_graph.html", edge_smo
 
 
 def build_graph_data(triples, edge_smooth=False, community_names=None, show_inferred=True,
-                     theme="light", edge_labels="auto", title_case=True, collapse_parallel_edges=True):
-    """Compute nodes, edges, options and metadata for the page (pure data, no I/O)."""
+                     theme="light", edge_labels="auto", title_case=True, collapse_parallel_edges=True,
+                     dates_as_values=False):
+    """Compute nodes, edges, options and metadata for the page (pure data, no I/O).
+
+    With ``dates_as_values``, a date that is only ever the object of a claim ("died on", "12 April
+    1945") is not drawn as a node. Its claims move to ``facts`` and are listed on the entity they
+    describe; the removed nodes are kept under ``valueNodes`` so exports still describe every claim.
+    """
     all_nodes = set()
     aliases = defaultdict(set)
     for triple in triples:
@@ -245,6 +252,22 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             edge["color"] = {"inherit": "from", "opacity": 0.6}
         edges.append(edge)
 
+    facts, value_nodes = [], []
+    if dates_as_values:
+        values = _date_values(triples, types)
+        if values:
+            facts = [e for e in edges if e["to"] in values]
+            edges = [e for e in edges if e["to"] not in values]
+            for fact in facts:
+                degree[fact["from"]] -= 1
+            for entry in nodes:
+                entry["degree"] = degree.get(entry["id"], 0)
+            value_nodes = [n for n in nodes if n["id"] in values]
+            nodes = [n for n in nodes if n["id"] not in values]
+            all_nodes = all_nodes - values
+            node_communities = {n: c for n, c in node_communities.items() if n not in values}
+            inferred_count = sum(1 for e in edges if e["inferred"])
+
     members = {}
     for node, community in node_communities.items():
         members.setdefault(community, []).append(node)
@@ -261,15 +284,19 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
 
     stats = {
         "nodes": len(all_nodes),
-        "edges": len(triples),
-        "original_edges": len(triples) - inferred_count,
+        "edges": len(edges),
+        "original_edges": len(edges) - inferred_count,
         "inferred_edges": inferred_count,
         "communities": community_count,
     }
+    if facts:
+        stats["facts"] = len(facts)
     title = f"Knowledge Graph – {stats['nodes']} nodes, {stats['edges']} relationships, {community_count} communities"
     return {
         "nodes": nodes,
         "edges": edges,
+        "facts": facts,
+        "valueNodes": value_nodes,
         "options": _get_visualization_options(edge_smooth),
         "meta": {
             "title": title,
@@ -286,6 +313,23 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             "generated": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         },
     }
+
+
+def _date_values(triples, types):
+    """Dates that can be shown as a value on an entity instead of as a node.
+
+    A date qualifies when it is never the subject of a claim and every entity it is said of has
+    some other relationship, so no entity disappears from the map along with its only date.
+    A date said of another date ("1946 follows 1945") stays a node.
+    """
+    dates = {n for n, kind in types.items() if kind == "date"}
+    leaves = dates - {t["subject"] for t in triples}
+    drawn = set()
+    for t in triples:
+        if t["object"] not in leaves:
+            drawn.update((t["subject"], t["object"]))
+    return {d for d in leaves
+            if all(t["subject"] in drawn and t["subject"] not in dates for t in triples if t["object"] == d)}
 
 
 def readable_title(name):

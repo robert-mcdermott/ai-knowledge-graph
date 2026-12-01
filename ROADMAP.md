@@ -54,7 +54,7 @@ application shows is right and reads well.
 - [x] Browser flow tested against a live model: paste, preview, build, update, review and apply
 - [x] A hand-written answer key and scorer for the Marie Curie text (`scripts/evaluate.py`)
 - [ ] Answer keys for the other samples, so a prompt or model change is scored on more than one text
-- [ ] Dates as values, not entities: stop "1897" and "April 1906" appearing as nodes
+- [x] Dates as values, not entities: a date said of an entity is listed on it instead of drawn as a node
 - [x] A way to correct an entity's type in review
 - [ ] Entity types the model gets wrong ("Apollo 11" as technology): fewer wrong in the first place
 

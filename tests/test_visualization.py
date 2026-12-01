@@ -167,3 +167,29 @@ def test_dated_relationships_carry_a_year_and_the_page_gets_a_timeline_span():
     assert [e.get("year") for e in data["edges"]] == [1894, 1895, None, None]
     assert data["meta"]["timeline"] == {"first": 1894, "last": 1895, "dated": 2}
     assert build_graph_data(triples[2:])["meta"]["timeline"] == {"dated": 0}
+
+
+def test_dates_become_values_on_their_entity_instead_of_nodes(tmp_path):
+    def claim(s, p, o, o_type="person"):
+        return {"subject": s, "predicate": p, "object": o, "subject_type": "person", "object_type": o_type}
+    triples = [claim("Roosevelt", "met", "Churchill"), claim("Roosevelt", "died on", "12 April 1945", "date"),
+               claim("Truman", "took office on", "12 April 1945", "date"), claim("Truman", "succeeded", "Roosevelt"),
+               claim("Hermit", "was born in", "1900", "date"),          # the hermit's only claim: stays on the map
+               claim("Churchill", "spoke in", "1946", "date"), {**claim("1946", "follows", "1945"), "subject_type": "date", "object_type": "date"}]
+    plain = build_graph_data(triples)
+    assert plain["facts"] == [] and len(plain["nodes"]) == 8  # the three people, the hermit and four dates
+    data = build_graph_data(triples, dates_as_values=True)
+    assert {n["id"] for n in data["nodes"]} == {"Roosevelt", "Churchill", "Truman", "Hermit", "1900", "1946", "1945"}
+    assert [(f["from"], f["label"], f["to"]) for f in data["facts"]] == [
+        ("Roosevelt", "died on", "12 April 1945"), ("Truman", "took office on", "12 April 1945")]
+    assert [n["id"] for n in data["valueNodes"]] == ["12 April 1945"]
+    assert data["meta"]["stats"]["nodes"] == 7 and data["meta"]["stats"]["edges"] == 5 and data["meta"]["stats"]["facts"] == 2
+    assert {n["id"]: n["degree"] for n in data["nodes"]}["Roosevelt"] == 2
+    assert sum(c["size"] for c in data["meta"]["communities"]) == 7
+    # Communities are found before the dates are set aside, so stored community names still fit.
+    before = {n["id"]: n["community"] for n in plain["nodes"]}
+    assert all(before[n["id"]] == n["community"] for n in data["nodes"])
+    # Exports still describe every claim, including the ones shown as values.
+    from knowledge_graph.exports import export_graph
+    paths = export_graph(triples, str(tmp_path / "g.html"), ["graphml", "cypher"], data)
+    assert "12 April 1945" in open(paths[0], encoding="utf-8").read()
