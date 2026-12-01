@@ -44,7 +44,7 @@ from knowledge_graph.query import GraphChat
 from knowledge_graph.suggestions import suggest_merges
 from knowledge_graph.summaries import KINDS as SUMMARY_KINDS
 from knowledge_graph.summaries import current_summaries, store_summary, summarize
-from knowledge_graph.verification import check_claims, check_summary, checkable, pending_claims
+from knowledge_graph.verification import check_claims, check_summary, checkable, pending_claims, suggest_fix
 from knowledge_graph.visualization import (
     ENTITY_TYPES,
     TEMPLATE_DIR,
@@ -160,6 +160,7 @@ class GraphStore:
             graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
             graph_data["meta"]["summaryEndpoint"] = f"/api/summaries/{quote(name)}"
             graph_data["meta"]["checkEndpoint"] = f"/api/check/{quote(name)}"
+            graph_data["meta"]["fixEndpoint"] = f"/api/fix/{quote(name)}"
             graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
         graph_data["meta"]["libraryUrl"] = "/"
         html = render_html(graph_data)
@@ -539,7 +540,7 @@ def documents_from_upload(text, uploads, text_name=""):
     return documents
 
 
-READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/", "/api/check/")
+READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/", "/api/check/", "/api/fix/")
 
 
 def create_app(config, graphs_dir, read_only=False):
@@ -769,6 +770,18 @@ def create_app(config, graphs_dir, read_only=False):
         return {"counts": counts, "remaining": len(pending_claims(workspace)), "revision": workspace["revision"],
                 "summary": check_summary([t for t in claims if not t.get("rejected")]),
                 "checks": {t["id"]: t["check"] for t in claims if t["id"] in only and t.get("check")}}
+
+    @app.post("/api/fix/{name}")
+    def suggest_claim_fix(name: str, body: dict):
+        """Ask the model how a claim should read to match its passages. Changes nothing."""
+        workspace = workspace_for(name)
+        claim = body.get("claim_id")
+        if claim not in {cid for cid, _ in checkable(workspace)}:
+            raise HTTPException(status_code=409, detail="This claim cites no passage, so there is nothing to correct it from")
+        try:
+            return suggest_fix(workspace, claim, config)
+        except LLMError as e:
+            return JSONResponse(status_code=502, content={"detail": str(e)})
 
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel_job(job_id: str):

@@ -268,8 +268,8 @@ def test_server_lists_tools_with_schemas_and_hints(kg, graphs):
     by_name = {t.name: t for t in tools}
     assert set(by_name) == {"kg_list_collections", "kg_get_overview", "kg_search_entities", "kg_get_entity",
                             "kg_search_claims", "kg_find_path", "kg_get_claim", "kg_preview_document", "kg_add_document",
-                            "kg_suggest_merges", "kg_reject_claim", "kg_merge_entities"}
-    assert all(t.annotations.read_only_hint for name, t in by_name.items() if name not in ("kg_add_document", "kg_reject_claim", "kg_merge_entities"))
+                            "kg_suggest_merges", "kg_reject_claim", "kg_edit_claim", "kg_merge_entities"}
+    assert all(t.annotations.read_only_hint for name, t in by_name.items() if name not in ("kg_add_document", "kg_reject_claim", "kg_edit_claim", "kg_merge_entities"))
     add = by_name["kg_add_document"]
     assert add.annotations.read_only_hint is False and add.annotations.open_world_hint is True
     assert set(add.input_schema["required"]) == {"collection", "name", "text"} and "ctx" not in add.input_schema["properties"]
@@ -399,12 +399,12 @@ def test_the_tools_offered_follow_the_server_options(graphs, tmp_path):
         return run_client(collections, scenario)
 
     plain = names(Collections(str(graphs), CFG))
-    assert {"kg_reject_claim", "kg_merge_entities", "kg_suggest_merges", "kg_add_document"} <= plain
+    assert {"kg_reject_claim", "kg_edit_claim", "kg_merge_entities", "kg_suggest_merges", "kg_add_document"} <= plain
     assert not {"kg_add_file", "kg_preview_file"} & plain
     assert {"kg_add_file", "kg_preview_file"} <= names(Collections(str(graphs), CFG, allow_dirs=[str(tmp_path)]))
     locked = names(Collections(str(graphs), CFG, read_only=True, allow_dirs=[str(tmp_path)]))
     assert "kg_suggest_merges" in locked and "kg_preview_file" in locked
-    assert not {"kg_reject_claim", "kg_merge_entities", "kg_add_document", "kg_add_file"} & locked
+    assert not {"kg_reject_claim", "kg_edit_claim", "kg_merge_entities", "kg_add_document", "kg_add_file"} & locked
 
 
 def test_stored_summaries_reach_agents_with_the_claims_they_cite(graphs, kg, monkeypatch):
@@ -460,3 +460,19 @@ def test_claims_carry_the_passage_check_when_there_is_one(graphs, kg):
     claims = kg.get_entity("history", "James Watt")["claims"]
     assert claims[0]["passage_check"] == "unsupported" and claims[0]["passage_check_reason"] == "The passage does not say this."
     assert kg.get_entity("history", "railways", extracted_only=True)["claims"][0]["passage_check"] == "supported"
+
+
+def test_a_claim_can_be_edited_and_restored_by_an_agent(graphs, kg):
+    claim = kg.get_entity("history", "James Watt")["claims"][0]
+    edited = kg.edit_claim("history", claim["id"], {"predicate": "improved", "time": "1776"})
+    assert edited["status"] == "edited" and edited["claim"]["predicate"] == "improved" and edited["claim"]["time"] == "1776"
+    assert edited["was"] == {"predicate": "refined", "time": "1769"}
+    shown = kg.get_entity("history", "James Watt")["claims"][0]
+    assert shown["id"] == claim["id"] and shown["edited_from"] == {"predicate": "refined", "time": "1769"}
+    assert kg.edit_claim("history", claim["id"], undo=True)["claim"]["predicate"] == "refined"
+    with pytest.raises(ToolFailure, match="at least one"):
+        kg.edit_claim("history", claim["id"], {})
+    with pytest.raises(ToolFailure, match="No extracted claim"):
+        kg.edit_claim("history", "claim_nope", {"predicate": "x"})
+    with pytest.raises(ToolFailure, match="read-only"):
+        Collections(str(graphs), CFG, read_only=True).edit_claim("history", claim["id"], {"predicate": "x"})

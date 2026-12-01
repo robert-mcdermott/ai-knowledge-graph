@@ -24,9 +24,10 @@
       `<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
       qualifiers(t).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
       `<p class="muted">${r.inferred?(evidence.length?esc(METHOD_HELP[r.method]||'Inferred')+', and checked against the passage below. The check is made by a model and can be wrong.':esc(METHOD_HELP[r.method]||'Inferred')+'. No passage supports it directly; treat it as a suggestion.'):evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
-      checkHtml(r,evidence)+
+      editedHtml(r)+checkHtml(r,evidence)+'<div id="claim-fix"></div>'+
       evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote>${sourceTexts.has(e.document)&&Number.isInteger(e.start)?`<button class="evidence-link" data-in-doc="${esc(e.document)}" data-at="${e.start}">Show in the document</button> `:''}<span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
-      (meta.reviewEndpoint?'<button class="btn" id="reject-claim">Reject this claim</button>':'<p class="muted">Open this graph in the local app to save corrections.</p>');
+      (meta.reviewEndpoint?'<div class="compact-row">'+(r.inferred?'':'<button class="btn" id="edit-claim" title="Change what this claim says; the extracted claim is kept and the edit can be undone">Edit this claim</button>')+'<button class="btn" id="reject-claim">Reject this claim</button></div>':'<p class="muted">Open this graph in the local app to save corrections.</p>');
+    wireClaimEdit(r,evidence);
     if($('reject-claim')) $('reject-claim').onclick=()=>correct('reject',{claim_id:id});
     if($('keep-claim')) $('keep-claim').onclick=()=>correct('confirm',{claim_id:id});
     if($('unkeep-claim')) $('unkeep-claim').onclick=()=>correct('unconfirm',{claim_id:id});
@@ -39,6 +40,59 @@
     if($('evidence-back')) $('evidence-back').onclick=()=>{ if(state.selected) renderDetails(state.selected); openPanel('details'); };
     openPanel('evidence-panel');
   }
+  // ---------- editing a claim: the reviewer's wording lies over the extracted one ----------
+  const claimText=t=>`${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}`+(t.time?` <span class="status-pill">time: ${esc(t.time)}</span>`:'')+(t.polarity&&t.polarity!=='positive'?` <span class="status-pill">polarity: ${esc(t.polarity)}</span>`:'');
+  function editedHtml(r) {
+    const was=(r.triple||{}).edited; if(!was) return '';
+    const t=r.triple, before=Object.entries(was).map(([k,v])=>`${esc(k)} was ${v?'“'+esc(v)+'”':'empty'}`).join(' · ');
+    return `<div class="check-note edited"><span class="status-pill">Edited</span> <span>${before}.</span>`+
+      (meta.reviewEndpoint?' <button class="evidence-link" id="undo-edit">Undo edit</button>':'')+'</div>';
+  }
+  // Only what the reviewer changed is sent, together with fields an earlier edit already changed.
+  function editFields(r, wanted) {
+    const t=r.triple, fields={}, was=t.edited||{};
+    ['subject','predicate','object','time','polarity'].forEach(k=>{
+      const now=k==='polarity'?(t[k]||'positive'):(t[k]||'');
+      if(k in wanted&&wanted[k]!==now) fields[k]=wanted[k]; else if(k in was) fields[k]=now;
+    });
+    return fields;
+  }
+  function editForm(r, start) {
+    const t=r.triple, v=Object.assign({subject:t.subject,predicate:t.predicate,object:t.object,time:t.time||'',polarity:t.polarity||'positive'},start||{});
+    const input=(k,label)=>`<label>${label}<input id="edit-${k}" value="${esc(v[k])}" autocomplete="off"></label>`;
+    $('claim-fix').innerHTML=`<form class="claim-edit" id="claim-edit-form">${input('subject','Subject')}${input('predicate','Predicate')}${input('object','Object')}${input('time','Date (as the passage writes it)')}`+
+      `<label>Polarity<select id="edit-polarity">${['positive','negative','uncertain'].map(p=>`<option${p===v.polarity?' selected':''}>${p}</option>`).join('')}</select></label>`+
+      `<div class="compact-row"><button class="btn small on" type="submit">Save</button><button class="btn small" type="button" id="edit-cancel">Cancel</button></div><small class="muted">The extracted claim is kept. Your wording is shown in its place and can be undone.</small></form>`;
+    $('edit-cancel').onclick=()=>{$('claim-fix').innerHTML='';};
+    $('claim-edit-form').onsubmit=e=>{
+      e.preventDefault();
+      const wanted={}; ['subject','predicate','object','time','polarity'].forEach(k=>wanted[k]=$('edit-'+k).value.trim().replace(/\s+/g,' '));
+      const fields=editFields(r,wanted);
+      if(!Object.keys(fields).length){$('claim-fix').innerHTML='';return;}
+      correct('edit',{claim_id:r.claim_id,fields});
+    };
+    $('edit-predicate').focus();
+  }
+  function wireClaimEdit(r, evidence) {
+    if($('undo-edit')) $('undo-edit').onclick=()=>correct('unedit',{claim_id:r.claim_id});
+    if($('edit-claim')) $('edit-claim').onclick=()=>editForm(r);
+    if($('suggest-fix')) $('suggest-fix').onclick=async()=>{
+      const b=$('suggest-fix'); b.disabled=true; b.textContent='Reading the passage…';
+      try {
+        const fix=await post(meta.fixEndpoint,{claim_id:r.claim_id}), t=r.triple;
+        if(fix.action==='edit') {
+          const after=Object.assign({subject:t.subject,predicate:t.predicate,object:t.object,time:t.time||'',polarity:t.polarity||'positive'},fix.fields);
+          $('claim-fix').innerHTML=`<div class="check-note suggestion"><span class="status-pill">Suggested wording</span><p>${claimText(after)}</p><small>${Object.entries(fix.fields).map(([k,v])=>`${esc(k)}: ${t[k]||k==='polarity'?'“'+esc(t[k]||'positive')+'”':'none'} → ${v?'“'+esc(v)+'”':'none'}`).join(' · ')}</small>${fix.reason?`<small class="muted">${esc(fix.reason)}</small>`:''}<small class="muted">A model proposed this from the passage. Read the passage before using it.</small><div class="compact-row"><button class="btn small on" id="fix-use">Use this</button><button class="btn small" id="fix-edit">Edit first</button><button class="btn small" id="fix-dismiss">Dismiss</button></div></div>`;
+          $('fix-use').onclick=()=>correct('edit',{claim_id:r.claim_id,fields:editFields(r,after)});
+          $('fix-edit').onclick=()=>editForm(r,fix.fields);
+          $('fix-dismiss').onclick=()=>{$('claim-fix').innerHTML='';};
+        } else {
+          $('claim-fix').innerHTML=`<div class="check-note suggestion"><span class="status-pill">${fix.action==='reject'?'The model would reject this claim':'The model would keep this claim as it is'}</span>${fix.reason?` <span>${esc(fix.reason)}</span>`:''}<small class="muted">Read the passage and decide with the buttons here.</small></div>`;
+        }
+        b.disabled=false; b.textContent='Suggest a fix';
+      } catch(e){ toast(e.message); b.disabled=false; b.textContent='Suggest a fix'; }
+    };
+  }
   // ---------- the check: does the cited passage support the claim? ----------
   const CHECK_LABEL={supported:'Checked · supported',partly:'Checked · partly supported',unsupported:'Checked · not supported'};
   function checkHtml(r, evidence) {
@@ -49,7 +103,8 @@
       (c.reason?` <span>${esc(c.reason)}</span>`:'')+
       (c.verdict!=='supported'?`<small class="muted">${c.confirmed?'You kept this claim after reading it.'+(meta.reviewEndpoint?' <button class="evidence-link" id="unkeep-claim">Undo</button>':''):'A model compared the claim with its passage. It can be wrong: read the passage below and decide.'}</small>`:'')+
       (c.verdict!=='supported'&&!c.confirmed&&meta.reviewEndpoint?'<button class="btn small" id="keep-claim" title="The claim is right: take it off the list of doubted claims">Keep this claim</button>':'')+'</div>';
-    if(can) html+=`<p><button class="evidence-link" id="check-claim" title="Ask the model whether the passage below supports this claim (one request)">${c?'Check again':'Check against the passage'}</button></p>`;
+    if(can) html+=`<p><button class="evidence-link" id="check-claim" title="Ask the model whether the passage below supports this claim (one request)">${c?'Check again':'Check against the passage'}</button>`+
+      (meta.fixEndpoint&&meta.reviewEndpoint&&c&&c.verdict!=='supported'&&!c.confirmed?' · <button class="evidence-link" id="suggest-fix" title="Ask the model how the claim should read to match the passage (one request); nothing changes until you accept it">Suggest a fix</button>':'')+'</p>';
     return html;
   }
   function applyChecks(data) {
@@ -79,6 +134,7 @@
   }
   function renderCorrections() {
     const rejected=meta.reviewClaims||[], merges=(meta.corrections||{}).merges||{}, retyped=(meta.corrections||{}).types||{}, suggested=meta.mergeSuggestions||[];
+    const editedSeen=new Set(), editedList=relations.concat(facts).filter(r=>r.triple&&r.triple.edited&&!editedSeen.has(r.claim_id)&&editedSeen.add(r.claim_id));
     const doubts=doubtedClaims(), standing=meta.checks||{checked:0,unchecked:0}, waiting=suggested.length+doubts.length;
     const count=$('review-count'); if(count){count.textContent=waiting||'';count.classList.toggle('hidden',!waiting);}
     const checkStatus=standing.checked||meta.checkEndpoint?`<p class="muted check-status">${standing.checked?`${standing.checked} of ${standing.checked+standing.unchecked} extracted claims have been checked against their passages.`:'No claim has been checked against its passage yet.'}`+
@@ -88,10 +144,12 @@
       suggested.map((s,i)=>`<div class="evidence-card suggestion"><p><button class="evidence-link pair-name" data-show="${esc(s.source)}">${esc(labelOf(s.source))}</button> <span class="muted">and</span> <button class="evidence-link pair-name" data-show="${esc(s.target)}">${esc(labelOf(s.target))}</button></p><small class="muted">${esc(s.reason)}${s.shared.length?' · both linked to '+esc(s.shared.map(labelOf).join(', ')):''}</small><div class="compact-row"><button class="btn small on" data-accept="${i}">Merge</button><button class="btn small" data-separate="${i}">Keep separate</button></div></div>`).join(''):'')+
       '<h4>Rejected claims</h4>'+ (rejected.length?rejected.map(t=>`<div class="evidence-card"><p>${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}</p><button class="btn small" data-restore="${esc(t.id)}">Restore</button></div>`).join(''):'<p class="muted">No rejected claims.</p>')+
       '<h4>Entity merges</h4>'+(Object.entries(merges).map(([a,b])=>`<div class="evidence-card">${esc(a)} → ${esc(b)} <button class="btn small" data-unmerge="${esc(a)}">Undo merge</button></div>`).join('')||'<p class="muted">No merges yet.</p>')+
+      (editedList.length?'<h4>Edited claims</h4>'+editedList.map(r=>`<div class="evidence-card"><p><button class="evidence-link pair-name" data-inspect="${esc(r.claim_id)}">${claimText(r.triple)}</button></p><small class="muted">${Object.entries(r.triple.edited).map(([k,v])=>`${esc(k)} was ${v?'“'+esc(v)+'”':'empty'}`).join(' · ')}</small> <button class="btn small" data-unedit="${esc(r.claim_id)}">Undo edit</button></div>`).join(''):'')+
       '<h4>Type corrections</h4>'+(Object.entries(retyped).map(([a,b])=>`<div class="evidence-card">${esc(a)} is a ${esc(b)} <button class="btn small" data-untype="${esc(a)}">Undo</button></div>`).join('')||'<p class="muted">None. Select an entity and change its type in the details panel.</p>');
     const list=$('corrections-list');
     list.querySelectorAll('[data-inspect]').forEach(b=>b.onclick=()=>inspectClaim(b.dataset.inspect));
     list.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>correct('reject',{claim_id:b.dataset.reject}));
+    list.querySelectorAll('[data-unedit]').forEach(b=>b.onclick=()=>correct('unedit',{claim_id:b.dataset.unedit}));
     list.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>correct('confirm',{claim_id:b.dataset.keep}));
     if($('check-all')) $('check-all').onclick=()=>checkAll($('check-all'));
     list.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>correct('restore',{claim_id:b.dataset.restore}));

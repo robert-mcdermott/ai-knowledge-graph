@@ -285,6 +285,12 @@ def validate_workspace(data):
         raise WorkspaceError("Invalid workspace claim checks")
     if any(not isinstance(v, str) for v in overrides.get("confirmed", [])):
         raise WorkspaceError("Invalid workspace confirmed claims")
+    edits = overrides.get("edits", {})
+    if not isinstance(edits, dict) or any(
+        not isinstance(e, dict) or not e or any(k not in EDIT_FIELDS or not isinstance(v, str) for k, v in e.items())
+        for e in edits.values()
+    ):
+        raise WorkspaceError("Invalid workspace claim edits")
     data.setdefault("documents", [])
     data.setdefault("views", [])
     data.setdefault("runs", [])
@@ -314,22 +320,52 @@ def load_workspace(path):
     return data
 
 
+EDIT_FIELDS = ("subject", "predicate", "object", "time", "polarity")
+POLARITIES = ("positive", "negative", "uncertain")
+
+
+def edited_claim(original, edits):
+    """A claim as a reviewer corrected it, or the claim itself when it has no edit.
+
+    The corrected copy records what it replaced under ``edited`` ({field: original value}), so the
+    page can show both and the edit can be undone. The claim's id stays that of the original.
+    """
+    edit = (edits or {}).get(claim_id(original))
+    if not edit:
+        return original
+    t = copy.deepcopy(original)
+    t["edited"] = {k: original.get(k, "") for k in edit}
+    for key, value in edit.items():
+        if value == "" and key in ("time", "polarity"):
+            t.pop(key, None)
+        else:
+            t[key] = value
+    return t
+
+
+def effective_claims(workspace):
+    """``(claim id, claim)`` for every extracted claim, with reviewers' edits applied."""
+    edits = workspace.get("overrides", {}).get("edits") or {}
+    return [(claim_id(t), edited_claim(t, edits)) for t in workspace.get("claims", [])]
+
+
 def projected_claims(workspace, include_rejected=False):
     overrides = workspace.get("overrides", {})
+    edits = overrides.get("edits") or {}
     rejected = set(overrides.get("rejected", []))
     merges = overrides.get("merges", {})
     types = overrides.get("types", {})
     checks, confirmed = workspace.get("checks") or {}, set(overrides.get("confirmed", []))
     result = []
     for original in workspace["claims"] + workspace.get("inferred", []):
-        t = copy.deepcopy(original)
+        t = copy.deepcopy(edited_claim(original, edits))
         t["id"] = claim_id(original)
         t["rejected"] = t["id"] in rejected
         if t["rejected"] and not include_rejected:
             continue
-        # A check counts only for the claim and passages it was made against.
+        # A check counts only for the claim and passages it was made against: an edit ends it.
         check = checks.get(t["id"])
-        if check and check.get("basis") == check_basis(original):
+        if check and check.get("basis") == check_basis(t):
             t["check"] = {"verdict": check["verdict"], **({"reason": check["reason"]} if check.get("reason") else {}),
                           **({"confirmed": True} if t["id"] in confirmed else {})}
         for field in ("subject", "object"):
@@ -463,6 +499,36 @@ def set_correction(workspace, action, body):
         if kind not in known:
             raise WorkspaceError("Unknown entity type")
         types[entity] = kind
+    elif action in ("edit", "unedit"):
+        # The reviewer rewrites what a claim says. The extracted claim is kept; the edit lies over it.
+        cid = body.get("claim_id")
+        original = next((t for t in workspace["claims"] if claim_id(t) == cid), None)
+        if original is None:
+            raise WorkspaceError("Only an extracted claim can be edited")
+        edits = overrides.setdefault("edits", {})
+        if action == "unedit":
+            edits.pop(cid, None)
+            return
+        fields = body.get("fields")
+        if not isinstance(fields, dict) or any(k not in EDIT_FIELDS or not isinstance(v, str) for k, v in fields.items()):
+            raise WorkspaceError("An edit gives text for subject, predicate, object, time or polarity")
+        wanted = {k: " ".join(v.split()) for k, v in fields.items()}
+        if any(not wanted[k] for k in ("subject", "predicate", "object") if k in wanted):
+            raise WorkspaceError("Subject, predicate and object cannot be empty")
+        if wanted.get("polarity", "positive") not in POLARITIES + ("",):
+            raise WorkspaceError("Polarity is positive, negative or uncertain")
+        if wanted.get("polarity") == "positive" and not original.get("polarity"):
+            wanted.pop("polarity")
+        changed = {k: v for k, v in wanted.items() if v != (original.get(k) or "")}
+        if (changed.get("subject", original["subject"])).casefold() == (changed.get("object", original["object"])).casefold():
+            raise WorkspaceError("Subject and object must be different")
+        if changed:
+            edits[cid] = changed
+        else:
+            edits.pop(cid, None)
+        confirmed = set(overrides.get("confirmed", []))
+        if cid in confirmed:  # "kept as it is" no longer describes it
+            overrides["confirmed"] = sorted(confirmed - {cid})
     elif action in ("confirm", "unconfirm"):
         # The reviewer has read a claim the check doubted and keeps it, so it leaves the list of doubts.
         cid = body.get("claim_id")

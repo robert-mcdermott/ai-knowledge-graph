@@ -565,7 +565,7 @@
     "rejected": false,
     "check": {
       "verdict": "partly",
-      "reason": "The passage says he agreed to sign 'a letter to President Franklin D. Roosevelt', but does not name it the 'Einstein–Szilard letter'."
+      "reason": "The passage mentions a letter to President Roosevelt, but does not name it the 'Einstein–Szilard letter'."
     }
   },
   {
@@ -595,7 +595,7 @@
     "rejected": false,
     "check": {
       "verdict": "partly",
-      "reason": "The passage mentions a letter to Franklin D. Roosevelt, but does not explicitly call it the 'Einstein–Szilard letter'."
+      "reason": "The passage mentions a letter to President Roosevelt, but does not name it the 'Einstein–Szilard letter'."
     }
   },
   {
@@ -3230,8 +3230,7 @@
     "id": "claim_21ad52f2c1a81c97e23d",
     "rejected": false,
     "check": {
-      "verdict": "partly",
-      "reason": "The passage says Nichols served as 'Marshall's deputy', but the context implies this refers to George C. Marshall (the Army Chief of Staff) rather than a 'James C. Marshall'."
+      "verdict": "supported"
     }
   },
   {
@@ -4755,8 +4754,7 @@
     "id": "claim_e1e6612e37439a345839",
     "rejected": false,
     "check": {
-      "verdict": "partly",
-      "reason": "The passage says 'most' of the people, not all workers."
+      "verdict": "supported"
     }
   },
   {
@@ -4850,7 +4848,7 @@
     "rejected": false,
     "check": {
       "verdict": "partly",
-      "reason": "The passage states the Office of Censorship asked newspapers and broadcasters not to mention it, not just a general request."
+      "reason": "The passage specifies that the Office of Censorship asked newspapers and broadcasters, not just a general request."
     }
   },
   {
@@ -6701,8 +6699,7 @@
     "id": "claim_a95d5169534f341eef23",
     "rejected": false,
     "check": {
-      "verdict": "partly",
-      "reason": "The passage refers to 'The laboratory', while the claim specifies 'central weapons laboratory'."
+      "verdict": "supported"
     }
   },
   {
@@ -6818,7 +6815,8 @@
     "id": "claim_fd1fc761d48758fb9157",
     "rejected": false,
     "check": {
-      "verdict": "supported"
+      "verdict": "unsupported",
+      "reason": "The passage states Emilio Segrè led the group, not that he led the 'group led by Emilio Segrè'."
     }
   },
   {
@@ -6968,7 +6966,7 @@
     "rejected": false,
     "check": {
       "verdict": "partly",
-      "reason": "The claim simplifies the object; von Neumann showed how explosive lenses could produce a symmetrical inward shock wave, not just 'showed how explosive lenses'."
+      "reason": "The claim is incomplete; he showed how explosive lenses could produce a symmetrical inward shock wave."
     }
   },
   {
@@ -7231,8 +7229,7 @@
     "id": "claim_80e9758ba404f0dcfb64",
     "rejected": false,
     "check": {
-      "verdict": "partly",
-      "reason": "The claim omits Lawrence Johnston, who co-developed the detonators."
+      "verdict": "supported"
     }
   },
   {
@@ -19655,7 +19652,7 @@
     "rejected": false,
     "check": {
       "verdict": "partly",
-      "reason": "The Act barred the US from sharing information, not barred the US itself."
+      "reason": "The Act did not bar the United States itself, but barred the US from sharing nuclear information with other countries."
     }
   },
   {
@@ -21329,7 +21326,7 @@
     "rejected": false,
     "check": {
       "verdict": "unsupported",
-      "reason": "The passages state the Baruch Plan was a 'modified version' but do not explicitly state it was a modified version of the Acheson–Lilienthal Report."
+      "reason": "The passages do not state that the Baruch Plan was a modified version of the Acheson–Lilienthal Report, only that it was a 'modified version'."
     }
   },
   {

@@ -697,6 +697,7 @@ const KG = {{ data_json }};
     const row = (e, other, arrow) => `<div class="rel" data-node="${esc(other)}" title="${esc(e.title || '')}">` +
       `<span class="pred">${arrow} ${esc(e.label)} ${arrow}</span><span class="other">${esc(labelOf(other))}</span>` +
       `<span class="rel-meta"><span class="tag ${e.inferred ? '' : 'extracted'}" title="${e.inferred ? esc(methodHelp(e)) : 'Stated in a source document'}">${e.inferred ? esc(methodLabel(e)) : 'extracted'}</span>` +
+      (e.triple && e.triple.edited ? '<span class="tag extracted" title="A reviewer changed the wording of this claim; the extracted claim is kept">edited</span>' : '') +
       (doubted(e) ? `<span class="tag doubt" title="${esc('A check found that the passage ' + (e.triple.check.verdict === 'partly' ? 'only partly supports' : 'does not support') + ' this claim' + (e.triple.check.reason ? ': ' + e.triple.check.reason : '') )}">check the passage</span>` : '') +
       `<button class="evidence-link" data-evidence="${esc(e.claim_id)}">${e.evidence&&e.evidence.length?e.evidence.length+' source passage'+(e.evidence.length>1?'s':''):'Inspect claim'}</button>` +
       qualifiers(e.triple).map(k=>`<span class="status-pill">${esc(k)}: ${esc(e.triple[k])}</span>`).join('') + `</span></div>`;

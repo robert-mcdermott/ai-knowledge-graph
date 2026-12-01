@@ -20,7 +20,7 @@ from knowledge_graph.llm import LLMClient, LLMError, strip_reasoning
 from knowledge_graph.prompts import prompt_factory, system_prompt_for
 from knowledge_graph.query import GraphIndex, format_facts, parse_answer
 from knowledge_graph.text_utils import detect_language
-from knowledge_graph.workspace import WorkspaceError, identity, projected_claims
+from knowledge_graph.workspace import WorkspaceError, claim_key, identity, projected_claims
 
 log = logging.getLogger("knowledge_graph.summaries")
 
@@ -76,7 +76,9 @@ def claims_for_entity(triples, name, limit=MAX_CLAIMS):
 
 def basis_of(claims):
     """A fingerprint of the claims a summary was written from."""
-    return identity("basis", sorted(t.get("id", "") for t in claims))
+    # An edited claim says something else under the same id, so its wording is part of the fingerprint.
+    return identity("basis", sorted(t.get("id", "") + ("@" + identity("edit", claim_key(t)) if t.get("edited") else "")
+                                    for t in claims))
 
 
 def clean_summary(reply, numbering_ids):

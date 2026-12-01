@@ -137,8 +137,9 @@ Close the cross-document gap without giving up reversible, reviewed merges.
       accuracy and citation support
 - [x] Optional check of whether a cited passage supports its claim (`--verify`), with the doubted
       claims listed for review
-- [ ] Let the check see more of the document when a name was defined far from the passage
-      ("robusta" for Coffea canephora, "this period"), and check inferred claims again after a merge
+- [x] Let the check see the sentence that introduces a name used far from the passage
+- [x] Edit a claim instead of only rejecting it, and let the model suggest the corrected wording
+- [ ] Check inferred claims again after a merge or an edit changes what they rest on
 - [x] Keep a server restart from losing jobs and pending previews
 
 ## Housekeeping
