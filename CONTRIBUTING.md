@@ -29,6 +29,7 @@ uv run python scripts/build_docs.py
 | Entity standardization and inference | `src/knowledge_graph/entity_standardization.py` |
 | Retrieval, overview context, citations, chat history | `src/knowledge_graph/query.py` |
 | Local API, jobs, revision checks | `src/knowledge_graph/server.py` |
+| MCP tools for agents | `src/knowledge_graph/mcp_server.py` |
 | Graph metrics and rendering | `src/knowledge_graph/visualization.py` |
 | Explorer and workspace UI | `src/knowledge_graph/templates/` |
 | Export contracts | `src/knowledge_graph/exports.py` |
@@ -42,6 +43,8 @@ uv run python scripts/build_docs.py
 - Skip unchanged documents. A stale browser preview must not overwrite a newer revision.
 - Surface skipped chunks as partial results; malformed model output is not a successful empty result.
 - Keep extracted and inferred claims distinguishable in retrieval and presentation.
+- Never apply an entity merge a model proposed without the checks in `merge_conflict`. A missed merge leaves two nodes; a wrong one moves claims onto the wrong entity.
+- MCP read tools make no model calls and write nothing. Nothing but the protocol goes to stdout.
 - Test Unicode names, aliases, hostile HTML text, legacy imports, empty graphs, and zero-history chat.
 - Keep HTML usable offline, including the story download from shared-library pages.
 

@@ -1,8 +1,34 @@
 [
   {
     "subject": "Apollo program",
+    "predicate": "was",
+    "object": "United States human spaceflight program",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_faf5cbd0f0a1e4980657",
+        "text": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+        "start": 0,
+        "end": 108,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Apollo program was the United States human spaceflight program that landed the first people on the Moon.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_ad825b2dc8c407e22098",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo program",
     "predicate": "landed the first people on",
-    "object": "Moon",
+    "object": "the Moon",
     "subject_type": "event",
     "object_type": "place",
     "evidence": [
@@ -22,7 +48,10 @@
     "chunk": 1,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_bebbd420d321a6f91c0e",
+    "object_aliases": [
+      "Moon"
+    ],
+    "id": "claim_873ef5c4469fa443bff6",
     "rejected": false
   },
   {
@@ -34,17 +63,17 @@
     "time": "1960",
     "evidence": [
       {
-        "id": "passage_1920eb7728de8c8cf163",
-        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F.",
+        "id": "passage_740739dd475b9802927a",
+        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
         "start": 109,
-        "end": 235,
+        "end": 387,
         "page": 1,
         "document_id": "doc_f385e273c3fba1054952",
         "document": "apollo-program.txt",
         "status": "source-linked"
       }
     ],
-    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F.",
+    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
     "evidence_status": "source-linked",
     "chunk": 1,
     "document_id": "doc_f385e273c3fba1054952",
@@ -63,17 +92,17 @@
     "object_type": "event",
     "evidence": [
       {
-        "id": "passage_1920eb7728de8c8cf163",
-        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F.",
+        "id": "passage_740739dd475b9802927a",
+        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
         "start": 109,
-        "end": 235,
+        "end": 387,
         "page": 1,
         "document_id": "doc_f385e273c3fba1054952",
         "document": "apollo-program.txt",
         "status": "source-linked"
       }
     ],
-    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F.",
+    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
     "evidence_status": "source-linked",
     "chunk": 1,
     "document_id": "doc_f385e273c3fba1054952",
@@ -93,19 +122,9 @@
     "time": "25 May 1961",
     "evidence": [
       {
-        "id": "passage_1920eb7728de8c8cf163",
-        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F.",
+        "id": "passage_740739dd475b9802927a",
+        "text": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
         "start": 109,
-        "end": 235,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      },
-      {
-        "id": "passage_124c83026018525666a9",
-        "text": "Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
-        "start": 236,
         "end": 387,
         "page": 1,
         "document_id": "doc_f385e273c3fba1054952",
@@ -113,7 +132,7 @@
         "status": "source-linked"
       }
     ],
-    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F.",
+    "source": "NASA conceived Apollo in 1960 as a follow-on to Project Mercury, but its goal was fixed on 25 May 1961, when President John F. Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
     "evidence_status": "source-linked",
     "chunk": 1,
     "document_id": "doc_f385e273c3fba1054952",
@@ -122,62 +141,8 @@
     "rejected": false
   },
   {
-    "subject": "John F. Kennedy",
-    "predicate": "stated the nation should commit to landing a man on",
-    "object": "Moon",
-    "subject_type": "person",
-    "object_type": "place",
-    "time": "25 May 1961",
-    "evidence": [
-      {
-        "id": "passage_124c83026018525666a9",
-        "text": "Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
-        "start": 236,
-        "end": 387,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_e52fea2c236d6f4745f2",
-    "rejected": false
-  },
-  {
-    "subject": "John F. Kennedy",
-    "predicate": "stated the nation should commit to returning a man safely to",
-    "object": "Earth",
-    "subject_type": "person",
-    "object_type": "place",
-    "time": "25 May 1961",
-    "evidence": [
-      {
-        "id": "passage_124c83026018525666a9",
-        "text": "Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
-        "start": 236,
-        "end": 387,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Kennedy told Congress that the nation should commit itself to landing a man on the Moon and returning him safely to Earth before the end of the decade.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_7243f8d596807655132c",
-    "rejected": false
-  },
-  {
     "subject": "Yuri Gagarin",
-    "predicate": "is of",
+    "predicate": "was of",
     "object": "Soviet Union",
     "subject_type": "person",
     "object_type": "place",
@@ -198,7 +163,7 @@
     "chunk": 1,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_f6c9e0a84a45c2aeee3c",
+    "id": "claim_721faf6d80430b3f5d68",
     "rejected": false
   },
   {
@@ -260,6 +225,7 @@
     "subject_type": "organization",
     "object_type": "concept",
     "time": "1962",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_1945edf304af5eb7f6e8",
@@ -286,7 +252,6 @@
     "object": "lunar orbit rendezvous",
     "subject_type": "person",
     "object_type": "concept",
-    "time": "1962",
     "evidence": [
       {
         "id": "passage_1945edf304af5eb7f6e8",
@@ -304,7 +269,7 @@
     "chunk": 2,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_ed7e24eacb06a86068b5",
+    "id": "claim_07c276c01ed4b24893f2",
     "rejected": false
   },
   {
@@ -336,7 +301,7 @@
   {
     "subject": "Saturn V",
     "predicate": "would launch",
-    "object": "Command Module",
+    "object": "command and service module",
     "subject_type": "technology",
     "object_type": "technology",
     "evidence": [
@@ -359,16 +324,13 @@
     "subject_aliases": [
       "Saturn V rocket"
     ],
-    "object_aliases": [
-      "command and service module"
-    ],
-    "id": "claim_1bd56e473875a1decd2e",
+    "id": "claim_8f2854572d929d1e5d4a",
     "rejected": false
   },
   {
     "subject": "Saturn V",
     "predicate": "would launch",
-    "object": "Lunar Module",
+    "object": "lunar module",
     "subject_type": "technology",
     "object_type": "technology",
     "evidence": [
@@ -391,14 +353,11 @@
     "subject_aliases": [
       "Saturn V rocket"
     ],
-    "object_aliases": [
-      "lunar module"
-    ],
     "id": "claim_917831de20314cb07f4b",
     "rejected": false
   },
   {
-    "subject": "Lunar Module",
+    "subject": "lunar module",
     "predicate": "would descend to",
     "object": "the surface",
     "subject_type": "technology",
@@ -420,14 +379,11 @@
     "chunk": 2,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "subject_aliases": [
-      "lunar module"
-    ],
     "id": "claim_d4d564090f67ff143799",
     "rejected": false
   },
   {
-    "subject": "Command Module",
+    "subject": "command module",
     "predicate": "would remain in",
     "object": "lunar orbit",
     "subject_type": "technology",
@@ -449,9 +405,6 @@
     "chunk": 2,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "subject_aliases": [
-      "command module"
-    ],
     "id": "claim_7023f9eaf21ea3ea79d0",
     "rejected": false
   },
@@ -588,9 +541,9 @@
   {
     "subject": "North American Aviation",
     "predicate": "built",
-    "object": "Command Module",
+    "object": "command and service module",
     "subject_type": "organization",
-    "object_type": "technology",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_e164c6129652833481a7",
@@ -608,18 +561,15 @@
     "chunk": 3,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "command and service module"
-    ],
-    "id": "claim_ca8c6b20768f86b47401",
+    "id": "claim_9606e995f91a1e0562da",
     "rejected": false
   },
   {
     "subject": "Grumman",
     "predicate": "built",
-    "object": "Lunar Module",
+    "object": "lunar module",
     "subject_type": "organization",
-    "object_type": "technology",
+    "object_type": "product",
     "evidence": [
       {
         "id": "passage_e164c6129652833481a7",
@@ -637,9 +587,6 @@
     "chunk": 3,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "lunar module"
-    ],
     "id": "claim_c59fa71a5e9aa94a0736",
     "rejected": false
   },
@@ -697,8 +644,8 @@
   },
   {
     "subject": "Margaret Hamilton",
-    "predicate": "led flight software for",
-    "object": "Apollo Guidance Computer",
+    "predicate": "led",
+    "object": "Apollo Guidance Computer flight software",
     "subject_type": "person",
     "object_type": "technology",
     "evidence": [
@@ -718,7 +665,7 @@
     "chunk": 3,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_a888ddf9a0ddf3285b07",
+    "id": "claim_8d1e4744b6e13a8b487a",
     "rejected": false
   },
   {
@@ -804,7 +751,7 @@
     "predicate": "were directed from",
     "object": "Mission Control",
     "subject_type": "event",
-    "object_type": "place",
+    "object_type": "organization",
     "evidence": [
       {
         "id": "passage_d92eec9fb0886c0e5bb2",
@@ -829,7 +776,7 @@
     "subject": "Mission Control",
     "predicate": "located at",
     "object": "Johnson Space Center",
-    "subject_type": "place",
+    "subject_type": "organization",
     "object_type": "place",
     "evidence": [
       {
@@ -916,7 +863,6 @@
     "object": "rendezvous",
     "subject_type": "event",
     "object_type": "concept",
-    "time": "1965-1966",
     "evidence": [
       {
         "id": "passage_6e8b25740fcd1170b4b0",
@@ -934,67 +880,19 @@
     "chunk": 3,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_29c7fa9397400aa8c926",
+    "origins": [
+      {
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt"
+      }
+    ],
+    "id": "claim_28ddda8ea22ff6bec8a8",
     "rejected": false
   },
   {
     "subject": "Project Gemini",
     "predicate": "tested",
     "object": "docking",
-    "subject_type": "event",
-    "object_type": "concept",
-    "time": "1965-1966",
-    "evidence": [
-      {
-        "id": "passage_6e8b25740fcd1170b4b0",
-        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-        "start": 1519,
-        "end": 1634,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-    "evidence_status": "source-linked",
-    "chunk": 3,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_fd599fcdf0abe41b8a30",
-    "rejected": false
-  },
-  {
-    "subject": "Project Gemini",
-    "predicate": "tested",
-    "object": "spacewalks",
-    "subject_type": "event",
-    "object_type": "concept",
-    "time": "1965-1966",
-    "evidence": [
-      {
-        "id": "passage_6e8b25740fcd1170b4b0",
-        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-        "start": 1519,
-        "end": 1634,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-    "evidence_status": "source-linked",
-    "chunk": 3,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_495054a05c751fdd1847",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo program",
-    "predicate": "would depend on",
-    "object": "rendezvous",
     "subject_type": "event",
     "object_type": "concept",
     "evidence": [
@@ -1020,6 +918,178 @@
         "document": "apollo-program.txt"
       }
     ],
+    "id": "claim_44dc472337a8e7d18173",
+    "rejected": false
+  },
+  {
+    "subject": "Project Gemini",
+    "predicate": "tested",
+    "object": "spacewalks",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "origins": [
+      {
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt"
+      }
+    ],
+    "id": "claim_3b1f68c8709525738e33",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo program",
+    "predicate": "depend on",
+    "object": "rendezvous",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "subject_aliases": [
+      "Apollo"
+    ],
+    "id": "claim_e13f7e1eb6383bea8abb",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo program",
+    "predicate": "depend on",
+    "object": "docking",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "subject_aliases": [
+      "Apollo"
+    ],
+    "id": "claim_604c64b5271860d7c145",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo program",
+    "predicate": "depend on",
+    "object": "spacewalks",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "subject_aliases": [
+      "Apollo"
+    ],
+    "id": "claim_05fcc6e01784dcd0b9fa",
+    "rejected": false
+  },
+  {
+    "subject": "Project Gemini",
+    "predicate": "flown between",
+    "object": "1965 and 1966",
+    "subject_type": "event",
+    "object_type": "date",
+    "time": "1965 and 1966",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_dc625f6bc996be800b96",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo program",
+    "predicate": "would depend on",
+    "object": "rendezvous",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_6e8b25740fcd1170b4b0",
+        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+        "start": 1519,
+        "end": 1634,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
     "subject_aliases": [
       "Apollo"
     ],
@@ -1046,15 +1116,9 @@
     ],
     "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "origins": [
-      {
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt"
-      }
-    ],
     "subject_aliases": [
       "Apollo"
     ],
@@ -1081,15 +1145,9 @@
     ],
     "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "origins": [
-      {
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt"
-      }
-    ],
     "subject_aliases": [
       "Apollo"
     ],
@@ -1097,88 +1155,7 @@
     "rejected": false
   },
   {
-    "subject": "Project Gemini",
-    "predicate": "tested",
-    "object": "rendezvous",
-    "subject_type": "technology",
-    "object_type": "concept",
-    "time": "1965 and 1966",
-    "evidence": [
-      {
-        "id": "passage_6e8b25740fcd1170b4b0",
-        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-        "start": 1519,
-        "end": 1634,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_939feed4607c5782d7dc",
-    "rejected": false
-  },
-  {
-    "subject": "Project Gemini",
-    "predicate": "tested",
-    "object": "docking",
-    "subject_type": "technology",
-    "object_type": "concept",
-    "time": "1965 and 1966",
-    "evidence": [
-      {
-        "id": "passage_6e8b25740fcd1170b4b0",
-        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-        "start": 1519,
-        "end": 1634,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_8a28f8246bf9dd4da41b",
-    "rejected": false
-  },
-  {
-    "subject": "Project Gemini",
-    "predicate": "tested",
-    "object": "spacewalks",
-    "subject_type": "technology",
-    "object_type": "concept",
-    "time": "1965 and 1966",
-    "evidence": [
-      {
-        "id": "passage_6e8b25740fcd1170b4b0",
-        "text": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-        "start": 1519,
-        "end": 1634,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Project Gemini, flown between 1965 and 1966, tested rendezvous, docking and spacewalks that Apollo would depend on.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_84cc311ddc2637098a82",
-    "rejected": false
-  },
-  {
-    "subject": "fire in the command module",
+    "subject": "a fire in the command module",
     "predicate": "killed",
     "object": "Gus Grissom",
     "subject_type": "event",
@@ -1201,11 +1178,11 @@
     "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_1c346ecbb129e6ec3197",
+    "id": "claim_3410ded8c4f02af54833",
     "rejected": false
   },
   {
-    "subject": "fire in the command module",
+    "subject": "a fire in the command module",
     "predicate": "killed",
     "object": "Ed White",
     "subject_type": "event",
@@ -1228,11 +1205,11 @@
     "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_a95f9848006511c7fcb4",
+    "id": "claim_f9b6f6b70120952d8f01",
     "rejected": false
   },
   {
-    "subject": "fire in the command module",
+    "subject": "a fire in the command module",
     "predicate": "killed",
     "object": "Roger Chaffee",
     "subject_type": "event",
@@ -1255,7 +1232,7 @@
     "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_4cde0a62a29e945491f4",
+    "id": "claim_e6c916803c5957b6d7f3",
     "rejected": false
   },
   {
@@ -1263,7 +1240,7 @@
     "predicate": "was designated",
     "object": "Apollo 1",
     "subject_type": "event",
-    "object_type": "technology",
+    "object_type": "event",
     "evidence": [
       {
         "id": "passage_1c1448935e18425ebc17",
@@ -1285,10 +1262,88 @@
     "rejected": false
   },
   {
+    "subject": "the investigation",
+    "predicate": "led to",
+    "object": "a redesigned hatch",
+    "subject_type": "event",
+    "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_a80895d7d2cc9ce17b15",
+        "text": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+        "start": 1857,
+        "end": 1986,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_186d2eca949e7627d49a",
+    "rejected": false
+  },
+  {
+    "subject": "the investigation",
+    "predicate": "led to",
+    "object": "fireproof materials",
+    "subject_type": "event",
+    "object_type": "product",
+    "evidence": [
+      {
+        "id": "passage_a80895d7d2cc9ce17b15",
+        "text": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+        "start": 1857,
+        "end": 1986,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_15b9480b983bbb1518a4",
+    "rejected": false
+  },
+  {
+    "subject": "the investigation",
+    "predicate": "led to",
+    "object": "a cabin atmosphere that was no longer pure oxygen at launch",
+    "subject_type": "event",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_a80895d7d2cc9ce17b15",
+        "text": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+        "start": 1857,
+        "end": 1986,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The investigation led to a redesigned hatch, fireproof materials and a cabin atmosphere that was no longer pure oxygen at launch.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_27020b50adc954f22d6b",
+    "rejected": false
+  },
+  {
     "subject": "Apollo 7",
-    "predicate": "was commanded by",
+    "predicate": "commanded by",
     "object": "Wally Schirra",
-    "subject_type": "technology",
+    "subject_type": "event",
     "object_type": "person",
     "time": "October 1968",
     "evidence": [
@@ -1308,14 +1363,14 @@
     "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_cfc24b3aa89e3bd74b74",
+    "id": "claim_c83ee0bb757502556873",
     "rejected": false
   },
   {
     "subject": "Apollo 7",
     "predicate": "was",
     "object": "the first crewed flight",
-    "subject_type": "technology",
+    "subject_type": "event",
     "object_type": "event",
     "time": "October 1968",
     "evidence": [
@@ -1341,9 +1396,9 @@
   {
     "subject": "Apollo 7",
     "predicate": "tested",
-    "object": "Command Module",
-    "subject_type": "technology",
-    "object_type": "technology",
+    "object": "the command module in Earth orbit",
+    "subject_type": "event",
+    "object_type": "product",
     "time": "October 1968",
     "evidence": [
       {
@@ -1362,10 +1417,7 @@
     "chunk": 4,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "the command module in Earth orbit"
-    ],
-    "id": "claim_a484f044c7dd3d1ac49f",
+    "id": "claim_466ddb3dbb4d641f62cd",
     "rejected": false
   },
   {
@@ -1451,8 +1503,8 @@
   },
   {
     "subject": "Frank Borman",
-    "predicate": "carried around the moon",
-    "object": "Moon",
+    "predicate": "traveled around",
+    "object": "the Moon",
     "subject_type": "person",
     "object_type": "place",
     "time": "December 1968",
@@ -1473,13 +1525,13 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_cee3e9508cfaf03ca236",
+    "id": "claim_d1cef26236849c3e1af9",
     "rejected": false
   },
   {
     "subject": "Jim Lovell",
-    "predicate": "carried around the moon",
-    "object": "Moon",
+    "predicate": "traveled around",
+    "object": "the Moon",
     "subject_type": "person",
     "object_type": "place",
     "time": "December 1968",
@@ -1500,13 +1552,13 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_47a0e608c621710502da",
+    "id": "claim_4197e65dd5879fbd208d",
     "rejected": false
   },
   {
     "subject": "William Anders",
-    "predicate": "carried around the moon",
-    "object": "Moon",
+    "predicate": "traveled around",
+    "object": "the Moon",
     "subject_type": "person",
     "object_type": "place",
     "time": "December 1968",
@@ -1527,12 +1579,12 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_e6957ddd6a89ac6199d6",
+    "id": "claim_ee98ced7d57ba16795d9",
     "rejected": false
   },
   {
     "subject": "Frank Borman",
-    "predicate": "became the first humans to leave earth orbit",
+    "predicate": "first human to leave",
     "object": "Earth orbit",
     "subject_type": "person",
     "object_type": "place",
@@ -1554,12 +1606,12 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_fe495f13c629c90ac845",
+    "id": "claim_38b05bf6655889c0b71f",
     "rejected": false
   },
   {
     "subject": "Jim Lovell",
-    "predicate": "became the first humans to leave earth orbit",
+    "predicate": "first human to leave",
     "object": "Earth orbit",
     "subject_type": "person",
     "object_type": "place",
@@ -1581,12 +1633,12 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_0b0738d545bfcbbede36",
+    "id": "claim_162c555fc525d9e88faa",
     "rejected": false
   },
   {
     "subject": "William Anders",
-    "predicate": "became the first humans to leave earth orbit",
+    "predicate": "first human to leave",
     "object": "Earth orbit",
     "subject_type": "person",
     "object_type": "place",
@@ -1608,13 +1660,13 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_14da87e7270b1ff48b12",
+    "id": "claim_1f527e0635b83a20bab3",
     "rejected": false
   },
   {
     "subject": "Frank Borman",
-    "predicate": "became the first humans to see the far side of the moon",
-    "object": "Moon",
+    "predicate": "first human to see",
+    "object": "the far side of the Moon",
     "subject_type": "person",
     "object_type": "place",
     "time": "December 1968",
@@ -1635,13 +1687,13 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_772694a54b66963090c0",
+    "id": "claim_e83ec9d3f40caa3b2076",
     "rejected": false
   },
   {
     "subject": "Jim Lovell",
-    "predicate": "became the first humans to see the far side of the moon",
-    "object": "Moon",
+    "predicate": "first human to see",
+    "object": "the far side of the Moon",
     "subject_type": "person",
     "object_type": "place",
     "time": "December 1968",
@@ -1662,13 +1714,13 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_1fd618b018bdb48c75c8",
+    "id": "claim_a75d2c763b1689eaf83a",
     "rejected": false
   },
   {
     "subject": "William Anders",
-    "predicate": "became the first humans to see the far side of the moon",
-    "object": "Moon",
+    "predicate": "first human to see",
+    "object": "the far side of the Moon",
     "subject_type": "person",
     "object_type": "place",
     "time": "December 1968",
@@ -1689,12 +1741,12 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_1a4bc2ae68c004eb78ed",
+    "id": "claim_8d2c8fb74206cc9d2d36",
     "rejected": false
   },
   {
     "subject": "William Anders",
-    "predicate": "took the photograph known as",
+    "predicate": "took the photograph",
     "object": "Earthrise",
     "subject_type": "person",
     "object_type": "work",
@@ -1716,13 +1768,13 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_0e6e200a57cf0c0dca4a",
+    "id": "claim_9368b1d72efbe03f787b",
     "rejected": false
   },
   {
     "subject": "Apollo 9",
     "predicate": "tested",
-    "object": "Lunar Module",
+    "object": "lunar module",
     "subject_type": "technology",
     "object_type": "technology",
     "evidence": [
@@ -1743,9 +1795,35 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "object_aliases": [
-      "lunar module"
+      "the lunar module"
     ],
     "id": "claim_c3610ddd1d5077da81b6",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo 9",
+    "predicate": "operated in",
+    "object": "Earth orbit",
+    "subject_type": "technology",
+    "object_type": "place",
+    "evidence": [
+      {
+        "id": "passage_b9337b307e943bb2063a",
+        "text": "Apollo 9 tested the lunar module in Earth orbit, and Apollo 10 flew a full dress rehearsal in lunar orbit in May 1969.",
+        "start": 2345,
+        "end": 2463,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 9 tested the lunar module in Earth orbit, and Apollo 10 flew a full dress rehearsal in lunar orbit in May 1969.",
+    "evidence_status": "source-linked",
+    "chunk": 5,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_bb4cee89d614823208db",
     "rejected": false
   },
   {
@@ -1781,7 +1859,6 @@
     "object": "16 July 1969",
     "subject_type": "technology",
     "object_type": "date",
-    "time": "16 July 1969",
     "evidence": [
       {
         "id": "passage_1a56bcb4faf3a1968526",
@@ -1799,122 +1876,22 @@
     "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_fd840d9861f5922783ac",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "launched with",
-    "object": "Neil Armstrong",
-    "subject_type": "technology",
-    "object_type": "person",
-    "time": "16 July 1969",
-    "evidence": [
+    "origins": [
       {
-        "id": "passage_1a56bcb4faf3a1968526",
-        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-        "start": 2465,
-        "end": 2553,
-        "page": 1,
         "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
+        "document": "apollo-program.txt"
       }
     ],
-    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-    "evidence_status": "source-linked",
-    "chunk": 5,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_d450ee472a95a3805078",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "launched with",
-    "object": "Buzz Aldrin",
-    "subject_type": "technology",
-    "object_type": "person",
-    "time": "16 July 1969",
-    "evidence": [
-      {
-        "id": "passage_1a56bcb4faf3a1968526",
-        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-        "start": 2465,
-        "end": 2553,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-    "evidence_status": "source-linked",
-    "chunk": 5,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_562dd677634a25fae77a",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "launched with",
-    "object": "Michael Collins",
-    "subject_type": "technology",
-    "object_type": "person",
-    "time": "16 July 1969",
-    "evidence": [
-      {
-        "id": "passage_1a56bcb4faf3a1968526",
-        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-        "start": 2465,
-        "end": 2553,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-    "evidence_status": "source-linked",
-    "chunk": 5,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
-    "id": "claim_1b323c5a10279bdec668",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "launched on",
-    "object": "16 July 1969",
-    "subject_type": "event",
-    "object_type": "date",
-    "evidence": [
-      {
-        "id": "passage_1a56bcb4faf3a1968526",
-        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-        "start": 2465,
-        "end": 2553,
-        "page": 1,
-        "document_id": "doc_f385e273c3fba1054952",
-        "document": "apollo-program.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
-    "evidence_status": "source-linked",
-    "chunk": 6,
-    "document_id": "doc_f385e273c3fba1054952",
-    "document": "apollo-program.txt",
     "id": "claim_0f984215a46779d15df2",
     "rejected": false
   },
   {
     "subject": "Apollo 11",
-    "predicate": "included crew member",
+    "predicate": "carried",
     "object": "Neil Armstrong",
-    "subject_type": "event",
+    "subject_type": "technology",
     "object_type": "person",
+    "time": "16 July 1969",
     "evidence": [
       {
         "id": "passage_1a56bcb4faf3a1968526",
@@ -1929,18 +1906,19 @@
     ],
     "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_378690ffd2c26c15995e",
+    "id": "claim_374b9eec04a40c0c613b",
     "rejected": false
   },
   {
     "subject": "Apollo 11",
-    "predicate": "included crew member",
+    "predicate": "carried",
     "object": "Buzz Aldrin",
-    "subject_type": "event",
+    "subject_type": "technology",
     "object_type": "person",
+    "time": "16 July 1969",
     "evidence": [
       {
         "id": "passage_1a56bcb4faf3a1968526",
@@ -1955,18 +1933,45 @@
     ],
     "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
     "evidence_status": "source-linked",
-    "chunk": 6,
+    "chunk": 5,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_139ba20e6e123feafa9d",
+    "id": "claim_9f8d24c8724a567588ee",
     "rejected": false
   },
   {
     "subject": "Apollo 11",
-    "predicate": "included crew member",
+    "predicate": "carried",
     "object": "Michael Collins",
-    "subject_type": "event",
+    "subject_type": "technology",
     "object_type": "person",
+    "time": "16 July 1969",
+    "evidence": [
+      {
+        "id": "passage_1a56bcb4faf3a1968526",
+        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+        "start": 2465,
+        "end": 2553,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+    "evidence_status": "source-linked",
+    "chunk": 5,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_220fad37f52b0866b8c6",
+    "rejected": false
+  },
+  {
+    "subject": "Neil Armstrong",
+    "predicate": "was part of",
+    "object": "Apollo 11",
+    "subject_type": "person",
+    "object_type": "event",
     "evidence": [
       {
         "id": "passage_1a56bcb4faf3a1968526",
@@ -1984,11 +1989,63 @@
     "chunk": 6,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_7a33a995942b991e4a75",
+    "id": "claim_e8ed3f572f76b798c075",
     "rejected": false
   },
   {
-    "subject": "Lunar Module",
+    "subject": "Buzz Aldrin",
+    "predicate": "was part of",
+    "object": "Apollo 11",
+    "subject_type": "person",
+    "object_type": "event",
+    "evidence": [
+      {
+        "id": "passage_1a56bcb4faf3a1968526",
+        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+        "start": 2465,
+        "end": 2553,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+    "evidence_status": "source-linked",
+    "chunk": 6,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_e2c93c52995c22fb7c98",
+    "rejected": false
+  },
+  {
+    "subject": "Michael Collins",
+    "predicate": "was part of",
+    "object": "Apollo 11",
+    "subject_type": "person",
+    "object_type": "event",
+    "evidence": [
+      {
+        "id": "passage_1a56bcb4faf3a1968526",
+        "text": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+        "start": 2465,
+        "end": 2553,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Apollo 11 launched on 16 July 1969 with Neil Armstrong, Buzz Aldrin and Michael Collins.",
+    "evidence_status": "source-linked",
+    "chunk": 6,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_6610b714ff127cb6390e",
+    "rejected": false
+  },
+  {
+    "subject": "Eagle",
     "predicate": "landed in",
     "object": "Sea of Tranquility",
     "subject_type": "product",
@@ -2011,16 +2068,13 @@
     "chunk": 6,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "subject_aliases": [
-      "Eagle"
-    ],
-    "id": "claim_d09c6d7fdef838c7a52d",
+    "id": "claim_de1c6390b72e17801fb5",
     "rejected": false
   },
   {
     "subject": "Neil Armstrong",
     "predicate": "flew",
-    "object": "Lunar Module",
+    "object": "Eagle",
     "subject_type": "person",
     "object_type": "product",
     "time": "20 July",
@@ -2041,16 +2095,13 @@
     "chunk": 6,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "Eagle"
-    ],
-    "id": "claim_9a06945d8914d8211531",
+    "id": "claim_2905ba787dd6af0c6d48",
     "rejected": false
   },
   {
     "subject": "Buzz Aldrin",
     "predicate": "flew",
-    "object": "Lunar Module",
+    "object": "Eagle",
     "subject_type": "person",
     "object_type": "product",
     "time": "20 July",
@@ -2071,10 +2122,7 @@
     "chunk": 6,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "Eagle"
-    ],
-    "id": "claim_bc0e595333f5e207b1c1",
+    "id": "claim_ef937d79c59850f5c94e",
     "rejected": false
   },
   {
@@ -2107,7 +2155,7 @@
   {
     "subject": "Neil Armstrong",
     "predicate": "became the first person to walk on",
-    "object": "Moon",
+    "object": "the Moon",
     "subject_type": "person",
     "object_type": "place",
     "evidence": [
@@ -2127,13 +2175,16 @@
     "chunk": 6,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_6168d6fe8df30a560719",
+    "object_aliases": [
+      "Moon"
+    ],
+    "id": "claim_c247e18abc486d495011",
     "rejected": false
   },
   {
     "subject": "Buzz Aldrin",
     "predicate": "walked on",
-    "object": "Moon",
+    "object": "the Moon",
     "subject_type": "person",
     "object_type": "place",
     "evidence": [
@@ -2153,7 +2204,10 @@
     "chunk": 6,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "id": "claim_6ec2649e50af4f016629",
+    "object_aliases": [
+      "Moon"
+    ],
+    "id": "claim_9c31db2ccbf3358a0e87",
     "rejected": false
   },
   {
@@ -2621,9 +2675,9 @@
   {
     "subject": "The crew",
     "predicate": "used",
-    "object": "Lunar Module",
+    "object": "Aquarius",
     "subject_type": "person",
-    "object_type": "product",
+    "object_type": "technology",
     "evidence": [
       {
         "id": "passage_321e7ffc71c32ac61f79",
@@ -2641,10 +2695,33 @@
     "chunk": 8,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "Aquarius"
+    "id": "claim_ed1060d3d8bd63607819",
+    "rejected": false
+  },
+  {
+    "subject": "Aquarius",
+    "predicate": "is a",
+    "object": "lunar module",
+    "subject_type": "technology",
+    "object_type": "technology",
+    "evidence": [
+      {
+        "id": "passage_321e7ffc71c32ac61f79",
+        "text": "The crew used the lunar module Aquarius as a lifeboat, and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely.",
+        "start": 3339,
+        "end": 3516,
+        "page": 1,
+        "document_id": "doc_f385e273c3fba1054952",
+        "document": "apollo-program.txt",
+        "status": "source-linked"
+      }
     ],
-    "id": "claim_115601e08460e1ff61c7",
+    "source": "The crew used the lunar module Aquarius as a lifeboat, and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely.",
+    "evidence_status": "source-linked",
+    "chunk": 8,
+    "document_id": "doc_f385e273c3fba1054952",
+    "document": "apollo-program.txt",
+    "id": "claim_1db26fdbf104064a3e93",
     "rejected": false
   },
   {
@@ -2676,7 +2753,7 @@
   {
     "subject": "Gene Kranz",
     "predicate": "improvised procedures that brought the astronauts home safely",
-    "object": "Apollo 11 crew",
+    "object": "the astronauts",
     "subject_type": "person",
     "object_type": "person",
     "evidence": [
@@ -2696,16 +2773,13 @@
     "chunk": 8,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "the astronauts"
-    ],
-    "id": "claim_b6e4c4e584e0cb4e47bb",
+    "id": "claim_0b946bfc97508bc1ef8e",
     "rejected": false
   },
   {
     "subject": "the Mission Control team",
     "predicate": "improvised procedures that brought the astronauts home safely",
-    "object": "Apollo 11 crew",
+    "object": "the astronauts",
     "subject_type": "organization",
     "object_type": "person",
     "evidence": [
@@ -2725,10 +2799,7 @@
     "chunk": 8,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "the astronauts"
-    ],
-    "id": "claim_cbf566fd2ea8a50c11a2",
+    "id": "claim_20ab3bfc26e8d167fd7b",
     "rejected": false
   },
   {
@@ -3145,9 +3216,9 @@
     "rejected": false
   },
   {
-    "subject": "Apollo 11 crew",
+    "subject": "twelve astronauts",
     "predicate": "walked on",
-    "object": "Moon",
+    "object": "the Moon",
     "subject_type": "person",
     "object_type": "place",
     "polarity": "positive",
@@ -3168,17 +3239,11 @@
     "chunk": 9,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "object_aliases": [
-      "the Moon"
-    ],
-    "subject_aliases": [
-      "twelve astronauts"
-    ],
-    "id": "claim_81716e1629ac50af567c",
+    "id": "claim_4b8c16100271af879b08",
     "rejected": false
   },
   {
-    "subject": "Apollo 11 crew",
+    "subject": "twelve astronauts",
     "predicate": "brought back",
     "object": "382 kilograms of lunar rock and soil",
     "subject_type": "person",
@@ -3201,10 +3266,7 @@
     "chunk": 9,
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
-    "subject_aliases": [
-      "twelve astronauts"
-    ],
-    "id": "claim_20c6d8718b2cd8b8cce0",
+    "id": "claim_4085cf7d2c00c7c7b729",
     "rejected": false
   },
   {
@@ -3323,7 +3385,7 @@
     "subject": "Apollo program",
     "predicate": "cost",
     "object": "about 25.4 billion dollars",
-    "subject_type": "concept",
+    "subject_type": "organization",
     "object_type": "concept",
     "polarity": "positive",
     "evidence": [
@@ -3344,7 +3406,7 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "subject_aliases": [
-      "The program"
+      "the program"
     ],
     "id": "claim_1bf8de41f392ab9dbc23",
     "rejected": false
@@ -3353,7 +3415,7 @@
     "subject": "Apollo program",
     "predicate": "employed",
     "object": "some 400,000 people",
-    "subject_type": "concept",
+    "subject_type": "organization",
     "object_type": "person",
     "polarity": "positive",
     "evidence": [
@@ -3374,7 +3436,7 @@
     "document_id": "doc_f385e273c3fba1054952",
     "document": "apollo-program.txt",
     "subject_aliases": [
-      "The program"
+      "the program"
     ],
     "id": "claim_2a8ddcb02a6318ae8bdf",
     "rejected": false
@@ -3407,21 +3469,21 @@
     "rejected": false
   },
   {
-    "subject": "Apollo-Soyuz Test Project",
-    "predicate": "used",
+    "subject": "Apollo hardware",
+    "predicate": "derived from",
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_a838eb51bc25a30e2389",
+    "id": "claim_2c44f6ba8a67feff2e36",
     "rejected": false
   },
   {
     "subject": "Harrison Schmitt",
     "predicate": "walked on",
-    "object": "Moon",
+    "object": "the Moon",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_8f8ef0b5d1ea9a1eb10e",
+    "id": "claim_45070f00ad5d0c035a54",
     "rejected": false
   },
   {
@@ -3452,48 +3514,66 @@
     "rejected": false
   },
   {
-    "subject": "fire in the command module",
-    "predicate": "occurred during",
-    "object": "Apollo program",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_229f152ffe2570c0cb03",
-    "rejected": false
-  },
-  {
-    "subject": "Kennedy Space Center",
-    "predicate": "launched",
-    "object": "Saturn V",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_d69bc28498e9eb396f9c",
-    "rejected": false
-  },
-  {
-    "subject": "Johnson Space Center",
-    "predicate": "managed",
-    "object": "Apollo program",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_040994effe6295184b33",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 17",
+    "subject": "Apollo 7",
     "predicate": "part of",
     "object": "Apollo program",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_143a97b5db0a3491aad3",
+    "id": "claim_dff9df43a3fe4dfd7986",
     "rejected": false
   },
   {
-    "subject": "Apollo Guidance Computer",
-    "predicate": "used by",
+    "subject": "the command module in Earth orbit",
+    "predicate": "entered",
+    "object": "Earth orbit",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_8a5fbbb43f7412319e60",
+    "rejected": false
+  },
+  {
+    "subject": "a fire in the command module",
+    "predicate": "affected",
+    "object": "Apollo program",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_75ef1e80b135c947ba1c",
+    "rejected": false
+  },
+  {
+    "subject": "Launch Complex 39",
+    "predicate": "launched",
+    "object": "Saturn V",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_af931a688bcddceeefca",
+    "rejected": false
+  },
+  {
+    "subject": "the astronauts",
+    "predicate": "include",
+    "object": "Jim Lovell",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_f0403f9e87bda7520102",
+    "rejected": false
+  },
+  {
+    "subject": "the Mission Control team",
+    "predicate": "supported",
+    "object": "Apollo 13",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_bccf33aac4a6415bbb06",
+    "rejected": false
+  },
+  {
+    "subject": "Mission Control",
+    "predicate": "directed",
     "object": "Apollo 11",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_2b72e4df206a7c3a7685",
+    "id": "claim_ca07b50cd4fed5e7d997",
     "rejected": false
   },
   {
@@ -3506,6 +3586,51 @@
     "rejected": false
   },
   {
+    "subject": "the investigation",
+    "predicate": "followed",
+    "object": "Apollo 1",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_cb792010f5d777b0978a",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo 10",
+    "predicate": "part of",
+    "object": "Apollo program",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_d91f61787d089c41a83d",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo 10",
+    "predicate": "used",
+    "object": "command module",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_1c24fe03f9e0bd57dea3",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo 17",
+    "predicate": "part of",
+    "object": "Apollo program",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_143a97b5db0a3491aad3",
+    "rejected": false
+  },
+  {
+    "subject": "the final lunar landing",
+    "predicate": "occurred on",
+    "object": "the Moon",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_7cd930e5a493ee023cb2",
+    "rejected": false
+  },
+  {
     "subject": "Apollo 16",
     "predicate": "part of",
     "object": "Apollo program",
@@ -3515,12 +3640,39 @@
     "rejected": false
   },
   {
-    "subject": "Apollo program",
-    "predicate": "succeeded",
-    "object": "Project Gemini",
+    "subject": "Apollo 16",
+    "predicate": "visited",
+    "object": "the Moon",
     "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_8253c5d55b3f331b6cc6",
+    "method": "llm_bridge",
+    "id": "claim_3e5ca5de88d0962e93e9",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo Guidance Computer",
+    "predicate": "used by",
+    "object": "Apollo 11",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_2b72e4df206a7c3a7685",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo Guidance Computer flight software",
+    "predicate": "ran on",
+    "object": "Apollo Guidance Computer",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_0c268a6f7905d459d735",
+    "rejected": false
+  },
+  {
+    "subject": "John F. Kennedy",
+    "predicate": "authorized",
+    "object": "Apollo program",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_c58b833a2a7503e99cf8",
     "rejected": false
   },
   {
@@ -3542,15 +3694,6 @@
     "rejected": false
   },
   {
-    "subject": "Apollo 7",
-    "predicate": "part of",
-    "object": "Apollo program",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_dff9df43a3fe4dfd7986",
-    "rejected": false
-  },
-  {
     "subject": "Apollo 8",
     "predicate": "part of",
     "object": "Apollo program",
@@ -3560,30 +3703,21 @@
     "rejected": false
   },
   {
-    "subject": "Apollo 11 crew",
-    "predicate": "consists of",
-    "object": "Neil Armstrong",
+    "subject": "Apollo-Soyuz Test Project",
+    "predicate": "part of",
+    "object": "Apollo program",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_e36b8b9f93b27c70888f",
+    "id": "claim_ad2c21123ef6c44986e9",
     "rejected": false
   },
   {
-    "subject": "Apollo 11 crew",
-    "predicate": "consists of",
-    "object": "Buzz Aldrin",
+    "subject": "Eagle",
+    "predicate": "is a",
+    "object": "lunar module",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_b0e0a3f69d3b675ce873",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11 crew",
-    "predicate": "consists of",
-    "object": "Michael Collins",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_cab4b56d712df2a1df07",
+    "id": "claim_dcc43d79b0434d41bf86",
     "rejected": false
   },
   {
@@ -3598,19 +3732,37 @@
   {
     "subject": "Apollo 11",
     "predicate": "used",
-    "object": "Command Module",
+    "object": "Eagle",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_ca7d04a7a357b1b8cbb8",
+    "id": "claim_c8ec1071cd3ecd519cba",
     "rejected": false
   },
   {
     "subject": "Apollo 11",
-    "predicate": "used",
-    "object": "Lunar Module",
+    "predicate": "landed on",
+    "object": "the Moon",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_85aea9e94feb618f2fff",
+    "id": "claim_0b6c8fb69bb2bc4dfcf6",
+    "rejected": false
+  },
+  {
+    "subject": "Project Gemini",
+    "predicate": "preceded",
+    "object": "Apollo program",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_ea735c1f7c84efa9311b",
+    "rejected": false
+  },
+  {
+    "subject": "Lunar Roving Vehicle",
+    "predicate": "used on",
+    "object": "the Moon",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_d56c37688a21a02c082d",
     "rejected": false
   },
   {
@@ -3632,6 +3784,24 @@
     "rejected": false
   },
   {
+    "subject": "Taurus-Littrow valley",
+    "predicate": "located on",
+    "object": "the Moon",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_a5d235ee486e489ed86b",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo 13",
+    "predicate": "experienced",
+    "object": "a fire in the command module",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_f2ace27990935517af0a",
+    "rejected": false
+  },
+  {
     "subject": "Apollo 11",
     "predicate": "visited",
     "object": "Surveyor 3 probe",
@@ -3641,138 +3811,111 @@
     "rejected": false
   },
   {
-    "subject": "Apollo 11",
-    "predicate": "left",
-    "object": "Earth orbit",
+    "subject": "Surveyor 3 probe",
+    "predicate": "located on",
+    "object": "the Moon",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_c87f897474c01af0c031",
+    "id": "claim_7fce4afc571d545ee1bf",
     "rejected": false
   },
   {
-    "subject": "Lunar Module",
-    "predicate": "landed on",
-    "object": "Moon",
+    "subject": "Saturn V",
+    "predicate": "launched",
+    "object": "Apollo 8",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_d8239a690832b96633dc",
+    "id": "claim_af8accedc2e31244b716",
     "rejected": false
   },
   {
-    "subject": "Command Module",
-    "predicate": "orbited",
-    "object": "Moon",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_374717e578cce9c47027",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 11",
-    "predicate": "preceded",
+    "subject": "Saturn V",
+    "predicate": "launched",
     "object": "Apollo 13",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_cd1b9c5163abc941b969",
+    "id": "claim_95eac69f90bded3eae04",
     "rejected": false
   },
   {
-    "subject": "Apollo 13",
-    "predicate": "preceded",
-    "object": "Apollo 17",
+    "subject": "lunar module",
+    "predicate": "landed on",
+    "object": "the Moon",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_a1c96f62c81950ec4949",
+    "id": "claim_ceb93f929ad5e3056235",
     "rejected": false
   },
   {
-    "subject": "21.5 kilograms of samples",
+    "subject": "Apollo 8",
+    "predicate": "orbited",
+    "object": "the Moon",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_c8766eb49a94ff572ebc",
+    "rejected": false
+  },
+  {
+    "subject": "Apollo 7",
+    "predicate": "orbited",
+    "object": "Earth orbit",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_af99ac6c5e04b6277959",
+    "rejected": false
+  },
+  {
+    "subject": "382 kilograms of lunar rock and soil",
     "predicate": "part of",
-    "object": "382 kilograms of lunar rock and soil",
+    "object": "21.5 kilograms of samples",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_a4d12e755a9f262b242a",
+    "id": "claim_90048676d4b62831d1a9",
     "rejected": false
   },
   {
     "subject": "382 kilograms of lunar rock and soil",
-    "predicate": "carried by",
-    "object": "Lunar Module",
+    "predicate": "collected by",
+    "object": "lunar module",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_04aa1fb19062f15d9b1d",
+    "id": "claim_7d32cee9ecd090d8302f",
     "rejected": false
   },
   {
-    "subject": "382 kilograms of lunar rock and soil",
-    "predicate": "transported through",
-    "object": "lunar orbit",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_a83f207413943fc414cb",
-    "rejected": false
-  },
-  {
-    "subject": "382 kilograms of lunar rock and soil",
-    "predicate": "recovered via",
+    "subject": "lunar module",
+    "predicate": "enabled by",
     "object": "lunar orbit rendezvous",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_120cdfb10003d30526e2",
+    "id": "claim_5f4c4f842dd526cb0623",
     "rejected": false
   },
   {
-    "subject": "Lunar Module",
-    "predicate": "operated in",
-    "object": "lunar orbit",
+    "subject": "Apollo 11",
+    "predicate": "has crew",
+    "object": "Apollo 11 crew",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_497a05d5158afb07ca4d",
+    "id": "claim_4caae0fba45a7a342272",
     "rejected": false
   },
   {
-    "subject": "Lunar Module",
-    "predicate": "used for",
-    "object": "lunar orbit rendezvous",
+    "subject": "Apollo 9",
+    "predicate": "part of",
+    "object": "Apollo program",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_e1d9c0142825d59de6dc",
-    "rejected": false
-  },
-  {
-    "subject": "lunar orbit",
-    "predicate": "site of",
-    "object": "lunar orbit rendezvous",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_6fcb31403a55793a7519",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 10",
-    "predicate": "preceded",
-    "object": "Apollo 11",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_4f58ce415f492d9ecf1f",
+    "id": "claim_fa26fc0d3e694db57459",
     "rejected": false
   },
   {
     "subject": "Apollo 11 crew",
-    "predicate": "associated with",
-    "object": "Apollo 11",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_f21f2f8bfc9df132274c",
-    "rejected": false
-  },
-  {
-    "subject": "Apollo 10",
-    "predicate": "preceded",
+    "predicate": "distinct from",
     "object": "Apollo 13",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_d0391ff0c479a4440168",
+    "id": "claim_5ed25797b07311713fb1",
     "rejected": false
   },
   {
@@ -3794,12 +3937,12 @@
     "rejected": false
   },
   {
-    "subject": "fire in the command module",
+    "subject": "a fire in the command module",
     "predicate": "involves",
-    "object": "Command Module",
+    "object": "command module",
     "inferred": true,
     "method": "taxonomy",
-    "id": "claim_27e5db4cc02a4960fe38",
+    "id": "claim_520d3945dc529ea90a99",
     "rejected": false
   },
   {
@@ -3809,6 +3952,33 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_b9319b01fe2b71d8be22",
+    "rejected": false
+  },
+  {
+    "subject": "lunar orbit rendezvous",
+    "predicate": "involves",
+    "object": "lunar orbit",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_9cbc42a34dfcc2cee8a1",
+    "rejected": false
+  },
+  {
+    "subject": "the command module in Earth orbit",
+    "predicate": "involves",
+    "object": "command module",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_f6dbe87641febcc67623",
+    "rejected": false
+  },
+  {
+    "subject": "the only professional scientist to walk on the Moon",
+    "predicate": "involves",
+    "object": "the Moon",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_659d9dd1ffc14dd9934e",
     "rejected": false
   }
 ]

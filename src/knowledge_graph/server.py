@@ -31,6 +31,7 @@ from knowledge_graph.main import (
     SUPPORTED_EXTENSIONS,
     InputError,
     RunContext,
+    carry_community_names,
     load_graph_meta,
     process_documents,
     read_documents,
@@ -194,7 +195,11 @@ class GraphStore:
             with tempfile.TemporaryDirectory(dir=self.graphs_dir, prefix=".render-") as tmp:
                 html_path = os.path.join(tmp, "graph.html")
                 rendered_workspace = dict(workspace, revision=workspace.get("revision", 0) + 1)
-                stats, graph_data = render_knowledge_graph(triples, html_path, config=self.config, workspace=rendered_workspace)
+                # Corrections and updates make no model calls, so keep the names already paid for.
+                stored = load_graph_meta(path).get("communities") if os.path.exists(path) else None
+                stats, graph_data = render_knowledge_graph(
+                    triples, html_path, config=self.config, workspace=rendered_workspace,
+                    community_namer=(lambda communities: carry_community_names(stored, communities)) if stored else None)
                 save_workspace(path, workspace)
                 os.replace(html_path, os.path.splitext(path)[0] + ".html")
                 save_graph_meta(path, graph_data, self.config)

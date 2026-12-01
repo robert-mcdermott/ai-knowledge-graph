@@ -19,8 +19,15 @@ Known gaps, in rough order of how much they limit people:
   someone merges them by hand.
 - **Large graphs are hard to read.** A 900-node graph renders as one dense cluster; nothing
   collapses or summarizes communities.
-- **Chat retrieval is keyword-based.** It matches names, aliases and passage terms. Paraphrased
-  questions can miss, and "overview" questions are detected by a fixed phrase list.
+- **Retrieval is keyword-based**, in chat and in the MCP tools. It matches names, aliases and
+  passage terms. Paraphrased questions can miss, and chat detects "overview" questions with a
+  fixed phrase list.
+- **Communities created by an update are not named.** Corrections and updates keep the names of
+  communities that still match, but make no model call to name new ones.
+- **Inferred claims are often wrong or trivial.** The regenerated Marie Curie sample includes
+  "Henri Becquerel discovered radium" (a model's general knowledge, and false), "University of
+  Warsaw located in Bronisława", and "remains of Marie Curie is a Curie" from the taxonomy rule.
+  They are drawn dashed and labelled inferred, but they are in the published examples.
 - **Inference is recomputed from scratch** whenever a document in a collection changes.
 - **A linked passage is not a verified claim.** Extraction checks that the cited passage exists,
   not that it supports the claim.
@@ -33,12 +40,15 @@ Known gaps, in rough order of how much they limit people:
 
 Let Claude and other agents use a collection as a knowledge source.
 
-- [ ] `graph-mcp` entry point behind an `[mcp]` extra, serving one graphs directory over stdio
-- [ ] Read tools: list collections, search entities, neighbours, shortest path, claims with their
-      source passages (reuse the pure functions in `query.py`)
-- [ ] Write tool: add a document to a collection, returning the same change preview the browser shows
-- [ ] Setup snippet for Claude Code and Claude Desktop in the README
-- [ ] Tests against a fake model and the sample collections
+- [x] `graph-mcp` entry point behind an `[mcp]` extra, serving one graphs directory over stdio
+- [x] Read tools: list collections, overview, search entities, entity details, search claims,
+      shortest path, claim evidence (reusing the pure functions in `query.py`)
+- [x] Write tools: preview a document (no model call) and add one to a collection
+- [x] Setup for Claude Code and Claude Desktop in the README and [docs/MCP.md](docs/MCP.md)
+- [x] Tests against a fake model, in process and through an MCP client
+- [ ] Accept a file path for PDF and DOCX, limited to directories the user names at start-up
+- [ ] Corrections as tools: reject a claim, merge two names
+- [ ] A set of evaluation questions over the sample collections to measure how well agents use the tools
 
 ### 2. Timeline and source reader
 
@@ -69,6 +79,9 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] Cited, model-written summaries per entity and per community, stored in the workspace
 - [ ] Obsidian vault export (one note per entity with wikilinks and source passages)
 - [ ] Ingest a web page by URL
+- [ ] Make inference trustworthy: ask the model to check each proposed claim against the
+      passages of the entities involved, limit the taxonomy rule to names that really are a kind
+      of their last word, and drop "is" and "related to" proposals
 - [ ] Carry the entity names seen so far into each chunk's prompt, so naming stays consistent
       at extraction time
 - [ ] Recompute inference only for the part of the graph a document change touched

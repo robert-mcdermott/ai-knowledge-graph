@@ -19,6 +19,7 @@ from __future__ import annotations
 import logging
 import re
 from collections import Counter, defaultdict, deque
+from difflib import SequenceMatcher
 
 from knowledge_graph.llm import LLMClient, extract_json_from_text
 from knowledge_graph.prompts import prompt_factory, system_prompt_for
@@ -346,8 +347,115 @@ def _word_subset_merges(standard_forms):
     return merges
 
 
+_PERSON_TITLES = {"dr", "mr", "mrs", "ms", "miss", "mme", "madame", "sir", "dame", "lord", "lady", "prof", "professor",
+                  "president", "king", "queen", "saint", "st", "the"}
+PRONOUNS = {"i", "we", "you", "he", "she", "it", "they", "him", "her", "them", "his", "hers", "its", "their", "theirs",
+            "this", "that", "these", "those", "who", "which"}
+
+
+def _name_tokens(name):
+    """Comparable words of a personal name: lower-case, punctuation and titles removed, hyphenated parts split."""
+    tokens = []
+    for word in re.split(r"[\s,]+", name.casefold()):
+        word = word.strip(".'\"()")
+        if word and word not in _PERSON_TITLES:
+            tokens.extend(part for part in [word, *word.split("-")] if part)
+    return list(dict.fromkeys(tokens))
+
+
+def _same_name_word(a, b):
+    """Equal, an initial of the other ("w" and "warren"), or a close spelling ("maria" and "marie")."""
+    if a == b:
+        return True
+    if len(a) == 1 or len(b) == 1:
+        return a[0] == b[0]
+    return SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
+def _person_names_conflict(a, b):
+    """True when two personal names cannot be the same person: the shorter one has a word the longer lacks."""
+    short, long = sorted((_name_tokens(a), _name_tokens(b)), key=len)
+    if not short:
+        return True
+    return any(not any(_same_name_word(word, other) for other in long) for word in short)
+
+
+# Predicates that say two names belong to one thing ("was born as", "renamed to", "nicknamed").
+# English only: in other languages a relating claim keeps the names apart, which is the safe side.
+_NAMING = re.compile(
+    r"\b(known|referred to) as\b|\bnicknamed\b|\brenamed\b|\bborn as\b|\baka\b|\bshort for\b|\bstands for\b"
+    r"|\babbreviat|\b(adopted|took|changed|assumed) (the|a|her|his|its|their) (new )?name\b"
+    r"|\b(is|was|are|were|also|sometimes|often|commonly|later|formerly|now) called\b")
+_NAMED_AFTER = re.compile(r"\bnamed (after|for)\b")
+
+
+def _is_naming(predicate):
+    predicate = predicate.casefold()
+    return bool(_NAMING.search(predicate)) and not _NAMED_AFTER.search(predicate)
+
+
+def merge_conflict(variant, standard, types, related):
+    """Why a proposed merge of two names must not be applied, or ``None`` when it is safe.
+
+    A model asked to tidy a name list sometimes groups things that merely belong together:
+    relatives who share a surname, collaborators, a pronoun and whoever it last referred to.
+    Applying such a group rewrites one entity's claims onto another, so anything doubtful is
+    left as two entities.
+
+    Args:
+        types: ``{entity name: type}`` for the names that have one
+        related: ``{(name, name): [predicates]}`` (case-folded names) for every extracted claim
+            that connects two entities. A claim such as "is mother of" shows they are different;
+            a naming claim such as "was born as" shows they are the same.
+    """
+    a, b = variant.casefold().strip(), standard.casefold().strip()
+    if a == b:
+        return None
+    if a in PRONOUNS or b in PRONOUNS:
+        return "a pronoun is not a name"
+    predicates = list(related.get((a, b), ())) + list(related.get((b, a), ()))
+    if predicates:
+        if all(_is_naming(p) for p in predicates):
+            return None  # the text itself says these are two names for one thing
+        return "a claim relates them, so they are different things"
+    kinds = {types.get(variant), types.get(standard)}
+    if "person" in kinds and kinds <= {"person", None} and _person_names_conflict(variant, standard):
+        return "the personal names differ"
+    return None
+
+
+def safe_merges(entity_mapping, triples):
+    """``{variant: standard}`` from a model's ``{standard: [variants]}`` reply, without the unsafe merges."""
+    types = _entity_types(triples)
+    related = defaultdict(list)
+    for t in triples:
+        if not t.get("inferred"):
+            related[(t["subject"].casefold(), t["object"].casefold())].append(t["predicate"])
+    accepted, rejected = {}, []
+    for standard, variants in entity_mapping.items():
+        if not isinstance(standard, str) or not isinstance(variants, list):
+            continue
+        members = [v for v in dict.fromkeys(variants) if isinstance(v, str) and v != standard]
+        kept = []
+        for variant in members:
+            reason = merge_conflict(variant, standard, types, related)
+            if reason:
+                rejected.append((variant, standard, reason))
+            else:
+                kept.append(variant)
+        # Two names can each fit a short standard ("Curie") and still be different people.
+        clash = next(((x, y, r) for i, x in enumerate(kept) for y in kept[i + 1:]
+                      if (r := merge_conflict(x, y, types, related))), None)
+        if clash:
+            rejected.extend((v, standard, f"{clash[0]!r} and {clash[1]!r} would be merged: {clash[2]}") for v in kept)
+            kept = []
+        for variant in kept:
+            accepted[variant] = standard
+    return accepted, rejected
+
+
 def _resolve_entities_with_llm(triples, config):
-    """Ask the LLM to group variants of the same entity and apply the mapping."""
+    """Ask the LLM to group variants of the same entity and apply the merges that pass :func:`merge_conflict`."""
     counts = _degrees(triples)
     entities = [e for e, _ in counts.most_common(100)]  # cap prompt size
 
@@ -361,15 +469,13 @@ def _resolve_entities_with_llm(triples, config):
             log.info("Could not extract valid entity mapping from LLM response")
             return triples
 
-        entity_to_standard = {}
-        for standard, variants in entity_mapping.items():
-            if not isinstance(variants, list):
-                continue
-            for variant in variants:
-                if isinstance(variant, str) and variant != standard:
-                    entity_to_standard[variant] = standard
-                    logger.debug("standardize (llm): %r -> %r", variant, standard)
-            entity_to_standard[standard] = standard
+        entity_to_standard, rejected = safe_merges(entity_mapping, triples)
+        for variant, standard in entity_to_standard.items():
+            logger.debug("standardize (llm): %r -> %r", variant, standard)
+        for variant, standard, reason in rejected:
+            logger.debug("standardize (llm) kept apart: %r and %r (%s)", variant, standard, reason)
+        if rejected:
+            log.info(f"Kept {len(rejected)} proposed merges apart (different people, related entities or pronouns)")
 
         for triple in triples:
             for side in ("subject", "object"):
@@ -377,7 +483,8 @@ def _resolve_entities_with_llm(triples, config):
                 triple[side] = entity_to_standard.get(old, old)
                 if old != triple[side]:
                     triple[side + "_aliases"] = sorted(set(triple.get(side + "_aliases", [])) | {old})
-        log.info(f"Applied LLM-based entity standardization for {len(entity_mapping)} entity groups")
+        log.info(f"Applied LLM-based entity standardization: {len(entity_to_standard)} names merged "
+                 f"into {len(set(entity_to_standard.values()))} entities")
     except Exception as e:  # optional phase: never abort the run
         log.error(f"Error in LLM-based entity resolution: {e}")
     return triples

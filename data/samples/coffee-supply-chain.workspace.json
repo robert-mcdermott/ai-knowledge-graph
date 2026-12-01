@@ -315,9 +315,9 @@
   ],
   "claims": [
     {
-      "subject": "Coffee Plant",
+      "subject": "coffee",
       "predicate": "begins as",
-      "object": "Coffee Beans",
+      "object": "the seed of a fruit",
       "subject_type": "product",
       "object_type": "concept",
       "evidence": [
@@ -336,18 +336,36 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "coffee"
-      ],
-      "object_aliases": [
-        "seed of a fruit"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Coffee Plant",
+      "subject": "The coffee plant",
+      "predicate": "is a shrub of",
+      "object": "genus Coffea",
+      "subject_type": "technology",
+      "object_type": "concept",
+      "evidence": [
+        {
+          "id": "passage_98f930fa721a26540caf",
+          "text": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
+          "start": 38,
+          "end": 152,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The coffee plant, a shrub of the genus Coffea, produces cherries that ripen from green to red over several months.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_032f36a985ef21056dea",
+      "document": "coffee-supply-chain.txt"
+    },
+    {
+      "subject": "The coffee plant",
       "predicate": "produces",
-      "object": "Coffee Cherries",
+      "object": "Coffee cherries",
       "subject_type": "technology",
       "object_type": "product",
       "evidence": [
@@ -367,15 +385,12 @@
       "chunk": 1,
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "coffee plant"
-      ],
       "object_aliases": [
         "cherries"
       ]
     },
     {
-      "subject": "Coffee Cherries",
+      "subject": "Coffee cherries",
       "predicate": "ripen from green to red over",
       "object": "several months",
       "subject_type": "product",
@@ -647,7 +662,7 @@
     {
       "subject": "Robusta",
       "predicate": "supplies many",
-      "object": "Espresso",
+      "object": "espresso blends",
       "subject_type": "technology",
       "object_type": "product",
       "evidence": [
@@ -669,15 +684,12 @@
       "document": "coffee-supply-chain.txt",
       "subject_aliases": [
         "Coffea canephora"
-      ],
-      "object_aliases": [
-        "espresso blends"
       ]
     },
     {
       "subject": "Arabica",
       "predicate": "originated in",
-      "object": "highlands of Ethiopia",
+      "object": "the highlands of Ethiopia",
       "subject_type": "technology",
       "object_type": "place",
       "evidence": [
@@ -696,15 +708,12 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "arabica"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "highlands of Ethiopia",
+      "subject": "the highlands of Ethiopia",
       "predicate": "is regarded as the birthplace of",
-      "object": "Coffee Plant",
+      "object": "coffee",
       "subject_type": "place",
       "object_type": "product",
       "evidence": [
@@ -723,10 +732,7 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "coffee"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "Robusta",
@@ -784,10 +790,10 @@
     },
     {
       "subject": "Brazil",
-      "predicate": "is the largest producer of",
-      "object": "Coffee Plant",
+      "predicate": "is the largest coffee producer",
+      "object": "coffee producer",
       "subject_type": "place",
-      "object_type": "product",
+      "object_type": "concept",
       "evidence": [
         {
           "id": "passage_c0847691faadde301ff8",
@@ -804,17 +810,14 @@
       "evidence_status": "source-linked",
       "chunk": 2,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "coffee"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "Vietnam",
       "predicate": "grows mainly",
       "object": "Robusta",
       "subject_type": "place",
-      "object_type": "product",
+      "object_type": "technology",
       "evidence": [
         {
           "id": "passage_c0847691faadde301ff8",
@@ -837,38 +840,11 @@
       ]
     },
     {
-      "subject": "Colombia",
-      "predicate": "produces",
-      "object": "Arabica",
-      "subject_type": "place",
-      "object_type": "product",
-      "evidence": [
-        {
-          "id": "passage_c0847691faadde301ff8",
-          "text": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-          "start": 616,
-          "end": 787,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Brazil is the largest coffee producer, followed by Vietnam, which grows mainly robusta, and Colombia, whose arabica is marketed by the Colombian Coffee Growers Federation.",
-      "evidence_status": "source-linked",
-      "chunk": 2,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "arabica"
-      ]
-    },
-    {
       "subject": "Colombian Coffee Growers Federation",
       "predicate": "markets",
       "object": "arabica from Colombia",
       "subject_type": "organization",
-      "object_type": "product",
+      "object_type": "technology",
       "evidence": [
         {
           "id": "passage_c0847691faadde301ff8",
@@ -888,11 +864,11 @@
       "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Smallholder Farmers",
+      "subject": "Smallholders",
       "predicate": "grow",
       "object": "most of the world's coffee",
       "subject_type": "person",
-      "object_type": "product",
+      "object_type": "technology",
       "evidence": [
         {
           "id": "passage_b72e8fb3da5d4c4c053d",
@@ -915,9 +891,9 @@
       ]
     },
     {
-      "subject": "Smallholder Farmers",
-      "predicate": "are located in",
-      "object": "the tropical belt between the Tropic of Cancer and the Tropic of Capricorn",
+      "subject": "Smallholders",
+      "predicate": "operate in",
+      "object": "tropical belt between the Tropic of Cancer and the Tropic of Capricorn",
       "subject_type": "person",
       "object_type": "place",
       "evidence": [
@@ -942,7 +918,7 @@
       ]
     },
     {
-      "subject": "Smallholder Farmers",
+      "subject": "Smallholders",
       "predicate": "sell through",
       "object": "cooperatives",
       "subject_type": "person",
@@ -1065,10 +1041,10 @@
       ]
     },
     {
-      "subject": "selective harvesting",
-      "predicate": "involves pickers taking",
-      "object": "Coffee Cherries",
-      "subject_type": "concept",
+      "subject": "pickers",
+      "predicate": "take",
+      "object": "Coffee cherries",
+      "subject_type": "person",
       "object_type": "concept",
       "evidence": [
         {
@@ -1092,60 +1068,9 @@
       ]
     },
     {
-      "subject": "strip harvesting",
-      "predicate": "removes",
-      "object": "Coffee Cherries",
-      "subject_type": "concept",
-      "object_type": "concept",
-      "evidence": [
-        {
-          "id": "passage_32fb4de33fb04d121f33",
-          "text": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
-          "start": 1081,
-          "end": 1282,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
-      "evidence_status": "source-linked",
-      "chunk": 3,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "all cherries"
-      ]
-    },
-    {
-      "subject": "strip harvesting",
-      "predicate": "occurs on",
-      "object": "flat plantations of Brazil",
-      "subject_type": "concept",
-      "object_type": "place",
-      "evidence": [
-        {
-          "id": "passage_32fb4de33fb04d121f33",
-          "text": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
-          "start": 1081,
-          "end": 1282,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Harvesting is either selective, in which pickers take only ripe cherries by hand, or strip harvesting, in which all cherries are removed at once, sometimes by machine on the flat plantations of Brazil.",
-      "evidence_status": "source-linked",
-      "chunk": 3,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt"
-    },
-    {
       "subject": "Processing",
       "predicate": "removes",
-      "object": "Coffee Beans",
+      "object": "fruit from the seed",
       "subject_type": "concept",
       "object_type": "concept",
       "evidence": [
@@ -1164,10 +1089,7 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "fruit from the seed"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "depulper",
@@ -1194,7 +1116,7 @@
       "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Coffee Beans",
+      "subject": "Coffee beans",
       "predicate": "ferment in",
       "object": "tanks",
       "subject_type": "concept",
@@ -1246,63 +1168,9 @@
       "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Coffee Beans",
-      "predicate": "are washed and dried on",
-      "object": "patios",
-      "subject_type": "concept",
-      "object_type": "place",
-      "evidence": [
-        {
-          "id": "passage_49f6f80952ced139c5ad",
-          "text": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
-          "start": 1332,
-          "end": 1538,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
-      "evidence_status": "source-linked",
-      "chunk": 3,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "beans"
-      ]
-    },
-    {
-      "subject": "Coffee Beans",
-      "predicate": "are washed and dried on",
-      "object": "raised beds",
-      "subject_type": "concept",
-      "object_type": "place",
-      "evidence": [
-        {
-          "id": "passage_49f6f80952ced139c5ad",
-          "text": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
-          "start": 1332,
-          "end": 1538,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In the washed process, a depulper strips the skin, the beans ferment in tanks for one to two days so that enzymes break down the sticky mucilage, and the beans are washed and dried on patios or raised beds.",
-      "evidence_status": "source-linked",
-      "chunk": 3,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "beans"
-      ]
-    },
-    {
-      "subject": "Processing",
+      "subject": "natural process",
       "predicate": "dries",
-      "object": "Coffee Cherries",
+      "object": "Coffee cherries",
       "subject_type": "concept",
       "object_type": "product",
       "evidence": [
@@ -1322,15 +1190,12 @@
       "chunk": 4,
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "natural process"
-      ],
       "object_aliases": [
         "whole cherries"
       ]
     },
     {
-      "subject": "Processing",
+      "subject": "natural process",
       "predicate": "imparts",
       "object": "fruity flavours",
       "subject_type": "concept",
@@ -1351,13 +1216,10 @@
       "evidence_status": "source-linked",
       "chunk": 4,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "natural process"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Processing",
+      "subject": "honey process",
       "predicate": "is common in",
       "object": "Costa Rica",
       "subject_type": "concept",
@@ -1378,15 +1240,12 @@
       "evidence_status": "source-linked",
       "chunk": 4,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "honey process"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Processing",
+      "subject": "honey process",
       "predicate": "dries",
-      "object": "Coffee Beans",
+      "object": "Coffee beans",
       "subject_type": "concept",
       "object_type": "product",
       "evidence": [
@@ -1406,15 +1265,12 @@
       "chunk": 4,
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "honey process"
-      ],
       "object_aliases": [
         "beans"
       ]
     },
     {
-      "subject": "Coffee Beans",
+      "subject": "Coffee beans",
       "predicate": "are called",
       "object": "parchment coffee",
       "subject_type": "product",
@@ -1437,7 +1293,7 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "subject_aliases": [
-        "Dried beans"
+        "dried beans"
       ]
     },
     {
@@ -1466,8 +1322,8 @@
     },
     {
       "subject": "milling",
-      "predicate": "yields",
-      "object": "Coffee Beans",
+      "predicate": "yield",
+      "object": "Coffee beans",
       "subject_type": "concept",
       "object_type": "product",
       "evidence": [
@@ -1488,11 +1344,11 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "object_aliases": [
-        "Green coffee"
+        "green coffee"
       ]
     },
     {
-      "subject": "Coffee Beans",
+      "subject": "Coffee beans",
       "predicate": "is graded by",
       "object": "size",
       "subject_type": "product",
@@ -1515,11 +1371,11 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "subject_aliases": [
-        "Green coffee"
+        "green coffee"
       ]
     },
     {
-      "subject": "Coffee Beans",
+      "subject": "Coffee beans",
       "predicate": "is graded by",
       "object": "density",
       "subject_type": "product",
@@ -1542,11 +1398,11 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "subject_aliases": [
-        "Green coffee"
+        "green coffee"
       ]
     },
     {
-      "subject": "Coffee Beans",
+      "subject": "Coffee beans",
       "predicate": "is graded by",
       "object": "defect count",
       "subject_type": "product",
@@ -1569,7 +1425,7 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "subject_aliases": [
-        "Green coffee"
+        "green coffee"
       ]
     },
     {
@@ -1671,7 +1527,7 @@
     {
       "subject": "Exporters",
       "predicate": "ship",
-      "object": "Coffee Beans",
+      "object": "Coffee beans",
       "subject_type": "person",
       "object_type": "product",
       "evidence": [
@@ -1692,7 +1548,7 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "object_aliases": [
-        "Green coffee"
+        "green coffee"
       ]
     },
     {
@@ -1745,10 +1601,10 @@
     },
     {
       "subject": "port of Santos",
-      "predicate": "handle",
-      "object": "large volumes",
+      "predicate": "handle large volumes of",
+      "object": "Coffee beans",
       "subject_type": "place",
-      "object_type": "concept",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_cb1a0f5c82ba5627b3bb",
@@ -1765,14 +1621,17 @@
       "evidence_status": "source-linked",
       "chunk": 4,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt"
+      "document": "coffee-supply-chain.txt",
+      "object_aliases": [
+        "green coffee"
+      ]
     },
     {
       "subject": "port of Antwerp",
-      "predicate": "handle",
-      "object": "large volumes",
+      "predicate": "handle large volumes of",
+      "object": "Coffee beans",
       "subject_type": "place",
-      "object_type": "concept",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_cb1a0f5c82ba5627b3bb",
@@ -1789,13 +1648,16 @@
       "evidence_status": "source-linked",
       "chunk": 4,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt"
+      "document": "coffee-supply-chain.txt",
+      "object_aliases": [
+        "green coffee"
+      ]
     },
     {
       "subject": "Arabica",
       "predicate": "commodity price is set on",
       "object": "Intercontinental Exchange",
-      "subject_type": "technology",
+      "subject_type": "product",
       "object_type": "organization",
       "evidence": [
         {
@@ -1814,15 +1676,15 @@
       "chunk": 5,
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "arabica"
+      "object_aliases": [
+        "Intercontinental Exchange in New York"
       ]
     },
     {
       "subject": "Robusta",
       "predicate": "trades on",
       "object": "Intercontinental Exchange",
-      "subject_type": "technology",
+      "subject_type": "product",
       "object_type": "organization",
       "evidence": [
         {
@@ -1849,9 +1711,9 @@
       ]
     },
     {
-      "subject": "Rainforest Alliance",
-      "predicate": "sets",
-      "object": "Fairtrade",
+      "subject": "Fairtrade",
+      "predicate": "set",
+      "object": "minimum prices or environmental standards",
       "subject_type": "organization",
       "object_type": "concept",
       "evidence": [
@@ -1870,16 +1732,37 @@
       "evidence_status": "source-linked",
       "chunk": 5,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "minimum prices or environmental standards"
-      ]
+      "document": "coffee-supply-chain.txt"
+    },
+    {
+      "subject": "Rainforest Alliance",
+      "predicate": "set",
+      "object": "minimum prices or environmental standards",
+      "subject_type": "organization",
+      "object_type": "concept",
+      "evidence": [
+        {
+          "id": "passage_b3e217a9dc0dea653d85",
+          "text": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+          "start": 2282,
+          "end": 2490,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Certification schemes such as Fairtrade and Rainforest Alliance set minimum prices or environmental standards, and specialty roasters increasingly buy through direct trade relationships with individual farms.",
+      "evidence_status": "source-linked",
+      "chunk": 5,
+      "document_id": "doc_032f36a985ef21056dea",
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "specialty roasters",
       "predicate": "buy through direct trade relationships with",
       "object": "individual farms",
-      "subject_type": "organization",
+      "subject_type": "person",
       "object_type": "organization",
       "evidence": [
         {
@@ -1902,9 +1785,9 @@
     {
       "subject": "Roasting",
       "predicate": "transforms",
-      "object": "Coffee Beans",
+      "object": "Coffee beans",
       "subject_type": "concept",
-      "object_type": "technology",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_06bf5e648c47a6f8b5dc",
@@ -1923,15 +1806,15 @@
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
       "object_aliases": [
-        "Green coffee"
+        "green coffee"
       ]
     },
     {
-      "subject": "Coffee Beans",
-      "predicate": "reach temperatures between",
-      "object": "180 and 250 degrees Celsius",
-      "subject_type": "technology",
-      "object_type": "concept",
+      "subject": "Coffee beans",
+      "predicate": "reach temperatures between 180 and 250 degrees celsius in",
+      "object": "drum roaster",
+      "subject_type": "product",
+      "object_type": "technology",
       "evidence": [
         {
           "id": "passage_33024d7ccdc51fb40bef",
@@ -1954,38 +1837,12 @@
       ]
     },
     {
-      "subject": "drum roaster",
-      "predicate": "contains",
-      "object": "Coffee Beans",
-      "subject_type": "technology",
-      "object_type": "technology",
-      "evidence": [
-        {
-          "id": "passage_33024d7ccdc51fb40bef",
-          "text": "In a drum roaster the beans reach temperatures between 180 and 250 degrees Celsius.",
-          "start": 2526,
-          "end": 2609,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In a drum roaster the beans reach temperatures between 180 and 250 degrees Celsius.",
-      "evidence_status": "source-linked",
-      "chunk": 5,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "beans"
-      ]
-    },
-    {
       "subject": "Maillard reaction",
       "predicate": "occurs between",
       "object": "sugars and amino acids",
       "subject_type": "concept",
-      "object_type": "technology",
+      "object_type": "concept",
+      "time": "Around 150 degrees",
       "evidence": [
         {
           "id": "passage_32b736d0ebc1c15ddacc",
@@ -2033,9 +1890,9 @@
       "subject": "steam and carbon dioxide",
       "predicate": "burst",
       "object": "bean structure",
-      "subject_type": "technology",
-      "object_type": "technology",
-      "time": "near 196 degrees",
+      "subject_type": "concept",
+      "object_type": "product",
+      "time": "at the first crack, near 196 degrees",
       "evidence": [
         {
           "id": "passage_32b736d0ebc1c15ddacc",
@@ -2055,7 +1912,7 @@
       "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Roasting",
+      "subject": "Light roasts",
       "predicate": "preserve",
       "object": "origin character",
       "subject_type": "technology",
@@ -2076,13 +1933,10 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "Light roasts"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Roasting",
+      "subject": "Light roasts",
       "predicate": "preserve",
       "object": "acidity",
       "subject_type": "technology",
@@ -2103,13 +1957,10 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "Light roasts"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Roasting",
+      "subject": "dark roasts",
       "predicate": "develop",
       "object": "bitterness",
       "subject_type": "technology",
@@ -2130,13 +1981,10 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "dark roasts"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Roasting",
+      "subject": "dark roasts",
       "predicate": "develop",
       "object": "oils on the surface",
       "subject_type": "technology",
@@ -2157,15 +2005,12 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "dark roasts"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Coffee Beans",
-      "predicate": "stales",
-      "object": "quickly",
+      "subject": "Roasted coffee",
+      "predicate": "stales quickly because",
+      "object": "carbon dioxide escapes and oils oxidise",
       "subject_type": "product",
       "object_type": "concept",
       "evidence": [
@@ -2184,69 +2029,12 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "Roasted coffee"
-      ]
-    },
-    {
-      "subject": "carbon dioxide",
-      "predicate": "escapes",
-      "object": "Coffee Beans",
-      "subject_type": "concept",
-      "object_type": "product",
-      "evidence": [
-        {
-          "id": "passage_76921e3c394f0ad558f5",
-          "text": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-          "start": 2947,
-          "end": 3077,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-      "evidence_status": "source-linked",
-      "chunk": 6,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "Roasted coffee"
-      ]
-    },
-    {
-      "subject": "oils",
-      "predicate": "oxidise",
-      "object": "Coffee Beans",
-      "subject_type": "concept",
-      "object_type": "product",
-      "evidence": [
-        {
-          "id": "passage_76921e3c394f0ad558f5",
-          "text": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-          "start": 2947,
-          "end": 3077,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Roasted coffee stales quickly because carbon dioxide escapes and oils oxidise, so roasters pack beans in bags with one-way valves.",
-      "evidence_status": "source-linked",
-      "chunk": 6,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "object_aliases": [
-        "Roasted coffee"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "roasters",
-      "predicate": "pack",
-      "object": "beans in bags with one-way valves",
+      "predicate": "pack beans in",
+      "object": "bags with one-way valves",
       "subject_type": "person",
       "object_type": "product",
       "evidence": [
@@ -2269,10 +2057,10 @@
     },
     {
       "subject": "Brewing",
-      "predicate": "extracts",
-      "object": "soluble compounds",
+      "predicate": "extracts soluble compounds from",
+      "object": "ground coffee",
       "subject_type": "technology",
-      "object_type": "concept",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_7bdd37843f470f2290fe",
@@ -2295,30 +2083,6 @@
       "subject": "Brewing",
       "predicate": "uses",
       "object": "hot water",
-      "subject_type": "technology",
-      "object_type": "concept",
-      "evidence": [
-        {
-          "id": "passage_7bdd37843f470f2290fe",
-          "text": "Brewing extracts soluble compounds from ground coffee with hot water.",
-          "start": 3079,
-          "end": 3148,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Brewing extracts soluble compounds from ground coffee with hot water.",
-      "evidence_status": "source-linked",
-      "chunk": 6,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt"
-    },
-    {
-      "subject": "Brewing",
-      "predicate": "uses",
-      "object": "ground coffee",
       "subject_type": "technology",
       "object_type": "product",
       "evidence": [
@@ -2345,7 +2109,6 @@
       "object": "finely ground coffee",
       "subject_type": "technology",
       "object_type": "product",
-      "time": "under thirty seconds",
       "evidence": [
         {
           "id": "passage_d940c0ae84d11e6d74fe",
@@ -2390,8 +2153,32 @@
     },
     {
       "subject": "Espresso",
+      "predicate": "takes time of",
+      "object": "under thirty seconds",
+      "subject_type": "technology",
+      "object_type": "date",
+      "evidence": [
+        {
+          "id": "passage_d940c0ae84d11e6d74fe",
+          "text": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
+          "start": 3149,
+          "end": 3304,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Espresso forces water at about nine bars of pressure through finely ground coffee in under thirty seconds, producing a concentrated shot topped with crema.",
+      "evidence_status": "source-linked",
+      "chunk": 6,
+      "document_id": "doc_032f36a985ef21056dea",
+      "document": "coffee-supply-chain.txt"
+    },
+    {
+      "subject": "Espresso",
       "predicate": "produces",
-      "object": "concentrated shot topped with crema",
+      "object": "a concentrated shot topped with crema",
       "subject_type": "technology",
       "object_type": "product",
       "evidence": [
@@ -2510,11 +2297,10 @@
     },
     {
       "subject": "French press",
-      "predicate": "steeps",
-      "object": "Coffee Plant",
+      "predicate": "steeps coffee for",
+      "object": "about four minutes",
       "subject_type": "technology",
-      "object_type": "product",
-      "time": "about four minutes",
+      "object_type": "date",
       "evidence": [
         {
           "id": "passage_ce124c8b5f0c109fb129",
@@ -2531,22 +2317,13 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "origins": [
-        {
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt"
-        }
-      ],
-      "object_aliases": [
-        "coffee"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "metal mesh",
       "predicate": "separates",
       "object": "grounds",
-      "subject_type": "technology",
+      "subject_type": "product",
       "object_type": "product",
       "evidence": [
         {
@@ -2565,12 +2342,41 @@
       "chunk": 6,
       "document_id": "doc_032f36a985ef21056dea",
       "document": "coffee-supply-chain.txt",
+      "object_aliases": [
+        "the grounds"
+      ],
       "origins": [
         {
           "document_id": "doc_032f36a985ef21056dea",
           "document": "coffee-supply-chain.txt"
         }
       ]
+    },
+    {
+      "subject": "French press",
+      "predicate": "steeps",
+      "object": "coffee",
+      "subject_type": "product",
+      "object_type": "product",
+      "time": "about four minutes",
+      "polarity": "positive",
+      "evidence": [
+        {
+          "id": "passage_ce124c8b5f0c109fb129",
+          "text": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
+          "start": 3380,
+          "end": 3476,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The French press steeps coffee for about four minutes before a metal mesh separates the grounds.",
+      "evidence_status": "source-linked",
+      "chunk": 7,
+      "document_id": "doc_032f36a985ef21056dea",
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "Cold brew",
@@ -2579,6 +2385,7 @@
       "subject_type": "product",
       "object_type": "product",
       "time": "twelve to twenty-four hours",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_548b3d3aef5ef8723259",
@@ -2604,6 +2411,7 @@
       "subject_type": "product",
       "object_type": "product",
       "time": "twelve to twenty-four hours",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_548b3d3aef5ef8723259",
@@ -2628,6 +2436,7 @@
       "object": "grind size",
       "subject_type": "person",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2652,6 +2461,7 @@
       "object": "dose",
       "subject_type": "person",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2676,6 +2486,7 @@
       "object": "water temperature",
       "subject_type": "person",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2700,6 +2511,7 @@
       "object": "contact time",
       "subject_type": "person",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2724,6 +2536,7 @@
       "object": "extraction",
       "subject_type": "person",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2748,6 +2561,7 @@
       "object": "sour",
       "subject_type": "product",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2772,6 +2586,7 @@
       "object": "bitter",
       "subject_type": "product",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_890f42bcc3f8d9419e40",
@@ -2793,9 +2608,10 @@
     {
       "subject": "Caffeine",
       "predicate": "is",
-      "object": "alkaloid",
+      "object": "the alkaloid that makes coffee stimulating",
       "subject_type": "concept",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a6cf00950f1b093c3689",
@@ -2815,35 +2631,12 @@
       "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Caffeine",
-      "predicate": "makes coffee",
-      "object": "stimulating",
-      "subject_type": "concept",
-      "object_type": "concept",
-      "evidence": [
-        {
-          "id": "passage_a6cf00950f1b093c3689",
-          "text": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-          "start": 3725,
-          "end": 3915,
-          "page": 1,
-          "document_id": "doc_032f36a985ef21056dea",
-          "document": "coffee-supply-chain.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Caffeine, the alkaloid that makes coffee stimulating, is removed in decaffeinated coffee by the Swiss Water process, which uses carbon filters, or by supercritical carbon dioxide extraction.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt"
-    },
-    {
-      "subject": "Processing",
+      "subject": "Swiss Water process",
       "predicate": "removes",
       "object": "Caffeine",
       "subject_type": "technology",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a6cf00950f1b093c3689",
@@ -2860,17 +2653,15 @@
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "Swiss Water process"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
-      "subject": "Processing",
+      "subject": "Swiss Water process",
       "predicate": "uses",
       "object": "carbon filters",
       "subject_type": "technology",
       "object_type": "product",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a6cf00950f1b093c3689",
@@ -2887,10 +2678,7 @@
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_032f36a985ef21056dea",
-      "document": "coffee-supply-chain.txt",
-      "subject_aliases": [
-        "Swiss Water process"
-      ]
+      "document": "coffee-supply-chain.txt"
     },
     {
       "subject": "supercritical carbon dioxide extraction",
@@ -2898,6 +2686,7 @@
       "object": "Caffeine",
       "subject_type": "technology",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a6cf00950f1b093c3689",
@@ -2945,6 +2734,30 @@
       "predicate": "are increasingly composted or used as fuel",
       "object": "compost or fuel",
       "subject_type": "concept",
+      "object_type": "concept",
+      "evidence": [
+        {
+          "id": "passage_58212ced832ca1701ccc",
+          "text": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
+          "start": 3916,
+          "end": 4111,
+          "page": 1,
+          "document_id": "doc_032f36a985ef21056dea",
+          "document": "coffee-supply-chain.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "The spent grounds and the pulp from processing are increasingly composted or used as fuel, and shade-grown coffee, planted under a tree canopy, supports birds and reduces the need for fertiliser.",
+      "evidence_status": "source-linked",
+      "chunk": 8,
+      "document_id": "doc_032f36a985ef21056dea",
+      "document": "coffee-supply-chain.txt"
+    },
+    {
+      "subject": "shade-grown coffee",
+      "predicate": "planted under",
+      "object": "tree canopy",
+      "subject_type": "product",
       "object_type": "concept",
       "evidence": [
         {
@@ -2968,7 +2781,7 @@
       "subject": "shade-grown coffee",
       "predicate": "supports",
       "object": "birds",
-      "subject_type": "technology",
+      "subject_type": "product",
       "object_type": "concept",
       "evidence": [
         {
@@ -2992,8 +2805,8 @@
       "subject": "shade-grown coffee",
       "predicate": "reduces the need for",
       "object": "fertiliser",
-      "subject_type": "technology",
-      "object_type": "concept",
+      "subject_type": "product",
+      "object_type": "product",
       "evidence": [
         {
           "id": "passage_58212ced832ca1701ccc",
@@ -3015,58 +2828,93 @@
   ],
   "inferred": [
     {
-      "subject": "Baristas",
-      "predicate": "prepare",
-      "object": "Espresso",
+      "subject": "Coffee beans",
+      "predicate": "are",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
-      "subject": "Brewing",
+      "subject": "Brazil",
+      "predicate": "contributes to",
+      "object": "world production",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "The coffee plant",
+      "predicate": "produces",
+      "object": "Arabica",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "extraction",
+      "predicate": "determines",
+      "object": "body",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Espresso",
       "predicate": "uses",
-      "object": "Coffee Beans",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "drip",
-      "predicate": "uses",
-      "object": "Coffee Beans",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Cold brew",
-      "predicate": "uses",
-      "object": "Coffee Beans",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "Maillard reaction",
-      "predicate": "occurs during",
-      "object": "Roasting",
+      "object": "espresso blends",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
       "subject": "shade-grown coffee",
-      "predicate": "produced by",
-      "object": "Coffee Plant",
+      "predicate": "is",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
-      "subject": "pulp from processing",
-      "predicate": "result of",
-      "object": "Processing",
+      "subject": "pour-over",
+      "predicate": "brews",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Brewing",
+      "predicate": "processes",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Cold brew",
+      "predicate": "brews",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Fairtrade",
+      "predicate": "certifies",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Maillard reaction",
+      "predicate": "creates",
+      "object": "aroma",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "dark roasts",
+      "predicate": "type of",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
       "subject": "spent grounds",
       "predicate": "derived from",
-      "object": "Coffee Beans",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
@@ -3078,121 +2926,86 @@
       "method": "llm_bridge"
     },
     {
-      "subject": "Fairtrade",
-      "predicate": "certifies",
-      "object": "cooperatives",
+      "subject": "Processing",
+      "predicate": "prepare",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
-      "subject": "bean structure",
-      "predicate": "part of",
-      "object": "Coffee Beans",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "steam and carbon dioxide",
-      "predicate": "released during",
-      "object": "Roasting",
+      "subject": "Roasted coffee",
+      "predicate": "type of",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
       "subject": "roasters",
-      "predicate": "perform",
-      "object": "Roasting",
+      "predicate": "roast",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "steam and carbon dioxide",
+      "predicate": "released from",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
       "subject": "over-extracted coffee",
-      "predicate": "made from",
-      "object": "Coffee Beans",
+      "predicate": "is",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
       "subject": "depulper",
-      "predicate": "used in",
-      "object": "Processing",
+      "predicate": "processes",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
       "subject": "sticky mucilage",
       "predicate": "found on",
-      "object": "Coffee Cherries",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
-      "subject": "grounds",
-      "predicate": "derived from",
-      "object": "Coffee Beans",
+      "subject": "Coffee cherries",
+      "predicate": "contain",
+      "object": "Coffee beans",
       "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "individual farms",
-      "predicate": "grow",
-      "object": "Coffee Plant",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "specialty roasters",
-      "predicate": "perform",
-      "object": "Roasting",
-      "inferred": true,
-      "method": "llm_bridge"
-    },
-    {
-      "subject": "under-extracted coffee",
-      "predicate": "has",
-      "object": "acidity",
-      "inferred": true,
-      "method": "llm_bridge"
+      "method": "llm_hub"
     },
     {
       "subject": "Arabica",
-      "predicate": "is a",
-      "object": "Coffee Beans",
+      "predicate": "is",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_hub"
     },
     {
       "subject": "Robusta",
-      "predicate": "is a",
-      "object": "Coffee Beans",
+      "predicate": "is",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Roasting",
-      "predicate": "precedes",
-      "object": "Brewing",
+      "subject": "Coffee beans",
+      "predicate": "contain",
+      "object": "Caffeine",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Brewing",
+      "subject": "Brazil",
       "predicate": "produces",
-      "object": "Espresso",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Brewing",
-      "predicate": "produces",
-      "object": "Cold brew",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Brewing",
-      "predicate": "produces",
-      "object": "drip",
+      "object": "Coffee beans",
       "inferred": true,
       "method": "llm_hub"
     },
@@ -3204,72 +3017,16 @@
       "method": "llm_hub"
     },
     {
-      "subject": "cuppers",
-      "predicate": "evaluate",
-      "object": "Coffee Beans",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Smallholder Farmers",
-      "predicate": "harvest",
-      "object": "Coffee Cherries",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Smallholder Farmers",
-      "predicate": "grow",
-      "object": "Coffee Plant",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Coffee Beans",
-      "predicate": "contains",
-      "object": "Caffeine",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
       "subject": "Espresso",
-      "predicate": "contains",
-      "object": "Caffeine",
+      "predicate": "is",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Cold brew",
-      "predicate": "contains",
-      "object": "Caffeine",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Processing",
-      "predicate": "generates",
-      "object": "compost or fuel",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Coffee Cherries",
-      "predicate": "contains",
-      "object": "Coffee Beans",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Arabica",
-      "predicate": "grown in",
-      "object": "Brazil",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Robusta",
-      "predicate": "grown in",
-      "object": "Brazil",
+      "subject": "French press",
+      "predicate": "requires",
+      "object": "coarser grounds",
       "inferred": true,
       "method": "llm_hub"
     },
@@ -3281,95 +3038,137 @@
       "method": "llm_hub"
     },
     {
-      "subject": "Processing",
-      "predicate": "precedes",
-      "object": "Roasting",
+      "subject": "Brewing",
+      "predicate": "extracts",
+      "object": "Caffeine",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Exporters",
-      "predicate": "sell to",
-      "object": "Intercontinental Exchange",
+      "subject": "Maillard reaction",
+      "predicate": "occurs during",
+      "object": "Light roasts",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "flat plantations of Brazil",
-      "predicate": "located in",
-      "object": "Brazil",
+      "subject": "Baristas",
+      "predicate": "prepare",
+      "object": "Espresso",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Baristas",
+      "predicate": "prepare",
+      "object": "Cold brew",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Smallholders",
+      "predicate": "grow",
+      "object": "The coffee plant",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Coffee cherries",
+      "predicate": "yield",
+      "object": "compost or fuel",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "cuppers",
+      "predicate": "grade",
+      "object": "Coffee beans",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Brewing",
+      "predicate": "uses",
+      "object": "Coffee beans",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "French press",
+      "predicate": "is",
+      "object": "Brewing",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Cold brew",
+      "predicate": "is",
+      "object": "Brewing",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Espresso",
+      "predicate": "is",
+      "object": "Brewing",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "The coffee plant",
+      "predicate": "is",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Arabica",
+      "predicate": "is",
+      "object": "Coffee beans",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Robusta",
+      "predicate": "is",
+      "object": "Coffee beans",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "carbon filters",
+      "predicate": "removes",
+      "object": "Caffeine",
       "inferred": true,
       "method": "llm_within"
     },
     {
-      "subject": "finely ground coffee",
-      "predicate": "derived from",
-      "object": "Coffee Beans",
+      "subject": "supercritical carbon dioxide extraction",
+      "predicate": "decaffeinates",
+      "object": "coffee",
+      "inferred": true,
+      "method": "llm_within"
+    },
+    {
+      "subject": "central Africa",
+      "predicate": "adjacent to",
+      "object": "western Africa",
       "inferred": true,
       "method": "llm_within"
     },
     {
       "subject": "instant coffee",
-      "predicate": "derived from",
-      "object": "Coffee Beans",
+      "predicate": "is a type of",
+      "object": "coffee",
       "inferred": true,
       "method": "llm_within"
     },
     {
-      "subject": "most of the world's coffee",
-      "predicate": "consists of",
-      "object": "Coffee Beans",
+      "subject": "coffee",
+      "predicate": "contain",
+      "object": "Caffeine",
       "inferred": true,
       "method": "llm_within"
-    },
-    {
-      "subject": "Coffee Cherries",
-      "predicate": "processed into",
-      "object": "parchment coffee",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "finely ground coffee",
-      "predicate": "derived from",
-      "object": "Coffee Plant",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "arabica from Colombia",
-      "predicate": "involves",
-      "object": "Colombia",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "coarse grounds",
-      "predicate": "is a",
-      "object": "grounds",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "coarser grounds",
-      "predicate": "is a",
-      "object": "grounds",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "finely ground coffee",
-      "predicate": "is a",
-      "object": "ground coffee",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "grind size",
-      "predicate": "is a",
-      "object": "size",
-      "inferred": true,
-      "method": "taxonomy"
     }
   ],
   "overrides": {
@@ -3383,14 +3182,10 @@
       "failures": [],
       "chunks_total": 8,
       "chunks_done": 8,
-      "usage": {
-        "prompt_tokens": 4227,
-        "completion_tokens": 8333,
-        "total_tokens": 12560
-      },
-      "cache_hits": 0,
-      "elapsed_seconds": 22.57
+      "usage": {},
+      "cache_hits": 8,
+      "elapsed_seconds": 4.56
     }
   ],
-  "updated": "2026-12-01T05:10:57.833044+00:00"
+  "updated": "2026-12-01T05:37:26.376045+00:00"
 }

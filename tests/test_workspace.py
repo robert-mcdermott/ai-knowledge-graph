@@ -267,3 +267,16 @@ def test_flat_triples_file_from_an_older_release_still_loads_as_unverified(tmp_p
     edges = {e["label"]: e for e in build_graph_data(triples)["edges"]}
     assert [e["status"] for e in edges["powered"]["evidence"]] == ["unverified"]
     assert not edges["is a"].get("evidence")
+
+
+def test_pronoun_entities_are_dropped_and_initials_do_not_split_passages(monkeypatch):
+    install(monkeypatch, Fake(json.dumps({"triples": [
+        {"subject": "she", "predicate": "developed", "object": "mobile X-ray units", "source_ids": ["P1"]},
+        {"subject": "Irène", "predicate": "assisted", "object": "Her", "source_ids": ["P1"]},
+        {"subject": "Marie Curie", "predicate": "developed", "object": "mobile X-ray units", "source_ids": ["P1"]}]})))
+    out = process_with_llm(CFG, "She developed mobile X-ray units.")
+    assert [(t["subject"], t["object"]) for t in out] == [("Marie Curie", "mobile X-ray units")]
+
+    text = "ENIAC was built by John Mauchly and J. Presper Eckert. Dr. Hopper did not design it! It ran in 1945."
+    parts = [p["text"] for p in document_record("eniac.txt", text)["passages"]]
+    assert parts == ["ENIAC was built by John Mauchly and J. Presper Eckert.", "Dr. Hopper did not design it!", "It ran in 1945."]
