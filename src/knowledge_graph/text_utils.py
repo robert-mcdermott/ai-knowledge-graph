@@ -102,3 +102,33 @@ def find_source_sentence(text: str, subject: str, obj: str, max_length: int = 30
 def _trim(sentence: str, max_length: int) -> str:
     sentence = sentence.strip()
     return sentence if len(sentence) <= max_length else sentence[:max_length - 1].rstrip() + "…"
+
+
+# The most common function words of a few languages. English is listed so that it can win.
+_LANGUAGE_WORDS = {
+    "English": "the of and to in is that was for with as on by it at from this be are which",
+    "Spanish": "el la los las de que y en un una por con para se su del al es como más",
+    "French": "le la les des de et en un une du que qui dans pour est au par sur pas plus",
+    "German": "der die das und in den von zu mit sich des auf für ist im dem nicht ein eine als",
+    "Portuguese": "o a os as de que e do da em um uma para com não por mais dos como se",
+    "Italian": "il lo la gli le di che e un una per con non del della in sono più come si",
+}
+_LANGUAGE_SETS = {name: set(words.split()) for name, words in _LANGUAGE_WORDS.items()}
+
+
+def detect_language(text: str) -> str | None:
+    """Name of the language a text is written in, or ``None`` for English or when unsure.
+
+    Counts each language's commonest function words in the first few thousand words. A language
+    is reported only when it clearly leads, so a short or mixed text is treated as undetected
+    and extraction behaves as it would with ``language = "auto"``.
+    """
+    words = re.findall(r"[^\W\d_]+", text.lower())[:3000]
+    if len(words) < 40:
+        return None
+    scores = {name: sum(1 for w in words if w in vocabulary) / len(words) for name, vocabulary in _LANGUAGE_SETS.items()}
+    ranked = sorted(scores, key=scores.get, reverse=True)
+    best, second = ranked[0], ranked[1]
+    if best == "English" or scores[best] < 0.15 or scores[best] < 1.25 * scores[second]:
+        return None
+    return best

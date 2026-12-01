@@ -8,7 +8,7 @@ Start `graph-serve --graphs out --open`. Choose a new collection or select an ex
 
 For an existing collection, **Prepare update for review** extracts only added or changed documents. The resulting page shows claim counts and up to 20 added/removed examples. **Apply update** publishes the result; **Discard update** leaves the collection alone. If another edit changes the collection revision first, applying the stale update is refused.
 
-A filename identifies a source within the collection. Upload a revised file with the same name to replace its evidence. Use a different name to add a different source. Pasted text uses the name `pasted text`, so subsequent pasted text updates that source. Duplicate uploaded filenames are rejected. CLI directory input with duplicate basenames uses absolute paths as the names; keep paths stable, or give files unique names before import.
+A filename identifies a source within the collection. Upload a revised file with the same name to replace its evidence. Use a different name to add a different source. Pasted text is a source called `pasted text` unless you give it a name in **Name this passage**. Pasting again under the same name updates that source; a new name adds one. Duplicate uploaded filenames are rejected. CLI directory input with duplicate basenames uses absolute paths as the names; keep paths stable, or give files unique names before import.
 
 Removing a source deletes its evidence from claims. A claim remains if another source still supports it. Claims from legacy imports without identifiable source documents cannot be removed by removing a newly added document; reject those claims in Review instead. Existing inferences are discarded and, if enabled, recomputed after a document change.
 

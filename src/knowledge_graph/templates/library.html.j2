@@ -19,6 +19,7 @@
 <label id="name-field">Name<input name="name" placeholder="e.g. My research notes" maxlength="80"></label>
 <label>Extraction profile<select name="profile" id="profile">{% for key,p in profiles.items() %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}</select></label>
 <label>Paste a passage<textarea name="text" id="input-text" rows="5" placeholder="An idea, a research abstract, a chapter…"></textarea></label>
+<label>Name this passage <span class="muted">(optional)</span><input name="text_name" maxlength="80" placeholder="pasted text" title="Pasting under a name that is already in the collection replaces that document; a new name adds one"></label>
 <label>Or add documents<input type="file" name="files" multiple accept=".txt,.md,.markdown,.rst,.text,.log,.pdf,.docx"></label>
 <div id="documents" class="hidden"><details><summary>Remove documents from this collection</summary><div id="remove-list"></div></details></div>
 <label><input type="checkbox" name="strict" value="true"> Require source references for every claim</label>
@@ -42,7 +43,7 @@ $('target').onchange=async()=>{
 };
 form.onsubmit=async e=>{e.preventDefault();$('ingest-error').textContent='';const button=form.querySelector('button[type=submit]');button.disabled=true;
  try{const data=await request('/api/ingest',{method:'POST',body:formData(true)});$('plan').classList.remove('hidden');
- $('plan').innerHTML=Object.entries(data.diff).map(([k,v])=>`<div><strong>${esc(k)}:</strong> ${v.length?v.map(esc).join(', '):'—'}</div>`).join('')+`<p class="muted">${data.chunks} chunks to extract with ${esc(data.model)}.</p>`;
+ $('plan').innerHTML=Object.entries(data.diff).map(([k,v])=>`<div><strong>${esc(k)}:</strong> ${v.length?v.map(esc).join(', '):'—'}</div>`).join('')+`<p class="muted">${data.chunks} ${data.chunks===1?'chunk':'chunks'} to extract with ${esc(data.model)}.</p>`;
  planReady=true;$('generate').textContent=$('target').value?'Prepare update for review':'Build collection';$('generate').classList.remove('hidden');
  }catch(ex){$('ingest-error').textContent=ex.message;}finally{button.disabled=false;}};
 $('generate').onclick=async()=>{if(!planReady)return;$('generate').disabled=true;try{const data=await request('/api/ingest',{method:'POST',body:formData(false)});location.href=data.page_url;}catch(e){$('ingest-error').textContent=e.message;$('generate').disabled=false;}};
