@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — accuracy, a clearer explorer and a larger example
 
 ### Evaluation
 

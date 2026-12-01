@@ -8,7 +8,7 @@ from knowledge_graph.config import load_config
 from knowledge_graph.llm import LLMClient, LLMError, call_llm, extract_json_from_text
 from knowledge_graph.visualization import sample_data_visualization, visualize_knowledge_graph
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = [
     "LLMClient",
