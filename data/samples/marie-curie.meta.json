@@ -1,68 +1,68 @@
 {
   "community_names": {
-    "0": "Marie Curie's academic career",
-    "1": "Radium and radioactivity research",
-    "2": "Joliot-Curie and artificial radioactivity",
-    "3": "Pierre Curie and burial",
-    "4": "Early physics and education",
-    "5": "Ève Curie and biography"
+    "0": "Marie Curie's physics research",
+    "1": "Curie family and legacy",
+    "2": "Pierre Curie and discoveries",
+    "3": "Joliot-Curie radioactivity research",
+    "4": "Curie's academic institutions",
+    "5": "Radium isolation and funding"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Marie Curie's academic career",
+      "name": "Marie Curie's physics research",
       "top": [
         "Marie Curie",
-        "University of Paris",
-        "Flying University"
+        "Nobel Prize in Physics",
+        "Władysław Skłodowski"
       ]
     },
     {
       "id": 1,
-      "name": "Radium and radioactivity research",
+      "name": "Curie family and legacy",
       "top": [
-        "radioactivity",
-        "Radium",
-        "Marie Curie's laboratory notebooks"
+        "Curie",
+        "Ève Curie",
+        "biography of Marie Curie"
       ]
     },
     {
       "id": 2,
-      "name": "Joliot-Curie and artificial radioactivity",
+      "name": "Pierre Curie and discoveries",
       "top": [
-        "Irène Joliot-Curie",
-        "Radium Institute",
-        "Frédéric Joliot-Curie"
+        "Pierre Curie",
+        "Jacques Curie",
+        "Panthéon"
       ]
     },
     {
       "id": 3,
-      "name": "Pierre Curie and burial",
+      "name": "Joliot-Curie radioactivity research",
       "top": [
-        "Pierre Curie",
-        "Panthéon",
-        "Paris"
+        "Irène Joliot-Curie",
+        "Marie and Pierre marriage",
+        "Nobel Prize in Chemistry"
       ]
     },
     {
       "id": 4,
-      "name": "Early physics and education",
+      "name": "Curie's academic institutions",
       "top": [
-        "Nobel Prize in Physics",
-        "Władysław Skłodowski",
-        "Uranium"
+        "Bronisława",
+        "Radium Institute",
+        "Paris"
       ]
     },
     {
       "id": 5,
-      "name": "Ève Curie and biography",
+      "name": "Radium isolation and funding",
       "top": [
-        "Ève Curie",
-        "The Curies",
-        "1904"
+        "radium",
+        "radium metal",
+        "campaign"
       ]
     }
   ],
-  "generated": "2026-11-30 21:10",
+  "generated": "2026-11-30 21:37",
   "model": "gemma4:31b-cloud"
 }

@@ -1,8 +1,8 @@
 [
   {
-    "subject": "Alhambra",
-    "predicate": "is a set of",
-    "object": "palacios y fortalezas",
+    "subject": "La Alhambra",
+    "predicate": "es un conjunto de",
+    "object": "palacios",
     "subject_type": "place",
     "object_type": "place",
     "evidence": [
@@ -22,15 +22,38 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "La Alhambra"
-    ],
-    "id": "claim_f5f05b1ce368ff7b84cf",
+    "id": "claim_d5f08ad3b5a73a1b094d",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "is located on",
+    "subject": "La Alhambra",
+    "predicate": "es un conjunto de",
+    "object": "fortalezas",
+    "subject_type": "place",
+    "object_type": "place",
+    "evidence": [
+      {
+        "id": "passage_37b29c3dadba26fe7ae1",
+        "text": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+        "start": 0,
+        "end": 135,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "La Alhambra es un conjunto de palacios y fortalezas situado sobre la colina de la Sabika, en la ciudad de Granada, en el sur de España.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_a4b8ecef903bf0066ca3",
+    "rejected": false
+  },
+  {
+    "subject": "La Alhambra",
+    "predicate": "está situado sobre",
     "object": "colina de la Sabika",
     "subject_type": "place",
     "object_type": "place",
@@ -51,15 +74,12 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "La Alhambra"
-    ],
-    "id": "claim_9ad7c9f6a5efcc2b39d2",
+    "id": "claim_3881ca0fbc6d82514ce4",
     "rejected": false
   },
   {
     "subject": "colina de la Sabika",
-    "predicate": "is in",
+    "predicate": "está en",
     "object": "Granada",
     "subject_type": "place",
     "object_type": "place",
@@ -80,12 +100,12 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "id": "claim_087fa73c43bc0331508d",
+    "id": "claim_c0820876aaca472c44f7",
     "rejected": false
   },
   {
     "subject": "Granada",
-    "predicate": "is in",
+    "predicate": "está en",
     "object": "sur de España",
     "subject_type": "place",
     "object_type": "place",
@@ -106,15 +126,15 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "id": "claim_b928887a333713563ac8",
+    "id": "claim_63cd058610a13ab36417",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "has walls of",
-    "object": "tapial",
+    "subject": "La Alhambra",
+    "predicate": "nombre procede del árabe",
+    "object": "al-Hamra",
     "subject_type": "place",
-    "object_type": "technology",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_d217e3ed1862b032d16e",
@@ -132,18 +152,42 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "La Alhambra"
-    ],
-    "id": "claim_136f24c6da505f3dcb61",
+    "id": "claim_6453ad89735940c1b708",
     "rejected": false
   },
   {
-    "subject": "construcción del recinto actual",
-    "predicate": "began in",
+    "subject": "al-Hamra",
+    "predicate": "significa",
+    "object": "la roja",
+    "subject_type": "concept",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_d217e3ed1862b032d16e",
+        "text": "Su nombre procede del árabe al-Hamra, \"la roja\", por el color de sus muros de tapial.",
+        "start": 136,
+        "end": 221,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Su nombre procede del árabe al-Hamra, \"la roja\", por el color de sus muros de tapial.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_aa8a38ccea426af3ef04",
+    "rejected": false
+  },
+  {
+    "subject": "construcción del recinto actual de la Alhambra",
+    "predicate": "comenzó en",
     "object": "1238",
     "subject_type": "event",
     "object_type": "date",
+    "time": "1238",
     "evidence": [
       {
         "id": "passage_c48de8888e0c94d23b12",
@@ -161,13 +205,13 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "id": "claim_3ee104ad2fdbf8154399",
+    "id": "claim_03585be3b6c0651cac6f",
     "rejected": false
   },
   {
     "subject": "Muhammad I",
-    "predicate": "founded",
-    "object": "Nazarí Dynasty",
+    "predicate": "fundador de",
+    "object": "dinastía nazarí",
     "subject_type": "person",
     "object_type": "organization",
     "evidence": [
@@ -187,16 +231,13 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "dinastía nazarí"
-    ],
-    "id": "claim_836938c763b00a479b98",
+    "id": "claim_8149365baa7567f64157",
     "rejected": false
   },
   {
     "subject": "Muhammad I",
-    "predicate": "established court at",
-    "object": "Alhambra",
+    "predicate": "estableció su corte en",
+    "object": "La Alhambra",
     "subject_type": "person",
     "object_type": "place",
     "time": "1238",
@@ -217,19 +258,16 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "La Alhambra"
-    ],
-    "id": "claim_9a6be05e71e5bb079c9b",
+    "id": "claim_33bcf3f84633b8dd6a63",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "was the residence of",
-    "object": "Nazarí Dynasty",
+    "subject": "La Alhambra",
+    "predicate": "fue la residencia de",
+    "object": "sultanes nazaríes",
     "subject_type": "place",
     "object_type": "person",
-    "time": "more than two centuries",
+    "time": "Durante más de dos siglos",
     "evidence": [
       {
         "id": "passage_03727a01f207afcd0f05",
@@ -247,22 +285,16 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "La Alhambra"
-    ],
-    "object_aliases": [
-      "sultanes nazaríes"
-    ],
-    "id": "claim_ccb550ee1a1c3acf64bf",
+    "id": "claim_2fc1209790f0f42146ad",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "was the center of",
-    "object": "Nazarí Dynasty",
+    "subject": "La Alhambra",
+    "predicate": "fue el centro de",
+    "object": "último reino musulmán de la península ibérica",
     "subject_type": "place",
     "object_type": "organization",
-    "time": "more than two centuries",
+    "time": "Durante más de dos siglos",
     "evidence": [
       {
         "id": "passage_03727a01f207afcd0f05",
@@ -280,13 +312,7 @@
     "chunk": 1,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "La Alhambra"
-    ],
-    "object_aliases": [
-      "último reino musulmán de la península ibérica"
-    ],
-    "id": "claim_436b69ad30118eaf335c",
+    "id": "claim_0829deb04904a34a883e",
     "rejected": false
   },
   {
@@ -369,58 +395,6 @@
     "rejected": false
   },
   {
-    "subject": "el Salón de Embajadores",
-    "predicate": "tiene",
-    "object": "cúpula de madera",
-    "subject_type": "place",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_c5abfb2287689d4d4f99",
-        "text": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
-        "start": 606,
-        "end": 826,
-        "page": 1,
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
-    "evidence_status": "source-linked",
-    "chunk": 2,
-    "document_id": "doc_6c37794d1e26a49843ea",
-    "document": "la-alhambra.txt",
-    "id": "claim_a91cb3a7dcf6e3faff86",
-    "rejected": false
-  },
-  {
-    "subject": "cúpula de madera",
-    "predicate": "representa",
-    "object": "los siete cielos del paraíso islámico",
-    "subject_type": "concept",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_c5abfb2287689d4d4f99",
-        "text": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
-        "start": 606,
-        "end": 826,
-        "page": 1,
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
-    "evidence_status": "source-linked",
-    "chunk": 2,
-    "document_id": "doc_6c37794d1e26a49843ea",
-    "document": "la-alhambra.txt",
-    "id": "claim_d287d1a08ce1287741ed",
-    "rejected": false
-  },
-  {
     "subject": "El Palacio de Comares",
     "predicate": "alberga",
     "object": "el Patio de los Arrayanes",
@@ -447,10 +421,10 @@
     "rejected": false
   },
   {
-    "subject": "el Patio de los Arrayanes",
-    "predicate": "tiene",
-    "object": "alberca alargada",
-    "subject_type": "place",
+    "subject": "la cúpula de madera del Salón de Embajadores",
+    "predicate": "representa",
+    "object": "los siete cielos del paraíso islámico",
+    "subject_type": "technology",
     "object_type": "concept",
     "evidence": [
       {
@@ -469,11 +443,37 @@
     "chunk": 2,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "id": "claim_6e7386c38e09127c87a7",
+    "id": "claim_62380109819d45922da0",
     "rejected": false
   },
   {
-    "subject": "Boabdil",
+    "subject": "el Patio de los Arrayanes",
+    "predicate": "tiene",
+    "object": "una alberca alargada",
+    "subject_type": "place",
+    "object_type": "technology",
+    "evidence": [
+      {
+        "id": "passage_c5abfb2287689d4d4f99",
+        "text": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+        "start": 606,
+        "end": 826,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El Palacio de Comares, levantado por Yusuf I en el siglo XIV, alberga el Salón de Embajadores, cuya cúpula de madera representa los siete cielos del paraíso islámico, y el Patio de los Arrayanes, con su alberca alargada.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_365bb93c14021d1a791c",
+    "rejected": false
+  },
+  {
+    "subject": "Muhammad V",
     "predicate": "es hijo de",
     "object": "Yusuf I",
     "subject_type": "person",
@@ -495,16 +495,13 @@
     "chunk": 2,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "Muhammad V"
-    ],
-    "id": "claim_49c6d8718759950cc8a0",
+    "id": "claim_1d0dc27bc8ea820e5342",
     "rejected": false
   },
   {
-    "subject": "Boabdil",
+    "subject": "Muhammad V",
     "predicate": "construyó",
-    "object": "Palacio de los Leones",
+    "object": "el Palacio de los Leones",
     "subject_type": "person",
     "object_type": "place",
     "evidence": [
@@ -524,21 +521,15 @@
     "chunk": 2,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "Muhammad V"
-    ],
-    "object_aliases": [
-      "el Palacio de los Leones"
-    ],
-    "id": "claim_acab7264448945d1ccb4",
+    "id": "claim_d0d66764e74a0ffa3f0c",
     "rejected": false
   },
   {
-    "subject": "Palacio de los Leones",
-    "predicate": "distribuye el agua hacia",
-    "object": "cuatro canales",
-    "subject_type": "concept",
-    "object_type": "concept",
+    "subject": "el Palacio de los Leones",
+    "predicate": "está organizado en torno al",
+    "object": "Patio de los Leones",
+    "subject_type": "place",
+    "object_type": "place",
     "evidence": [
       {
         "id": "passage_517e4a0dbb8a3bb7e58f",
@@ -556,10 +547,111 @@
     "chunk": 2,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "fuente sostenida por doce leones de mármol"
+    "id": "claim_9d3b99585fb6b93c00bf",
+    "rejected": false
+  },
+  {
+    "subject": "una fuente sostenida por doce leones de mármol",
+    "predicate": "distribuye el agua hacia",
+    "object": "cuatro canales",
+    "subject_type": "technology",
+    "object_type": "technology",
+    "evidence": [
+      {
+        "id": "passage_517e4a0dbb8a3bb7e58f",
+        "text": "Su hijo Muhammad V construyó el Palacio de los Leones, organizado en torno al Patio de los Leones, donde una fuente sostenida por doce leones de mármol distribuye el agua hacia cuatro canales.",
+        "start": 827,
+        "end": 1019,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
     ],
-    "id": "claim_f77a1d57d7a4715b4cc0",
+    "source": "Su hijo Muhammad V construyó el Palacio de los Leones, organizado en torno al Patio de los Leones, donde una fuente sostenida por doce leones de mármol distribuye el agua hacia cuatro canales.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_b45d09480e308f426562",
+    "rejected": false
+  },
+  {
+    "subject": "las yeserías de estos palacios",
+    "predicate": "se consideran la cumbre del",
+    "object": "arte nazarí",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_25410f7f22a6ef7fad02",
+    "rejected": false
+  },
+  {
+    "subject": "los mocárabes de estos palacios",
+    "predicate": "se consideran la cumbre del",
+    "object": "arte nazarí",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_e748408552eef4b0146d",
+    "rejected": false
+  },
+  {
+    "subject": "los azulejos de estos palacios",
+    "predicate": "se consideran la cumbre del",
+    "object": "arte nazarí",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_d38b1aeee8acba8380cc",
+        "text": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+        "start": 1020,
+        "end": 1121,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_2cee99ea06ce693a3afe",
     "rejected": false
   },
   {
@@ -582,15 +674,9 @@
     ],
     "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "origins": [
-      {
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
-      }
-    ],
     "id": "claim_91b9eb58d9d63873fce0",
     "rejected": false
   },
@@ -614,20 +700,14 @@
     ],
     "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "origins": [
-      {
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
-      }
-    ],
     "id": "claim_6e8497a8cb03a44936b7",
     "rejected": false
   },
   {
-    "subject": "Azulejos",
+    "subject": "los azulejos",
     "predicate": "se consideran la cumbre del",
     "object": "arte nazarí",
     "subject_type": "concept",
@@ -646,24 +726,14 @@
     ],
     "source": "Las yeserías, los mocárabes y los azulejos de estos palacios se consideran la cumbre del arte nazarí.",
     "evidence_status": "source-linked",
-    "chunk": 2,
+    "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "los azulejos",
-      "los azulejos de estos palacios"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
-      }
-    ],
-    "id": "claim_75eff14d2903ba0fe096",
+    "id": "claim_ed8d04b1db365ff107eb",
     "rejected": false
   },
   {
-    "subject": "Alcazaba",
+    "subject": "La Alcazaba",
     "predicate": "está en",
     "object": "el extremo occidental de la colina",
     "subject_type": "place",
@@ -685,10 +755,33 @@
     "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "La Alcazaba"
+    "id": "claim_3bb84c9a287072a4b9d8",
+    "rejected": false
+  },
+  {
+    "subject": "La Alcazaba",
+    "predicate": "es",
+    "object": "la parte militar más antigua",
+    "subject_type": "place",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_1389a8beebc3c6150abf",
+        "text": "La Alcazaba, en el extremo occidental de la colina, es la parte militar más antigua y desde su Torre de la Vela se vigilaba la vega de Granada.",
+        "start": 1123,
+        "end": 1266,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
     ],
-    "id": "claim_31ce308eedd8dbd70584",
+    "source": "La Alcazaba, en el extremo occidental de la colina, es la parte militar más antigua y desde su Torre de la Vela se vigilaba la vega de Granada.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_aa5001d7d1bf0a1e3404",
     "rejected": false
   },
   {
@@ -718,11 +811,37 @@
     "rejected": false
   },
   {
+    "subject": "Generalife",
+    "predicate": "es",
+    "object": "la finca de recreo de los sultanes",
+    "subject_type": "place",
+    "object_type": "place",
+    "evidence": [
+      {
+        "id": "passage_d36a8d12c82595b635ae",
+        "text": "Junto al recinto se encuentra el Generalife, la finca de recreo de los sultanes, con sus jardines, huertas y el Patio de la Acequia, alimentado por la Acequia Real, que trae el agua desde el río Darro.",
+        "start": 1267,
+        "end": 1468,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Junto al recinto se encuentra el Generalife, la finca de recreo de los sultanes, con sus jardines, huertas y el Patio de la Acequia, alimentado por la Acequia Real, que trae el agua desde el río Darro.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_638d7991c5b30959556d",
+    "rejected": false
+  },
+  {
     "subject": "Patio de la Acequia",
     "predicate": "es alimentado por",
-    "object": "Hydraulic System",
+    "object": "la Acequia Real",
     "subject_type": "place",
-    "object_type": "place",
+    "object_type": "technology",
     "evidence": [
       {
         "id": "passage_d36a8d12c82595b635ae",
@@ -740,17 +859,14 @@
     "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "la Acequia Real"
-    ],
-    "id": "claim_b3decd54af51c15c27e2",
+    "id": "claim_6ad374937081fde7fd8c",
     "rejected": false
   },
   {
-    "subject": "Hydraulic System",
+    "subject": "la Acequia Real",
     "predicate": "trae el agua desde",
     "object": "el río Darro",
-    "subject_type": "place",
+    "subject_type": "technology",
     "object_type": "place",
     "evidence": [
       {
@@ -769,18 +885,15 @@
     "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "la Acequia Real"
-    ],
-    "id": "claim_2bd40b9a6c74f277d114",
+    "id": "claim_a2cf5b0c187325502094",
     "rejected": false
   },
   {
-    "subject": "Hydraulic System",
+    "subject": "El sistema hidráulico",
     "predicate": "permitía llenar",
     "object": "albercas",
     "subject_type": "technology",
-    "object_type": "place",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_887162984ffedf266f1a",
@@ -798,25 +911,15 @@
     "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "El sistema hidráulico",
-      "sistema hidráulico"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
-      }
-    ],
-    "id": "claim_562fb7d642322fc0c756",
+    "id": "claim_f116aeedfc5e116e87bb",
     "rejected": false
   },
   {
-    "subject": "Hydraulic System",
+    "subject": "El sistema hidráulico",
     "predicate": "permitía llenar",
     "object": "fuentes",
     "subject_type": "technology",
-    "object_type": "place",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_887162984ffedf266f1a",
@@ -834,25 +937,15 @@
     "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "El sistema hidráulico",
-      "sistema hidráulico"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
-      }
-    ],
-    "id": "claim_4b9e79ba0ce8d080543a",
+    "id": "claim_2dc6b75931401734cea8",
     "rejected": false
   },
   {
-    "subject": "Hydraulic System",
+    "subject": "El sistema hidráulico",
     "predicate": "permitía llenar",
     "object": "baños",
     "subject_type": "technology",
-    "object_type": "place",
+    "object_type": "concept",
     "evidence": [
       {
         "id": "passage_887162984ffedf266f1a",
@@ -870,17 +963,7 @@
     "chunk": 3,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "El sistema hidráulico",
-      "sistema hidráulico"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
-      }
-    ],
-    "id": "claim_7540f7be8be09f57b2b2",
+    "id": "claim_d2876daa80aa33c28922",
     "rejected": false
   },
   {
@@ -912,7 +995,34 @@
     "rejected": false
   },
   {
-    "subject": "The Catholic Monarchs",
+    "subject": "Boabdil",
+    "predicate": "es",
+    "object": "último sultán",
+    "subject_type": "person",
+    "object_type": "concept",
+    "polarity": "positive",
+    "evidence": [
+      {
+        "id": "passage_1f0554a527fc76c5fd8f",
+        "text": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+        "start": 1562,
+        "end": 1723,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_a912ec8690409422fab8",
+    "rejected": false
+  },
+  {
+    "subject": "Isabel de Castilla",
     "predicate": "recibió",
     "object": "Granada",
     "subject_type": "person",
@@ -936,23 +1046,41 @@
     "chunk": 4,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "Fernando de Aragón",
-      "Isabel de Castilla"
-    ],
-    "origins": [
+    "id": "claim_3f4161c53eb946492995",
+    "rejected": false
+  },
+  {
+    "subject": "Fernando de Aragón",
+    "predicate": "recibió",
+    "object": "Granada",
+    "subject_type": "person",
+    "object_type": "place",
+    "time": "2 de enero de 1492",
+    "polarity": "positive",
+    "evidence": [
       {
+        "id": "passage_1f0554a527fc76c5fd8f",
+        "text": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+        "start": 1562,
+        "end": 1723,
+        "page": 1,
         "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt"
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
       }
     ],
-    "id": "claim_d27b7797eb41143d6584",
+    "source": "El 2 de enero de 1492 el último sultán, Boabdil, entregó Granada a los Reyes Católicos, Isabel de Castilla y Fernando de Aragón, lo que puso fin al reino nazarí.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_f30c31485d149d7a0ad5",
     "rejected": false
   },
   {
     "subject": "entrega de Granada",
     "predicate": "puso fin al",
-    "object": "Nazarí Dynasty",
+    "object": "reino nazarí",
     "subject_type": "event",
     "object_type": "organization",
     "time": "2 de enero de 1492",
@@ -974,40 +1102,7 @@
     "chunk": 4,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "reino nazarí"
-    ],
-    "id": "claim_666f61feb0e611c30452",
-    "rejected": false
-  },
-  {
-    "subject": "Carlos V",
-    "predicate": "es nieto de",
-    "object": "The Catholic Monarchs",
-    "subject_type": "person",
-    "object_type": "person",
-    "polarity": "positive",
-    "evidence": [
-      {
-        "id": "passage_700575617e0dd4171ff9",
-        "text": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
-        "start": 1724,
-        "end": 1957,
-        "page": 1,
-        "document_id": "doc_6c37794d1e26a49843ea",
-        "document": "la-alhambra.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_6c37794d1e26a49843ea",
-    "document": "la-alhambra.txt",
-    "object_aliases": [
-      "los nuevos monarcas"
-    ],
-    "id": "claim_2f52f4d3a13b3d0a1727",
+    "id": "claim_01bc7d8051c9fb52bece",
     "rejected": false
   },
   {
@@ -1015,7 +1110,7 @@
     "predicate": "ordenó construir",
     "object": "palacio renacentista",
     "subject_type": "person",
-    "object_type": "product",
+    "object_type": "work",
     "time": "1527",
     "polarity": "positive",
     "evidence": [
@@ -1039,11 +1134,65 @@
     "rejected": false
   },
   {
+    "subject": "Carlos V",
+    "predicate": "es nieto de",
+    "object": "los nuevos monarcas",
+    "subject_type": "person",
+    "object_type": "person",
+    "polarity": "positive",
+    "evidence": [
+      {
+        "id": "passage_700575617e0dd4171ff9",
+        "text": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
+        "start": 1724,
+        "end": 1957,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_8e4f306fda245afeac9d",
+    "rejected": false
+  },
+  {
+    "subject": "Carlos V",
+    "predicate": "es",
+    "object": "emperador",
+    "subject_type": "person",
+    "object_type": "concept",
+    "polarity": "positive",
+    "evidence": [
+      {
+        "id": "passage_700575617e0dd4171ff9",
+        "text": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
+        "start": 1724,
+        "end": 1957,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
+    "evidence_status": "source-linked",
+    "chunk": 4,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_d30500c97e5173440798",
+    "rejected": false
+  },
+  {
     "subject": "Pedro Machuca",
     "predicate": "diseñó",
     "object": "palacio renacentista",
     "subject_type": "person",
-    "object_type": "product",
+    "object_type": "work",
     "time": "1527",
     "polarity": "positive",
     "evidence": [
@@ -1070,8 +1219,8 @@
     "subject": "palacio renacentista",
     "predicate": "tiene",
     "object": "patio circular",
-    "subject_type": "product",
-    "object_type": "product",
+    "subject_type": "work",
+    "object_type": "concept",
     "polarity": "positive",
     "evidence": [
       {
@@ -1095,11 +1244,11 @@
   },
   {
     "subject": "Alhambra",
-    "predicate": "sufrió daños durante",
-    "object": "French Occupation",
+    "predicate": "quedó abandonada",
+    "object": "siglo XVIII",
     "subject_type": "place",
-    "object_type": "event",
-    "polarity": "positive",
+    "object_type": "date",
+    "time": "siglo XVIII",
     "evidence": [
       {
         "id": "passage_6994255247704d01ee2a",
@@ -1117,20 +1266,15 @@
     "chunk": 5,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "ocupación napoleónica"
-    ],
-    "id": "claim_d744ba6febec86ed48c5",
+    "id": "claim_a581476a0108b9bbd618",
     "rejected": false
   },
   {
-    "subject": "French Occupation",
-    "predicate": "volaron",
-    "object": "varias torres",
-    "subject_type": "organization",
-    "object_type": "place",
-    "time": "1812",
-    "polarity": "positive",
+    "subject": "Alhambra",
+    "predicate": "sufrió daños durante",
+    "object": "ocupación napoleónica",
+    "subject_type": "place",
+    "object_type": "event",
     "evidence": [
       {
         "id": "passage_6994255247704d01ee2a",
@@ -1148,10 +1292,34 @@
     "chunk": 5,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "tropas francesas"
+    "id": "claim_f49040fa8c48c96e1483",
+    "rejected": false
+  },
+  {
+    "subject": "tropas francesas",
+    "predicate": "volaron",
+    "object": "varias torres",
+    "subject_type": "organization",
+    "object_type": "concept",
+    "time": "1812",
+    "evidence": [
+      {
+        "id": "passage_6994255247704d01ee2a",
+        "text": "En el siglo XVIII la Alhambra quedó abandonada y sufrió daños durante la ocupación napoleónica, cuando las tropas francesas volaron varias torres al retirarse en 1812.",
+        "start": 1958,
+        "end": 2125,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
     ],
-    "id": "claim_a18febb82a95846c1927",
+    "source": "En el siglo XVIII la Alhambra quedó abandonada y sufrió daños durante la ocupación napoleónica, cuando las tropas francesas volaron varias torres al retirarse en 1812.",
+    "evidence_status": "source-linked",
+    "chunk": 5,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_4024842dd14fade7af5a",
     "rejected": false
   },
   {
@@ -1161,7 +1329,6 @@
     "subject_type": "person",
     "object_type": "place",
     "time": "1829",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_87e410590c17d81ee72f",
@@ -1189,7 +1356,6 @@
     "subject_type": "person",
     "object_type": "work",
     "time": "1832",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_87e410590c17d81ee72f",
@@ -1216,7 +1382,6 @@
     "object": "Alhambra",
     "subject_type": "work",
     "object_type": "place",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_87e410590c17d81ee72f",
@@ -1243,7 +1408,6 @@
     "object": "viajeros románticos",
     "subject_type": "work",
     "object_type": "person",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_87e410590c17d81ee72f",
@@ -1265,13 +1429,39 @@
     "rejected": false
   },
   {
+    "subject": "restauraciones",
+    "predicate": "comenzaron a",
+    "object": "mediados del siglo XIX",
+    "subject_type": "event",
+    "object_type": "date",
+    "time": "mediados del siglo XIX",
+    "evidence": [
+      {
+        "id": "passage_468814e35f5f0d7e4f09",
+        "text": "Las restauraciones comenzaron a mediados del siglo XIX, y en 1870 la Alhambra fue declarada monumento nacional.",
+        "start": 2335,
+        "end": 2446,
+        "page": 1,
+        "document_id": "doc_6c37794d1e26a49843ea",
+        "document": "la-alhambra.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Las restauraciones comenzaron a mediados del siglo XIX, y en 1870 la Alhambra fue declarada monumento nacional.",
+    "evidence_status": "source-linked",
+    "chunk": 5,
+    "document_id": "doc_6c37794d1e26a49843ea",
+    "document": "la-alhambra.txt",
+    "id": "claim_35f775ca05c34ac97ba4",
+    "rejected": false
+  },
+  {
     "subject": "Alhambra",
     "predicate": "fue declarada",
     "object": "monumento nacional",
     "subject_type": "place",
     "object_type": "concept",
     "time": "1870",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_468814e35f5f0d7e4f09",
@@ -1299,7 +1489,6 @@
     "subject_type": "person",
     "object_type": "place",
     "time": "1923-1936",
-    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_3c4d1cccaa37a5fb6a3c",
@@ -1323,7 +1512,7 @@
   {
     "subject": "Leopoldo Torres Balbás",
     "predicate": "dirigió su conservación",
-    "object": "Alhambra and Generalife",
+    "object": "la Alhambra y el Generalife",
     "subject_type": "person",
     "object_type": "place",
     "time": "entre 1923 y 1936",
@@ -1345,16 +1534,13 @@
     "chunk": 6,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "la Alhambra y el Generalife"
-    ],
-    "id": "claim_7b06ce7062b8467e9c23",
+    "id": "claim_da4acdc333140cfc234a",
     "rejected": false
   },
   {
     "subject": "UNESCO",
     "predicate": "inscribió en la lista del patrimonio mundial",
-    "object": "Alhambra",
+    "object": "La Alhambra",
     "subject_type": "organization",
     "object_type": "place",
     "time": "1984",
@@ -1376,10 +1562,7 @@
     "chunk": 6,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "La Alhambra"
-    ],
-    "id": "claim_7722d06f972aee88e698",
+    "id": "claim_cf8a83d4c41a026e71e9",
     "rejected": false
   },
   {
@@ -1416,7 +1599,7 @@
   {
     "subject": "Patronato de la Alhambra y Generalife",
     "predicate": "gestiona",
-    "object": "Alhambra and Generalife",
+    "object": "el conjunto de la Alhambra y el Generalife",
     "subject_type": "organization",
     "object_type": "place",
     "time": "hoy",
@@ -1438,14 +1621,11 @@
     "chunk": 6,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "object_aliases": [
-      "el conjunto de la Alhambra y el Generalife"
-    ],
-    "id": "claim_9a883f927d77ba6b55f1",
+    "id": "claim_2d5921bcfa277c17b90c",
     "rejected": false
   },
   {
-    "subject": "Alhambra and Generalife",
+    "subject": "el conjunto de la Alhambra y el Generalife",
     "predicate": "recibe",
     "object": "más de dos millones de visitantes al año",
     "subject_type": "place",
@@ -1469,14 +1649,11 @@
     "chunk": 6,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "el conjunto de la Alhambra y el Generalife"
-    ],
-    "id": "claim_80d19573f2940719a9b9",
+    "id": "claim_98898705e2f795929fd5",
     "rejected": false
   },
   {
-    "subject": "Alhambra and Generalife",
+    "subject": "el conjunto de la Alhambra y el Generalife",
     "predicate": "es",
     "object": "uno de los monumentos más visitados de España",
     "subject_type": "place",
@@ -1500,262 +1677,287 @@
     "chunk": 6,
     "document_id": "doc_6c37794d1e26a49843ea",
     "document": "la-alhambra.txt",
-    "subject_aliases": [
-      "el conjunto de la Alhambra y el Generalife"
-    ],
-    "id": "claim_afb779545e665adca082",
+    "id": "claim_88fb49a98ef69eab9a3b",
     "rejected": false
   },
   {
-    "subject": "Patio de la Acequia",
-    "predicate": "part of",
-    "object": "Alhambra and Generalife",
+    "subject": "Alhambra",
+    "predicate": "is",
+    "object": "al-Hamra",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_1db95c991f055b968f3b",
+    "id": "claim_45a2054476482af4248a",
+    "rejected": false
+  },
+  {
+    "subject": "la Alhambra y el Generalife",
+    "predicate": "includes",
+    "object": "Generalife",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_7fb3929a6b0cc8455ace",
+    "rejected": false
+  },
+  {
+    "subject": "El Palacio de Comares",
+    "predicate": "part of",
+    "object": "palacios",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_379d11c139c341a3fcfc",
+    "rejected": false
+  },
+  {
+    "subject": "Muhammad V",
+    "predicate": "member of",
+    "object": "dinastía nazarí",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_b4a5910f61f8a19d8cd5",
     "rejected": false
   },
   {
     "subject": "arte nazarí",
     "predicate": "style of",
-    "object": "Nazarí Dynasty",
+    "object": "palacios",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_1e14536a3c1e89ce1a58",
+    "id": "claim_1716afb8429c0f8fbfd9",
     "rejected": false
   },
   {
-    "subject": "construcción del recinto actual",
-    "predicate": "of",
-    "object": "Alhambra",
+    "subject": "Carlos V",
+    "predicate": "grandson of",
+    "object": "Isabel de Castilla",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_bc957afc2e3ba56a985e",
+    "id": "claim_2efc3dded2073441faf8",
     "rejected": false
   },
   {
-    "subject": "Alcazaba",
-    "predicate": "located on",
+    "subject": "palacio renacentista",
+    "predicate": "located in",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_b8900c8a9f35bd466763",
+    "rejected": false
+  },
+  {
+    "subject": "El sistema hidráulico",
+    "predicate": "serves",
+    "object": "Generalife",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_13a1c7c93b43a2941848",
+    "rejected": false
+  },
+  {
+    "subject": "el conjunto de la Alhambra y el Generalife",
+    "predicate": "incluye",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_fa185a4b1b7164917b74",
+    "rejected": false
+  },
+  {
+    "subject": "el conjunto de la Alhambra y el Generalife",
+    "predicate": "incluye",
+    "object": "Generalife",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_f694428a38c03ba8f2de",
+    "rejected": false
+  },
+  {
+    "subject": "La Alcazaba",
+    "predicate": "está en",
     "object": "colina de la Sabika",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_f260550fbf02a2ae3c7f",
+    "id": "claim_4daf591ec728a5621b23",
+    "rejected": false
+  },
+  {
+    "subject": "La Alcazaba",
+    "predicate": "es",
+    "object": "fortalezas",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_2df7980e1c9bbe19ed78",
+    "rejected": false
+  },
+  {
+    "subject": "el río Darro",
+    "predicate": "fluye por",
+    "object": "Granada",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_13539ceae6813f80c114",
+    "rejected": false
+  },
+  {
+    "subject": "construcción del recinto actual de la Alhambra",
+    "predicate": "se refiere a",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_ff88d0a819a4b8ae8f4b",
     "rejected": false
   },
   {
     "subject": "Los Palacios Nazaríes",
-    "predicate": "part of",
-    "object": "Alhambra",
+    "predicate": "son",
+    "object": "palacios",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_b376428e3aa01a9b24e1",
+    "id": "claim_73b824daaf80369cb18e",
+    "rejected": false
+  },
+  {
+    "subject": "Los Palacios Nazaríes",
+    "predicate": "están en",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_39ad2c80e6e0cb12f88f",
     "rejected": false
   },
   {
     "subject": "Torre de la Vela",
     "predicate": "part of",
-    "object": "Alhambra",
+    "object": "La Alhambra",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_56edca6c1267100c122c",
+    "id": "claim_362e2212c036761c8864",
     "rejected": false
   },
   {
     "subject": "la vega de Granada",
-    "predicate": "located near",
+    "predicate": "located in",
     "object": "Granada",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_cfe206927957104a0aab",
+    "id": "claim_34cde1cdfe658dc567ed",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "represents",
-    "object": "arte nazarí",
+    "subject": "una fuente sostenida por doce leones de mármol",
+    "predicate": "located in",
+    "object": "palacios",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_af939c78cf9df0e24ac4",
+    "rejected": false
+  },
+  {
+    "subject": "entrega de Granada",
+    "predicate": "ended",
+    "object": "último reino musulmán de la península ibérica",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_9ede6400b5239079f3e6",
+    "rejected": false
+  },
+  {
+    "subject": "reino nazarí",
+    "predicate": "ruled by",
+    "object": "dinastía nazarí",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_670122cd893ea5f8ae1e",
+    "rejected": false
+  },
+  {
+    "subject": "la cúpula de madera del Salón de Embajadores",
+    "predicate": "part of",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_49a9fcdb97c7f9398a16",
+    "rejected": false
+  },
+  {
+    "subject": "restauraciones",
+    "predicate": "performed on",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_2bb32f0be4d3436baaed",
+    "rejected": false
+  },
+  {
+    "subject": "tropas francesas",
+    "predicate": "attacked",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "time": "1812",
+    "id": "claim_8920ac178d893bd9792f",
+    "rejected": false
+  },
+  {
+    "subject": "varias torres",
+    "predicate": "part of",
+    "object": "La Alhambra",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_419ef489a0e3f5402ec3",
+    "rejected": false
+  },
+  {
+    "subject": "La Alhambra",
+    "predicate": "contiene",
+    "object": "La Alcazaba",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_4e25597e33e32ff032ee",
+    "id": "claim_e817809c6b3828a453e1",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "includes",
+    "subject": "La Alhambra",
+    "predicate": "contiene",
     "object": "El Palacio de Comares",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_777ecc92318d0adf2e94",
+    "id": "claim_96ac324797080d476032",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "includes",
-    "object": "Palacio de los Leones",
+    "subject": "La Alhambra",
+    "predicate": "contiene",
+    "object": "el Palacio de los Leones",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_e2f64bee6f6708f3a993",
+    "id": "claim_2dfb4d8ccffcdc9c4421",
     "rejected": false
   },
   {
-    "subject": "Alhambra",
-    "predicate": "includes",
-    "object": "Hydraulic System",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_bf9f658503c19eb089ae",
-    "rejected": false
-  },
-  {
-    "subject": "Alhambra",
-    "predicate": "includes",
-    "object": "palacio renacentista",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_d7679e53aac39d3ecdfa",
-    "rejected": false
-  },
-  {
-    "subject": "Alhambra and Generalife",
-    "predicate": "includes",
-    "object": "Alhambra",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_646115b53e85e8995ef3",
-    "rejected": false
-  },
-  {
-    "subject": "El Palacio de Comares",
-    "predicate": "features",
-    "object": "cúpula de madera",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_c611ce544f367c312842",
-    "rejected": false
-  },
-  {
-    "subject": "Palacio de los Leones",
-    "predicate": "features",
-    "object": "Azulejos",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_d876cf1d389e10dbc291",
-    "rejected": false
-  },
-  {
-    "subject": "El Palacio de Comares",
-    "predicate": "features",
-    "object": "Azulejos",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_34d25f652aaf3e13deb4",
-    "rejected": false
-  },
-  {
-    "subject": "Boabdil",
-    "predicate": "member of",
-    "object": "Nazarí Dynasty",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_0b13b87c59e79745d974",
-    "rejected": false
-  },
-  {
-    "subject": "Yusuf I",
-    "predicate": "member of",
-    "object": "Nazarí Dynasty",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_5461e07642e51516a2de",
-    "rejected": false
-  },
-  {
-    "subject": "Carlos V",
-    "predicate": "ruled",
+    "subject": "La Alhambra",
+    "predicate": "está en",
     "object": "Granada",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_3e8370110e1661b999d3",
+    "id": "claim_d2625d9694628db6cb5f",
     "rejected": false
   },
   {
-    "subject": "The Catholic Monarchs",
-    "predicate": "conquered",
-    "object": "Alhambra",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_a99f2b05fdb1942a9080",
-    "rejected": false
-  },
-  {
-    "subject": "Carlos V",
-    "predicate": "modified",
-    "object": "Alhambra",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_93113ee764bab58ea413",
-    "rejected": false
-  },
-  {
-    "subject": "arte nazarí",
-    "predicate": "characterized by",
-    "object": "cúpula de madera",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_033a1b840edc2ae124d3",
-    "rejected": false
-  },
-  {
-    "subject": "UNESCO",
-    "predicate": "protects",
-    "object": "Alhambra and Generalife",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_f36cc95aa961e83b9704",
-    "rejected": false
-  },
-  {
-    "subject": "Washington Irving",
-    "predicate": "described",
+    "subject": "La Alhambra",
+    "predicate": "estilo",
     "object": "arte nazarí",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_92023338b3b9f3ebe43c",
+    "id": "claim_8f0b6490d116e7b06dc7",
     "rejected": false
   },
   {
-    "subject": "Patronato de la Alhambra y Generalife",
-    "predicate": "manages",
-    "object": "Alhambra",
+    "subject": "el conjunto de la Alhambra y el Generalife",
+    "predicate": "incluye",
+    "object": "El sistema hidráulico",
     "inferred": true,
-    "method": "llm_within",
-    "id": "claim_6838f447a39a5f782ca8",
-    "rejected": false
-  },
-  {
-    "subject": "Patronato de la Alhambra y Generalife",
-    "predicate": "manages",
-    "object": "Generalife",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_f8b4cada956340b0ae11",
-    "rejected": false
-  },
-  {
-    "subject": "Cuentos de la Alhambra",
-    "predicate": "about",
-    "object": "Generalife",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_a3cff832371bcd3e9499",
-    "rejected": false
-  },
-  {
-    "subject": "Granada",
-    "predicate": "subject of",
-    "object": "entrega de Granada",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_f913dd7cd6255985749a",
+    "method": "llm_hub",
+    "id": "claim_091b1ac72a9ad6850833",
     "rejected": false
   }
 ]

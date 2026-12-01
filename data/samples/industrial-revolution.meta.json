@@ -1,85 +1,91 @@
 {
   "community_names": {
-    "0": "Fourth Industrial Revolution Ethics",
-    "1": "First Industrial Revolution Urbanization",
-    "2": "Computing and Hardware Pioneers",
-    "3": "Modern AI and Quantum Computing",
-    "4": "Steel and Communication Infrastructure",
-    "5": "Political Economy and Capitalism",
-    "6": "Digital and Information Age",
-    "7": "Internet and Mobile Connectivity",
-    "8": "Evolution of Transportation Logistics",
-    "9": "Labor Reform and Factory Acts",
-    "10": "Agricultural Mechanization",
-    "11": "Robotic Manufacturing Efficiency"
+    "0": "Advanced Computing and AI",
+    "1": "Industrial Production and Trade",
+    "2": "Fourth Industrial Revolution",
+    "3": "Third Industrial Revolution",
+    "4": "Second Industrial Revolution",
+    "5": "Steam Power and Transport",
+    "6": "First Industrial Revolution",
+    "7": "Information Age Communications",
+    "8": "E-commerce and Autonomous Tech",
+    "9": "Marxism and Communism",
+    "10": "Robotic Assembly Efficiency",
+    "11": "Classical Economics",
+    "12": "Fordism and Mass Production",
+    "13": "Radio Invention",
+    "14": "Spinning Jenny",
+    "15": "Textile Industry Transition",
+    "16": "Telephone Invention",
+    "17": "Water Frame"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Fourth Industrial Revolution Ethics",
+      "name": "Advanced Computing and AI",
       "top": [
-        "Fourth Industrial Revolution",
-        "Technological Governance",
-        "Biotechnology advancements"
+        "AI development",
+        "Quantum computing",
+        "Machine learning algorithms"
       ]
     },
     {
       "id": 1,
-      "name": "First Industrial Revolution Urbanization",
+      "name": "Industrial Production and Trade",
       "top": [
+        "production",
         "Manufacturing",
-        "Railways",
-        "trade"
+        "automation"
       ]
     },
     {
       "id": 2,
-      "name": "Computing and Hardware Pioneers",
+      "name": "Fourth Industrial Revolution",
       "top": [
-        "Computing",
+        "Fourth Industrial Revolution",
         "Blockchain technology",
-        "Steve Jobs"
+        "This revolution"
       ]
     },
     {
       "id": 3,
-      "name": "Modern AI and Quantum Computing",
+      "name": "Third Industrial Revolution",
       "top": [
-        "Artificial Intelligence",
-        "Quantum computing",
-        "Google"
+        "Third Industrial Revolution",
+        "Personal computing",
+        "Biotechnology advancements"
       ]
     },
     {
       "id": 4,
-      "name": "Steel and Communication Infrastructure",
+      "name": "Second Industrial Revolution",
       "top": [
-        "e-commerce",
-        "Second Industrial Revolution",
+        "The Second Industrial Revolution",
+        "successive industrial revolutions",
         "Bessemer Process"
       ]
     },
     {
       "id": 5,
-      "name": "Political Economy and Capitalism",
+      "name": "Steam Power and Transport",
       "top": [
-        "Industrial Revolution",
-        "The Communist Manifesto",
-        "capitalism"
+        "Railways",
+        "The Steam Engine",
+        "Transportation"
       ]
     },
     {
       "id": 6,
-      "name": "Digital and Information Age",
+      "name": "First Industrial Revolution",
       "top": [
-        "Third Industrial Revolution",
-        "successive industrial revolutions",
-        "Electrification"
+        "The Industrial Revolution",
+        "Factory Acts",
+        "Britain"
       ]
     },
     {
       "id": 7,
-      "name": "Internet and Mobile Connectivity",
+      "name": "Information Age Communications",
       "top": [
         "Internet",
         "cellular technologies",
@@ -88,41 +94,90 @@
     },
     {
       "id": 8,
-      "name": "Evolution of Transportation Logistics",
+      "name": "E-commerce and Autonomous Tech",
       "top": [
+        "e-commerce",
         "Autonomous vehicles",
-        "Transportation",
-        "Steam-powered locomotives"
+        "logistics"
       ]
     },
     {
       "id": 9,
-      "name": "Labor Reform and Factory Acts",
+      "name": "Marxism and Communism",
       "top": [
-        "Labor Conditions",
-        "Britain's Factory Acts",
-        "Robert Owen"
+        "The Communist Manifesto",
+        "Friedrich Engels",
+        "Karl Marx"
       ]
     },
     {
       "id": 10,
-      "name": "Agricultural Mechanization",
-      "top": [
-        "more efficient food and raw material production",
-        "cotton gin",
-        "mechanical reaper"
-      ]
-    },
-    {
-      "id": 11,
-      "name": "Robotic Manufacturing Efficiency",
+      "name": "Robotic Assembly Efficiency",
       "top": [
         "robotic assembly lines",
         "Toyota",
         "efficiency"
       ]
+    },
+    {
+      "id": 11,
+      "name": "Classical Economics",
+      "top": [
+        "The Wealth of Nations",
+        "Adam Smith",
+        "free-market economies"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Fordism and Mass Production",
+      "top": [
+        "Henry Ford",
+        "assembly line",
+        "mass-production methods"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Radio Invention",
+      "top": [
+        "Guglielmo Marconi",
+        "radio"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Spinning Jenny",
+      "top": [
+        "James Hargreaves",
+        "spinning jenny"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Textile Industry Transition",
+      "top": [
+        "early innovations in textiles",
+        "factories to replace cottage industries"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Telephone Invention",
+      "top": [
+        "Alexander Graham Bell",
+        "telephone"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Water Frame",
+      "top": [
+        "Richard Arkwright",
+        "water frame"
+      ]
     }
   ],
-  "generated": "2026-11-30 21:11",
+  "generated": "2026-11-30 21:37",
   "model": "gemma4:31b-cloud"
 }

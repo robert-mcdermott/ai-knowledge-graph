@@ -164,3 +164,34 @@ def test_corrupt_workspace_is_not_a_library_card(app, tmp_path):
     (tmp_path / 'Broken.json').write_text(json.dumps([]))
     (tmp_path / 'Broken.workspace.json').write_text(json.dumps({'schema_version': 1, 'claims': [], 'documents': 42}))
     assert [g['name'] for g in TestClient(app).get('/api/graphs').json()['graphs']] == ['Collection']
+
+
+def test_saving_a_correction_keeps_community_names_that_still_fit(tmp_path):
+    from knowledge_graph.main import carry_community_names, load_graph_meta, save_graph_meta
+    from knowledge_graph.visualization import build_graph_data
+    from knowledge_graph.workspace import projected_claims, set_correction
+
+    pairs = [('Alice', 'Acme'), ('Alice', 'Bob'), ('Bob', 'Acme'), ('Zoe', 'Zenith'), ('Zoe', 'Yan'), ('Yan', 'Zenith')]
+    doc = document_record('a.txt', 'Text.')
+    triples = [{'subject': s, 'predicate': 'knows', 'object': o, 'document': 'a.txt', 'document_id': doc['id'],
+                'evidence': doc['passages']} for s, o in pairs]
+    ws, _ = apply_document_update(empty_workspace('two'), [('a.txt', 'Text.')], triples)
+    path = str(tmp_path / 'two.json')
+    save_workspace(path, ws)
+    graph = build_graph_data(projected_claims(ws))
+    for community in graph['meta']['communities']:
+        community['name'] = 'Acme people' if 'Alice' in community['top'] else 'Zenith people'
+    save_graph_meta(path, graph, CFG)
+
+    store = server.GraphStore(str(tmp_path), CFG)
+    ws = load_workspace(path)
+    set_correction(ws, 'reject', {'claim_id': claim_id(triples[2])})
+    store.save('two', ws)
+    assert sorted(load_graph_meta(path)['community_names'].values()) == ['Acme people', 'Zenith people']
+
+    # A name follows its central entities, is used once, and unmatched communities stay unnamed.
+    stored = [{'id': 0, 'name': 'Old', 'top': ['a', 'b', 'c']}, {'id': 1, 'name': 'Other', 'top': ['x', 'y', 'z']}]
+    fresh = [{'id': 0, 'top': ['x', 'q', 'y']}, {'id': 1, 'top': ['a', 'n', 'm']}, {'id': 2, 'top': ['b', 'a', 'k']},
+             {'id': 3, 'top': ['new', 'things']}]
+    assert carry_community_names(stored, fresh) == {0: 'Other', 2: 'Old'}
+    assert carry_community_names(None, fresh) == {}

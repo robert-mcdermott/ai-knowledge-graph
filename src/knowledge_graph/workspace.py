@@ -115,7 +115,10 @@ def passages(text, document_id="", name=""):
     """Exact source spans. Form feeds retain physical PDF page numbers, including blanks."""
     result = []
     # A passage may span multiple sentences; preserve the original text and offsets.
-    pattern = r"[^\f]+?(?:[.!?。！？](?=\s|$)|[。！？]|\n\s*\n|(?=\f)|$)"
+    # A period after an initial ("J. Presper Eckert") or a common abbreviation does not end a passage;
+    # joining two sentences is harmless, cutting a name in half is not.
+    not_abbreviation = r"(?<!\s[A-Z])(?<!^[A-Z])(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<!\bSt)(?<!\bvs)(?<!\bMrs)(?<!\bProf)(?<!\be\.g)(?<!\bi\.e)"
+    pattern = r"[^\f]+?(?:(?:" + not_abbreviation + r"\.|[!?。！？])(?=\s|$)|[。！？]|\n\s*\n|(?=\f)|$)"
     for match in re.finditer(pattern, text, re.DOTALL):
         raw = match.group()
         start = match.start() + len(raw) - len(raw.lstrip())

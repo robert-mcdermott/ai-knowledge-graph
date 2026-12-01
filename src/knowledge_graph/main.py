@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 
 from knowledge_graph.config import load_config
-from knowledge_graph.entity_standardization import infer_relationships, standardize_entities
+from knowledge_graph.entity_standardization import PRONOUNS, infer_relationships, standardize_entities
 from knowledge_graph.exports import export_graph, parse_formats
 from knowledge_graph.llm import LLMClient, LLMError, extract_json_from_text
 from knowledge_graph.logging_utils import configure_logging, level_from_flags
@@ -84,11 +84,16 @@ def process_with_llm(config, input_text, debug=False, client=None, source_passag
             client.invalidate(user_prompt, system_prompt)
         raise LLMError(str(e)) from e
     try:
-        return [normalize_triple(item, input_text, numbered, config) for item in result]
+        claims = [normalize_triple(item, input_text, numbered, config) for item in result]
     except LLMError:
         if hasattr(client, "invalidate"):
             client.invalidate(user_prompt, system_prompt)
         raise
+    # A pronoun is not an entity: "she" from two chunks would become one node for two people.
+    named = [t for t in claims if t["subject"].casefold() not in PRONOUNS and t["object"].casefold() not in PRONOUNS]
+    if len(named) < len(claims):
+        log.info(f"Dropped {len(claims) - len(named)} claims whose subject or object was a pronoun")
+    return named
 
 
 def normalize_triple(item, chunk_text_value, numbered=None, config=None):
@@ -464,6 +469,33 @@ def make_community_namer(config):
         return names
 
     return namer
+
+
+def carry_community_names(previous, communities):
+    """Names for the communities of a re-rendered graph, taken from the stored ones they still match.
+
+    Community ids are not stable across a change to the graph, so a stored name follows its central
+    entities: it is reused when the most connected entity is the same, or two of the top three are.
+    Communities that match nothing stay unnamed.
+
+    Args:
+        previous: the ``communities`` list of a ``.meta.json`` sidecar (``id``, ``name``, ``top``)
+        communities: the new graph's communities (``id``, ``top``)
+    """
+    stored = [c for c in previous or [] if c.get("name") and c.get("top")]
+    candidates = []
+    for community in communities:
+        top = community.get("top", [])[:3]
+        for index, old in enumerate(stored):
+            shared = len(set(top) & set(old["top"][:3]))
+            if shared >= 2 or (shared and top[:1] == old["top"][:1]):
+                candidates.append((-shared, community["id"], index))
+    names, used = {}, set()
+    for _, community_id, index in sorted(candidates):
+        if community_id not in names and index not in used:
+            names[community_id] = stored[index]["name"]
+            used.add(index)
+    return names
 
 
 def get_unique_entities(triples):

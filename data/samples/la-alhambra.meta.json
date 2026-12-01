@@ -1,78 +1,88 @@
 {
   "community_names": {
-    "0": "Alhambra and Washington Irving",
-    "1": "Nasrid Dynasty and Art",
-    "2": "Renaissance Granada and Conquest",
-    "3": "Alhambra UNESCO World Heritage",
-    "4": "Alhambra Hydraulic Systems",
-    "5": "Comares Palace Architecture",
-    "6": "Sabika Hill and Alcazaba"
+    "0": "Alhambra fortifications and structure",
+    "1": "Nasrid art and decoration",
+    "2": "Alhambra literature and history",
+    "3": "Generalife and hydraulic systems",
+    "4": "Geography of Granada",
+    "5": "Nasrid palaces and courtyards",
+    "6": "Palace of Charles V",
+    "7": "Nasrid dynasty and kingdom"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Alhambra and Washington Irving",
+      "name": "Alhambra fortifications and structure",
       "top": [
-        "Alhambra",
-        "Cuentos de la Alhambra",
-        "Washington Irving"
+        "La Alhambra",
+        "La Alcazaba",
+        "colina de la Sabika"
       ]
     },
     {
       "id": 1,
-      "name": "Nasrid Dynasty and Art",
+      "name": "Nasrid art and decoration",
       "top": [
         "arte nazarí",
-        "Nazarí Dynasty",
-        "Boabdil"
+        "palacios",
+        "Los Palacios Nazaríes"
       ]
     },
     {
       "id": 2,
-      "name": "Renaissance Granada and Conquest",
+      "name": "Alhambra literature and history",
       "top": [
-        "Granada",
-        "Carlos V",
-        "palacio renacentista"
+        "Alhambra",
+        "Cuentos de la Alhambra",
+        "al-Hamra"
       ]
     },
     {
       "id": 3,
-      "name": "Alhambra UNESCO World Heritage",
+      "name": "Generalife and hydraulic systems",
       "top": [
-        "Alhambra and Generalife",
-        "Generalife",
-        "Patronato de la Alhambra y Generalife"
+        "el conjunto de la Alhambra y el Generalife",
+        "El sistema hidráulico",
+        "Generalife"
       ]
     },
     {
       "id": 4,
-      "name": "Alhambra Hydraulic Systems",
+      "name": "Geography of Granada",
       "top": [
-        "Hydraulic System",
-        "Patio de la Acequia",
-        "albercas"
+        "Granada",
+        "Boabdil",
+        "Torre de la Vela"
       ]
     },
     {
       "id": 5,
-      "name": "Comares Palace Architecture",
+      "name": "Nasrid palaces and courtyards",
       "top": [
         "El Palacio de Comares",
-        "cúpula de madera",
-        "el Patio de los Arrayanes"
+        "Muhammad V",
+        "el Palacio de los Leones"
       ]
     },
     {
       "id": 6,
-      "name": "Sabika Hill and Alcazaba",
+      "name": "Palace of Charles V",
       "top": [
-        "colina de la Sabika",
-        "Alcazaba",
-        "el extremo occidental de la colina"
+        "Carlos V",
+        "palacio renacentista",
+        "Isabel de Castilla"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Nasrid dynasty and kingdom",
+      "top": [
+        "dinastía nazarí",
+        "Muhammad I",
+        "entrega de Granada"
       ]
     }
   ],
-  "generated": "2026-11-30 21:11",
+  "generated": "2026-11-30 21:37",
   "model": "gemma4:31b-cloud"
 }

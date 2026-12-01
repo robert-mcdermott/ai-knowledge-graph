@@ -1,108 +1,118 @@
 {
   "community_names": {
-    "0": "Apollo 11 moon landing",
-    "1": "Apollo program management",
-    "2": "Late Apollo lunar missions",
-    "3": "Apollo 8 and lunar exploration",
-    "4": "Saturn V launch infrastructure",
-    "5": "Command Module and Apollo 1",
-    "6": "International space cooperation",
-    "7": "Apollo 14 and Alan Shepard",
-    "8": "Apollo 12 and Surveyor 3",
-    "9": "Mission Control Houston"
+    "0": "Apollo lunar surface missions",
+    "1": "Apollo flight systems and control",
+    "2": "Apollo program planning and NASA",
+    "3": "Lunar Module and samples",
+    "4": "Apollo 13 recovery and crew",
+    "5": "Saturn V launch infrastructure",
+    "6": "Early Apollo Earth and lunar orbits",
+    "7": "Apollo 1 crew and command module",
+    "8": "International space cooperation",
+    "9": "Apollo 1 fire investigation",
+    "10": "Apollo 14 and Alan Shepard"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Apollo 11 moon landing",
+      "name": "Apollo lunar surface missions",
       "top": [
-        "Apollo 11",
-        "Lunar Module",
-        "Apollo 11 crew"
+        "the Moon",
+        "Lunar Roving Vehicle",
+        "Apollo 17"
       ]
     },
     {
       "id": 1,
-      "name": "Apollo program management",
+      "name": "Apollo flight systems and control",
       "top": [
-        "Apollo program",
-        "lunar orbit rendezvous",
-        "Project Gemini"
+        "Apollo 11",
+        "Surveyor 3 probe",
+        "Apollo Guidance Computer"
       ]
     },
     {
       "id": 2,
-      "name": "Late Apollo lunar missions",
+      "name": "Apollo program planning and NASA",
       "top": [
-        "Apollo 13",
-        "Apollo 17",
-        "Lunar Roving Vehicle"
+        "Apollo program",
+        "Project Gemini",
+        "lunar orbit rendezvous"
       ]
     },
     {
       "id": 3,
-      "name": "Apollo 8 and lunar exploration",
+      "name": "Lunar Module and samples",
       "top": [
-        "Moon",
-        "Apollo 8",
-        "Earth orbit"
+        "lunar module",
+        "Buzz Aldrin",
+        "Neil Armstrong"
       ]
     },
     {
       "id": 4,
-      "name": "Saturn V launch infrastructure",
+      "name": "Apollo 13 recovery and crew",
       "top": [
-        "Saturn V",
-        "Kennedy Space Center",
-        "F-1 engines"
+        "Apollo 13",
+        "Apollo 11 crew",
+        "The crew"
       ]
     },
     {
       "id": 5,
-      "name": "Command Module and Apollo 1",
+      "name": "Saturn V launch infrastructure",
       "top": [
-        "Command Module",
-        "fire in the command module",
-        "Apollo 7"
+        "Saturn V",
+        "Launch Complex 39",
+        "F-1 engines"
       ]
     },
     {
       "id": 6,
-      "name": "International space cooperation",
+      "name": "Early Apollo Earth and lunar orbits",
       "top": [
-        "Apollo-Soyuz Test Project",
-        "space",
-        "Apollo hardware"
+        "Apollo 8",
+        "Earth orbit",
+        "Jim Lovell"
       ]
     },
     {
       "id": 7,
+      "name": "Apollo 1 crew and command module",
+      "top": [
+        "a fire in the command module",
+        "command module",
+        "Apollo 10"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "International space cooperation",
+      "top": [
+        "Apollo-Soyuz Test Project",
+        "Apollo hardware",
+        "space"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Apollo 1 fire investigation",
+      "top": [
+        "the investigation",
+        "Apollo 1",
+        "a cabin atmosphere that was no longer pure oxygen at launch"
+      ]
+    },
+    {
+      "id": 10,
       "name": "Apollo 14 and Alan Shepard",
       "top": [
         "Apollo 14",
         "Alan Shepard",
         "Fra Mauro highlands"
       ]
-    },
-    {
-      "id": 8,
-      "name": "Apollo 12 and Surveyor 3",
-      "top": [
-        "Surveyor 3 probe",
-        "Apollo 12",
-        "Alan Bean"
-      ]
-    },
-    {
-      "id": 9,
-      "name": "Mission Control Houston",
-      "top": [
-        "Johnson Space Center",
-        "Mission Control",
-        "Houston"
-      ]
     }
   ],
-  "generated": "2026-11-30 21:10",
+  "generated": "2026-11-30 21:37",
   "model": "gemma4:31b-cloud"
 }

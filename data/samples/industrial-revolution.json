@@ -1,11 +1,12 @@
 [
   {
-    "subject": "Industrial Revolution",
+    "subject": "The Industrial Revolution",
     "predicate": "originated in",
-    "object": "Great Britain",
+    "object": "Britain",
     "subject_type": "event",
     "object_type": "place",
     "time": "late 18th century",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_6695683c55559440bab0",
@@ -23,15 +24,73 @@
     "chunk": 1,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_36a6ab3d327c2adbbb7a",
+    "object_aliases": [
+      "Great Britain"
+    ],
+    "id": "claim_83114e51be970a953ee9",
     "rejected": false
   },
   {
-    "subject": "Industrial Revolution",
+    "subject": "The Industrial Revolution",
+    "predicate": "represented",
+    "object": "one of the most significant turning points in human history",
+    "subject_type": "event",
+    "object_type": "concept",
+    "polarity": "positive",
+    "evidence": [
+      {
+        "id": "passage_6695683c55559440bab0",
+        "text": "The Industrial Revolution, originating in Great Britain during the late 18th century, represented one of the most significant turning points in human history.",
+        "start": 0,
+        "end": 158,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Industrial Revolution, originating in Great Britain during the late 18th century, represented one of the most significant turning points in human history.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_76a102a5c3ce99af59b8",
+    "rejected": false
+  },
+  {
+    "subject": "The Industrial Revolution",
+    "predicate": "marked by",
+    "object": "a transition from manual labor and agrarian economies to machine-based manufacturing",
+    "subject_type": "event",
+    "object_type": "concept",
+    "polarity": "positive",
+    "evidence": [
+      {
+        "id": "passage_ece145e2878bb89bbc09",
+        "text": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+        "start": 159,
+        "end": 329,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Marked by a transition from manual labor and agrarian economies to machine-based manufacturing, this era was driven by groundbreaking inventions and socioeconomic shifts.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_2dd92515140a426269c2",
+    "rejected": false
+  },
+  {
+    "subject": "The Industrial Revolution",
     "predicate": "driven by",
     "object": "groundbreaking inventions",
     "subject_type": "event",
     "object_type": "concept",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_ece145e2878bb89bbc09",
@@ -49,15 +108,16 @@
     "chunk": 1,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_da5a869986b60ebfcd27",
+    "id": "claim_9684352f04137ea891e8",
     "rejected": false
   },
   {
-    "subject": "Industrial Revolution",
+    "subject": "The Industrial Revolution",
     "predicate": "driven by",
     "object": "socioeconomic shifts",
     "subject_type": "event",
     "object_type": "concept",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_ece145e2878bb89bbc09",
@@ -75,67 +135,16 @@
     "chunk": 1,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_729e990fe7143dbd993c",
-    "rejected": false
-  },
-  {
-    "subject": "James Hargreaves",
-    "predicate": "invented",
-    "object": "spinning jenny",
-    "subject_type": "person",
-    "object_type": "technology",
-    "evidence": [
-      {
-        "id": "passage_635f725f2535aeaf3df3",
-        "text": "Early innovations, particularly in textiles, such as James Hargreaves' spinning jenny and Richard Arkwright's water frame, accelerated production dramatically, enabling factories to replace cottage industries.",
-        "start": 330,
-        "end": 539,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Early innovations, particularly in textiles, such as James Hargreaves' spinning jenny and Richard Arkwright's water frame, accelerated production dramatically, enabling factories to replace cottage industries.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_50145fad090bad2f391b",
-    "rejected": false
-  },
-  {
-    "subject": "Richard Arkwright",
-    "predicate": "invented",
-    "object": "water frame",
-    "subject_type": "person",
-    "object_type": "technology",
-    "evidence": [
-      {
-        "id": "passage_635f725f2535aeaf3df3",
-        "text": "Early innovations, particularly in textiles, such as James Hargreaves' spinning jenny and Richard Arkwright's water frame, accelerated production dramatically, enabling factories to replace cottage industries.",
-        "start": 330,
-        "end": 539,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Early innovations, particularly in textiles, such as James Hargreaves' spinning jenny and Richard Arkwright's water frame, accelerated production dramatically, enabling factories to replace cottage industries.",
-    "evidence_status": "source-linked",
-    "chunk": 1,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_c0fcd30e9ccf43311db9",
+    "id": "claim_40b30eb9bd00656d4702",
     "rejected": false
   },
   {
     "subject": "spinning jenny",
-    "predicate": "accelerated",
-    "object": "Manufacturing",
+    "predicate": "invented by",
+    "object": "James Hargreaves",
     "subject_type": "technology",
-    "object_type": "concept",
+    "object_type": "person",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_635f725f2535aeaf3df3",
@@ -153,18 +162,16 @@
     "chunk": 1,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "production"
-    ],
-    "id": "claim_37ef775cb7cf6d417cab",
+    "id": "claim_4998b7361254f277a7d6",
     "rejected": false
   },
   {
     "subject": "water frame",
-    "predicate": "accelerated",
-    "object": "Manufacturing",
+    "predicate": "invented by",
+    "object": "Richard Arkwright",
     "subject_type": "technology",
-    "object_type": "concept",
+    "object_type": "person",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_635f725f2535aeaf3df3",
@@ -182,18 +189,16 @@
     "chunk": 1,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "production"
-    ],
-    "id": "claim_43bb02f7dcfd3abd6f0e",
+    "id": "claim_ece4ced4bfae3f8d06bd",
     "rejected": false
   },
   {
-    "subject": "factories",
-    "predicate": "replaced",
-    "object": "cottage industries",
-    "subject_type": "organization",
-    "object_type": "organization",
+    "subject": "early innovations in textiles",
+    "predicate": "enabled",
+    "object": "factories to replace cottage industries",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_635f725f2535aeaf3df3",
@@ -211,15 +216,16 @@
     "chunk": 1,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_e6fcd620d35aaa471219",
+    "id": "claim_06dae6ddfdee384b3e0a",
     "rejected": false
   },
   {
     "subject": "James Watt",
     "predicate": "refined",
-    "object": "Steam Engine",
+    "object": "The Steam Engine",
     "subject_type": "person",
     "object_type": "technology",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_5b25880ac0435c1b994e",
@@ -238,17 +244,45 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "object_aliases": [
-      "steam engine"
+      "the steam engine"
     ],
-    "id": "claim_f14bf44048bf624841b8",
+    "id": "claim_4b75a27c950f7b5f6717",
     "rejected": false
   },
   {
-    "subject": "Steam Engine",
+    "subject": "James Watt",
+    "predicate": "is a",
+    "object": "Scottish engineer",
+    "subject_type": "person",
+    "object_type": "person",
+    "polarity": "positive",
+    "evidence": [
+      {
+        "id": "passage_5b25880ac0435c1b994e",
+        "text": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
+        "start": 541,
+        "end": 737,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "A key catalyst of the First Industrial Revolution was the refinement of the steam engine by Scottish engineer James Watt, enabling widespread adoption in manufacturing, mining, and transportation.",
+    "evidence_status": "source-linked",
+    "chunk": 1,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_9cfd751ac47d7d586794",
+    "rejected": false
+  },
+  {
+    "subject": "The Steam Engine",
     "predicate": "was a key catalyst of",
-    "object": "Industrial Revolution",
+    "object": "The Industrial Revolution",
     "subject_type": "concept",
     "object_type": "event",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_5b25880ac0435c1b994e",
@@ -270,17 +304,18 @@
       "refinement of the steam engine"
     ],
     "object_aliases": [
-      "First Industrial Revolution"
+      "the First Industrial Revolution"
     ],
-    "id": "claim_5d011561faae41594795",
+    "id": "claim_35cc9f7cfad58512e1ea",
     "rejected": false
   },
   {
-    "subject": "Steam Engine",
+    "subject": "The Steam Engine",
     "predicate": "enabled widespread adoption in",
     "object": "Manufacturing",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_5b25880ac0435c1b994e",
@@ -299,20 +334,21 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "subject_aliases": [
-      "steam engine"
+      "refinement of the steam engine"
     ],
     "object_aliases": [
       "manufacturing"
     ],
-    "id": "claim_0f8682e8306dfd3e99a8",
+    "id": "claim_731d58fe667acb50f50d",
     "rejected": false
   },
   {
-    "subject": "Steam Engine",
+    "subject": "The Steam Engine",
     "predicate": "enabled widespread adoption in",
     "object": "mining",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_5b25880ac0435c1b994e",
@@ -331,17 +367,18 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "subject_aliases": [
-      "steam engine"
+      "refinement of the steam engine"
     ],
-    "id": "claim_2b66ae93971cc3f97681",
+    "id": "claim_f4b52b3435ccbe632956",
     "rejected": false
   },
   {
-    "subject": "Steam Engine",
+    "subject": "The Steam Engine",
     "predicate": "enabled widespread adoption in",
     "object": "Transportation",
-    "subject_type": "technology",
+    "subject_type": "concept",
     "object_type": "concept",
+    "polarity": "positive",
     "evidence": [
       {
         "id": "passage_5b25880ac0435c1b994e",
@@ -360,12 +397,12 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "subject_aliases": [
-      "steam engine"
+      "refinement of the steam engine"
     ],
     "object_aliases": [
       "transportation"
     ],
-    "id": "claim_156c02b23f2bde3ebf65",
+    "id": "claim_3b67421678c397997b97",
     "rejected": false
   },
   {
@@ -507,7 +544,7 @@
   {
     "subject": "Railways",
     "predicate": "facilitated",
-    "object": "Urbanization",
+    "object": "rapid urbanization",
     "subject_type": "technology",
     "object_type": "concept",
     "evidence": [
@@ -527,10 +564,7 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "rapid urbanization"
-    ],
-    "id": "claim_7024d7a4068c3eac9f4a",
+    "id": "claim_4fb0facb3b6a9dff6795",
     "rejected": false
   },
   {
@@ -588,7 +622,7 @@
   {
     "subject": "Manchester",
     "predicate": "became epicenter of",
-    "object": "Manufacturing",
+    "object": "production",
     "subject_type": "place",
     "object_type": "concept",
     "evidence": [
@@ -608,10 +642,7 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "production"
-    ],
-    "id": "claim_b2f11fe4896c4b8a3d14",
+    "id": "claim_42c204395d23ebf7bf0b",
     "rejected": false
   },
   {
@@ -669,7 +700,7 @@
   {
     "subject": "Birmingham",
     "predicate": "became epicenter of",
-    "object": "Manufacturing",
+    "object": "production",
     "subject_type": "place",
     "object_type": "concept",
     "evidence": [
@@ -689,10 +720,7 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "production"
-    ],
-    "id": "claim_e0cb5f1de1c40abe3616",
+    "id": "claim_1320308c4f110ed69a21",
     "rejected": false
   },
   {
@@ -750,7 +778,7 @@
   {
     "subject": "Pittsburgh",
     "predicate": "became epicenter of",
-    "object": "Manufacturing",
+    "object": "production",
     "subject_type": "place",
     "object_type": "concept",
     "evidence": [
@@ -770,10 +798,7 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "production"
-    ],
-    "id": "claim_360a5e3fa63c5a051455",
+    "id": "claim_d355224b72fee8181228",
     "rejected": false
   },
   {
@@ -831,7 +856,7 @@
   {
     "subject": "Lowell",
     "predicate": "became epicenter of",
-    "object": "Manufacturing",
+    "object": "production",
     "subject_type": "place",
     "object_type": "concept",
     "evidence": [
@@ -851,10 +876,7 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "production"
-    ],
-    "id": "claim_02eb2954404a8bdcf1dd",
+    "id": "claim_128f4b9320df26e026f1",
     "rejected": false
   },
   {
@@ -910,90 +932,61 @@
     "rejected": false
   },
   {
-    "subject": "Industrial cities",
-    "predicate": "suffered from",
-    "object": "Labor Conditions",
-    "subject_type": "place",
-    "object_type": "concept",
+    "subject": "Eli Whitney",
+    "predicate": "developed",
+    "object": "cotton gin",
+    "subject_type": "person",
+    "object_type": "technology",
     "evidence": [
       {
-        "id": "passage_47cf242ee70a923eaba6",
-        "text": "Industrial cities such as Manchester, Birmingham, Pittsburgh, and Lowell became epicenters of production, trade, and migration, although often suffering from overcrowded and unsanitary conditions.",
-        "start": 1003,
-        "end": 1199,
+        "id": "passage_f5df457ef1a0cd723b49",
+        "text": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
+        "start": 1201,
+        "end": 1416,
         "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
         "document": "industrial-revolution.txt",
         "status": "source-linked"
       }
     ],
-    "source": "Industrial cities such as Manchester, Birmingham, Pittsburgh, and Lowell became epicenters of production, trade, and migration, although often suffering from overcrowded and unsanitary conditions.",
+    "source": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
     "evidence_status": "source-linked",
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "overcrowded and unsanitary conditions"
+    "id": "claim_1bc7fad0b21491acb38e",
+    "rejected": false
+  },
+  {
+    "subject": "Cyrus McCormick",
+    "predicate": "developed",
+    "object": "mechanical reaper",
+    "subject_type": "person",
+    "object_type": "technology",
+    "evidence": [
+      {
+        "id": "passage_f5df457ef1a0cd723b49",
+        "text": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
+        "start": 1201,
+        "end": 1416,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
     ],
-    "id": "claim_c225f3f381fd6407c9ce",
+    "source": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
+    "evidence_status": "source-linked",
+    "chunk": 2,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_beb62748a1d956e1906f",
     "rejected": false
   },
   {
     "subject": "cotton gin",
-    "predicate": "developed by",
-    "object": "Eli Whitney",
-    "subject_type": "technology",
-    "object_type": "person",
-    "evidence": [
-      {
-        "id": "passage_f5df457ef1a0cd723b49",
-        "text": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
-        "start": 1201,
-        "end": 1416,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
-    "evidence_status": "source-linked",
-    "chunk": 2,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_1813fa333c27d3d084ef",
-    "rejected": false
-  },
-  {
-    "subject": "mechanical reaper",
-    "predicate": "developed by",
-    "object": "Cyrus McCormick",
-    "subject_type": "technology",
-    "object_type": "person",
-    "evidence": [
-      {
-        "id": "passage_f5df457ef1a0cd723b49",
-        "text": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
-        "start": 1201,
-        "end": 1416,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Simultaneously, advances in agriculture, notably the development of Eli Whitney's cotton gin and Cyrus McCormick’s mechanical reaper, allowed more efficient food and raw material production, feeding urban expansion.",
-    "evidence_status": "source-linked",
-    "chunk": 2,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_32d2c1098112d9563227",
-    "rejected": false
-  },
-  {
-    "subject": "cotton gin",
-    "predicate": "allowed",
-    "object": "more efficient food and raw material production",
+    "predicate": "allowed more efficient",
+    "object": "food and raw material production",
     "subject_type": "technology",
     "object_type": "concept",
     "evidence": [
@@ -1013,13 +1006,13 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_9d6cad2311a7209b9382",
+    "id": "claim_cc850a05fb8e267999bc",
     "rejected": false
   },
   {
     "subject": "mechanical reaper",
-    "predicate": "allowed",
-    "object": "more efficient food and raw material production",
+    "predicate": "allowed more efficient",
+    "object": "food and raw material production",
     "subject_type": "technology",
     "object_type": "concept",
     "evidence": [
@@ -1039,13 +1032,13 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_c86610e0aa77ea2d3cd6",
+    "id": "claim_2fde5558c66df8d0ff93",
     "rejected": false
   },
   {
-    "subject": "more efficient food and raw material production",
+    "subject": "food and raw material production",
     "predicate": "fed",
-    "object": "Urbanization",
+    "object": "urban expansion",
     "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
@@ -1065,62 +1058,7 @@
     "chunk": 2,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "urban expansion"
-    ],
-    "id": "claim_6550496baa2d94917673",
-    "rejected": false
-  },
-  {
-    "subject": "Adam Smith",
-    "predicate": "shaped",
-    "object": "capitalism",
-    "subject_type": "person",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_4c800f7b5c97a000337e",
-        "text": "Economically, capitalism matured significantly, shaped by thinkers like Adam Smith, whose seminal work, The Wealth of Nations, laid ideological foundations for free-market economies.",
-        "start": 1417,
-        "end": 1599,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Economically, capitalism matured significantly, shaped by thinkers like Adam Smith, whose seminal work, The Wealth of Nations, laid ideological foundations for free-market economies.",
-    "evidence_status": "source-linked",
-    "chunk": 3,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_f8b48b7a666e067adef0",
-    "rejected": false
-  },
-  {
-    "subject": "The Wealth of Nations",
-    "predicate": "laid ideological foundations for",
-    "object": "free-market economies",
-    "subject_type": "work",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_4c800f7b5c97a000337e",
-        "text": "Economically, capitalism matured significantly, shaped by thinkers like Adam Smith, whose seminal work, The Wealth of Nations, laid ideological foundations for free-market economies.",
-        "start": 1417,
-        "end": 1599,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Economically, capitalism matured significantly, shaped by thinkers like Adam Smith, whose seminal work, The Wealth of Nations, laid ideological foundations for free-market economies.",
-    "evidence_status": "source-linked",
-    "chunk": 3,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_c409bcd611df61b7365f",
+    "id": "claim_518a5b84e2077ef5e856",
     "rejected": false
   },
   {
@@ -1150,35 +1088,29 @@
     "rejected": false
   },
   {
-    "subject": "Industrial Revolution",
-    "predicate": "led to",
-    "object": "Labor Conditions",
-    "subject_type": "event",
+    "subject": "The Wealth of Nations",
+    "predicate": "laid ideological foundations for",
+    "object": "free-market economies",
+    "subject_type": "work",
     "object_type": "concept",
     "evidence": [
       {
-        "id": "passage_3a5f4cbba67c30a96e4f",
-        "text": "However, the initial industrial boom led to harsh labor conditions, prompting social movements for reform.",
-        "start": 1601,
-        "end": 1707,
+        "id": "passage_4c800f7b5c97a000337e",
+        "text": "Economically, capitalism matured significantly, shaped by thinkers like Adam Smith, whose seminal work, The Wealth of Nations, laid ideological foundations for free-market economies.",
+        "start": 1417,
+        "end": 1599,
         "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
         "document": "industrial-revolution.txt",
         "status": "source-linked"
       }
     ],
-    "source": "However, the initial industrial boom led to harsh labor conditions, prompting social movements for reform.",
+    "source": "Economically, capitalism matured significantly, shaped by thinkers like Adam Smith, whose seminal work, The Wealth of Nations, laid ideological foundations for free-market economies.",
     "evidence_status": "source-linked",
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "initial industrial boom"
-    ],
-    "object_aliases": [
-      "harsh labor conditions"
-    ],
-    "id": "claim_1828220b0ec470897d1b",
+    "id": "claim_c409bcd611df61b7365f",
     "rejected": false
   },
   {
@@ -1234,35 +1166,35 @@
     "rejected": false
   },
   {
-    "subject": "activism",
-    "predicate": "spurred",
-    "object": "Britain's Factory Acts",
-    "subject_type": "concept",
-    "object_type": "work",
+    "subject": "New Lanark",
+    "predicate": "is a",
+    "object": "utopian community",
+    "subject_type": "place",
+    "object_type": "concept",
     "evidence": [
       {
-        "id": "passage_a3a2844a9bd66c7fce84",
-        "text": "This activism spurred legislation like Britain's Factory Acts, which limited child labor and introduced workplace safety regulations.",
-        "start": 1821,
-        "end": 1954,
+        "id": "passage_2c98503ba0c140679c6e",
+        "text": "Activists such as Robert Owen promoted improved worker conditions, founding utopian communities like New Lanark.",
+        "start": 1708,
+        "end": 1820,
         "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
         "document": "industrial-revolution.txt",
         "status": "source-linked"
       }
     ],
-    "source": "This activism spurred legislation like Britain's Factory Acts, which limited child labor and introduced workplace safety regulations.",
+    "source": "Activists such as Robert Owen promoted improved worker conditions, founding utopian communities like New Lanark.",
     "evidence_status": "source-linked",
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_58a300a8446ccf369fa7",
+    "id": "claim_052859c2d44fd506551a",
     "rejected": false
   },
   {
-    "subject": "Britain's Factory Acts",
+    "subject": "Factory Acts",
     "predicate": "limited",
-    "object": "Labor Conditions",
+    "object": "child labor",
     "subject_type": "work",
     "object_type": "concept",
     "evidence": [
@@ -1282,14 +1214,11 @@
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "child labor"
-    ],
-    "id": "claim_dbc8bcb376d39b4d5c3b",
+    "id": "claim_965bd7a22213d504f2bc",
     "rejected": false
   },
   {
-    "subject": "Britain's Factory Acts",
+    "subject": "Factory Acts",
     "predicate": "introduced",
     "object": "workplace safety regulations",
     "subject_type": "work",
@@ -1311,11 +1240,64 @@
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_4ec57ec24fe9d3a9cd38",
+    "id": "claim_71b0a013a52054831150",
     "rejected": false
   },
   {
-    "subject": "Second Industrial Revolution",
+    "subject": "Factory Acts",
+    "predicate": "originated in",
+    "object": "Britain",
+    "subject_type": "work",
+    "object_type": "place",
+    "evidence": [
+      {
+        "id": "passage_a3a2844a9bd66c7fce84",
+        "text": "This activism spurred legislation like Britain's Factory Acts, which limited child labor and introduced workplace safety regulations.",
+        "start": 1821,
+        "end": 1954,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "This activism spurred legislation like Britain's Factory Acts, which limited child labor and introduced workplace safety regulations.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_13582c7f2f7e515c0c16",
+    "rejected": false
+  },
+  {
+    "subject": "The Second Industrial Revolution",
+    "predicate": "occurred",
+    "object": "late 19th and early 20th centuries",
+    "subject_type": "event",
+    "object_type": "date",
+    "time": "late 19th and early 20th centuries",
+    "evidence": [
+      {
+        "id": "passage_81406648f25b785841b2",
+        "text": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+        "start": 1956,
+        "end": 2160,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Second Industrial Revolution, occurring roughly between the late 19th and early 20th centuries, built upon these foundations through breakthroughs in electricity, steel, chemicals, and communications.",
+    "evidence_status": "source-linked",
+    "chunk": 3,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_668d847ab00f99eaa248",
+    "rejected": false
+  },
+  {
+    "subject": "The Second Industrial Revolution",
     "predicate": "featured breakthroughs in",
     "object": "electricity",
     "subject_type": "event",
@@ -1337,14 +1319,11 @@
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "The Second Industrial Revolution"
-    ],
-    "id": "claim_648fd982a1fc53dbe961",
+    "id": "claim_7936e00eedb3fca3bbee",
     "rejected": false
   },
   {
-    "subject": "Second Industrial Revolution",
+    "subject": "The Second Industrial Revolution",
     "predicate": "featured breakthroughs in",
     "object": "steel",
     "subject_type": "event",
@@ -1366,14 +1345,11 @@
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "The Second Industrial Revolution"
-    ],
-    "id": "claim_7df60c2b34cfc10321a6",
+    "id": "claim_68e9d1a8c6d149bf9a67",
     "rejected": false
   },
   {
-    "subject": "Second Industrial Revolution",
+    "subject": "The Second Industrial Revolution",
     "predicate": "featured breakthroughs in",
     "object": "chemicals",
     "subject_type": "event",
@@ -1395,14 +1371,11 @@
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "The Second Industrial Revolution"
-    ],
-    "id": "claim_ab36e180711ba244c617",
+    "id": "claim_445e70abf9cb791f2d75",
     "rejected": false
   },
   {
-    "subject": "Second Industrial Revolution",
+    "subject": "The Second Industrial Revolution",
     "predicate": "featured breakthroughs in",
     "object": "communications",
     "subject_type": "event",
@@ -1424,10 +1397,7 @@
     "chunk": 3,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "The Second Industrial Revolution"
-    ],
-    "id": "claim_edbda09935fb401bade4",
+    "id": "claim_ceaa467c40ba46f569c5",
     "rejected": false
   },
   {
@@ -1435,7 +1405,7 @@
     "predicate": "pioneered",
     "object": "mass-production methods",
     "subject_type": "person",
-    "object_type": "concept",
+    "object_type": "technology",
     "evidence": [
       {
         "id": "passage_6fa939496e3d1d0de0fa",
@@ -1717,58 +1687,6 @@
     "rejected": false
   },
   {
-    "subject": "Karl Marx",
-    "predicate": "provided",
-    "object": "ideological critiques of capitalism",
-    "subject_type": "person",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_ea614212edb16fc92a5a",
-        "text": "Ideological critiques of capitalism emerged prominently through philosophers and activists like Karl Marx and Friedrich Engels, whose influential works, including The Communist Manifesto, profoundly impacted political systems worldwide.",
-        "start": 3109,
-        "end": 3345,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Ideological critiques of capitalism emerged prominently through philosophers and activists like Karl Marx and Friedrich Engels, whose influential works, including The Communist Manifesto, profoundly impacted political systems worldwide.",
-    "evidence_status": "source-linked",
-    "chunk": 5,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_f1d8c1bb0bff17b09b6f",
-    "rejected": false
-  },
-  {
-    "subject": "Friedrich Engels",
-    "predicate": "provided",
-    "object": "ideological critiques of capitalism",
-    "subject_type": "person",
-    "object_type": "concept",
-    "evidence": [
-      {
-        "id": "passage_ea614212edb16fc92a5a",
-        "text": "Ideological critiques of capitalism emerged prominently through philosophers and activists like Karl Marx and Friedrich Engels, whose influential works, including The Communist Manifesto, profoundly impacted political systems worldwide.",
-        "start": 3109,
-        "end": 3345,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Ideological critiques of capitalism emerged prominently through philosophers and activists like Karl Marx and Friedrich Engels, whose influential works, including The Communist Manifesto, profoundly impacted political systems worldwide.",
-    "evidence_status": "source-linked",
-    "chunk": 5,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_9b69d18021deed7f4439",
-    "rejected": false
-  },
-  {
     "subject": "humanity",
     "predicate": "entered",
     "object": "Third Industrial Revolution",
@@ -1875,7 +1793,7 @@
   },
   {
     "subject": "Third Industrial Revolution",
-    "predicate": "was characterized by developments in",
+    "predicate": "characterized by developments in",
     "object": "electronics",
     "subject_type": "event",
     "object_type": "technology",
@@ -1896,13 +1814,13 @@
     "chunk": 5,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_dac7792d16b08dad8bc7",
+    "id": "claim_9f951ceba3e6fba290b5",
     "rejected": false
   },
   {
     "subject": "Third Industrial Revolution",
-    "predicate": "was characterized by developments in",
-    "object": "Computing",
+    "predicate": "characterized by developments in",
+    "object": "computing",
     "subject_type": "event",
     "object_type": "technology",
     "evidence": [
@@ -1922,16 +1840,13 @@
     "chunk": 5,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "computing"
-    ],
-    "id": "claim_4cb16bb7d8908b6fd9e9",
+    "id": "claim_d23a1e48f569aa787986",
     "rejected": false
   },
   {
     "subject": "Third Industrial Revolution",
-    "predicate": "was characterized by developments in",
-    "object": "Fourth Industrial Revolution",
+    "predicate": "characterized by developments in",
+    "object": "automation",
     "subject_type": "event",
     "object_type": "technology",
     "evidence": [
@@ -1951,10 +1866,7 @@
     "chunk": 5,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "automation"
-    ],
-    "id": "claim_c9d1cd8b83c5f18a3380",
+    "id": "claim_c3761e7df62c676ee510",
     "rejected": false
   },
   {
@@ -1986,7 +1898,7 @@
   {
     "subject": "the transistor",
     "predicate": "paved the way for",
-    "object": "Computing",
+    "object": "modern computing devices",
     "subject_type": "technology",
     "object_type": "technology",
     "evidence": [
@@ -2006,16 +1918,13 @@
     "chunk": 6,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "modern computing devices"
-    ],
-    "id": "claim_11b5cfe2990420541501",
+    "id": "claim_380e6fc011a10f328da2",
     "rejected": false
   },
   {
     "subject": "the integrated circuit",
     "predicate": "paved the way for",
-    "object": "Computing",
+    "object": "modern computing devices",
     "subject_type": "technology",
     "object_type": "technology",
     "evidence": [
@@ -2035,16 +1944,13 @@
     "chunk": 6,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "modern computing devices"
-    ],
-    "id": "claim_3f5d9cb3ac8c7aefc14a",
+    "id": "claim_afe1bd5d1825fc88f7bb",
     "rejected": false
   },
   {
     "subject": "Steve Jobs",
     "predicate": "popularized",
-    "object": "Computing",
+    "object": "Personal computing",
     "subject_type": "person",
     "object_type": "technology",
     "evidence": [
@@ -2064,16 +1970,13 @@
     "chunk": 6,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "Personal computing"
-    ],
-    "id": "claim_cf71fefa677fba64c1b0",
+    "id": "claim_fcb4bae01b5767083289",
     "rejected": false
   },
   {
     "subject": "Steve Wozniak",
     "predicate": "popularized",
-    "object": "Computing",
+    "object": "Personal computing",
     "subject_type": "person",
     "object_type": "technology",
     "evidence": [
@@ -2093,16 +1996,13 @@
     "chunk": 6,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "Personal computing"
-    ],
-    "id": "claim_611ca60bd1941886015e",
+    "id": "claim_9df94341611cf0103f03",
     "rejected": false
   },
   {
     "subject": "Bill Gates",
     "predicate": "popularized",
-    "object": "Computing",
+    "object": "Personal computing",
     "subject_type": "person",
     "object_type": "technology",
     "evidence": [
@@ -2122,14 +2022,11 @@
     "chunk": 6,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "Personal computing"
-    ],
-    "id": "claim_b6dc8ee3318bb6f42cad",
+    "id": "claim_8cbb153d5a1140107c35",
     "rejected": false
   },
   {
-    "subject": "Computing",
+    "subject": "Personal computing",
     "predicate": "democratized access to",
     "object": "information technology",
     "subject_type": "technology",
@@ -2151,10 +2048,7 @@
     "chunk": 6,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "Personal computing"
-    ],
-    "id": "claim_7b7914bc91ef017b1a97",
+    "id": "claim_cf6d945c647b8fc7aad1",
     "rejected": false
   },
   {
@@ -2288,8 +2182,8 @@
     "rejected": false
   },
   {
-    "subject": "Fourth Industrial Revolution",
-    "predicate": "altered",
+    "subject": "automation",
+    "predicate": "significantly altered",
     "object": "Manufacturing",
     "subject_type": "technology",
     "object_type": "concept",
@@ -2310,20 +2204,39 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "automation",
-      "robotics"
-    ],
     "object_aliases": [
       "manufacturing industries"
     ],
-    "origins": [
+    "id": "claim_333f68db48e089cdc30a",
+    "rejected": false
+  },
+  {
+    "subject": "robotics",
+    "predicate": "significantly altered",
+    "object": "Manufacturing",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
       {
+        "id": "passage_f75f456ca5be75cf73e5",
+        "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+        "start": 4349,
+        "end": 4560,
+        "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt"
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
       }
     ],
-    "id": "claim_954eacec52e54ca6a11b",
+    "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+    "evidence_status": "source-linked",
+    "chunk": 7,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "object_aliases": [
+      "manufacturing industries"
+    ],
+    "id": "claim_cf47b648d3ec03a35464",
     "rejected": false
   },
   {
@@ -2354,7 +2267,7 @@
   },
   {
     "subject": "robotic assembly lines",
-    "predicate": "improved",
+    "predicate": "improve",
     "object": "efficiency",
     "subject_type": "technology",
     "object_type": "concept",
@@ -2375,12 +2288,12 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_aa802cef68187d5ec6d9",
+    "id": "claim_ab3ea9ee9afe95eb67f1",
     "rejected": false
   },
   {
     "subject": "robotic assembly lines",
-    "predicate": "improved",
+    "predicate": "improve",
     "object": "product consistency",
     "subject_type": "technology",
     "object_type": "concept",
@@ -2401,11 +2314,11 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_0881ea63cdc7da7f5837",
+    "id": "claim_6170abbbbf8d2e80781d",
     "rejected": false
   },
   {
-    "subject": "Fourth Industrial Revolution",
+    "subject": "automation",
     "predicate": "enabled",
     "object": "mass customization",
     "subject_type": "technology",
@@ -2437,21 +2350,47 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "automation",
-      "robotics"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt"
-      }
-    ],
-    "id": "claim_3f28b051bc31eb0a01cf",
+    "id": "claim_024740471b144da4309e",
     "rejected": false
   },
   {
-    "subject": "Fourth Industrial Revolution",
+    "subject": "robotics",
+    "predicate": "enabled",
+    "object": "mass customization",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_f75f456ca5be75cf73e5",
+        "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+        "start": 4349,
+        "end": 4560,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_ae4c9cf41187096531d1",
+        "text": "These technologies enabled mass customization and just-in-time production, reshaping global supply chains and economic structures.",
+        "start": 4561,
+        "end": 4691,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+    "evidence_status": "source-linked",
+    "chunk": 7,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_4ec7e3aa6161b6a40f99",
+    "rejected": false
+  },
+  {
+    "subject": "automation",
     "predicate": "enabled",
     "object": "just-in-time production",
     "subject_type": "technology",
@@ -2483,21 +2422,47 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "automation",
-      "robotics"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt"
-      }
-    ],
-    "id": "claim_c39b2a9343af6ec23087",
+    "id": "claim_73f73ed7b82aa7965f86",
     "rejected": false
   },
   {
-    "subject": "Fourth Industrial Revolution",
+    "subject": "robotics",
+    "predicate": "enabled",
+    "object": "just-in-time production",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_f75f456ca5be75cf73e5",
+        "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+        "start": 4349,
+        "end": 4560,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_ae4c9cf41187096531d1",
+        "text": "These technologies enabled mass customization and just-in-time production, reshaping global supply chains and economic structures.",
+        "start": 4561,
+        "end": 4691,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+    "evidence_status": "source-linked",
+    "chunk": 7,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_680d1a95ddc91d32bf7e",
+    "rejected": false
+  },
+  {
+    "subject": "automation",
     "predicate": "reshaped",
     "object": "global supply chains",
     "subject_type": "technology",
@@ -2529,21 +2494,47 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "automation",
-      "robotics"
-    ],
-    "origins": [
-      {
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt"
-      }
-    ],
-    "id": "claim_ab0a41131e775c6a701d",
+    "id": "claim_be5a9422c753293d2d93",
     "rejected": false
   },
   {
-    "subject": "Fourth Industrial Revolution",
+    "subject": "robotics",
+    "predicate": "reshaped",
+    "object": "global supply chains",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
+      {
+        "id": "passage_f75f456ca5be75cf73e5",
+        "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+        "start": 4349,
+        "end": 4560,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_ae4c9cf41187096531d1",
+        "text": "These technologies enabled mass customization and just-in-time production, reshaping global supply chains and economic structures.",
+        "start": 4561,
+        "end": 4691,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+    "evidence_status": "source-linked",
+    "chunk": 7,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_ef78e05189c8c9e129a1",
+    "rejected": false
+  },
+  {
+    "subject": "automation",
     "predicate": "reshaped",
     "object": "economic structures",
     "subject_type": "technology",
@@ -2575,17 +2566,147 @@
     "chunk": 7,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "automation",
-      "robotics"
-    ],
-    "origins": [
+    "id": "claim_deea4ba833f74577568f",
+    "rejected": false
+  },
+  {
+    "subject": "robotics",
+    "predicate": "reshaped",
+    "object": "economic structures",
+    "subject_type": "technology",
+    "object_type": "concept",
+    "evidence": [
       {
+        "id": "passage_f75f456ca5be75cf73e5",
+        "text": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+        "start": 4349,
+        "end": 4560,
+        "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt"
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_ae4c9cf41187096531d1",
+        "text": "These technologies enabled mass customization and just-in-time production, reshaping global supply chains and economic structures.",
+        "start": 4561,
+        "end": 4691,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
       }
     ],
-    "id": "claim_26f66899994c5cb2fda2",
+    "source": "Advancements in automation and robotics significantly altered manufacturing industries, exemplified by companies like Toyota, which pioneered robotic assembly lines to improve efficiency and product consistency.",
+    "evidence_status": "source-linked",
+    "chunk": 7,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_b998e2ec58cb1740c441",
+    "rejected": false
+  },
+  {
+    "subject": "cellular technologies",
+    "predicate": "developed by",
+    "object": "Motorola",
+    "subject_type": "technology",
+    "object_type": "organization",
+    "evidence": [
+      {
+        "id": "passage_2c3b1cc6e6b302bd70e1",
+        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+        "start": 4693,
+        "end": 4928,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+    "evidence_status": "source-linked",
+    "chunk": 8,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_7bb7aa9ffc9ec06ef20f",
+    "rejected": false
+  },
+  {
+    "subject": "cellular technologies",
+    "predicate": "developed by",
+    "object": "Nokia",
+    "subject_type": "technology",
+    "object_type": "organization",
+    "evidence": [
+      {
+        "id": "passage_2c3b1cc6e6b302bd70e1",
+        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+        "start": 4693,
+        "end": 4928,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+    "evidence_status": "source-linked",
+    "chunk": 8,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_994939eae0eb9f09ebf5",
+    "rejected": false
+  },
+  {
+    "subject": "cellular technologies",
+    "predicate": "developed by",
+    "object": "Apple",
+    "subject_type": "technology",
+    "object_type": "organization",
+    "evidence": [
+      {
+        "id": "passage_2c3b1cc6e6b302bd70e1",
+        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+        "start": 4693,
+        "end": 4928,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+    "evidence_status": "source-linked",
+    "chunk": 8,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_636213ca163832b70f0c",
+    "rejected": false
+  },
+  {
+    "subject": "cellular technologies",
+    "predicate": "developed by",
+    "object": "Samsung",
+    "subject_type": "technology",
+    "object_type": "organization",
+    "evidence": [
+      {
+        "id": "passage_2c3b1cc6e6b302bd70e1",
+        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+        "start": 4693,
+        "end": 4928,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+    "evidence_status": "source-linked",
+    "chunk": 8,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_601084cc759d7e0d095d",
     "rejected": false
   },
   {
@@ -2615,107 +2736,55 @@
     "rejected": false
   },
   {
-    "subject": "Motorola",
-    "predicate": "developed",
-    "object": "cellular technologies",
-    "subject_type": "organization",
-    "object_type": "technology",
+    "subject": "e-commerce",
+    "predicate": "spearheaded by",
+    "object": "Amazon",
+    "subject_type": "technology",
+    "object_type": "organization",
     "evidence": [
       {
-        "id": "passage_2c3b1cc6e6b302bd70e1",
-        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
-        "start": 4693,
-        "end": 4928,
+        "id": "passage_6ceef313f1a3918c5f87",
+        "text": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
+        "start": 4929,
+        "end": 5074,
         "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
         "document": "industrial-revolution.txt",
         "status": "source-linked"
       }
     ],
-    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+    "source": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
     "evidence_status": "source-linked",
     "chunk": 8,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_46173d9a4edf4bff163c",
+    "id": "claim_c29b90180b1369251228",
     "rejected": false
   },
   {
-    "subject": "Nokia",
-    "predicate": "developed",
-    "object": "cellular technologies",
-    "subject_type": "organization",
-    "object_type": "technology",
+    "subject": "e-commerce",
+    "predicate": "spearheaded by",
+    "object": "Alibaba",
+    "subject_type": "technology",
+    "object_type": "organization",
     "evidence": [
       {
-        "id": "passage_2c3b1cc6e6b302bd70e1",
-        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
-        "start": 4693,
-        "end": 4928,
+        "id": "passage_6ceef313f1a3918c5f87",
+        "text": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
+        "start": 4929,
+        "end": 5074,
         "page": 1,
         "document_id": "doc_f504b8b9c7dd5fd04731",
         "document": "industrial-revolution.txt",
         "status": "source-linked"
       }
     ],
-    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
+    "source": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
     "evidence_status": "source-linked",
     "chunk": 8,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "id": "claim_9e3876e3b19d353f321f",
-    "rejected": false
-  },
-  {
-    "subject": "Apple",
-    "predicate": "developed",
-    "object": "cellular technologies",
-    "subject_type": "organization",
-    "object_type": "technology",
-    "evidence": [
-      {
-        "id": "passage_2c3b1cc6e6b302bd70e1",
-        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
-        "start": 4693,
-        "end": 4928,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
-    "evidence_status": "source-linked",
-    "chunk": 8,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_b657d6c0ecb087caa222",
-    "rejected": false
-  },
-  {
-    "subject": "Samsung",
-    "predicate": "developed",
-    "object": "cellular technologies",
-    "subject_type": "organization",
-    "object_type": "technology",
-    "evidence": [
-      {
-        "id": "passage_2c3b1cc6e6b302bd70e1",
-        "text": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
-        "start": 4693,
-        "end": 4928,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "As the Digital Revolution matured, the emergence of mobile communications, represented by the development of cellular technologies by companies such as Motorola, Nokia, and later Apple and Samsung, further reshaped global interactions.",
-    "evidence_status": "source-linked",
-    "chunk": 8,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_50129ff4dafbe1c52695",
+    "id": "claim_2da809ad78930dba49a9",
     "rejected": false
   },
   {
@@ -2797,58 +2866,6 @@
     "rejected": false
   },
   {
-    "subject": "Amazon",
-    "predicate": "spearheaded",
-    "object": "e-commerce",
-    "subject_type": "organization",
-    "object_type": "technology",
-    "evidence": [
-      {
-        "id": "passage_6ceef313f1a3918c5f87",
-        "text": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
-        "start": 4929,
-        "end": 5074,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
-    "evidence_status": "source-linked",
-    "chunk": 8,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_61e331ddce3fad30dfb6",
-    "rejected": false
-  },
-  {
-    "subject": "Alibaba",
-    "predicate": "spearheaded",
-    "object": "e-commerce",
-    "subject_type": "organization",
-    "object_type": "technology",
-    "evidence": [
-      {
-        "id": "passage_6ceef313f1a3918c5f87",
-        "text": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
-        "start": 4929,
-        "end": 5074,
-        "page": 1,
-        "document_id": "doc_f504b8b9c7dd5fd04731",
-        "document": "industrial-revolution.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The rise of e-commerce, spearheaded by platforms like Amazon and Alibaba, transformed retail, logistics, and consumer behavior at a global scale.",
-    "evidence_status": "source-linked",
-    "chunk": 8,
-    "document_id": "doc_f504b8b9c7dd5fd04731",
-    "document": "industrial-revolution.txt",
-    "id": "claim_e4155565924667dddbe1",
-    "rejected": false
-  },
-  {
     "subject": "Fourth Industrial Revolution",
     "predicate": "distinguished by",
     "object": "fusion of physical, digital, and biological domains",
@@ -2878,7 +2895,7 @@
   {
     "subject": "artificial intelligence (AI)",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -2898,16 +2915,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_ae49b1fbb1ed42146aa4",
+    "id": "claim_05617209adf6f1e38e74",
     "rejected": false
   },
   {
     "subject": "machine learning",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -2927,16 +2941,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_d34889aea000535d33aa",
+    "id": "claim_7b05627486d9cad30581",
     "rejected": false
   },
   {
-    "subject": "Fourth Industrial Revolution",
+    "subject": "robotics",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -2956,19 +2967,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "robotics"
-    ],
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_8dede2c328f8b47c49e9",
+    "id": "claim_f35b30fecd82ed08733f",
     "rejected": false
   },
   {
     "subject": "biotechnology",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -2988,16 +2993,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_ecf4535d8b2c1a68d800",
+    "id": "claim_ce3c7e7aaaa245fc069b",
     "rejected": false
   },
   {
     "subject": "Quantum computing",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -3017,16 +3019,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_89f24c60232f74f6fbc9",
+    "id": "claim_d31d17b92b4719631353",
     "rejected": false
   },
   {
     "subject": "blockchain",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -3046,16 +3045,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_6ad8285969ce5e1d0a03",
+    "id": "claim_4e9783bc044a043b0ac9",
     "rejected": false
   },
   {
     "subject": "Internet of Things (IoT)",
     "predicate": "is a groundbreaking technology of",
-    "object": "Industrial Revolution",
+    "object": "This revolution",
     "subject_type": "technology",
     "object_type": "event",
     "evidence": [
@@ -3075,16 +3071,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "This revolution"
-    ],
-    "id": "claim_a24c203ff073ce7209c3",
+    "id": "claim_bc2d6c9817cdc33953dc",
     "rejected": false
   },
   {
     "subject": "OpenAI",
     "predicate": "advanced",
-    "object": "Artificial Intelligence",
+    "object": "AI development",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -3104,16 +3097,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "AI development"
-    ],
-    "id": "claim_971598adfb4338a7b52e",
+    "id": "claim_1a490eb7d08380da0641",
     "rejected": false
   },
   {
     "subject": "Google",
     "predicate": "advanced",
-    "object": "Artificial Intelligence",
+    "object": "AI development",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -3133,16 +3123,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "AI development"
-    ],
-    "id": "claim_d5134e9c38e01156d700",
+    "id": "claim_bb38817e049e3baeca5d",
     "rejected": false
   },
   {
     "subject": "Microsoft",
     "predicate": "advanced",
-    "object": "Artificial Intelligence",
+    "object": "AI development",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -3162,16 +3149,13 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "AI development"
-    ],
-    "id": "claim_65d37f9410eb29f0ddc3",
+    "id": "claim_406fc8889d4dde35d55c",
     "rejected": false
   },
   {
     "subject": "IBM",
     "predicate": "advanced",
-    "object": "Artificial Intelligence",
+    "object": "AI development",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -3191,14 +3175,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "AI development"
-    ],
-    "id": "claim_ab069a50c3309271dd1c",
+    "id": "claim_aa60e6ec5d030ea9a857",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "AI development",
     "predicate": "enabled",
     "object": "natural language processing",
     "subject_type": "concept",
@@ -3220,14 +3201,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "AI development"
-    ],
-    "id": "claim_3ab6bb5463357ef01649",
+    "id": "claim_f1e5f670e57abb71e665",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "AI development",
     "predicate": "enabled",
     "object": "predictive analytics",
     "subject_type": "concept",
@@ -3249,14 +3227,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "AI development"
-    ],
-    "id": "claim_3c4ba9c287b6bf47be49",
+    "id": "claim_3d0726864299b31004ca",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "AI development",
     "predicate": "enabled",
     "object": "Autonomous vehicles",
     "subject_type": "concept",
@@ -3278,16 +3253,39 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "AI development"
+    "id": "claim_92e5910549ec1e773f8e",
+    "rejected": false
+  },
+  {
+    "subject": "AI development",
+    "predicate": "enabled",
+    "object": "smart assistants",
+    "subject_type": "concept",
+    "object_type": "technology",
+    "evidence": [
+      {
+        "id": "passage_efec0881b6c9f04e52e9",
+        "text": "AI development, advanced by research institutions and corporations including OpenAI, Google, Microsoft, and IBM, has enabled capabilities such as natural language processing, predictive analytics, autonomous vehicles, and smart assistants like ChatGPT.",
+        "start": 5440,
+        "end": 5692,
+        "page": 1,
+        "document_id": "doc_f504b8b9c7dd5fd04731",
+        "document": "industrial-revolution.txt",
+        "status": "source-linked"
+      }
     ],
-    "id": "claim_fef18af3197ee28eb8f5",
+    "source": "AI development, advanced by research institutions and corporations including OpenAI, Google, Microsoft, and IBM, has enabled capabilities such as natural language processing, predictive analytics, autonomous vehicles, and smart assistants like ChatGPT.",
+    "evidence_status": "source-linked",
+    "chunk": 9,
+    "document_id": "doc_f504b8b9c7dd5fd04731",
+    "document": "industrial-revolution.txt",
+    "id": "claim_f2bce3c768f8cf1dbabc",
     "rejected": false
   },
   {
     "subject": "ChatGPT",
     "predicate": "is a",
-    "object": "Artificial Intelligence",
+    "object": "smart assistants",
     "subject_type": "product",
     "object_type": "technology",
     "evidence": [
@@ -3307,14 +3305,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "smart assistants"
-    ],
-    "id": "claim_235d5f4a2c05f4b15575",
+    "id": "claim_ddee74732bd269dcd827",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "Machine learning algorithms",
     "predicate": "are fundamental in",
     "object": "healthcare",
     "subject_type": "technology",
@@ -3336,14 +3331,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "Machine learning algorithms"
-    ],
-    "id": "claim_15e6bfe54867f27e8cda",
+    "id": "claim_b2d59f42c9d8c3a4d6b1",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "Machine learning algorithms",
     "predicate": "are fundamental in",
     "object": "finance",
     "subject_type": "technology",
@@ -3365,14 +3357,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "Machine learning algorithms"
-    ],
-    "id": "claim_c3ade2fa7dc73904c124",
+    "id": "claim_1f774887ff29271c5704",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "Machine learning algorithms",
     "predicate": "are fundamental in",
     "object": "Manufacturing",
     "subject_type": "technology",
@@ -3394,17 +3383,14 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "Machine learning algorithms"
-    ],
     "object_aliases": [
       "manufacturing"
     ],
-    "id": "claim_6d08f9fbd23aeb144826",
+    "id": "claim_dc9a9db09c78bffeab62",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "Machine learning algorithms",
     "predicate": "enable",
     "object": "predictive modeling",
     "subject_type": "technology",
@@ -3426,14 +3412,11 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "Machine learning algorithms"
-    ],
-    "id": "claim_56bca190f51476628efd",
+    "id": "claim_e4c96ae04d2bf841c902",
     "rejected": false
   },
   {
-    "subject": "Artificial Intelligence",
+    "subject": "Machine learning algorithms",
     "predicate": "enable",
     "object": "optimization of processes",
     "subject_type": "technology",
@@ -3455,10 +3438,7 @@
     "chunk": 9,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "subject_aliases": [
-      "Machine learning algorithms"
-    ],
-    "id": "claim_bfdec4499d3688e968f9",
+    "id": "claim_37c8cdab8651d527266b",
     "rejected": false
   },
   {
@@ -4117,7 +4097,7 @@
   {
     "subject": "automation’s impact on employment",
     "predicate": "shapes",
-    "object": "Technological Governance",
+    "object": "Debates on how best to manage technological progress",
     "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
@@ -4137,16 +4117,13 @@
     "chunk": 11,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "debates on how best to manage technological progress"
-    ],
-    "id": "claim_1cd9298e4c6f7c077fb9",
+    "id": "claim_25d611fe5320e625ad60",
     "rejected": false
   },
   {
     "subject": "privacy implications of pervasive data collection",
     "predicate": "shapes",
-    "object": "Technological Governance",
+    "object": "Debates on how best to manage technological progress",
     "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
@@ -4166,16 +4143,13 @@
     "chunk": 11,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "debates on how best to manage technological progress"
-    ],
-    "id": "claim_bb73bab85b10d4e6b6da",
+    "id": "claim_f5b1c9531a8dad8df98a",
     "rejected": false
   },
   {
     "subject": "ethical dimensions of artificial intelligence",
     "predicate": "shapes",
-    "object": "Technological Governance",
+    "object": "Debates on how best to manage technological progress",
     "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
@@ -4195,16 +4169,13 @@
     "chunk": 11,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "debates on how best to manage technological progress"
-    ],
-    "id": "claim_ae65061619be18d8d706",
+    "id": "claim_48b1935cb76a29c7453c",
     "rejected": false
   },
   {
     "subject": "ethical dimensions of biotechnology",
     "predicate": "shapes",
-    "object": "Technological Governance",
+    "object": "Debates on how best to manage technological progress",
     "subject_type": "concept",
     "object_type": "concept",
     "evidence": [
@@ -4224,16 +4195,13 @@
     "chunk": 11,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "debates on how best to manage technological progress"
-    ],
-    "id": "claim_7d6b2f9197ce07ee0086",
+    "id": "claim_66442827448ff5c8c175",
     "rejected": false
   },
   {
     "subject": "World Economic Forum",
     "predicate": "is actively engaging with",
-    "object": "Technological Governance",
+    "object": "topics to manage technological progress responsibly",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -4253,16 +4221,13 @@
     "chunk": 12,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "topics to manage technological progress responsibly"
-    ],
-    "id": "claim_4caa1d0d75921a76d908",
+    "id": "claim_87eb77e104724a343e99",
     "rejected": false
   },
   {
     "subject": "United Nations",
     "predicate": "is actively engaging with",
-    "object": "Technological Governance",
+    "object": "topics to manage technological progress responsibly",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -4282,16 +4247,13 @@
     "chunk": 12,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "topics to manage technological progress responsibly"
-    ],
-    "id": "claim_533a685b21fa9865147a",
+    "id": "claim_ae21d3641bc3897e09af",
     "rejected": false
   },
   {
     "subject": "governments globally",
     "predicate": "is actively engaging with",
-    "object": "Technological Governance",
+    "object": "topics to manage technological progress responsibly",
     "subject_type": "organization",
     "object_type": "concept",
     "evidence": [
@@ -4311,10 +4273,7 @@
     "chunk": 12,
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
-    "object_aliases": [
-      "topics to manage technological progress responsibly"
-    ],
-    "id": "claim_26271496f07435fc0d01",
+    "id": "claim_8fc996e238568a3b2f37",
     "rejected": false
   },
   {
@@ -4422,48 +4381,30 @@
     "rejected": false
   },
   {
-    "subject": "Railways",
-    "predicate": "part of",
-    "object": "Industrial Revolution",
+    "subject": "Birmingham",
+    "predicate": "located in",
+    "object": "Britain",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_a6cbd6a95aaa6dfd7eec",
-    "rejected": false
-  },
-  {
-    "subject": "Urbanization",
-    "predicate": "linked to",
-    "object": "migration",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_3a0c5d6b418bf696f020",
-    "rejected": false
-  },
-  {
-    "subject": "ethical dimensions of artificial intelligence",
-    "predicate": "relates to",
-    "object": "Artificial Intelligence",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_7416a51fbd9523e9ad85",
-    "rejected": false
-  },
-  {
-    "subject": "World Economic Forum",
-    "predicate": "defines",
-    "object": "Fourth Industrial Revolution",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_efd1887e1b8e7bc2e982",
+    "id": "claim_ee4c015c3f399105255f",
     "rejected": false
   },
   {
     "subject": "Blockchain technology",
-    "predicate": "type of",
-    "object": "Computing",
+    "predicate": "part of",
+    "object": "AI development",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_e503be974f246941ef2c",
+    "id": "claim_16608add2adcb29e906b",
+    "rejected": false
+  },
+  {
+    "subject": "food and raw material production",
+    "predicate": "enabled",
+    "object": "Manufacturing",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_028845a61d11a4283068",
     "rejected": false
   },
   {
@@ -4476,246 +4417,165 @@
     "rejected": false
   },
   {
-    "subject": "Information Age",
-    "predicate": "synonymous with",
+    "subject": "Fourth Industrial Revolution",
+    "predicate": "follows",
     "object": "Third Industrial Revolution",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_bd133c5ff4db79593843",
+    "id": "claim_c5afc01de86a968194b7",
+    "rejected": false
+  },
+  {
+    "subject": "The Second Industrial Revolution",
+    "predicate": "followed",
+    "object": "The Industrial Revolution",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_b2b6338df1e88b1b3fd0",
     "rejected": false
   },
   {
     "subject": "Apple",
-    "predicate": "uses",
-    "object": "Artificial Intelligence",
+    "predicate": "contributes to",
+    "object": "AI development",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_82f427c0ffe7770a1a63",
+    "id": "claim_ce90d2d18406e3d9d407",
+    "rejected": false
+  },
+  {
+    "subject": "Personal computing",
+    "predicate": "enabled",
+    "object": "e-commerce",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_d488fd6d492636d6c076",
     "rejected": false
   },
   {
     "subject": "Biotechnology advancements",
     "predicate": "part of",
-    "object": "Fourth Industrial Revolution",
+    "object": "Third Industrial Revolution",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_d9ff91b45f8090be9bcf",
+    "id": "claim_cd29453e665ac537c9b2",
     "rejected": false
   },
   {
-    "subject": "The Communist Manifesto",
-    "predicate": "critiqued",
-    "object": "Industrial Revolution",
+    "subject": "ethical dimensions of artificial intelligence",
+    "predicate": "relates to",
+    "object": "AI development",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_46a1a63ef3fbd37a3458",
+    "id": "claim_e130f96de4d2f25cfcae",
     "rejected": false
   },
   {
-    "subject": "Second Industrial Revolution",
-    "predicate": "followed",
-    "object": "Industrial Revolution",
+    "subject": "automation’s impact on employment",
+    "predicate": "relates to",
+    "object": "automation",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_a3e04e9c9cf0ec5f59d7",
+    "id": "claim_90747a4cab0e98aa2281",
+    "rejected": false
+  },
+  {
+    "subject": "Railways",
+    "predicate": "evolved from",
+    "object": "Steam-powered locomotives",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_91b3de6252085046ad96",
     "rejected": false
   },
   {
     "subject": "successive industrial revolutions",
     "predicate": "includes",
-    "object": "Third Industrial Revolution",
+    "object": "The Industrial Revolution",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_2f919c44e19be52c13f4",
+    "id": "claim_1740dfd2b532d5d59183",
     "rejected": false
   },
   {
-    "subject": "capitalism",
-    "predicate": "driven by",
-    "object": "trade",
+    "subject": "The Communist Manifesto",
+    "predicate": "critiqued",
+    "object": "Manufacturing",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_da2830f2e1ef4c0c5f89",
+    "id": "claim_07aa946d29ae812fc1e7",
+    "rejected": false
+  },
+  {
+    "subject": "New Lanark",
+    "predicate": "influenced",
+    "object": "Factory Acts",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_0224b6d8cb36c3d72935",
     "rejected": false
   },
   {
     "subject": "robotic assembly lines",
-    "predicate": "part of",
-    "object": "Manufacturing",
+    "predicate": "utilize",
+    "object": "robotics",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_eb559097a9ece133922f",
+    "id": "claim_19c1de0d572415c4040d",
+    "rejected": false
+  },
+  {
+    "subject": "topics to manage technological progress responsibly",
+    "predicate": "concerns",
+    "object": "AI development",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_069f7d6a87e1b2f3bba8",
+    "rejected": false
+  },
+  {
+    "subject": "modern computing devices",
+    "predicate": "enable",
+    "object": "Machine learning algorithms",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_dea2b00da9e492088da2",
     "rejected": false
   },
   {
     "subject": "Bessemer Process",
-    "predicate": "enabled",
+    "predicate": "advanced",
     "object": "Manufacturing",
     "inferred": true,
     "method": "llm_bridge",
-    "id": "claim_98198af3f253ea8f7052",
+    "id": "claim_21fb81bad54ab42aec96",
     "rejected": false
   },
   {
     "subject": "Electrification",
     "predicate": "enabled",
+    "object": "automation",
+    "inferred": true,
+    "method": "llm_bridge",
+    "id": "claim_a27aed7f8eec5da3f78c",
+    "rejected": false
+  },
+  {
+    "subject": "The Second Industrial Revolution",
+    "predicate": "preceded",
     "object": "Third Industrial Revolution",
     "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_45e31042de721a056ace",
+    "method": "llm_hub",
+    "id": "claim_5fc20eb4df28f84ff9e0",
     "rejected": false
   },
   {
-    "subject": "assembly line",
-    "predicate": "transformed",
-    "object": "Manufacturing",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_95ad497b00f8d601a870",
-    "rejected": false
-  },
-  {
-    "subject": "improved worker conditions",
-    "predicate": "counteracted",
-    "object": "Labor Conditions",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_bd53c3ab502da0ea09a8",
-    "rejected": false
-  },
-  {
-    "subject": "telephone",
-    "predicate": "preceded",
-    "object": "Computing",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_b0dfd0b2367f70ec365a",
-    "rejected": false
-  },
-  {
-    "subject": "radio",
-    "predicate": "preceded",
-    "object": "Computing",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_5760f0133f17a42ddb46",
-    "rejected": false
-  },
-  {
-    "subject": "factories",
-    "predicate": "defined",
-    "object": "Manufacturing",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_80ef8533a84388515c34",
-    "rejected": false
-  },
-  {
-    "subject": "mobile communications",
-    "predicate": "enabled",
-    "object": "e-commerce",
-    "inferred": true,
-    "method": "llm_bridge",
-    "id": "claim_a11c7145c8190f5ce00b",
-    "rejected": false
-  },
-  {
-    "subject": "Steam Engine",
+    "subject": "The Steam Engine",
     "predicate": "powered",
     "object": "Railways",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_d63a9574590b722c491b",
-    "rejected": false
-  },
-  {
-    "subject": "Computing",
-    "predicate": "enabled",
-    "object": "Internet",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_a3045ee5752f481b1270",
-    "rejected": false
-  },
-  {
-    "subject": "Second Industrial Revolution",
-    "predicate": "preceded",
-    "object": "Third Industrial Revolution",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_889c0595839d0b5e3f7e",
-    "rejected": false
-  },
-  {
-    "subject": "Quantum computing",
-    "predicate": "is a form of",
-    "object": "Computing",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_b440745cd7a7ddd55493",
-    "rejected": false
-  },
-  {
-    "subject": "Artificial Intelligence",
-    "predicate": "is a form of",
-    "object": "Computing",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_959358d3e74f950b199b",
-    "rejected": false
-  },
-  {
-    "subject": "cellular technologies",
-    "predicate": "enabled",
-    "object": "Internet",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_432e18f61e1dbd0c529e",
-    "rejected": false
-  },
-  {
-    "subject": "Blockchain technology",
-    "predicate": "is part of",
-    "object": "Fourth Industrial Revolution",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_bbbc3aed0461660e256c",
-    "rejected": false
-  },
-  {
-    "subject": "Artificial Intelligence",
-    "predicate": "is part of",
-    "object": "Fourth Industrial Revolution",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_28c17a6248709c375bb4",
-    "rejected": false
-  },
-  {
-    "subject": "Quantum computing",
-    "predicate": "is part of",
-    "object": "Fourth Industrial Revolution",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_2519fb8b961a337fd57d",
-    "rejected": false
-  },
-  {
-    "subject": "Technological Governance",
-    "predicate": "regulates",
-    "object": "Artificial Intelligence",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_abf4766c44d877f9bfb9",
-    "rejected": false
-  },
-  {
-    "subject": "Technological Governance",
-    "predicate": "regulates",
-    "object": "Biotechnology advancements",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_bd492d3029bf093725c0",
+    "id": "claim_faa7bc81de9d12a1e0a7",
     "rejected": false
   },
   {
@@ -4728,93 +4588,183 @@
     "rejected": false
   },
   {
-    "subject": "Railways",
-    "predicate": "facilitated",
-    "object": "trade",
+    "subject": "Internet",
+    "predicate": "enabled",
+    "object": "Personal computing",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_5f42cb356982c6e06bd2",
+    "id": "claim_e81c9df2dc472cf80cf3",
     "rejected": false
   },
   {
-    "subject": "Railways",
-    "predicate": "facilitated",
-    "object": "migration",
+    "subject": "cellular technologies",
+    "predicate": "enabled",
+    "object": "Internet",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_170ce8703dc5414b505e",
+    "id": "claim_432e18f61e1dbd0c529e",
     "rejected": false
   },
   {
-    "subject": "Industrial Revolution",
+    "subject": "Fourth Industrial Revolution",
     "predicate": "includes",
-    "object": "successive industrial revolutions",
+    "object": "AI development",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_a8ad929143cf3460edad",
+    "id": "claim_227ed04d79c6ac5c559d",
     "rejected": false
   },
   {
-    "subject": "Manufacturing",
-    "predicate": "drives",
-    "object": "trade",
+    "subject": "Fourth Industrial Revolution",
+    "predicate": "includes",
+    "object": "Blockchain technology",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_43709714d20377d45bbd",
+    "id": "claim_8fb50da09ff6d6fa0ccd",
     "rejected": false
   },
   {
-    "subject": "Manufacturing",
-    "predicate": "influenced",
+    "subject": "Fourth Industrial Revolution",
+    "predicate": "includes",
+    "object": "Biotechnology advancements",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_46848ab09d81469b7b0a",
+    "rejected": false
+  },
+  {
+    "subject": "Fourth Industrial Revolution",
+    "predicate": "includes",
+    "object": "Quantum computing",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_d1a78a7fda45883f8a0f",
+    "rejected": false
+  },
+  {
+    "subject": "AI development",
+    "predicate": "depends on",
+    "object": "Machine learning algorithms",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_72d74061b2bb80bbc417",
+    "rejected": false
+  },
+  {
+    "subject": "automation",
+    "predicate": "enabled",
+    "object": "production",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_4454b8af4df885964e18",
+    "rejected": false
+  },
+  {
+    "subject": "robotics",
+    "predicate": "enabled",
+    "object": "production",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_415c0e41093a9597f40a",
+    "rejected": false
+  },
+  {
+    "subject": "Fourth Industrial Revolution",
+    "predicate": "sparks",
+    "object": "Debates on how best to manage technological progress",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_f371df5a3360321755a3",
+    "rejected": false
+  },
+  {
+    "subject": "The Industrial Revolution",
+    "predicate": "triggered",
     "object": "migration",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_6cd9eff985f027de0eac",
+    "id": "claim_a1207f6f87d726e1019a",
     "rejected": false
   },
   {
-    "subject": "Second Industrial Revolution",
-    "predicate": "advanced",
+    "subject": "successive industrial revolutions",
+    "predicate": "includes",
+    "object": "The Second Industrial Revolution",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_b8277e4278cb20e8b8eb",
+    "rejected": false
+  },
+  {
+    "subject": "successive industrial revolutions",
+    "predicate": "includes",
+    "object": "Third Industrial Revolution",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_2f919c44e19be52c13f4",
+    "rejected": false
+  },
+  {
+    "subject": "successive industrial revolutions",
+    "predicate": "includes",
+    "object": "Fourth Industrial Revolution",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_b41f1bb1670ead56c9c9",
+    "rejected": false
+  },
+  {
+    "subject": "This revolution",
+    "predicate": "is",
+    "object": "Fourth Industrial Revolution",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_727446fabc77def0c590",
+    "rejected": false
+  },
+  {
+    "subject": "Personal computing",
+    "predicate": "characterized",
+    "object": "Third Industrial Revolution",
+    "inferred": true,
+    "method": "llm_hub",
+    "id": "claim_5a6db0cea16c08604892",
+    "rejected": false
+  },
+  {
+    "subject": "production",
+    "predicate": "driven by",
     "object": "Manufacturing",
     "inferred": true,
     "method": "llm_hub",
-    "id": "claim_5933c5085473faa67535",
+    "id": "claim_5ebea93dea1aa07eb65d",
     "rejected": false
   },
   {
-    "subject": "Third Industrial Revolution",
-    "predicate": "enabled",
-    "object": "e-commerce",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_153e0ea30660a3f4567b",
-    "rejected": false
-  },
-  {
-    "subject": "Internet",
-    "predicate": "reshaped",
-    "object": "trade",
-    "inferred": true,
-    "method": "llm_hub",
-    "id": "claim_92333dace550a0a1e295",
-    "rejected": false
-  },
-  {
-    "subject": "Artificial Intelligence",
-    "predicate": "same as",
-    "object": "artificial intelligence (AI)",
+    "subject": "Machine learning algorithms",
+    "predicate": "part of",
+    "object": "machine learning",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_c8981cd5bf1384053832",
+    "id": "claim_f5b315cad0b314fb552d",
     "rejected": false
   },
   {
-    "subject": "James Hargreaves",
-    "predicate": "contemporary of",
-    "object": "James Watt",
+    "subject": "Manufacturing",
+    "predicate": "result of",
+    "object": "a transition from manual labor and agrarian economies to machine-based manufacturing",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_d665d28892786979b228",
+    "id": "claim_7b87bd3d1f86aadc7c4c",
+    "rejected": false
+  },
+  {
+    "subject": "Quantum computing",
+    "predicate": "type of",
+    "object": "computing",
+    "inferred": true,
+    "method": "llm_within",
+    "id": "claim_cfc47a53d9b3515228a0",
     "rejected": false
   },
   {
@@ -4827,21 +4777,12 @@
     "rejected": false
   },
   {
-    "subject": "Steve Jobs",
-    "predicate": "collaborated with",
-    "object": "Steve Wozniak",
+    "subject": "a transition from manual labor and agrarian economies to machine-based manufacturing",
+    "predicate": "associated with",
+    "object": "child labor",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_f7029f931b1f1c359b3d",
-    "rejected": false
-  },
-  {
-    "subject": "economic inequality",
-    "predicate": "related to",
-    "object": "economic structures",
-    "inferred": true,
-    "method": "llm_within",
-    "id": "claim_8b284c39daa5e2fa1191",
+    "id": "claim_fcc6fa10d942033c12bc",
     "rejected": false
   },
   {
@@ -4855,20 +4796,20 @@
   },
   {
     "subject": "predictive analytics",
-    "predicate": "uses",
+    "predicate": "equivalent to",
     "object": "predictive modeling",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_63cbd37fb876750faa78",
+    "id": "claim_3c4d3ba1998189393e2f",
     "rejected": false
   },
   {
-    "subject": "ethical dimensions of artificial intelligence",
-    "predicate": "shares parallels with",
-    "object": "ethical dimensions of biotechnology",
+    "subject": "decentralized financial systems",
+    "predicate": "challenge",
+    "object": "traditional financial and legal institutions",
     "inferred": true,
     "method": "llm_within",
-    "id": "claim_c08897dc0aecb9ca4987",
+    "id": "claim_6cfea84fe052400b36be",
     "rejected": false
   },
   {
@@ -4899,12 +4840,12 @@
     "rejected": false
   },
   {
-    "subject": "Third Industrial Revolution",
+    "subject": "Personal computing",
     "predicate": "is a",
-    "object": "Industrial Revolution",
+    "object": "computing",
     "inferred": true,
     "method": "taxonomy",
-    "id": "claim_a0e94ccd869eb43f507d",
+    "id": "claim_9b03b605ec6cb3464e1f",
     "rejected": false
   },
   {
@@ -4926,12 +4867,21 @@
     "rejected": false
   },
   {
-    "subject": "ideological critiques of capitalism",
-    "predicate": "involves",
-    "object": "capitalism",
+    "subject": "food and raw material production",
+    "predicate": "is a",
+    "object": "production",
     "inferred": true,
     "method": "taxonomy",
-    "id": "claim_26fc4141094c791e65bf",
+    "id": "claim_4013a75232a0d7a7db40",
+    "rejected": false
+  },
+  {
+    "subject": "just-in-time production",
+    "predicate": "is a",
+    "object": "production",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_45d76deb4bcbb580afd2",
     "rejected": false
   },
   {
@@ -4941,6 +4891,24 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_19a9aa39641c8d763dfb",
+    "rejected": false
+  },
+  {
+    "subject": "modern computing devices",
+    "predicate": "involves",
+    "object": "computing",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_e5c4772bf0b9ae363db0",
+    "rejected": false
+  },
+  {
+    "subject": "steel production",
+    "predicate": "is a",
+    "object": "production",
+    "inferred": true,
+    "method": "taxonomy",
+    "id": "claim_c5f373048f6dbbd2fedb",
     "rejected": false
   },
   {

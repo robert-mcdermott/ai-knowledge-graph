@@ -250,19 +250,9 @@
           "status": "source-linked"
         },
         {
-          "id": "passage_71f09667009f4e30fdf1",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
           "start": 3214,
-          "end": 3425,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_e846e32683abe8da8516",
-          "text": "Harding at the White House.",
-          "start": 3426,
           "end": 3453,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
@@ -467,7 +457,31 @@
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Bronisława",
+      "predicate": "is mother of",
+      "object": "Marie Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_91ccadc17ece7707e0b3",
+          "text": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
+          "start": 114,
+          "end": 240,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Her father, Władysław Skłodowski, taught mathematics and physics, and her mother, Bronisława, ran a boarding school for girls.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Bronisława",
       "predicate": "ran",
       "object": "boarding school for girls",
       "subject_type": "person",
@@ -488,10 +502,7 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Bronisława"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "women",
@@ -573,7 +584,34 @@
       ]
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Bronisława",
+      "predicate": "is older sister of",
+      "object": "Marie Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_60a87bdabcfe454dc004",
+          "text": "Because women could not enroll at the University of Warsaw, Maria studied at the clandestine Flying University and worked as a governess to help pay for her older sister Bronisława's medical studies in Paris.",
+          "start": 241,
+          "end": 449,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Because women could not enroll at the University of Warsaw, Maria studied at the clandestine Flying University and worked as a governess to help pay for her older sister Bronisława's medical studies in Paris.",
+      "evidence_status": "source-linked",
+      "chunk": 1,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt",
+      "object_aliases": [
+        "Maria"
+      ]
+    },
+    {
+      "subject": "Bronisława",
       "predicate": "pursued medical studies in",
       "object": "Paris",
       "subject_type": "person",
@@ -594,10 +632,7 @@
       "evidence_status": "source-linked",
       "chunk": 1,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Bronisława"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -606,6 +641,7 @@
       "subject_type": "person",
       "object_type": "place",
       "time": "1891",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -634,6 +670,7 @@
       "subject_type": "person",
       "object_type": "organization",
       "time": "1891",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -662,6 +699,7 @@
       "subject_type": "person",
       "object_type": "concept",
       "time": "1893",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -690,6 +728,7 @@
       "subject_type": "person",
       "object_type": "concept",
       "time": "1894",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_a0d9c2c0079c6f587d24",
@@ -718,6 +757,7 @@
       "subject_type": "person",
       "object_type": "person",
       "time": "1894",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -741,11 +781,12 @@
     },
     {
       "subject": "Pierre Curie",
-      "predicate": "is an instructor at",
-      "object": "University of Paris",
+      "predicate": "was an instructor at",
+      "object": "School of Physics and Chemistry in Paris",
       "subject_type": "person",
       "object_type": "organization",
       "time": "1894",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -762,10 +803,7 @@
       "evidence_status": "source-linked",
       "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "School of Physics and Chemistry in Paris"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Pierre Curie",
@@ -773,6 +811,7 @@
       "object": "piezoelectricity",
       "subject_type": "person",
       "object_type": "concept",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_0f19ff189d9e1c7e7b5c",
@@ -789,16 +828,57 @@
       "evidence_status": "source-linked",
       "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "origins": [
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "discovered",
+      "object": "piezoelectricity",
+      "subject_type": "person",
+      "object_type": "concept",
+      "polarity": "positive",
+      "evidence": [
         {
+          "id": "passage_0f19ff189d9e1c7e7b5c",
+          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+          "start": 607,
+          "end": 774,
+          "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
+          "document": "marie-curie.txt",
+          "status": "source-linked"
         }
       ],
-      "subject_aliases": [
-        "Jacques Curie"
-      ]
+      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "evidence_status": "source-linked",
+      "chunk": 2,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Pierre Curie",
+      "predicate": "is the brother of",
+      "object": "Jacques Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "polarity": "positive",
+      "evidence": [
+        {
+          "id": "passage_0f19ff189d9e1c7e7b5c",
+          "text": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+          "start": 607,
+          "end": 774,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1894 she met Pierre Curie, an instructor at the School of Physics and Chemistry in Paris who had already discovered piezoelectricity with his brother Jacques Curie.",
+      "evidence_status": "source-linked",
+      "chunk": 2,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -807,6 +887,7 @@
       "subject_type": "person",
       "object_type": "person",
       "time": "July 1895",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_4459887186ac7319efd8",
@@ -832,12 +913,13 @@
       ]
     },
     {
-      "subject": "The Curies",
-      "predicate": "married in",
+      "subject": "Marie and Pierre marriage",
+      "predicate": "took place in",
       "object": "Sceaux",
-      "subject_type": "person",
+      "subject_type": "event",
       "object_type": "place",
       "time": "July 1895",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_4459887186ac7319efd8",
@@ -854,18 +936,16 @@
       "evidence_status": "source-linked",
       "chunk": 2,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie and Pierre"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Irène Joliot-Curie",
       "predicate": "is the daughter of",
-      "object": "The Curies",
+      "object": "Marie and Pierre",
       "subject_type": "person",
       "object_type": "person",
       "time": "1897",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_99bc24728ef53194c56e",
@@ -885,18 +965,16 @@
       "document": "marie-curie.txt",
       "subject_aliases": [
         "Irène"
-      ],
-      "object_aliases": [
-        "Marie and Pierre"
       ]
     },
     {
       "subject": "Ève Curie",
       "predicate": "is the daughter of",
-      "object": "The Curies",
+      "object": "Marie and Pierre",
       "subject_type": "person",
       "object_type": "person",
       "time": "1904",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_99bc24728ef53194c56e",
@@ -916,9 +994,6 @@
       "document": "marie-curie.txt",
       "subject_aliases": [
         "Ève"
-      ],
-      "object_aliases": [
-        "Marie and Pierre"
       ]
     },
     {
@@ -978,7 +1053,7 @@
     {
       "subject": "Marie Curie",
       "predicate": "chose for doctoral research",
-      "object": "Uranium",
+      "object": "uranium rays",
       "subject_type": "person",
       "object_type": "concept",
       "evidence": [
@@ -997,15 +1072,12 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "uranium rays"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Henri Becquerel",
       "predicate": "discovered",
-      "object": "Uranium",
+      "object": "uranium rays",
       "subject_type": "person",
       "object_type": "concept",
       "time": "1896",
@@ -1025,10 +1097,7 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "uranium rays"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Pierre Curie",
@@ -1052,21 +1121,36 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "origins": [
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "built",
+      "object": "electrometer",
+      "subject_type": "person",
+      "object_type": "product",
+      "evidence": [
         {
+          "id": "passage_18e79c2c16840e9ca710",
+          "text": "Using an electrometer built by Pierre and Jacques Curie, she showed that the radiation came from the uranium atoms themselves, and she coined the term radioactivity.",
+          "start": 1039,
+          "end": 1204,
+          "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
+          "document": "marie-curie.txt",
+          "status": "source-linked"
         }
       ],
-      "subject_aliases": [
-        "Jacques Curie"
-      ]
+      "source": "Using an electrometer built by Pierre and Jacques Curie, she showed that the radiation came from the uranium atoms themselves, and she coined the term radioactivity.",
+      "evidence_status": "source-linked",
+      "chunk": 3,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
       "predicate": "showed that radiation came from",
-      "object": "Uranium",
+      "object": "uranium atoms",
       "subject_type": "person",
       "object_type": "concept",
       "evidence": [
@@ -1085,10 +1169,7 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "uranium atoms"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -1117,7 +1198,7 @@
     {
       "subject": "Marie Curie",
       "predicate": "found that pitchblende was more active than",
-      "object": "Uranium",
+      "object": "uranium",
       "subject_type": "person",
       "object_type": "concept",
       "time": "1898",
@@ -1137,10 +1218,7 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "uranium"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -1195,7 +1273,7 @@
     {
       "subject": "Marie Curie",
       "predicate": "announced",
-      "object": "Radium",
+      "object": "radium",
       "subject_type": "person",
       "object_type": "concept",
       "time": "December 1898",
@@ -1215,15 +1293,12 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "radium"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Pierre Curie",
       "predicate": "announced",
-      "object": "Radium",
+      "object": "radium",
       "subject_type": "person",
       "object_type": "concept",
       "time": "December 1898",
@@ -1243,10 +1318,7 @@
       "evidence_status": "source-linked",
       "chunk": 3,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "radium"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "polonium",
@@ -1325,16 +1397,13 @@
       "evidence_status": "source-linked",
       "chunk": 4,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Marie"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Nobel Prize in Physics",
       "predicate": "awarded to",
       "object": "Henri Becquerel",
-      "subject_type": "product",
+      "subject_type": "work",
       "object_type": "person",
       "time": "December 1903",
       "polarity": "positive",
@@ -1360,7 +1429,7 @@
       "subject": "Nobel Prize in Physics",
       "predicate": "awarded to",
       "object": "Pierre Curie",
-      "subject_type": "product",
+      "subject_type": "work",
       "object_type": "person",
       "time": "December 1903",
       "polarity": "positive",
@@ -1386,7 +1455,7 @@
       "subject": "Nobel Prize in Physics",
       "predicate": "awarded to",
       "object": "Marie Curie",
-      "subject_type": "product",
+      "subject_type": "work",
       "object_type": "person",
       "time": "December 1903",
       "polarity": "positive",
@@ -1413,7 +1482,7 @@
       "predicate": "was the first woman to receive",
       "object": "Nobel Prize",
       "subject_type": "person",
-      "object_type": "product",
+      "object_type": "work",
       "polarity": "positive",
       "evidence": [
         {
@@ -1458,16 +1527,17 @@
       "chunk": 4,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
+      "object_aliases": [
+        "Sorbonne",
+        "the Sorbonne"
+      ],
       "subject_aliases": [
         "Pierre"
-      ],
-      "object_aliases": [
-        "Sorbonne"
       ]
     },
     {
       "subject": "Marie Curie",
-      "predicate": "became head of laboratory of",
+      "predicate": "became the head of laboratory of",
       "object": "Pierre Curie",
       "subject_type": "person",
       "object_type": "person",
@@ -1526,7 +1596,7 @@
         "Pierre"
       ],
       "object_aliases": [
-        "Sorbonne"
+        "the Sorbonne"
       ]
     },
     {
@@ -1590,7 +1660,7 @@
     {
       "subject": "Pierre Curie",
       "predicate": "was struck by",
-      "object": "horse-drawn wagon",
+      "object": "a horse-drawn wagon",
       "subject_type": "person",
       "object_type": "product",
       "time": "April 1906",
@@ -1642,13 +1712,13 @@
         "Marie"
       ],
       "object_aliases": [
-        "Sorbonne"
+        "the Sorbonne"
       ]
     },
     {
       "subject": "Marie Curie",
       "predicate": "isolated",
-      "object": "Radium",
+      "object": "radium metal",
       "subject_type": "person",
       "object_type": "technology",
       "time": "1910",
@@ -1672,15 +1742,12 @@
       "document": "marie-curie.txt",
       "subject_aliases": [
         "Marie"
-      ],
-      "object_aliases": [
-        "radium metal"
       ]
     },
     {
       "subject": "André-Louis Debierne",
       "predicate": "isolated",
-      "object": "Radium",
+      "object": "radium metal",
       "subject_type": "person",
       "object_type": "technology",
       "time": "1910",
@@ -1701,15 +1768,12 @@
       "evidence_status": "source-linked",
       "chunk": 5,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "radium metal"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
       "predicate": "defined",
-      "object": "international standard for radioactive emissions",
+      "object": "an international standard for radioactive emissions",
       "subject_type": "person",
       "object_type": "concept",
       "time": "1910",
@@ -1736,37 +1800,9 @@
       ]
     },
     {
-      "subject": "Marie Curie",
-      "predicate": "is the unit of",
-      "object": "radioactivity",
-      "subject_type": "concept",
-      "object_type": "concept",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_252e112d53e7b68acb7e",
-          "text": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
-          "start": 2183,
-          "end": 2386,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1910 she isolated radium metal with André-Louis Debierne and defined an international standard for radioactive emissions; the unit of radioactivity, the curie, was later named in honour of the Curies.",
-      "evidence_status": "source-linked",
-      "chunk": 5,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Curie"
-      ]
-    },
-    {
-      "subject": "Marie Curie",
+      "subject": "the curie",
       "predicate": "was named in honour of",
-      "object": "The Curies",
+      "object": "the Curies",
       "subject_type": "concept",
       "object_type": "person",
       "polarity": "positive",
@@ -1786,13 +1822,7 @@
       "evidence_status": "source-linked",
       "chunk": 5,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Curie"
-      ],
-      "object_aliases": [
-        "the Curies"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Royal Swedish Academy of Sciences",
@@ -1874,7 +1904,7 @@
     {
       "subject": "Marie Curie",
       "predicate": "discovered",
-      "object": "Radium",
+      "object": "radium",
       "subject_type": "person",
       "object_type": "concept",
       "polarity": "positive",
@@ -1894,15 +1924,12 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "radium"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
       "predicate": "isolated",
-      "object": "Radium",
+      "object": "radium",
       "subject_type": "person",
       "object_type": "concept",
       "polarity": "positive",
@@ -1922,10 +1949,7 @@
       "evidence_status": "source-linked",
       "chunk": 6,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "radium"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -2031,7 +2055,7 @@
     },
     {
       "subject": "Albert Einstein",
-      "predicate": "became lifelong friend of",
+      "predicate": "became a lifelong friend of",
       "object": "Marie Curie",
       "subject_type": "person",
       "object_type": "person",
@@ -2182,9 +2206,9 @@
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Curie",
       "predicate": "developed",
-      "object": "mobile X-ray units",
+      "object": "petites Curies",
       "subject_type": "person",
       "object_type": "technology",
       "time": "First World War",
@@ -2206,14 +2230,14 @@
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "she"
+      "object_aliases": [
+        "mobile X-ray units"
       ]
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Curie",
       "predicate": "drove",
-      "object": "mobile X-ray units",
+      "object": "petites Curies",
       "subject_type": "person",
       "object_type": "technology",
       "time": "First World War",
@@ -2235,18 +2259,42 @@
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "she"
-      ],
       "object_aliases": [
-        "Mobile X-ray units",
-        "the vehicles"
+        "mobile X-ray units"
+      ]
+    },
+    {
+      "subject": "Irène Joliot-Curie",
+      "predicate": "daughter of",
+      "object": "Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "polarity": "positive",
+      "evidence": [
+        {
+          "id": "passage_2225943b4d297bb2a1be",
+          "text": "Her daughter Irène assisted her, and together they trained radiology technicians.",
+          "start": 3131,
+          "end": 3212,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "Her daughter Irène assisted her, and together they trained radiology technicians.",
+      "evidence_status": "source-linked",
+      "chunk": 7,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt",
+      "subject_aliases": [
+        "Irène"
       ]
     },
     {
       "subject": "Irène Joliot-Curie",
       "predicate": "assisted",
-      "object": "Marie Curie",
+      "object": "Curie",
       "subject_type": "person",
       "object_type": "person",
       "polarity": "positive",
@@ -2269,9 +2317,6 @@
       "document": "marie-curie.txt",
       "subject_aliases": [
         "Irène"
-      ],
-      "object_aliases": [
-        "she"
       ]
     },
     {
@@ -2303,7 +2348,7 @@
       ]
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Curie",
       "predicate": "trained",
       "object": "radiology technicians",
       "subject_type": "person",
@@ -2325,13 +2370,10 @@
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "she"
-      ]
+      "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Curie",
       "predicate": "toured",
       "object": "United States",
       "subject_type": "person",
@@ -2340,103 +2382,61 @@
       "polarity": "positive",
       "evidence": [
         {
-          "id": "passage_71f09667009f4e30fdf1",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
           "start": 3214,
-          "end": 3425,
+          "end": 3453,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
         }
       ],
-      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Curie"
-      ]
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Mattingly Meloney",
       "predicate": "organised",
-      "object": "a campaign",
+      "object": "campaign",
       "subject_type": "person",
       "object_type": "event",
       "time": "1921",
       "polarity": "positive",
       "evidence": [
         {
-          "id": "passage_71f09667009f4e30fdf1",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
           "start": 3214,
-          "end": 3425,
+          "end": 3453,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
           "document": "marie-curie.txt",
           "status": "source-linked"
         }
       ],
-      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "a campaign",
-      "predicate": "raised the money for",
-      "object": "Radium",
+      "subject": "campaign",
+      "predicate": "raised money for",
+      "object": "one gram of radium",
       "subject_type": "event",
       "object_type": "technology",
       "time": "1921",
       "polarity": "positive",
       "evidence": [
         {
-          "id": "passage_71f09667009f4e30fdf1",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
           "start": 3214,
-          "end": 3425,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "one gram of radium"
-      ]
-    },
-    {
-      "subject": "President Warren G. Harding",
-      "predicate": "presented",
-      "object": "Radium",
-      "subject_type": "person",
-      "object_type": "technology",
-      "time": "1921",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_71f09667009f4e30fdf1",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
-          "start": 3214,
-          "end": 3425,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_e846e32683abe8da8516",
-          "text": "Harding at the White House.",
-          "start": 3426,
           "end": 3453,
           "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
@@ -2444,81 +2444,66 @@
           "status": "source-linked"
         }
       ],
-      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "one gram of radium"
-      ]
-    },
-    {
-      "subject": "President Warren G. Harding",
-      "predicate": "presented one gram of radium to",
-      "object": "Marie Curie",
-      "subject_type": "person",
-      "object_type": "person",
-      "time": "1921",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_71f09667009f4e30fdf1",
-          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
-          "start": 3214,
-          "end": 3425,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        },
-        {
-          "id": "passage_e846e32683abe8da8516",
-          "text": "Harding at the White House.",
-          "start": 3426,
-          "end": 3453,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G.",
-      "evidence_status": "source-linked",
-      "chunk": 7,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "Curie"
-      ]
-    },
-    {
-      "subject": "President Warren G. Harding",
-      "predicate": "located at",
-      "object": "White House",
-      "subject_type": "person",
-      "object_type": "place",
-      "polarity": "positive",
-      "evidence": [
-        {
-          "id": "passage_e846e32683abe8da8516",
-          "text": "Harding at the White House.",
-          "start": 3426,
-          "end": 3453,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Harding at the White House.",
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Warren G. Harding",
+      "predicate": "presented one gram of radium to",
+      "object": "Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "time": "1921",
+      "polarity": "positive",
+      "evidence": [
+        {
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
+          "start": 3214,
+          "end": 3453,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
+      "evidence_status": "source-linked",
+      "chunk": 7,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Warren G. Harding",
+      "predicate": "presented one gram of radium at",
+      "object": "White House",
+      "subject_type": "person",
+      "object_type": "place",
+      "time": "1921",
+      "polarity": "positive",
+      "evidence": [
+        {
+          "id": "passage_eca53b511dcde948fa97",
+          "text": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
+          "start": 3214,
+          "end": 3453,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "After the war Curie toured the United States in 1921, where the journalist Marie Mattingly Meloney had organised a campaign that raised the money for one gram of radium, presented to Curie by President Warren G. Harding at the White House.",
+      "evidence_status": "source-linked",
+      "chunk": 7,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Curie",
       "predicate": "served on",
       "object": "League of Nations International Committee on Intellectual Cooperation",
       "subject_type": "person",
@@ -2540,16 +2525,31 @@
       "evidence_status": "source-linked",
       "chunk": 7,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "subject_aliases": [
-        "she"
-      ],
-      "origins": [
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Marie Curie",
+      "predicate": "served on",
+      "object": "League of Nations International Committee on Intellectual Cooperation",
+      "subject_type": "person",
+      "object_type": "organization",
+      "evidence": [
         {
+          "id": "passage_7837221a473e69533932",
+          "text": "She also served on the League of Nations International Committee on Intellectual Cooperation.",
+          "start": 3454,
+          "end": 3547,
+          "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
+          "document": "marie-curie.txt",
+          "status": "source-linked"
         }
-      ]
+      ],
+      "source": "She also served on the League of Nations International Committee on Intellectual Cooperation.",
+      "evidence_status": "source-linked",
+      "chunk": 8,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Marie Curie",
@@ -2580,7 +2580,7 @@
       ]
     },
     {
-      "subject": "Marie Curie",
+      "subject": "Bronisława",
       "predicate": "was first director of",
       "object": "Radium Institute",
       "subject_type": "person",
@@ -2602,16 +2602,37 @@
       "chunk": 8,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt",
-      "subject_aliases": [
-        "Bronisława"
-      ],
       "object_aliases": [
         "Radium Institute in Warsaw"
       ]
     },
     {
+      "subject": "Bronisława",
+      "predicate": "is sister of",
+      "object": "Marie Curie",
+      "subject_type": "person",
+      "object_type": "person",
+      "evidence": [
+        {
+          "id": "passage_f58f3e4f8ccfa37a668e",
+          "text": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
+          "start": 3548,
+          "end": 3656,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1932 she helped establish the Radium Institute in Warsaw, whose first director was her sister Bronisława.",
+      "evidence_status": "source-linked",
+      "chunk": 8,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
       "subject": "Marie Curie",
-      "predicate": "died",
+      "predicate": "died on",
       "object": "4 July 1934",
       "subject_type": "person",
       "object_type": "date",
@@ -2639,7 +2660,6 @@
       "object": "sanatorium in Passy, France",
       "subject_type": "person",
       "object_type": "place",
-      "time": "4 July 1934",
       "evidence": [
         {
           "id": "passage_04f05e0dc16993a03677",
@@ -2664,7 +2684,6 @@
       "object": "aplastic anaemia",
       "subject_type": "person",
       "object_type": "concept",
-      "time": "4 July 1934",
       "evidence": [
         {
           "id": "passage_04f05e0dc16993a03677",
@@ -2733,39 +2752,11 @@
       "document": "marie-curie.txt"
     },
     {
-      "subject": "Marie Curie's laboratory notebooks",
-      "predicate": "are",
-      "object": "radioactivity",
-      "subject_type": "product",
-      "object_type": "concept",
-      "evidence": [
-        {
-          "id": "passage_7967930afdda68fc560c",
-          "text": "Her laboratory notebooks are still radioactive and are stored in lead-lined boxes at the Bibliothèque nationale de France.",
-          "start": 3806,
-          "end": 3928,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "Her laboratory notebooks are still radioactive and are stored in lead-lined boxes at the Bibliothèque nationale de France.",
-      "evidence_status": "source-linked",
-      "chunk": 8,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "object_aliases": [
-        "Radioactivity",
-        "radioactive"
-      ]
-    },
-    {
       "subject": "Irène Joliot-Curie",
       "predicate": "received",
       "object": "Nobel Prize in Chemistry",
       "subject_type": "person",
-      "object_type": "work",
+      "object_type": "product",
       "time": "1935",
       "evidence": [
         {
@@ -2796,7 +2787,7 @@
       "predicate": "received",
       "object": "Nobel Prize in Chemistry",
       "subject_type": "person",
-      "object_type": "work",
+      "object_type": "product",
       "time": "1935",
       "evidence": [
         {
@@ -2828,7 +2819,6 @@
       "object": "artificial radioactivity",
       "subject_type": "person",
       "object_type": "concept",
-      "time": "1935",
       "evidence": [
         {
           "id": "passage_2165300514bd13a67541",
@@ -2845,13 +2835,57 @@
       "evidence_status": "source-linked",
       "chunk": 8,
       "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "origins": [
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Frédéric Joliot-Curie",
+      "predicate": "discovered",
+      "object": "artificial radioactivity",
+      "subject_type": "person",
+      "object_type": "concept",
+      "evidence": [
         {
+          "id": "passage_2165300514bd13a67541",
+          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+          "start": 3929,
+          "end": 4073,
+          "page": 1,
           "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
+          "document": "marie-curie.txt",
+          "status": "source-linked"
         }
-      ]
+      ],
+      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+      "evidence_status": "source-linked",
+      "chunk": 8,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
+    },
+    {
+      "subject": "Irène Joliot-Curie",
+      "predicate": "discovered",
+      "object": "artificial radioactivity",
+      "subject_type": "person",
+      "object_type": "concept",
+      "time": "1935",
+      "polarity": "positive",
+      "evidence": [
+        {
+          "id": "passage_2165300514bd13a67541",
+          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+          "start": 3929,
+          "end": 4073,
+          "page": 1,
+          "document_id": "doc_a01d34647dde35484b79",
+          "document": "marie-curie.txt",
+          "status": "source-linked"
+        }
+      ],
+      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
+      "evidence_status": "source-linked",
+      "chunk": 9,
+      "document_id": "doc_a01d34647dde35484b79",
+      "document": "marie-curie.txt"
     },
     {
       "subject": "Frédéric Joliot-Curie",
@@ -2860,6 +2894,7 @@
       "subject_type": "person",
       "object_type": "concept",
       "time": "1935",
+      "polarity": "positive",
       "evidence": [
         {
           "id": "passage_2165300514bd13a67541",
@@ -2874,37 +2909,7 @@
       ],
       "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
       "evidence_status": "source-linked",
-      "chunk": 8,
-      "document_id": "doc_a01d34647dde35484b79",
-      "document": "marie-curie.txt",
-      "origins": [
-        {
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt"
-        }
-      ]
-    },
-    {
-      "subject": "Frédéric Joliot-Curie",
-      "predicate": "is husband of",
-      "object": "Irène Joliot-Curie",
-      "subject_type": "person",
-      "object_type": "person",
-      "evidence": [
-        {
-          "id": "passage_2165300514bd13a67541",
-          "text": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
-          "start": 3929,
-          "end": 4073,
-          "page": 1,
-          "document_id": "doc_a01d34647dde35484b79",
-          "document": "marie-curie.txt",
-          "status": "source-linked"
-        }
-      ],
-      "source": "In 1935 Irène Joliot-Curie and her husband Frédéric Joliot-Curie received the Nobel Prize in Chemistry for discovering artificial radioactivity.",
-      "evidence_status": "source-linked",
-      "chunk": 8,
+      "chunk": 9,
       "document_id": "doc_a01d34647dde35484b79",
       "document": "marie-curie.txt"
     },
@@ -2936,7 +2941,7 @@
     {
       "subject": "Ève Curie",
       "predicate": "published",
-      "object": "biography of her mother",
+      "object": "biography of Marie Curie",
       "subject_type": "person",
       "object_type": "work",
       "time": "1937",
@@ -3065,16 +3070,58 @@
   ],
   "inferred": [
     {
-      "subject": "University of Warsaw",
-      "predicate": "educated",
+      "subject": "one gram of radium",
+      "predicate": "is",
+      "object": "radium",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Marie Curie's laboratory notebooks",
+      "predicate": "belong to",
       "object": "Marie Curie",
       "inferred": true,
       "method": "llm_bridge"
     },
     {
-      "subject": "The Curies",
-      "predicate": "consists of",
+      "subject": "Marie and Pierre marriage",
+      "predicate": "involved",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Marie and Pierre marriage",
+      "predicate": "involved",
       "object": "Pierre Curie",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "University of Warsaw",
+      "predicate": "located in",
+      "object": "Bronisława",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "the Curies",
+      "predicate": "includes",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_bridge"
+    },
+    {
+      "subject": "Irène Joliot-Curie",
+      "predicate": "married",
+      "object": "Frédéric Joliot-Curie",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Marie Curie",
+      "predicate": "is mother of",
+      "object": "Irène Joliot-Curie",
       "inferred": true,
       "method": "llm_hub"
     },
@@ -3100,133 +3147,112 @@
       "method": "llm_hub"
     },
     {
-      "subject": "Pierre Curie",
-      "predicate": "studied",
-      "object": "radioactivity",
+      "subject": "Władysław Skłodowski",
+      "predicate": "is father of",
+      "object": "Bronisława",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Radium",
-      "predicate": "exhibits",
-      "object": "radioactivity",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "polonium",
-      "predicate": "exhibits",
-      "object": "radioactivity",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Uranium",
-      "predicate": "exhibits",
-      "object": "radioactivity",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Pierre Curie",
-      "predicate": "lived in",
+      "subject": "University of Paris",
+      "predicate": "located in",
       "object": "Paris",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Władysław Skłodowski",
-      "predicate": "lived in",
-      "object": "Warsaw",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Irène Joliot-Curie",
-      "predicate": "studied at",
-      "object": "Radium Institute",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
-      "subject": "Frédéric Joliot-Curie",
-      "predicate": "worked at",
-      "object": "Radium Institute",
-      "inferred": true,
-      "method": "llm_hub"
-    },
-    {
       "subject": "Pierre Curie",
-      "predicate": "interred in",
+      "predicate": "buried in",
       "object": "Panthéon",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "radioactivity",
-      "predicate": "caused",
-      "object": "aplastic anaemia",
+      "subject": "Marie Curie",
+      "predicate": "is",
+      "object": "Curie",
       "inferred": true,
       "method": "llm_hub"
     },
     {
-      "subject": "Marie Curie",
-      "predicate": "authored",
-      "object": "Marie Curie's laboratory notebooks",
+      "subject": "Pierre Curie",
+      "predicate": "is",
+      "object": "Curie",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Ève Curie",
+      "predicate": "is",
+      "object": "Curie",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Henri Becquerel",
+      "predicate": "discovered",
+      "object": "radium",
+      "inferred": true,
+      "method": "llm_hub"
+    },
+    {
+      "subject": "Curie",
+      "predicate": "family name",
+      "object": "Jacques Curie",
       "inferred": true,
       "method": "llm_within"
     },
     {
-      "subject": "Marie Curie",
-      "predicate": "is",
+      "subject": "biography of Marie Curie",
+      "predicate": "about",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_within"
+    },
+    {
+      "subject": "remains of Marie Curie",
+      "predicate": "of",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_within"
+    },
+    {
+      "subject": "remains of Pierre Curie",
+      "predicate": "of",
+      "object": "Pierre Curie",
+      "inferred": true,
+      "method": "llm_within"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "brother-in-law",
+      "object": "Marie Curie",
+      "inferred": true,
+      "method": "llm_within"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "related to",
+      "object": "biography of Marie Curie",
+      "inferred": true,
+      "method": "llm_within"
+    },
+    {
+      "subject": "Jacques Curie",
+      "predicate": "related to",
       "object": "remains of Marie Curie",
       "inferred": true,
       "method": "llm_within"
     },
     {
-      "subject": "Pierre Curie",
-      "predicate": "is",
-      "object": "remains of Pierre Curie",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Marie Curie's laboratory notebooks",
-      "predicate": "acquired by",
-      "object": "Marie Mattingly Meloney",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Flying University",
-      "predicate": "alternative to",
-      "object": "University of Paris",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "League of Nations International Committee on Intellectual Cooperation",
-      "predicate": "developed",
-      "object": "international standard for radioactive emissions",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Marie Curie",
-      "predicate": "associated with",
-      "object": "Marie Mattingly Meloney",
-      "inferred": true,
-      "method": "llm_within"
-    },
-    {
-      "subject": "Nobel Prize in Chemistry",
+      "subject": "Marie and Pierre marriage",
       "predicate": "involves",
-      "object": "Nobel Prize",
+      "object": "Marie and Pierre",
       "inferred": true,
       "method": "taxonomy"
     },
     {
-      "subject": "Nobel Prize in Physics",
+      "subject": "Nobel Prize in Chemistry",
       "predicate": "involves",
       "object": "Nobel Prize",
       "inferred": true,
@@ -3240,9 +3266,65 @@
       "method": "taxonomy"
     },
     {
+      "subject": "Nobel Prize in Physics",
+      "predicate": "involves",
+      "object": "Nobel Prize",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
       "subject": "artificial radioactivity",
       "predicate": "is a",
       "object": "radioactivity",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "biography of Marie Curie",
+      "predicate": "is a",
+      "object": "Curie",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "radium metal",
+      "predicate": "involves",
+      "object": "radium",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "remains of Marie Curie",
+      "predicate": "is a",
+      "object": "Curie",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "remains of Pierre Curie",
+      "predicate": "is a",
+      "object": "Curie",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "the curie",
+      "predicate": "involves",
+      "object": "Curie",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "uranium atoms",
+      "predicate": "involves",
+      "object": "uranium",
+      "inferred": true,
+      "method": "taxonomy"
+    },
+    {
+      "subject": "uranium rays",
+      "predicate": "involves",
+      "object": "uranium",
       "inferred": true,
       "method": "taxonomy"
     }
@@ -3258,14 +3340,10 @@
       "failures": [],
       "chunks_total": 9,
       "chunks_done": 9,
-      "usage": {
-        "prompt_tokens": 4889,
-        "completion_tokens": 9545,
-        "total_tokens": 14434
-      },
-      "cache_hits": 0,
-      "elapsed_seconds": 24.09
+      "usage": {},
+      "cache_hits": 9,
+      "elapsed_seconds": 3.25
     }
   ],
-  "updated": "2026-12-01T05:10:06.418520+00:00"
+  "updated": "2026-12-01T05:37:17.266946+00:00"
 }
