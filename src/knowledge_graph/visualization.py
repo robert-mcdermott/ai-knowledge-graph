@@ -233,6 +233,8 @@ def build_graph_data(triples, edge_smooth=False, community_names=None, show_infe
             edge["when"] = claim_when(triple.get("time"))
             if date[1]:
                 edge["month"] = date[1]
+                if date[2]:
+                    edge["day"] = date[2]
         display_label = triple["predicate"]
         if triple.get("polarity") and triple["polarity"] != "positive":
             display_label = f"[{triple['polarity']}] " + display_label
@@ -444,13 +446,14 @@ def source_texts(workspace):
 
 
 def _timeline(edges):
-    """First and last year among dated relationships, how many are dated and how many name a month;
+    """First and last year among dated relationships, how many are dated and how many name a month or a day;
     the page offers a timeline when enough of the graph is dated, and steps by month when the span
     is short and the months are known."""
     years = [e["year"] for e in edges if "year" in e]
     if not years:
         return {"dated": 0}
-    return {"first": min(years), "last": max(years), "dated": len(years), "months": sum(1 for e in edges if e.get("month"))}
+    return {"first": min(years), "last": max(years), "dated": len(years), "months": sum(1 for e in edges if e.get("month")),
+            "days": sum(1 for e in edges if e.get("day"))}
 
 
 def attach_workspace(graph_data, workspace):

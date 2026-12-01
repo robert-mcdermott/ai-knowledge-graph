@@ -66,6 +66,28 @@ class RunContext:
             raise LLMError("Generation cancelled; the existing graph was preserved.")
 
 
+def tidy_model_triples(items):
+    """Repair harmless slips in a model's reply in place, before it is validated.
+
+    A model sometimes writes a year as a number (``"time": 1945``) or leaves an optional field as
+    ``null``. Neither is worth failing a whole chunk for: numbers become text and empty optional
+    fields are dropped. Anything else that is wrong is left for validation to report.
+    """
+    if not isinstance(items, list):
+        return items
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        for name in ("subject", "predicate", "object", "time", "attribution", "subject_type", "object_type"):
+            value = item.get(name)
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                item[name] = str(int(value)) if float(value).is_integer() else str(value)
+        for name in ("time", "attribution", "polarity", "subject_type", "object_type"):
+            if name in item and (item[name] is None or item[name] == ""):
+                del item[name]
+    return items
+
+
 def process_with_llm(config, input_text, debug=False, client=None, source_passages=None):
     """Extract qualified claims with explicit, validated references into the source."""
     source_passages = source_passages if source_passages is not None else passages(input_text)
@@ -84,6 +106,7 @@ def process_with_llm(config, input_text, debug=False, client=None, source_passag
         raise LLMError("Extraction returned malformed JSON; this chunk needs retrying.")
     if not result:
         return []  # Valid empty extraction is different from a parsing failure.
+    tidy_model_triples(result)
     try:
         validate_triples(result)
     except WorkspaceError as e:

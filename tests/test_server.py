@@ -240,3 +240,40 @@ def test_the_library_adds_a_web_page_as_a_document(client, monkeypatch):
     monkeypatch.setattr(web, "fetch_page", lambda url: (_ for _ in ()).throw(web.InputError("Could not find the site nowhere.invalid")))
     refused = client.post("/api/ingest", data={"name": "Curie", "url": "https://nowhere.invalid/", "dry_run": "true"})
     assert refused.status_code == 400 and "Could not find the site" in refused.json()["detail"]
+
+
+def test_chat_can_be_streamed_as_it_is_written(client, monkeypatch):
+    class Streaming(FakeClient):
+        def stream(self, user, system=None):
+            yield from ("Watt refined ", "the steam engine [1].", "\nFacts used: [1]")
+
+    from knowledge_graph.query import GraphChat
+    monkeypatch.setattr(srv, "GraphChat", lambda triples, config: GraphChat(triples, config, client=Streaming()))
+    res = client.post("/api/chat/industrial/stream", json={"question": "What did Watt do?", "session": "s1"})
+    assert res.status_code == 200
+    events = [json.loads(line) for line in res.text.splitlines() if line.strip()]
+    assert [e["type"] for e in events] == ["context", "delta", "delta", "delta", "done"]
+    assert events[0]["numbered"]["1"] and events[0]["facts_considered"] >= 1
+    assert "".join(e["text"] for e in events[1:4]).startswith("Watt refined the steam engine [1].")
+    result = events[-1]["result"]
+    assert result["answer"] == "Watt refined the steam engine [1]." and result["citation_status"] == "linked"
+    assert result["citations"]["1"]["id"] == events[0]["numbered"]["1"]
+    # A client that cannot stream still answers, as one piece.
+    plain = [json.loads(line) for line in client.post("/api/chat/industrial/stream", json={"question": "And railways?", "session": "s2"}).text.splitlines()]
+    assert plain[-1]["type"] == "done" and plain[-2]["type"] == "delta"
+    assert client.post("/api/chat/industrial/stream", json={"question": " "}).status_code == 400
+    assert client.post("/api/chat/nope/stream", json={"question": "x"}).status_code == 404
+
+
+def test_a_model_error_while_streaming_is_reported_in_the_stream(client, monkeypatch):
+    from knowledge_graph.llm import LLMError
+    from knowledge_graph.query import GraphChat
+
+    class Failing(FakeClient):
+        def stream(self, user, system=None):
+            yield "Watt "
+            raise LLMError("the model went away")
+
+    monkeypatch.setattr(srv, "GraphChat", lambda triples, config: GraphChat(triples, config, client=Failing()))
+    events = [json.loads(line) for line in client.post("/api/chat/industrial/stream", json={"question": "Watt?"}).text.splitlines()]
+    assert events[-1] == {"type": "error", "error": "the model went away"}

@@ -53,7 +53,8 @@ Add the server to the client's MCP configuration (for Claude Desktop, `claude_de
 |---|---|
 | `--graphs DIR` | Directory of collections to serve. Default `out`. |
 | `--config FILE` | Configuration file. Default `config.toml`. Only its `[llm]` section matters, and only for `kg_add_document`. |
-| `--read-only` | Do not offer `kg_add_document`. |
+| `--read-only` | Do not offer the tools that change a collection: `kg_add_document`, `kg_add_file`, `kg_reject_claim`, `kg_merge_entities`. |
+| `--allow-dir DIR` | A folder whose `.txt`, `.md`, `.pdf` and `.docx` files may be added by path. Repeatable. Without it, documents can only be passed as text. |
 
 Without a usable configuration file the server still starts and serves the read tools.
 
@@ -70,6 +71,10 @@ Without a usable configuration file the server still starts and serves the read 
 | `kg_get_claim` | One claim with every supporting passage: document, page, character offsets, full text. |
 | `kg_preview_document` | What adding a document would do, without calling the model or writing anything. |
 | `kg_add_document` | Extracts claims from a document's text and adds them to a collection, creating it if needed. |
+| `kg_preview_file`, `kg_add_file` | The same for a file given by path. Offered only with `--allow-dir`. |
+| `kg_suggest_merges` | Pairs of names that are probably the same thing, with the reason. No model call. |
+| `kg_reject_claim` | Removes a claim from the graph, or restores one. The claim stays in the workspace. |
+| `kg_merge_entities` | Folds one name into another, keeping the old name as an alias, or undoes a merge. |
 
 Each claim is marked `extracted` or `inferred`. An extracted claim says whether its evidence is `source-linked` or `unverified`. An inferred claim that a model proposed carries the passage it was checked against (`checked_against`); a rule-based one has none. Lists carry the first 300 characters of the first passage; `kg_get_claim` returns passages in full. Entity names are matched without regard to case, and aliases are accepted.
 
@@ -88,9 +93,25 @@ Things to try once it is connected:
 - If any chunk fails, nothing is written. Calling again reuses the chunks that already succeeded.
 - A new collection is created when the name does not exist yet.
 
-The tool accepts text, not file paths. The agent reads the file and passes its contents, so PDFs and Word files need `generate-graph --collection` or the browser.
+`kg_add_document` accepts text, not file paths. To let the agent add files directly, including PDFs and Word files, start the server with `--allow-dir` for each folder it may read from:
 
-As in the browser, collections keep entity names as extracted. Merging names across documents is a review step in `graph-serve`.
+```bash
+uv run graph-mcp --graphs out --allow-dir ~/Documents/research
+```
+
+`kg_add_file` then takes a path inside one of those folders and names the document after the file. A path outside them is refused, including one that reaches outside through `..` or a symbolic link.
+
+As in the browser, collections keep entity names as extracted. Merging names across documents is a review step, in `graph-serve` or through the correction tools below.
+
+## Corrections
+
+Unless the server is read-only, the agent can make the same reversible corrections as the Review panel:
+
+- `kg_reject_claim` takes a claim id and removes that claim from the graph; `restore=true` brings it back.
+- `kg_merge_entities` takes the name to fold in and the name to keep; `undo=true` with the folded name reverses it.
+- `kg_suggest_merges` lists likely duplicates to consider. It changes nothing.
+
+Nothing is deleted: rejected claims and merges are stored in the workspace and show up in the Review panel. The server's instructions tell the agent to make a correction only when you ask for it or agree to it.
 
 ## What the agent is told
 
@@ -98,4 +119,4 @@ The server's instructions tell the agent that a linked passage shows where a cla
 
 ## Safety
 
-The server runs locally over stdio and has no network listener. It reads and writes only inside `--graphs`. Any agent you connect can read everything in those collections, including the stored source text, and with `kg_add_document` can send text to your configured model endpoint and change collections. Use `--read-only` when you only want to ask questions.
+The server runs locally over stdio and has no network listener. It reads and writes only inside `--graphs`. Any agent you connect can read everything in those collections, including the stored source text, and, unless it is read-only, can send text to your configured model endpoint, add documents, reject claims and merge names. With `--allow-dir` it can also read the supported files in those folders. Use `--read-only` when you only want to ask questions.

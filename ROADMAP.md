@@ -74,8 +74,8 @@ Let Claude and other agents use a collection as a knowledge source.
 - [x] Write tools: preview a document (no model call) and add one to a collection
 - [x] Setup for Claude Code and Claude Desktop in the README and [docs/MCP.md](docs/MCP.md)
 - [x] Tests against a fake model, in process and through an MCP client
-- [ ] Accept a file path for PDF and DOCX, limited to directories the user names at start-up
-- [ ] Corrections as tools: reject a claim, merge two names
+- [x] Accept a file path for PDF and DOCX, limited to directories the user names at start-up (`--allow-dir`)
+- [x] Corrections as tools: reject a claim, merge two names, list likely duplicates
 - [ ] A set of evaluation questions over the sample collections to measure how well agents use the tools
 
 ### 2. Timeline and source reader
@@ -87,7 +87,8 @@ Most claims in the new samples carry a date (57 of 98 for Marie Curie). Use them
 - [x] Time slider in the explorer that shows the graph up to a year, with play and pause
 - [x] Finer than a year: months and days are read from dates, and the timeline steps by month when
       enough claims name one
-- [ ] Steps by day for a collection that covers only weeks; ranges with an end ("1965–1966" ends in 1966)
+- [x] Steps by day when several claims name a day
+- [ ] Ranges with an end ("1965–1966" ends in 1966)
 - [x] Source reader: the full document with each claim's passage highlighted, using the stored
       character offsets; clicking a passage lists its claims and selects them in the graph
 - [x] Both work in the offline HTML page
@@ -107,7 +108,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 ## Phase 2: reach and depth
 
 - [ ] Publish to PyPI so `uvx --from ai-knowledge-graph graph-serve` works; add a Docker image (set aside for now)
-- [ ] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
+- [x] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
 - [ ] Cited, model-written summaries per entity and per community, stored in the workspace
 - [x] Obsidian vault export (one note per entity with wikilinks and source passages)
 - [x] Ingest a web page by URL (static pages; a page drawn by JavaScript is refused with a reason)

@@ -25,9 +25,17 @@ from knowledge_graph import __version__
 from knowledge_graph.config import apply_defaults, load_config
 from knowledge_graph.llm import LLMError
 from knowledge_graph.logging_utils import configure_logging
-from knowledge_graph.main import RunContext, load_graph_meta, process_documents, update_collection
+from knowledge_graph.main import (
+    InputError,
+    RunContext,
+    load_graph_meta,
+    process_documents,
+    read_input_text,
+    update_collection,
+)
 from knowledge_graph.query import GraphIndex, match_entities, passage_search, retrieve_subgraph, shortest_path
 from knowledge_graph.server import _SAFE_NAME, GraphStore
+from knowledge_graph.suggestions import suggest_merges
 from knowledge_graph.visualization import build_graph_data, entity_types
 from knowledge_graph.workspace import (
     WorkspaceError,
@@ -40,6 +48,7 @@ from knowledge_graph.workspace import (
     passage_chunks,
     preview_documents,
     projected_claims,
+    set_correction,
 )
 
 log = logging.getLogger("knowledge_graph.mcp_server")
@@ -55,7 +64,11 @@ entities connect. kg_get_claim returns the full source passages for one claim.
 Claims are either "extracted" (stated in a document; the linked passage shows where, but has not
 been independently verified) or "inferred" (proposed by a rule or a model; treat as plausible, not
 certain). An inferred claim with a passage was checked against it by a model, which can be wrong.
-Say which kind you relied on, and quote the passage when accuracy matters."""
+Say which kind you relied on, and quote the passage when accuracy matters.
+
+When the server allows changes, kg_reject_claim removes a claim its passage does not support and
+kg_merge_entities folds one name into another; both are reversible. Make such a correction only
+when the user asks for it or agrees to it."""
 
 SNIPPET_CHARS = 300
 
@@ -100,8 +113,10 @@ class _Loaded:
 class Collections:
     """The operations behind the MCP tools, as plain methods that return JSON-ready dicts."""
 
-    def __init__(self, graphs_dir, config=None, read_only=False):
+    def __init__(self, graphs_dir, config=None, read_only=False, allow_dirs=()):
         self.config = config or apply_defaults({})
+        # Folders a file may be read from by path; none by default, so an agent cannot read arbitrary files.
+        self.allow_dirs = [os.path.realpath(d) for d in allow_dirs]
         self.can_extract = bool(config) and not read_only
         self.read_only = read_only
         self.store = GraphStore(graphs_dir, self.config)
@@ -392,6 +407,89 @@ class Collections:
                         "seconds": snapshot["elapsed_seconds"], "tokens": snapshot["usage"].get("total_tokens")}}
 
 
+    # ------------------------------------------------------------ corrections
+    def suggest_merges(self, collection, limit=10):
+        loaded = self._load(collection)
+        found = suggest_merges(loaded.workspace, limit=max(1, min(int(limit), 50)))
+        return {"collection": collection, "count": len(found),
+                "suggestions": [{"source": s["source"], "target": s["target"], "reason": s["reason"],
+                                 "both_linked_to": s["shared"]} for s in found],
+                "note": "Likely duplicates from names and shared links; no model was called. Merge with "
+                        "kg_merge_entities(source, target) only when the passages show they are the same thing."}
+
+    def _correct(self, collection, action, **body):
+        if self.read_only:
+            raise ToolFailure("This server was started with --read-only, so collections cannot be changed.")
+        with self.store.mutation_lock:
+            path = self._path(collection)
+            try:
+                workspace = load_workspace(path)
+                set_correction(workspace, action, body)
+                self.store.save(collection, workspace)
+            except WorkspaceError as e:
+                raise ToolFailure(str(e)) from e
+        return self._load(collection)
+
+    def reject_claim(self, collection, claim_id, restore=False):
+        claim_id = (claim_id or "").strip()
+        before = self._load(collection)
+        shown = before.by_id.get(claim_id)
+        try:
+            after = self._correct(collection, "restore" if restore else "reject", claim_id=claim_id)
+        except ToolFailure as e:
+            if "Unknown claim" in str(e):
+                raise ToolFailure(f"No claim with id {claim_id!r}. Claim ids come from kg_search_claims, kg_get_entity "
+                                  f"and kg_find_path.") from None
+            raise
+        shown = shown or after.by_id.get(claim_id)
+        return {"collection": collection, "claim_id": claim_id, "status": "restored" if restore else "rejected",
+                "claim": self._claim(shown) if shown else None, "claims_now": len(after.triples),
+                "note": "The claim is kept in the workspace and can be brought back with restore=true." if not restore
+                        else "The claim is active again."}
+
+    def merge_entities(self, collection, source, target="", undo=False):
+        loaded = self._load(collection)
+        if undo:
+            merges = loaded.workspace.get("overrides", {}).get("merges", {})
+            match = next((name for name in merges if name.casefold() == (source or "").strip().casefold()), None)
+            if match is None:
+                raise ToolFailure(f"{source!r} is not merged into anything. Merged names: {', '.join(sorted(merges)) or 'none'}.")
+            self._correct(collection, "unmerge", source=match)
+            return {"collection": collection, "status": "unmerged", "source": match, "was_merged_into": merges[match]}
+        source, target = self._resolve(loaded, source, "source entity"), self._resolve(loaded, target, "target entity")
+        if source == target:
+            raise ToolFailure("Source and target are the same entity.")
+        after = self._correct(collection, "merge", source=source, target=target)
+        return {"collection": collection, "status": "merged", "source": source, "target": target,
+                "entity": self._entity(after, target),
+                "note": f"Every claim about {source!r} now reads {target!r}; {source!r} is kept as an alias. "
+                        f"Undo with undo=true and source={source!r}."}
+
+    def read_file(self, path):
+        """``(name, text)`` for a file inside one of the allowed folders."""
+        if not self.allow_dirs:
+            raise ToolFailure("Reading files by path is off. Start graph-mcp with --allow-dir DIR for each folder "
+                              "documents may be read from.")
+        real = os.path.realpath(os.path.expanduser((path or "").strip()))
+        if not any(os.path.commonpath([real, allowed]) == allowed for allowed in self.allow_dirs):
+            raise ToolFailure(f"{path!r} is outside the folders this server may read: {', '.join(self.allow_dirs)}.")
+        if not os.path.isfile(real):
+            raise ToolFailure(f"There is no file at {path!r}.")
+        try:
+            text = read_input_text(real)
+        except InputError as e:
+            raise ToolFailure(str(e)) from e
+        return os.path.basename(real), text
+
+    def preview_file(self, collection, path):
+        name, text = self.read_file(path)
+        return dict(self.preview_document(collection, name, text), characters=len(text))
+
+    def add_file(self, collection, path, replace=False, progress=None):
+        name, text = self.read_file(path)
+        return self.add_document(collection, name, text, replace, progress)
+
+
 def create_server(collections: Collections):
     """Build the MCP server around a :class:`Collections` instance."""
     try:
@@ -493,7 +591,74 @@ def create_server(collections: Collections):
         extraction would take."""
         return call(collections.preview_document, collection, name, text)
 
+    @server.tool(annotations=read("Suggest duplicate entities"))
+    def kg_suggest_merges(
+        collection: Collection,
+        limit: Annotated[int, Field(description="Most suggestions to return.", ge=1, le=50)] = 10,
+    ) -> dict[str, Any]:
+        """List pairs of entity names that are probably the same thing (one a shorter form of the other,
+        a small spelling difference, or a claim saying one is called the other), best first, with the
+        reason and what both are linked to. Makes no model call and changes nothing."""
+        return call(collections.suggest_merges, collection, limit)
+
+    if collections.allow_dirs:
+        @server.tool(annotations=read("Preview adding a file"))
+        def kg_preview_file(
+            collection: Annotated[str, Field(description="Existing collection, or a name for a new one.")],
+            path: Annotated[str, Field(description="Path of a .txt, .md, .pdf or .docx file inside a folder the server was started with.")],
+        ) -> dict[str, Any]:
+            """Check what adding a file would do, without calling the model or writing anything."""
+            return call(collections.preview_file, collection, path)
+
     if not collections.read_only:
+        change = lambda title: ToolAnnotations(title=title, read_only_hint=False, destructive_hint=False,  # noqa: E731
+                                               idempotent_hint=True, open_world_hint=False)
+
+        @server.tool(annotations=change("Reject or restore a claim"))
+        def kg_reject_claim(
+            collection: Collection,
+            claim_id: Annotated[str, Field(description="Claim id from kg_search_claims, kg_get_entity or kg_find_path.")],
+            restore: Annotated[bool, Field(description="Bring a rejected claim back instead of rejecting it.")] = False,
+        ) -> dict[str, Any]:
+            """Mark a claim as wrong so it leaves the graph, or restore one. The claim and its evidence stay
+            in the workspace, so this can be undone. Use it when the source passage does not support the
+            claim; read the passage with kg_get_claim first."""
+            return call(collections.reject_claim, collection, claim_id, restore)
+
+        @server.tool(annotations=change("Merge two entity names"))
+        def kg_merge_entities(
+            collection: Collection,
+            source: Annotated[str, Field(description="The name to fold in (it becomes an alias).")],
+            target: Annotated[str, Field(description="The name to keep. Not needed with undo=true.")] = "",
+            undo: Annotated[bool, Field(description="Undo an earlier merge of `source`.")] = False,
+        ) -> dict[str, Any]:
+            """Say that two names are the same thing: every claim about `source` then reads `target`, and
+            `source` is kept as an alias. Reversible with undo=true. kg_suggest_merges lists likely pairs."""
+            return call(collections.merge_entities, collection, source, target, undo)
+
+        if collections.allow_dirs:
+            @server.tool(annotations=ToolAnnotations(title="Add a file", read_only_hint=False, destructive_hint=True,
+                                                     idempotent_hint=True, open_world_hint=True))
+            async def kg_add_file(
+                collection: Annotated[str, Field(description="Existing collection, or a name for a new one.")],
+                path: Annotated[str, Field(description="Path of a .txt, .md, .pdf or .docx file inside a folder the server was started with.")],
+                ctx: Context,
+                replace: Annotated[bool, Field(description="Allow replacing a stored document that has this file name but different text.")] = False,
+            ) -> dict[str, Any]:
+                """Read a file from an allowed folder, extract claims from it and add them to a collection.
+                The document is named after the file. Sends the text to the user's configured model and can
+                take a minute or more. If extraction fails, nothing is written."""
+                def progress(done, total):
+                    try:
+                        anyio.from_thread.run(ctx.report_progress, done, total)
+                    except Exception:  # progress is a courtesy; never fail the extraction over it
+                        pass
+
+                try:
+                    return await anyio.to_thread.run_sync(lambda: collections.add_file(collection, path, replace, progress))
+                except ToolFailure as e:
+                    raise ToolError(str(e)) from e
+
         @server.tool(annotations=ToolAnnotations(title="Add a document", read_only_hint=False, destructive_hint=True,
                                                  idempotent_hint=True, open_world_hint=True))
         async def kg_add_document(
@@ -530,7 +695,11 @@ def main(argv=None):
     parser.add_argument("--graphs", default="out", metavar="DIR", help="Directory containing the .json collections (default: out)")
     parser.add_argument("--config", default="config.toml",
                         help="Configuration file; its [llm] section is only needed for kg_add_document")
-    parser.add_argument("--read-only", action="store_true", help="Do not offer kg_add_document")
+    parser.add_argument("--read-only", action="store_true",
+                        help="Do not offer the tools that change a collection (add a document or file, reject a claim, merge names)")
+    parser.add_argument("--allow-dir", action="append", default=[], metavar="DIR",
+                        help="A folder whose .txt, .md, .pdf and .docx files may be added by path (repeatable). "
+                             "Without it, documents can only be passed as text")
     parser.add_argument("--check", action="store_true",
                         help="Print the collections found and the tools offered, then exit (does not start the server)")
     args = parser.parse_args(argv)
@@ -548,7 +717,7 @@ def main(argv=None):
             config["llm"]["cache_dir"] = os.path.join(os.path.dirname(os.path.abspath(args.config)), cache_dir)
     graphs_dir = os.path.abspath(args.graphs)
     os.makedirs(graphs_dir, exist_ok=True)
-    collections = Collections(graphs_dir, config, read_only=args.read_only)
+    collections = Collections(graphs_dir, config, read_only=args.read_only, allow_dirs=args.allow_dir)
     server = create_server(collections)
     if args.check:
         print(describe(collections, server))

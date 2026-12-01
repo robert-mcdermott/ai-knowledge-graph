@@ -100,3 +100,17 @@ def test_community_namer_parses_mapping(monkeypatch):
     assert namer(communities) == {0: "Steam power", 1: "Labour"}
     assert m.make_community_namer({"visualization": {"name_communities": False}}) is None
     assert namer([{"id": 0, "top": ["a"]}]) == {}  # a single community needs no name
+
+
+def test_a_year_written_as_a_number_does_not_fail_the_chunk():
+    from knowledge_graph.main import tidy_model_triples
+    from knowledge_graph.workspace import validate_triples
+    items = [{"subject": "Trinity test", "predicate": "took place in", "object": 1945, "time": 1945, "attribution": None},
+             {"subject": "Gadget", "predicate": "yielded", "object": "21 kilotons", "time": 1945.5, "polarity": ""},
+             {"subject": "a", "predicate": "b", "object": "c", "time": True}]
+    tidy_model_triples(items)
+    assert items[0] == {"subject": "Trinity test", "predicate": "took place in", "object": "1945", "time": "1945"}
+    assert items[1]["time"] == "1945.5" and "polarity" not in items[1]
+    validate_triples(items[:2])
+    with pytest.raises(Exception, match="time must be a string"):   # a real mistake is still reported
+        validate_triples(items[2:])

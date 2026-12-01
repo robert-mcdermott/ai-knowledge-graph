@@ -134,3 +134,22 @@ def test_from_config_requires_model_and_base_url():
 def test_call_llm_compat_wrapper(monkeypatch):
     monkeypatch.setattr(requests, "Session", lambda: FakeSession([completion("legacy")]))
     assert call_llm("m", "u", "k", "s", 10, 0.1, "http://x") == "legacy"
+
+
+def test_a_reply_can_be_read_as_it_is_written():
+    from fakes import FakeStream
+    reply = FakeStream(["Watt ", "refined ", "the engine."], reasoning=["thinking..."])
+    client, session = make_client([reply])
+    assert list(client.stream("user", "system")) == ["Watt ", "refined ", "the engine."]
+    assert session.calls[0]["json"]["stream"] is True and reply.closed
+    assert client.usage["completion_tokens"] == 3
+    # A server that ignores "stream" and answers with one JSON reply still works.
+    client, _ = make_client([completion("All at once.")])
+    assert list(client.stream("user")) == ["All at once."]
+    # Only hidden reasoning and no text is an empty reply, and an HTTP error is reported.
+    client, _ = make_client([FakeStream([], reasoning=["thinking..."])])
+    with pytest.raises(LLMEmptyResponseError, match="max_tokens"):
+        list(client.stream("user"))
+    client, _ = make_client([FakeResponse(500, text="boom")])
+    with pytest.raises(LLMRequestError, match="HTTP 500"):
+        list(client.stream("user"))

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Chat answers appear as they are written.** In `graph-serve`, an answer now streams into the chat panel instead of arriving all at once, and each claim it cites is selected on the graph as the citation appears. When the answer is complete the view moves to the cited entities, opening their themes if they were grouped. Every number in a grouped citation such as "[2, 47, 50]" now links to its claim. A model or proxy that cannot stream still answers in one piece. New endpoint `POST /api/chat/{name}/stream` (one JSON object per line) and `LLMClient.stream()`.
+- **Corrections for agents.** `graph-mcp` gains `kg_reject_claim` (reject or restore a claim), `kg_merge_entities` (fold one name into another, or undo it) and `kg_suggest_merges` (likely duplicates, no model call). They make the same reversible corrections as the Review panel and are not offered with `--read-only`. The server's instructions tell the agent to correct only when the user asks or agrees.
+- **Files for agents.** `graph-mcp --allow-dir DIR` (repeatable) adds `kg_preview_file` and `kg_add_file`, so an agent can add a `.txt`, `.md`, `.pdf` or `.docx` file by path. Only files inside those folders are read; a path that leaves them through `..` or a symbolic link is refused.
+- **Timeline by day.** When at least five claims name a day, the timeline steps through days: the Manhattan Project example shows 6, 8 and 9 August 1945 as separate steps. A claim dated only by its month or year appears at the end of it ("up to the end of July 1945"). With at least five months and fewer days it steps by month; otherwise by year.
+
+### Fixed
+
+- **A year written as a number no longer fails a chunk.** A model that returned `"time": 1945` instead of `"1945"` made the whole chunk fail validation and, without `--continue-on-error`, stopped the run. Numbers in text fields are now read as text and empty optional fields are dropped. Found while building a graph from a web page.
+
 ## 0.12.0 — large graphs you can read, a timeline, and review tools
 
 ### Added
