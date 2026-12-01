@@ -43,6 +43,8 @@ main { position: relative; flex: 1; min-height: 0; }
 #legend { left: 12px; top: 12px; width: 260px; overflow-x: hidden; }
 #legend .row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
 #legend .row input { margin: 0; }
+.type-select { font: inherit; color: inherit; background: transparent; border: 1px dashed var(--panel-border); border-radius: 6px; padding: 1px 4px; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+.type-select option { color: var(--fg); background: var(--panel); text-transform: none; }
 #legend .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 #legend .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #legend .size { color: var(--muted); font-size: 12px; }
@@ -526,6 +528,15 @@ const KG = {{ data_json }};
     const n = base.node.get(id);
     $('d-name').textContent = labelOf(id);
     $('d-kind').textContent = n.type ? n.type.charAt(0).toUpperCase() + n.type.slice(1) : 'Entity';
+    if (meta.reviewEndpoint && meta.entityTypes) {
+      // In the local app the type is a menu, so a wrong one can be corrected where it is noticed.
+      const fixed = ((meta.corrections || {}).types || {})[id];
+      $('d-kind').innerHTML = `<select id="d-type" class="type-select" aria-label="Entity type" title="Change what kind of thing this is">` +
+        (n.type ? '' : '<option value="" selected>Entity</option>') +
+        meta.entityTypes.map(t => `<option value="${esc(t)}"${t === n.type ? ' selected' : ''}>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</option>`).join('') +
+        (fixed ? '<option value="">Undo correction</option>' : '') + '</select>';
+      $('d-type').onchange = e => { if (e.target.value !== (n.type || '') || fixed) correct('retype', {entity: id, type: e.target.value}); };
+    }
     const comm = meta.communities[n.community] || {};
     $('d-meta').innerHTML = `<span><span class="dot" style="background:${esc(n.color)}"></span>${esc(comm.name || ('Community ' + (n.community + 1)))}</span>` +
                             `<span>${degree.get(id)} connection${degree.get(id) === 1 ? '' : 's'}</span>`;

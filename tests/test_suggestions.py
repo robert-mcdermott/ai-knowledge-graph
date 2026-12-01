@@ -101,3 +101,29 @@ def test_the_review_panel_gets_suggestions_and_remembers_a_refusal(tmp_path):
     assert client.post('/api/review/Collection', json=body).status_code == 200
     assert '"mergeSuggestions": []' in client.get('/graph/Collection').text
     assert load_workspace(tmp_path / 'Collection.json')['overrides']['separate'] == [['Army', 'US Army']]
+
+
+def test_a_type_correction_applies_to_every_claim_and_can_be_undone(tmp_path):
+    ws = workspace(('Apollo 11', 'landed on', 'Moon'), ('Neil Armstrong', 'commanded', 'Apollo 11'))
+    for t in ws['claims']:
+        t['subject_type'] = t['object_type'] = 'technology'
+    set_correction(ws, 'retype', {'entity': 'Apollo 11', 'type': 'event'})
+    validate_workspace(ws)
+    from knowledge_graph.workspace import projected_claims
+    kinds = {(t['subject'], t['subject_type']) for t in projected_claims(ws)} | \
+            {(t['object'], t['object_type']) for t in projected_claims(ws)}
+    assert kinds == {('Apollo 11', 'event'), ('Moon', 'technology'), ('Neil Armstrong', 'technology')}
+    assert ws['claims'][0]['subject_type'] == 'technology'  # the extraction itself is untouched
+    for bad in ({'entity': 'Nobody', 'type': 'event'}, {'entity': 'Apollo 11', 'type': 'spaceship'}):
+        with pytest.raises(WorkspaceError):
+            set_correction(ws, 'retype', bad)
+    with pytest.raises(WorkspaceError):
+        validate_workspace({**ws, 'overrides': {'types': {'Apollo 11': 5}}})
+
+    save_workspace(tmp_path / 'Collection.json', ws)
+    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    page = client.get('/graph/Collection').text
+    assert '"entityTypes": ["person"' in page and '"types": {"Apollo 11": "event"}' in page
+    undo = {'revision': 1, 'action': 'retype', 'entity': 'Apollo 11', 'type': ''}
+    assert client.post('/api/review/Collection', json=undo).status_code == 200
+    assert load_workspace(tmp_path / 'Collection.json')['overrides']['types'] == {}
