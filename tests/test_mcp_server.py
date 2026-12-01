@@ -405,3 +405,37 @@ def test_the_tools_offered_follow_the_server_options(graphs, tmp_path):
     locked = names(Collections(str(graphs), CFG, read_only=True, allow_dirs=[str(tmp_path)]))
     assert "kg_suggest_merges" in locked and "kg_preview_file" in locked
     assert not {"kg_reject_claim", "kg_merge_entities", "kg_add_document", "kg_add_file"} & locked
+
+
+def test_stored_summaries_reach_agents_with_the_claims_they_cite(graphs, kg, monkeypatch):
+    from knowledge_graph import summaries
+    from knowledge_graph.summaries import store_summary, summarize
+    monkeypatch.setattr(summaries, "MIN_CLAIMS", 2)  # the fixture is tiny
+    from knowledge_graph.visualization import build_graph_data
+    from knowledge_graph.workspace import load_workspace, projected_claims
+
+    class Writer:
+        model = "fake"
+
+        def complete(self, user, system=None):
+            return "Watt refined the steam engine [1], which powered the railways [2]."
+
+    assert "summary" not in kg.get_entity("history", "steam engine")
+    path = str(graphs / "history.json")
+    workspace = load_workspace(path)
+    data = build_graph_data(projected_claims(workspace), dates_as_values=True)
+    store_summary(workspace, "entity", "steam engine", summarize(workspace, data, "entity", "steam engine", CFG, Writer()))
+    theme = data["meta"]["communities"][0]["top"][0]
+    store_summary(workspace, "theme", theme, summarize(workspace, data, "theme", theme, CFG, Writer()))
+    save_workspace(path, workspace)
+
+    entity = kg.get_entity("history", "steam engine")
+    assert entity["summary"].startswith("Watt refined the steam engine [1]") and "summary_out_of_date" not in entity
+    cited = kg.get_claim("history", entity["summary_cites"]["1"])
+    assert cited["subject"] == "James Watt" and cited["object"] == "steam engine"
+    assert "summary" not in kg.get_entity("history", "steam engine", offset=1)  # only with the first page
+    assert any(t.get("summary", "").startswith("Watt refined") for t in kg.overview("history")["themes"])
+
+    kg.reject_claim("history", entity["summary_cites"]["2"])
+    entity = kg.get_entity("history", "steam engine")
+    assert entity["summary_out_of_date"] is True and "2" not in entity["summary_cites"]

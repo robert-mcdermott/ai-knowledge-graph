@@ -63,9 +63,9 @@ Without a usable configuration file the server still starts and serves the read 
 | Tool | What it returns |
 |---|---|
 | `kg_list_collections` | Every collection with its entity, claim and document counts. |
-| `kg_get_overview` | One collection's documents, themes, most connected entities and entity types. |
+| `kg_get_overview` | One collection's documents, themes, most connected entities and entity types, with each theme's stored summary when there is one. |
 | `kg_search_entities` | Entities matching a name, alias or a few words, best match first. |
-| `kg_get_entity` | Every claim an entity is part of, with dates and the first source passage. Paged. |
+| `kg_get_entity` | Every claim an entity is part of, with dates and the first source passage, and the entity's stored summary with the claim ids it cites. Paged. |
 | `kg_search_claims` | The claims most relevant to a question in plain words, with source passages. |
 | `kg_find_path` | The shortest chain of entities between two entities, and the claims linking each step. |
 | `kg_get_claim` | One claim with every supporting passage: document, page, character offsets, full text. |

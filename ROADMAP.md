@@ -109,7 +109,9 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 
 - [ ] Publish to PyPI so `uvx --from ai-knowledge-graph graph-serve` works; add a Docker image (set aside for now)
 - [x] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
-- [ ] Cited, model-written summaries per entity and per community, stored in the workspace
+- [x] Cited, model-written summaries per entity and per community, stored in the workspace and
+      marked out of date when their claims change
+- [ ] Offer "summarize all" in the browser, and summaries of a document
 - [x] Obsidian vault export (one note per entity with wikilinks and source passages)
 - [x] Ingest a web page by URL (static pages; a page drawn by JavaScript is refused with a reason)
 - [x] Make inference trustworthy: check each model-proposed claim against the passages about its
@@ -121,6 +123,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
       at extraction time
 - [ ] Recompute inference only for the part of the graph a document change touched
 - [ ] Structured output (`json_schema`) where the endpoint supports it, to cut malformed chunks
+      (the Ollama cloud models tried here ignore the schema, so it needs an endpoint that honours it to test)
 
 ## Phase 3: scale and health
 
@@ -132,7 +135,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] A small annotated evaluation corpus to compare models, prompts and profiles on claim
       accuracy and citation support
 - [ ] Optional entailment check that scores whether a cited passage supports its claim
-- [ ] Keep a server restart from losing jobs and pending previews
+- [x] Keep a server restart from losing jobs and pending previews
 
 ## Housekeeping
 

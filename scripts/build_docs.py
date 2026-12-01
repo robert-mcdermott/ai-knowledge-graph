@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from jinja2 import Environment, FileSystemLoader  # noqa: E402
 
 from knowledge_graph.main import load_graph_meta, load_triples_from_json  # noqa: E402
+from knowledge_graph.summaries import current_summaries  # noqa: E402
 from knowledge_graph.visualization import TEMPLATE_DIR, build_graph_data, render_html, source_texts  # noqa: E402
 from knowledge_graph.workspace import load_workspace  # noqa: E402
 
@@ -51,7 +52,9 @@ def build(samples_dir=None, docs_dir=None, model=None):
             models.append(meta["model"])
         graph_data = build_graph_data(triples, community_names=meta.get("community_names"), dates_as_values=True)
         graph_data["meta"]["workspaceTitle"] = title  # heading of the page's "A place to start" panel
-        graph_data["meta"]["sourceTexts"] = source_texts(load_workspace(json_path))  # for the source reader
+        workspace = load_workspace(json_path)
+        graph_data["meta"]["sourceTexts"] = source_texts(workspace)  # for the source reader
+        graph_data["meta"]["summaries"] = current_summaries(workspace, graph_data)  # written with --summarize
         page_path = os.path.join(pages_dir, f"{stem}.html")
         with open(page_path, "w", encoding="utf-8") as f:
             f.write(render_html(graph_data, library_dir=vendor_dir, page_dir=pages_dir))

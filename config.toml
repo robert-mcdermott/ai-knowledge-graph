@@ -57,6 +57,9 @@ apply_transitive = false     # Rule: A -p-> B -p-> C  =>  A -p-> C, only for tra
 #use_llm_for_entity_matching = true  # ask the model to pick entities when name matching finds none
 #history_turns = 3       # previous Q&A pairs kept for follow-up questions
 
+[summaries]              # Only used when summaries are asked for (generate-graph --summarize)
+#max_themes = 12         # the largest themes that get a summary, one model request each
+
 [visualization]
 name_communities = true  # Ask the LLM for a short name per community (one call); shown in the Communities panel
 show_inferred = true     # Whether inferred (dashed) relationships are visible when the page opens

@@ -3818,10 +3818,11 @@
   },
   {
     "subject": "Clinton Engineer Works",
-    "predicate": "was selected in",
+    "predicate": "was selected",
     "object": "September 1942",
-    "subject_type": "place",
+    "subject_type": "organization",
     "object_type": "date",
+    "time": "September 1942",
     "evidence": [
       {
         "id": "passage_e166f178bc972d5acb62",
@@ -3836,10 +3837,16 @@
     ],
     "source": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
     "evidence_status": "source-linked",
-    "chunk": 3,
+    "chunk": 4,
     "document_id": "doc_0859dc7c98552e2a39ba",
     "document": "02-organization.txt",
-    "id": "claim_d49ef1798546cf1d7f53",
+    "origins": [
+      {
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt"
+      }
+    ],
+    "id": "claim_d5709abf21b32af46eec",
     "rejected": false
   },
   {
@@ -3976,33 +3983,6 @@
     "document_id": "doc_0859dc7c98552e2a39ba",
     "document": "02-organization.txt",
     "id": "claim_8239776191043706e6dc",
-    "rejected": false
-  },
-  {
-    "subject": "Clinton Engineer Works",
-    "predicate": "was selected",
-    "object": "September 1942",
-    "subject_type": "organization",
-    "object_type": "date",
-    "time": "September 1942",
-    "evidence": [
-      {
-        "id": "passage_e166f178bc972d5acb62",
-        "text": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
-        "start": 2317,
-        "end": 2434,
-        "page": 1,
-        "document_id": "doc_0859dc7c98552e2a39ba",
-        "document": "02-organization.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
-    "evidence_status": "source-linked",
-    "chunk": 4,
-    "document_id": "doc_0859dc7c98552e2a39ba",
-    "document": "02-organization.txt",
-    "id": "claim_d5709abf21b32af46eec",
     "rejected": false
   },
   {
@@ -18905,6 +18885,7 @@
     "object": "15 August 1947",
     "subject_type": "organization",
     "object_type": "date",
+    "time": "15 August 1947",
     "evidence": [
       {
         "id": "passage_24db39f00d5fffb391f1",
@@ -18919,13 +18900,19 @@
     ],
     "source": "The Manhattan Engineer District was formally abolished on 15 August 1947.",
     "evidence_status": "source-linked",
-    "chunk": 19,
+    "chunk": 20,
     "document_id": "doc_86bdf38612ed4e006e34",
     "document": "08-aftermath.txt",
     "subject_aliases": [
       "Manhattan Engineer District"
     ],
-    "id": "claim_5bd7f0bc3e807884f726",
+    "origins": [
+      {
+        "document_id": "doc_86bdf38612ed4e006e34",
+        "document": "08-aftermath.txt"
+      }
+    ],
+    "id": "claim_2c91c6c10e82e3c5a2d6",
     "rejected": false
   },
   {
@@ -18992,36 +18979,6 @@
       "Leslie Groves"
     ],
     "id": "claim_7e6b6551b9e688346654",
-    "rejected": false
-  },
-  {
-    "subject": "Manhattan Project",
-    "predicate": "was formally abolished",
-    "object": "15 August 1947",
-    "subject_type": "organization",
-    "object_type": "date",
-    "time": "15 August 1947",
-    "evidence": [
-      {
-        "id": "passage_24db39f00d5fffb391f1",
-        "text": "The Manhattan Engineer District was formally abolished on 15 August 1947.",
-        "start": 2264,
-        "end": 2337,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The Manhattan Engineer District was formally abolished on 15 August 1947.",
-    "evidence_status": "source-linked",
-    "chunk": 20,
-    "document_id": "doc_86bdf38612ed4e006e34",
-    "document": "08-aftermath.txt",
-    "subject_aliases": [
-      "Manhattan Engineer District"
-    ],
-    "id": "claim_a2cca771056381e69333",
     "rejected": false
   },
   {

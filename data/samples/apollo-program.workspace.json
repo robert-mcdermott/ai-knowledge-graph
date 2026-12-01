@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "apollo-program",
-  "revision": 1,
+  "revision": 3,
   "documents": [
     {
       "id": "doc_f385e273c3fba1054952",
@@ -4397,5 +4397,357 @@
       "elapsed_seconds": 145.57
     }
   ],
-  "updated": "2026-12-01T15:25:22.723978+00:00"
+  "updated": "2026-12-01T21:17:34.865963+00:00",
+  "summaries": {
+    "themes": {
+      "Apollo program": {
+        "text": "The Apollo program was a United States human spaceflight program conceived by NASA in 1960 as a follow-on to Project Mercury [1][2][3]. It landed the first people on the Moon [4], a goal fixed on 25 May 1961 [5][6]. The program cost about 25.4 billion dollars, employed 400,000 people at its peak, and used the Saturn V rocket [7][8][9]. NASA chose lunar orbit rendezvous as the mission mode in 1962, which was advocated by Langley Research Center engineer John Houbolt [10][11][12]. Apollo depended on docking, rendezvous, and spacewalks, all of which were tested by Project Gemini between 1965 and 1966 [13][14][15][16][17][18][19]. Apollo flights were directed from Mission Control at the Johnson Space Center in Houston [20][21][22].",
+        "cites": {
+          "1": "claim_6c47c3d76156ca7b4e21",
+          "2": "claim_87ad36d8c51c2180e379",
+          "3": "claim_baba64ed38ab681263bd",
+          "4": "claim_1408ea12fce9aea355da",
+          "5": "claim_2395ed5ba812b22c69e8",
+          "6": "claim_054875b68578ebe5c348",
+          "7": "claim_1bf8de41f392ab9dbc23",
+          "8": "claim_f01435f925dff4141d09",
+          "9": "claim_1befe1c969964f266ab4",
+          "10": "claim_59ddf9fce06fda47ab39",
+          "11": "claim_b24358bf4b26095c103e",
+          "12": "claim_d98a46916f0a77830380",
+          "13": "claim_1a235c592129c6385afa",
+          "14": "claim_528ef70b3038ce39dad3",
+          "15": "claim_d1b49ef51f391586cb9d",
+          "16": "claim_28ddda8ea22ff6bec8a8",
+          "17": "claim_3b1f68c8709525738e33",
+          "18": "claim_44dc472337a8e7d18173",
+          "19": "claim_4bdb0e55386d724fe257",
+          "20": "claim_a267304bbc77e0b748d9",
+          "21": "claim_d1014dfa82f45d14165c",
+          "22": "claim_d0a64e347fa3498dadb7"
+        },
+        "basis": "basis_0f982443f3965cb9244e",
+        "claims": 23,
+        "label": "Apollo program management",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:56+00:00"
+      },
+      "command module fire": {
+        "text": "On 27 January 1967, a fire occurred in the command module of Apollo 1 during a launch rehearsal, killing astronauts Gus Grissom, Ed White, and Roger Chaffee [1][2][3][4][5][6]. An investigation into the Apollo 1 fire led to the use of fireproof materials, a redesigned hatch, and a cabin atmosphere that was no longer pure oxygen at launch [7][8][9][10]. In October 1968, Wally Schirra commanded Apollo 7, which was the first crewed flight and tested the command module in Earth orbit [11][12][13][14]. The command module was designed to remain in lunar orbit while a lunar module descended to the surface [15], and Apollo 10 flew a full dress rehearsal in lunar orbit in May 1969 [16][17].",
+        "cites": {
+          "1": "claim_3de145fc644edad89584",
+          "2": "claim_7d5f7910d29a57dfb822",
+          "3": "claim_39d6747dda5dcc3674ae",
+          "4": "claim_6f5310ca5397f3d61045",
+          "5": "claim_c0ec93719107a069c3f9",
+          "6": "claim_e4179f39d4a9cec18d60",
+          "7": "claim_138c5ba69ee28123392c",
+          "8": "claim_c8f3d33f3f1ab4fc637c",
+          "9": "claim_d8af98b2c18e41320b7a",
+          "10": "claim_7c22e9d12a7c9d8c1794",
+          "11": "claim_a484f044c7dd3d1ac49f",
+          "12": "claim_6400775cb7769f0c2044",
+          "13": "claim_d9440384ba96a63a845d",
+          "14": "claim_bfed33264d4620548a4b",
+          "15": "claim_7023f9eaf21ea3ea79d0",
+          "16": "claim_7171d74e3ffd32da6d4d",
+          "17": "claim_c207972c096e8a1d87c4"
+        },
+        "basis": "basis_504015db5faa9e514ed5",
+        "claims": 17,
+        "label": "Apollo command module",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:56+00:00"
+      },
+      "Earth orbit": {
+        "text": "In December 1968, Frank Borman, Jim Lovell, and William Anders were among the first humans to leave Earth orbit and see the far side of the Moon [1][2][3][4][5][6][7][8][9], during which Anders took the photograph known as Earthrise [10]. Grumman built the lunar module on Long Island [11][12], a craft designed to descend to the lunar surface [13] and which was tested in Earth orbit by Apollo 9 [14][15]. Later, the Apollo 13 crew used the lunar module Aquarius as a lifeboat [16], and flight director Gene Kranz and the Mission Control team improvised procedures that brought the astronauts home safely [17][18][19][20].",
+        "cites": {
+          "1": "claim_bc9ad0b9b04e6daf5894",
+          "2": "claim_d0ec37f48c1b82f97033",
+          "3": "claim_12147e19f1acedefae1d",
+          "4": "claim_6dd6f225912224ca3674",
+          "5": "claim_7d50076f594cc23fdbd1",
+          "6": "claim_32a1115479b97e16361f",
+          "7": "claim_6a8af922a0176eac2088",
+          "8": "claim_6d5650ec6e8ea6776c21",
+          "9": "claim_679ec8cb0f8aa79393ff",
+          "10": "claim_9540e53b42e1d5b30d8b",
+          "11": "claim_c59fa71a5e9aa94a0736",
+          "12": "claim_ed0114f0cde1b7dd1a1c",
+          "13": "claim_859c1a3fe15a8e51c0ce",
+          "14": "claim_968b74887bf5f69b8f26",
+          "15": "claim_c3610ddd1d5077da81b6",
+          "16": "claim_42e5203dc142acb1a8bf",
+          "17": "claim_1454a13c027936430619",
+          "18": "claim_be0c83da8c3ed3b48ec3",
+          "19": "claim_b3f24023c28998cef387",
+          "20": "claim_8286da97611c4c2b2c15"
+        },
+        "basis": "basis_6e743f680b881083c757",
+        "claims": 20,
+        "label": "Apollo crewed flights",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:57+00:00"
+      },
+      "Moon": {
+        "text": "In December 1968, Apollo 8 flew around the Moon, carrying Frank Borman, Jim Lovell, and William Anders [1][2][3][4][5]. On 16 July 1969, Apollo 11 carried Neil Armstrong, Buzz Aldrin, and Michael Collins, with the lunar module Eagle later landing in the Sea of Tranquility on 20 July [6][7][8][9]. Flown by Armstrong and Aldrin, the Eagle enabled Armstrong to become the first person to walk on the Moon, followed by Aldrin [10][11][12][13]. Together, they spent two and a half hours outside, collected 21.5 kilograms of lunar samples, and deployed a laser reflector and a seismometer, while Collins orbited in the command module Columbia [14][15][16][17][18][19][20][21][22]. In total, twelve astronauts walked on the Moon across six landings and brought back 382 kilograms of lunar rock and soil [23][24][25].",
+        "cites": {
+          "1": "claim_55aaef23e570f29ffeb7",
+          "2": "claim_f4831f31ca34475a3bd8",
+          "3": "claim_84e3b3402149219ebf5e",
+          "4": "claim_b0ed21e52d47f95eb8e6",
+          "5": "claim_9f913b6eeac2718915a8",
+          "6": "claim_374b9eec04a40c0c613b",
+          "7": "claim_9f8d24c8724a567588ee",
+          "8": "claim_220fad37f52b0866b8c6",
+          "9": "claim_7b7f38933a1f801a5186",
+          "10": "claim_98079f75cf9a4bb1452a",
+          "11": "claim_343860c5d60d65e7e2c1",
+          "12": "claim_226eb12302518520d155",
+          "13": "claim_4397400aac1935b05ef1",
+          "14": "claim_0bf0108d1ba920067659",
+          "15": "claim_fe790dbc03797d589cfc",
+          "16": "claim_4a5f5772d87d7c44022b",
+          "17": "claim_abe154fda36ad77aac62",
+          "18": "claim_d801a0859f55168728b0",
+          "19": "claim_7936369f309d4988afa5",
+          "20": "claim_7fc3e7651c42259ce6b5",
+          "21": "claim_e6b8e126f6af62609f14",
+          "22": "claim_fbcca4ce08192773e5a0",
+          "23": "claim_d1d7c810c94f96f81ac1",
+          "24": "claim_4085cf7d2c00c7c7b729",
+          "25": "claim_9fc21e1e0af2e2a4600f"
+        },
+        "basis": "basis_a673e438f505c21cffe8",
+        "claims": 25,
+        "label": "Apollo Moon landings",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:58+00:00"
+      },
+      "John F. Kennedy": {
+        "text": "Yuri Gagarin of the Soviet Union became the first human in space, while Alan Shepard made the first American suborbital flight [1][2][3]. On 25 May 1961, John F. Kennedy told Congress that the nation should commit to landing a man on the Moon and returning him safely to Earth [4][5]. In 1971, Alan Shepard commanded Apollo 14, which reached the Fra Mauro highlands [6][7]. Apollo hardware launched the Skylab space station in 1973 and flew the Apollo-Soyuz Test Project with the Soviet Union in 1975 [8][9][10]. This project was the first international crewed space mission [11].",
+        "cites": {
+          "1": "claim_7f01436ea53209a909fe",
+          "2": "claim_3d81972c2d398f11d1bd",
+          "3": "claim_5310433107d29bb1dc17",
+          "4": "claim_f467c5bb1c409fbd7f69",
+          "5": "claim_a8f56e27c2bc16ccacdb",
+          "6": "claim_3e8d1bd17d7a73c8e9dc",
+          "7": "claim_761787e26b2ba2eb6425",
+          "8": "claim_bae4cae04cdcac13f06f",
+          "9": "claim_dde884c30f5c3cf4f7d4",
+          "10": "claim_6ede9828b24117d10cb7",
+          "11": "claim_f0251da8397331f21837"
+        },
+        "basis": "basis_219495881e5c9a0f5685",
+        "claims": 11,
+        "label": "Apollo era spaceflight",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:58+00:00"
+      },
+      "Saturn V": {
+        "text": "The Saturn V was developed at the Marshall Space Flight Center in Huntsville, Alabama, under the leadership of Wernher von Braun [1][2][3][4]. It featured F-1 engines that were built by Rocketdyne [5][6]. This rocket, which remains the most powerful rocket successfully flown until the 2020s, would launch a lunar module and a command and service module [7][8][9]. The command and service module was built by North American Aviation [10].",
+        "cites": {
+          "1": "claim_423632f0e33aa24367ec",
+          "2": "claim_7cdcbd15c215856425ef",
+          "3": "claim_d9e5a06065911bf8b585",
+          "4": "claim_9f8f108c8e27c9832331",
+          "5": "claim_747ba79a72634cf66a89",
+          "6": "claim_04957924dbf5aaf06dcf",
+          "7": "claim_8f2854572d929d1e5d4a",
+          "8": "claim_c51bcac637c9b5e5dd33",
+          "9": "claim_917831de20314cb07f4b",
+          "10": "claim_9606e995f91a1e0562da"
+        },
+        "basis": "basis_6963c489b518bce3e059",
+        "claims": 10,
+        "label": "Saturn V development",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:16:59+00:00"
+      },
+      "Apollo 13": {
+        "text": "Launched in April 1970, Apollo 13 carried Jim Lovell, Jack Swigert, and Fred Haise [1][2][3]. An oxygen tank exploded in the service module of the spacecraft [4]. Consequently, Apollo 13 was aborted after this oxygen tank explosion [5].",
+        "cites": {
+          "1": "claim_28659eb5205094079c80",
+          "2": "claim_5894538bd35ffe56276c",
+          "3": "claim_0c645f48fa1fb0d99196",
+          "4": "claim_0c8c4bcf0a5f6e7fe902",
+          "5": "claim_900aab8b694105c04f96"
+        },
+        "basis": "basis_bf5fbde51a09ce524bf4",
+        "claims": 5,
+        "label": "Apollo 13 accident",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:00+00:00"
+      },
+      "Lunar Roving Vehicle": {
+        "text": "Apollo 15 introduced the Lunar Roving Vehicle [1], which was built by Boeing [2]. This vehicle enabled David Scott and James Irwin to explore the Hadley Rille region [3][4]. Consequently, David Scott and James Irwin explored the Hadley Rille region [5][6].",
+        "cites": {
+          "1": "claim_9fe454e2e3884a61c02e",
+          "2": "claim_6e17998e609eea8d28b0",
+          "3": "claim_b63787b40f746ec6a9ec",
+          "4": "claim_ee8b609468394c64e1d8",
+          "5": "claim_5c6f6827d2099cf2e154",
+          "6": "claim_da7cbef17d227f53c058"
+        },
+        "basis": "basis_c65a3b3a3ef0ab6db4e8",
+        "claims": 6,
+        "label": "Apollo 15 lunar exploration",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:00+00:00"
+      },
+      "Taurus-Littrow valley": {
+        "text": "Apollo 17 was the final lunar landing and launched in December 1972 [1]. Commander Gene Cernan [2] and geologist Harrison Schmitt spent three days in the Taurus-Littrow valley [3][4], while Ronald Evans orbited above [5]. Schmitt was the only professional scientist to walk on the Moon [6]. Cernan was the last person to leave the lunar surface [7].",
+        "cites": {
+          "1": "claim_28d353d612908296b860",
+          "2": "claim_fc14e81a9382ff93054b",
+          "3": "claim_2811e8f3d6ae67a830d1",
+          "4": "claim_b668e4e1669c525c2961",
+          "5": "claim_328ee3eef1d69b79db50",
+          "6": "claim_f9620cebaef7ccecdb74",
+          "7": "claim_f03d6b19b86e2d59e899"
+        },
+        "basis": "basis_c87849431d205439dba4",
+        "claims": 8,
+        "label": "Apollo 17 geology",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:01+00:00"
+      },
+      "parts of Surveyor 3": {
+        "text": "Apollo 12 landed near the Surveyor 3 probe in November 1969 [1]. Pete Conrad and Alan Bean retrieved parts of Surveyor 3 for study [2][3].",
+        "cites": {
+          "1": "claim_4e7ea8a67d2df003b9b1",
+          "2": "claim_24817a69ed52b84fc566",
+          "3": "claim_f81294b9efc64732784e"
+        },
+        "basis": "basis_08840259d0905f98a74a",
+        "claims": 3,
+        "label": "Apollo 12 Surveyor retrieval",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:02+00:00"
+      },
+      "Launch Complex 39": {
+        "text": "Apollo launches took place from Launch Complex 39 [1]. Launch Complex 39 is located at the Kennedy Space Center [2]. The Kennedy Space Center is in Florida [3].",
+        "cites": {
+          "1": "claim_1143dc877bd811879925",
+          "2": "claim_ed5e77c4717365a40bbb",
+          "3": "claim_1cab7192d5561c5e5c28"
+        },
+        "basis": "basis_33fe53241110db74b655",
+        "claims": 3,
+        "label": "Apollo launch facilities",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:02+00:00"
+      }
+    },
+    "entities": {
+      "Apollo program": {
+        "text": "The Apollo program was a United States human spaceflight program that landed the first people on the Moon [1][2]. Conceived by NASA in 1960 as a follow-on to Project Mercury [3][4], the program had a goal fixed on 25 May 1961 to land on the Moon [5][6]. It depended on rendezvous, docking, and spacewalks [7][8][9], and suffered its worst setback in a command module fire [10]. The program employed 400,000 people at its peak, cost about 25.4 billion dollars, and had the Saturn V rocket [11][12][13].",
+        "cites": {
+          "1": "claim_87ad36d8c51c2180e379",
+          "2": "claim_1408ea12fce9aea355da",
+          "3": "claim_6c47c3d76156ca7b4e21",
+          "4": "claim_baba64ed38ab681263bd",
+          "5": "claim_054875b68578ebe5c348",
+          "6": "claim_2395ed5ba812b22c69e8",
+          "7": "claim_1a235c592129c6385afa",
+          "8": "claim_d1b49ef51f391586cb9d",
+          "9": "claim_528ef70b3038ce39dad3",
+          "10": "claim_868ec9c8b6d00010c6db",
+          "11": "claim_1bf8de41f392ab9dbc23",
+          "12": "claim_f01435f925dff4141d09",
+          "13": "claim_1befe1c969964f266ab4"
+        },
+        "basis": "basis_877985340825a6ce254a",
+        "claims": 13,
+        "label": "Apollo program",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:32+00:00"
+      },
+      "Moon": {
+        "text": "The Apollo program landed the first people on the Moon [1], having had the goal to land there [2]. President John F. Kennedy urged the landing of a man on the Moon [3]. In December 1968, Apollo 8 flew and carried a crew around the Moon [4][5]. Twelve astronauts walked on the Moon [6], including Neil Armstrong, who was the first person to do so [7], and Harrison Schmitt, the only professional scientist to walk on the Moon [8].",
+        "cites": {
+          "1": "claim_1408ea12fce9aea355da",
+          "2": "claim_2395ed5ba812b22c69e8",
+          "3": "claim_a8f56e27c2bc16ccacdb",
+          "4": "claim_55aaef23e570f29ffeb7",
+          "5": "claim_f4831f31ca34475a3bd8",
+          "6": "claim_d1d7c810c94f96f81ac1",
+          "7": "claim_98079f75cf9a4bb1452a",
+          "8": "claim_f9620cebaef7ccecdb74"
+        },
+        "basis": "basis_c08b5d65e2973b663284",
+        "claims": 8,
+        "label": "Moon",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:32+00:00"
+      },
+      "Apollo 11": {
+        "text": "Apollo 11 launched on 16 July 1969 [1][2][3]. It carried Neil Armstrong [1], Buzz Aldrin [2], and Michael Collins [3].",
+        "cites": {
+          "1": "claim_374b9eec04a40c0c613b",
+          "2": "claim_9f8d24c8724a567588ee",
+          "3": "claim_220fad37f52b0866b8c6"
+        },
+        "basis": "basis_0256b847664852fbf375",
+        "claims": 3,
+        "label": "Apollo 11",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:33+00:00"
+      },
+      "Neil Armstrong": {
+        "text": "Neil Armstrong was carried by Apollo 11 [1] and flew the lunar module Eagle [2]. He became the first person to walk on the Moon, followed by Buzz Aldrin [3][4]. While spending two and a half hours outside, he collected 21.5 kilograms of lunar samples and deployed a laser reflector and a seismometer [5][6][7][8].",
+        "cites": {
+          "1": "claim_374b9eec04a40c0c613b",
+          "2": "claim_226eb12302518520d155",
+          "3": "claim_98079f75cf9a4bb1452a",
+          "4": "claim_343860c5d60d65e7e2c1",
+          "5": "claim_d801a0859f55168728b0",
+          "6": "claim_0bf0108d1ba920067659",
+          "7": "claim_4a5f5772d87d7c44022b",
+          "8": "claim_abe154fda36ad77aac62"
+        },
+        "basis": "basis_594be90a1be10b800d11",
+        "claims": 8,
+        "label": "Neil Armstrong",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:33+00:00"
+      },
+      "Saturn V": {
+        "text": "The Saturn V was a rocket of the Apollo program that remains the most powerful rocket successfully flown until the 2020s [1][2]. It was developed at the Marshall Space Flight Center under Wernher von Braun, who led its development, and it featured F-1 engines [3][4][5][6]. This rocket would launch a lunar module and a command and service module [7][8].",
+        "cites": {
+          "1": "claim_1befe1c969964f266ab4",
+          "2": "claim_c51bcac637c9b5e5dd33",
+          "3": "claim_423632f0e33aa24367ec",
+          "4": "claim_7cdcbd15c215856425ef",
+          "5": "claim_d9e5a06065911bf8b585",
+          "6": "claim_747ba79a72634cf66a89",
+          "7": "claim_8f2854572d929d1e5d4a",
+          "8": "claim_917831de20314cb07f4b"
+        },
+        "basis": "basis_bc018027084c29509bc9",
+        "claims": 8,
+        "label": "Saturn V",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:34+00:00"
+      },
+      "command module fire": {
+        "text": "The Apollo program suffered its worst setback on 27 January 1967 due to a command module fire [1]. This fire occurred in the command module during a launch rehearsal on Apollo 1 [2][3][4]. The event killed astronauts Gus Grissom, Ed White, and Roger Chaffee [5][6][7].",
+        "cites": {
+          "1": "claim_868ec9c8b6d00010c6db",
+          "2": "claim_3de145fc644edad89584",
+          "3": "claim_39d6747dda5dcc3674ae",
+          "4": "claim_7d5f7910d29a57dfb822",
+          "5": "claim_c0ec93719107a069c3f9",
+          "6": "claim_6f5310ca5397f3d61045",
+          "7": "claim_e4179f39d4a9cec18d60"
+        },
+        "basis": "basis_3005bd9cf9ce83ed8687",
+        "claims": 7,
+        "label": "command module fire",
+        "model": "gemma4:31b-cloud",
+        "written": "2026-12-01T21:17:34+00:00"
+      }
+    }
+  }
 }

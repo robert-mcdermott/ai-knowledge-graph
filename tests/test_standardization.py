@@ -221,3 +221,20 @@ def test_a_naming_claim_is_dropped_when_its_name_is_merged_away(monkeypatch):
     # The code name lives on as an alias; the sentence that only introduced it is gone.
     assert claims == {("Los Alamos National Laboratory", "opened in", "1943"), ("Los Alamos National Laboratory", "is in", "New Mexico")}
     assert next(t for t in out if t["predicate"] == "opened in")["subject_aliases"] == ["Project Y"]
+
+
+def test_a_preposition_before_a_date_does_not_make_a_second_claim():
+    from knowledge_graph.entity_standardization import merge_reworded_claims
+    passage = {"id": "p1", "text": "The district was formally abolished on 15 August 1947."}
+    merged = merge_reworded_claims([
+        {"subject": "district", "predicate": "was formally abolished on", "object": "15 August 1947", "evidence": [passage]},
+        {"subject": "district", "predicate": "was formally abolished", "object": "15 August 1947", "time": "15 August 1947", "evidence": [passage]},
+        {"subject": "district", "predicate": "was abolished by", "object": "1947"},          # "by" changes the meaning
+        {"subject": "district", "predicate": "was abolished", "object": "1947"},
+        {"subject": "crew", "predicate": "trained at", "object": "Apollo 11"},               # not a date
+        {"subject": "crew", "predicate": "trained", "object": "Apollo 11"},
+    ])
+    assert [(t["predicate"], t["object"]) for t in merged] == [
+        ("was formally abolished on", "15 August 1947"), ("was abolished by", "1947"), ("was abolished", "1947"),
+        ("trained at", "Apollo 11"), ("trained", "Apollo 11")]
+    assert merged[0]["time"] == "15 August 1947"

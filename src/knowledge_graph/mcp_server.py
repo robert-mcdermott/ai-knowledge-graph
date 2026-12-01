@@ -36,6 +36,7 @@ from knowledge_graph.main import (
 from knowledge_graph.query import GraphIndex, match_entities, passage_search, retrieve_subgraph, shortest_path
 from knowledge_graph.server import _SAFE_NAME, GraphStore
 from knowledge_graph.suggestions import suggest_merges
+from knowledge_graph.summaries import current_summaries
 from knowledge_graph.visualization import build_graph_data, entity_types
 from knowledge_graph.workspace import (
     WorkspaceError,
@@ -93,6 +94,7 @@ class _Loaded:
             for side in ("subject", "object"):
                 self.aliases[t[side]].update(t.get(side + "_aliases", []))
         self._graph = None
+        self._summaries = None
         self._path = path
 
     @property
@@ -209,6 +211,21 @@ class Collections:
             entry["aliases"] = sorted(loaded.aliases[name])
         return entry
 
+    def _summary(self, loaded, kind, key):
+        """The stored summary of a theme or entity, as fields to add to a tool result (empty when there is none)."""
+        if loaded._summaries is None:
+            stored = loaded.workspace.get("summaries") or {}
+            loaded._summaries = current_summaries(
+                loaded.workspace, self.store.graph_data_for(loaded._path, loaded.triples), loaded.triples
+            ) if stored.get("themes") or stored.get("entities") else {"themes": {}, "entities": {}}
+        record = loaded._summaries["themes" if kind == "theme" else "entities"].get(key)
+        if not record:
+            return {}
+        out = {"summary": record["text"], "summary_cites": record["cites"]}
+        if record["stale"]:
+            out["summary_out_of_date"] = True
+        return out
+
     # ------------------------------------------------------------- read tools
     def list_collections(self):
         graphs = self.store.list_graphs()
@@ -220,7 +237,8 @@ class Collections:
     def overview(self, collection):
         loaded = self._load(collection)
         meta = loaded.graph["meta"]
-        themes = [{"name": c.get("name") or f"Community {c['id'] + 1}", "entities": c["size"], "central": c["top"][:5]}
+        themes = [dict({"name": c.get("name") or f"Community {c['id'] + 1}", "entities": c["size"], "central": c["top"][:5]},
+                       **self._summary(loaded, "theme", (c["top"] or [""])[0]))
                   for c in sorted(meta["communities"], key=lambda c: -c["size"])]
         documents = [d["name"] for d in loaded.workspace.get("documents", [])] or [d for d in meta["documents"] if d]
         return {"collection": collection, "entities": meta["stats"]["nodes"],
@@ -274,6 +292,8 @@ class Collections:
         theme = loaded.theme_of(name)
         if theme:
             out["theme"] = theme
+        if not offset:
+            out.update(self._summary(loaded, "entity", name))
         out["has_more"] = offset + len(page) < len(claims)
         if out["has_more"]:
             out["next_offset"] = offset + len(page)
@@ -523,7 +543,9 @@ def create_server(collections: Collections):
     @server.tool(annotations=read("Collection overview"))
     def kg_get_overview(collection: Collection) -> dict[str, Any]:
         """Summarize one collection: its documents, themes (communities of related entities), most
-        connected entities, and entity types. Use it to see what a collection covers before searching."""
+        connected entities, and entity types. Use it to see what a collection covers before searching.
+        A theme may carry a stored `summary`: model-written sentences whose [n] marks are claim ids in
+        `summary_cites` (open one with kg_get_claim). `summary_out_of_date` means the claims changed since."""
         return call(collections.overview, collection)
 
     @server.tool(annotations=read("Search entities"))

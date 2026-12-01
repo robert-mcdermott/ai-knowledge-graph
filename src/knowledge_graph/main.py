@@ -562,6 +562,39 @@ def carry_community_names(previous, communities):
     return names
 
 
+def add_theme_summaries(json_path, html_path, workspace, graph_data, config, library_dir=None):
+    """Write the missing or out-of-date theme summaries of a rendered collection, then save and render it again.
+
+    One model request per theme, for at most ``[summaries].max_themes`` of the largest themes.
+    Returns how many summaries were written; nothing is saved when that is zero.
+    """
+    from knowledge_graph.summaries import summarize_themes
+    limit = int(config.get("summaries", {}).get("max_themes", 12))
+    written = summarize_themes(workspace, graph_data, config, limit=limit,
+                               progress=lambda label: print(f"  Summarized the theme: {label}"))
+    if written:
+        save_workspace(json_path, workspace)
+        names = {c["id"]: c["name"] for c in graph_data["meta"]["communities"] if c.get("name")}
+        render_knowledge_graph(projected_claims(workspace), html_path, config=config, community_names=names or None,
+                               library_dir=library_dir, workspace=workspace)
+    print(f"Wrote {written} theme {'summary' if written == 1 else 'summaries'}"
+          + ("" if written else " (the stored ones are current)"))
+    return written
+
+
+def summarize_collection(json_path, config, library_dir=None):
+    """Summarize the themes of an existing collection without reading any document again."""
+    workspace = load_workspace(json_path)
+    html_path = os.path.splitext(json_path)[0] + ".html"
+    names = load_graph_meta(json_path).get("community_names") or None
+    _, graph_data = render_knowledge_graph(projected_claims(workspace), html_path, config=config, community_names=names,
+                                           community_namer=None if names else make_community_namer(config),
+                                           library_dir=library_dir, workspace=workspace)
+    if not names:
+        save_graph_meta(json_path, graph_data, config)
+    return add_theme_summaries(json_path, html_path, workspace, graph_data, config, library_dir)
+
+
 def get_unique_entities(triples):
     """
     Get the set of unique entities from the triples.
@@ -639,6 +672,9 @@ def main():
     parser.add_argument("--preview-update", action="store_true", help="Show document changes without LLM calls or writes")
     parser.add_argument("--profile", choices=("general", "research", "organizations"), help="Extraction profile")
     parser.add_argument("--strict-evidence", action="store_true", help="Fail a chunk if a claim omits source passage references")
+    parser.add_argument("--summarize", action="store_true",
+                        help="Write a short cited summary of each theme (one model request per theme). With --collection "
+                             "and no documents, summarizes the collection as it is")
     parser.add_argument("--check", action="store_true", help="Check the configured model with a tiny request")
     parser.add_argument("--preview", action="store_true", help="Extract only a short sample of the first document")
     args = parser.parse_args()
@@ -703,6 +739,14 @@ def main():
         return
 
     # For normal processing, input file is required
+    if args.collection and args.summarize and not (args.input or args.url or args.remove_document):
+        if args.no_cache:
+            config.setdefault("llm", {})["cache_dir"] = None
+        try:
+            summarize_collection(args.collection, config, args.library_path)
+        except (WorkspaceError, OSError, ValueError, LLMError) as e:
+            parser.exit(1, f"Could not summarize: {e}\n")
+        return
     if not args.input and not args.url and not (args.collection and args.remove_document):
         print("Error: --input or --url is required unless --test or --from-json is used")
         parser.print_help()
@@ -767,8 +811,9 @@ def main():
                                                   result, run=run.snapshot())
             workspace["inferred"] = [t for t in result if t.get("inferred")]
             if previous_workspace:
-                for key in ("overrides", "views", "revision", "title"):
-                    workspace[key] = copy.deepcopy(previous_workspace.get(key, workspace[key]))
+                for key in ("overrides", "views", "revision", "title", "summaries"):
+                    if key in previous_workspace:
+                        workspace[key] = copy.deepcopy(previous_workspace[key])
                 result = projected_claims(workspace)
 
     except LLMError as e:
@@ -791,6 +836,11 @@ def main():
             print(f"Saved community names to {meta_path_for(json_output)}")
         for path in export_graph(result, args.output, [f for f in export_formats if f != "json"], graph_data):
             print(f"Exported {path}")
+        if args.summarize:
+            try:
+                add_theme_summaries(json_output, args.output, workspace, graph_data, config, args.library_path)
+            except LLMError as e:
+                print(f"Summaries were not written: {e}")
         print("\nRun: " + json.dumps(run.snapshot(), ensure_ascii=False))
         print("\nKnowledge Graph Statistics:")
         print(f"Nodes: {stats['nodes']}")
