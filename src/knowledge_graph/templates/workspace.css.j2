@@ -27,6 +27,8 @@ body[data-theme=dark] { --accent:#a89bff; --accent-fg:#17132b; --bg:#10121d; --p
 .evidence-link { font-size:10px; color:var(--accent); background:transparent; border:0; cursor:pointer; padding:3px 0; text-decoration:underline; }
 .pair-name { font-size:13px; font-weight:600; text-align:left; }
 .suggestion p { margin:0 0 2px; }
+.suggestion.current { outline:2px solid var(--accent); outline-offset:-1px; }
+#corrections-list kbd { border:1px solid var(--panel-border); border-radius:4px; padding:0 4px; }
 .count-badge { display:inline-block; margin-left:6px; min-width:16px; padding:0 5px; border-radius:9px; font-size:10px; line-height:16px; background:var(--accent); color:var(--panel); }
 .btn.on .count-badge { background:var(--panel); color:var(--accent); }
 .compact-row { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; align-items:center; }

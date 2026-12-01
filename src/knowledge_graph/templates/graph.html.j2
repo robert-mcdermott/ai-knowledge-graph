@@ -92,12 +92,15 @@ main { position: relative; flex: 1; min-height: 0; }
 #type-key button { border: 0; background: none; color: var(--muted); font-size: 11px; padding: 2px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
 #type-key button:hover { color: var(--fg); background: var(--panel); }
 #type-key button.off { opacity: .4; text-decoration: line-through; }
-#timeline { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 14; display: flex; align-items: center; gap: 10px;
+#timeline { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 14; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
             width: min(680px, calc(100% - 140px)); padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 12px;
             background: var(--panel); box-shadow: var(--shadow); font-size: 12px; }
 #timeline input[type=range] { flex: 1; min-width: 80px; accent-color: var(--accent); }
-#timeline output { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; min-width: 150px; text-align: right; }
+#timeline output { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; min-width: 150px; text-align: right; white-space: nowrap; }
 #timeline label { color: var(--muted); white-space: nowrap; }
+#timeline-news { flex-basis: 100%; margin: 0; color: var(--muted); line-height: 1.45; max-height: 4.4em; overflow: hidden; }
+#timeline-news:empty { display: none; }
+#timeline-news b { color: var(--fg); font-weight: 600; }
 #timeline .close { border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
 #zoom { position: absolute; left: 12px; bottom: 12px; z-index: 15; display: flex; flex-direction: column; border: 1px solid var(--panel-border);
         border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
@@ -194,6 +197,7 @@ footer a { color: inherit; text-decoration: none; }
     <output id="timeline-label" for="timeline-year"></output>
     <label title="Also show relationships that have no year; they are on screen at every point in time"><input type="checkbox" id="timeline-undated"> with undated</label>
     <button class="close" id="timeline-close" title="Close the timeline" aria-label="Close the timeline">×</button>
+    <p id="timeline-news" aria-live="polite"></p>
   </div>
   <div id="type-key" aria-label="Entity types"></div>
   <div id="zoom" role="group" aria-label="Zoom">
@@ -249,6 +253,7 @@ footer a { color: inherit; text-decoration: none; }
       <tr><td><kbd>i</kbd></td><td>Toggle inferred edges</td><td><kbd>p</kbd></td><td>Toggle physics</td></tr>
       <tr><td><kbd>s</kbd></td><td>Statistics</td><td><kbd>d</kbd></td><td>Toggle dark mode</td></tr>
       <tr><td><kbd>a</kbd></td><td>Ask the graph (when served)</td><td><kbd>t</kbd></td><td>Timeline (when claims are dated)</td></tr>
+      <tr><td><kbd>r</kbd></td><td>Review (when served)</td><td><kbd>m</kbd> <kbd>k</kbd> <kbd>n</kbd></td><td>In Review: merge, keep separate, next pair</td></tr>
     </table>
     <p style="color: var(--muted); font-size: 12px; margin: 10px 0 0 0;">Click a node to highlight its neighbourhood and see its relationships. Double-click to zoom to it. Use "Path to another node" in the details panel to trace how two entities connect. Drag the canvas to pan, scroll to zoom.</p>
   </div>
@@ -593,7 +598,7 @@ const KG = {{ data_json }};
     relations.forEach(r => { if ((!state.inferred && r.inferred) || hiddenNodes.has(r.from) || hiddenNodes.has(r.to) ||
       (state.document && r.document!==state.document && !evidenceFor(r).some(e=>e.document===state.document) && !(r.triple.origins||[]).some(o=>o.document===state.document)) ||
       (state.predicate && r.label!==state.predicate) ||
-      (state.untilYear != null && (r.year != null ? r.year > state.untilYear : !state.undated))) hiddenRel.add(r.id); });
+      (state.untilYear != null && (r.year != null ? afterTimeline(r) : !state.undated))) hiddenRel.add(r.id); });
     if(state.document||state.predicate||!state.inferred||state.untilYear!=null){
       const connected=new Set(relations.filter(relVisible).flatMap(r=>[r.from,r.to]));
       nodeUpdates.forEach(n=>{if(!connected.has(n.id)){n.hidden=true;hiddenNodes.add(n.id);}});nodes.update(nodeUpdates);
@@ -826,6 +831,7 @@ const KG = {{ data_json }};
   // ---------- keyboard ----------
   document.addEventListener('keydown', e => {
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (reviewKey(e.key)) { e.preventDefault(); return; }
     switch (e.key) {
       case '/': e.preventDefault(); $('search').focus(); $('search').select(); break;
       case 'Escape': clearSelection(); ['legend', 'stats', 'physics', 'help', 'chat', 'discover', 'stories', 'evidence-panel', 'review-panel', 'sources-panel', 'tour-caption', 'reader'].forEach(id => $(id).classList.add('hidden')); document.body.classList.remove('chat-open'); break;
@@ -840,6 +846,7 @@ const KG = {{ data_json }};
       case '?': togglePanel('help'); break;
       case 'a': toggleChat(); break;
       case 't': if (!$('btn-timeline').classList.contains('hidden')) toggleTimeline(); break;
+      case 'r': if ($('btn-review').offsetParent) togglePanel('review-panel'); break;
     }
   });
 })();

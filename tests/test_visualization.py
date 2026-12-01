@@ -158,6 +158,20 @@ def test_claim_years_are_read_from_the_ways_dates_are_written():
     assert {k: claim_year(k) for k in cases} == cases
 
 
+def test_months_and_days_are_read_from_a_claims_date_for_the_earliest_year_only():
+    from knowledge_graph.visualization import claim_date, claim_when
+    cases = {"6 August 1945": (1945, 8, 6), "November 7, 1867": (1867, 11, 7), "1867-11-07": (1867, 11, 7),
+             "2 de enero de 1492": (1492, 1, 2), "July 1895": (1895, 7, None), "by July 1945": (1945, 7, None),
+             "between July and August 1945": (1945, 7, None), "6 and 9 August 1945": (1945, 8, 6),
+             "1 May 1945 to 2 June 1945": (1945, 5, 1), "spring of 1945": (1945, 3, None), "late 1944 and early 1945": (1944, 10, None),
+             # The month belongs to the later year, so the start has none.
+             "1939 to August 1945": (1939, None, None), "1965–1966": (1965, None, None), "late 18th century": (1700, None, None),
+             "24 July": None, "during the war": None, None: None}
+    assert {k: claim_date(k) for k in cases} == cases
+    assert claim_when("1945") == 1945.0 and claim_when("July 1945") == 1945.5 and claim_when("24 July") is None
+    assert claim_when("6 August 1945") < claim_when("9 August 1945") < claim_when("September 1945")
+
+
 def test_dated_relationships_carry_a_year_and_the_page_gets_a_timeline_span():
     triples = [{"subject": "a", "predicate": "met", "object": "b", "time": "1894"},
                {"subject": "a", "predicate": "married", "object": "b", "time": "July 1895"},
@@ -165,7 +179,8 @@ def test_dated_relationships_carry_a_year_and_the_page_gets_a_timeline_span():
                {"subject": "c", "predicate": "wrote", "object": "d", "time": "during the war"}]
     data = build_graph_data(triples)
     assert [e.get("year") for e in data["edges"]] == [1894, 1895, None, None]
-    assert data["meta"]["timeline"] == {"first": 1894, "last": 1895, "dated": 2}
+    assert [(e.get("when"), e.get("month")) for e in data["edges"]] == [(1894.0, None), (1895.5, 7), (None, None), (None, None)]
+    assert data["meta"]["timeline"] == {"first": 1894, "last": 1895, "dated": 2, "months": 1}
     assert build_graph_data(triples[2:])["meta"]["timeline"] == {"dated": 0}
 
 
