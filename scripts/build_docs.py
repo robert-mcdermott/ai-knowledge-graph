@@ -3,7 +3,8 @@
 
     python scripts/build_docs.py            # writes docs/index.html, docs/samples/*.html, docs/vendor/
 
-No LLM is needed: community names come from the *.meta.json sidecars written by generate-graph.
+No LLM is needed: community names and the model name come from the *.meta.json sidecars written
+by generate-graph, and each claim's source passages are already stored with the sample graphs.
 """
 from __future__ import annotations
 
@@ -28,14 +29,15 @@ SAMPLES = [
 ]
 
 
-def build(samples_dir=None, docs_dir=None, model="deepseek-v4.1-flash"):
+def build(samples_dir=None, docs_dir=None, model=None):
+    """Write the gallery; ``model`` overrides the model name recorded in the sample sidecars."""
     samples_dir = samples_dir or os.path.join(ROOT, "data", "samples")
     docs_dir = docs_dir or os.path.join(ROOT, "docs")
     pages_dir = os.path.join(docs_dir, "samples")
     vendor_dir = os.path.join(docs_dir, "vendor")
     os.makedirs(pages_dir, exist_ok=True)
 
-    cards = []
+    cards, models = [], []
     for stem, title, domain in SAMPLES:
         json_path = os.path.join(samples_dir, f"{stem}.json")
         if not os.path.exists(json_path):
@@ -43,7 +45,10 @@ def build(samples_dir=None, docs_dir=None, model="deepseek-v4.1-flash"):
             continue
         triples = load_triples_from_json(json_path)
         meta = load_graph_meta(json_path)
+        if meta.get("model") and meta["model"] not in models:
+            models.append(meta["model"])
         graph_data = build_graph_data(triples, community_names=meta.get("community_names"))
+        graph_data["meta"]["workspaceTitle"] = title  # heading of the page's "A place to start" panel
         page_path = os.path.join(pages_dir, f"{stem}.html")
         with open(page_path, "w", encoding="utf-8") as f:
             f.write(render_html(graph_data, library_dir=vendor_dir, page_dir=pages_dir))
@@ -55,7 +60,7 @@ def build(samples_dir=None, docs_dir=None, model="deepseek-v4.1-flash"):
         print(f"wrote {os.path.relpath(page_path, ROOT)}  ({stats['nodes']} nodes, {stats['edges']} relationships)")
 
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=True)
-    index = env.get_template("landing.html.j2").render(graphs=cards, model=model)
+    index = env.get_template("landing.html.j2").render(graphs=cards, model=model or ", ".join(models) or "an LLM")
     with open(os.path.join(docs_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(index)
     print(f"wrote {os.path.relpath(os.path.join(docs_dir, 'index.html'), ROOT)}  ({len(cards)} examples)")

@@ -1,158 +1,128 @@
 {
   "community_names": {
-    "0": "First Industrial Revolution",
-    "1": "Electrification and computing industries",
-    "2": "Internet and blockchain economy",
-    "3": "Third Industrial Revolution",
-    "4": "Fourth Industrial Revolution",
-    "5": "British factory reform",
-    "6": "Textile factory industrialization",
-    "7": "AI and quantum computing",
-    "8": "Capitalism and social theory",
-    "9": "Global communication technologies",
-    "10": "Second Industrial Revolution",
-    "11": "Mobile communications revolution",
-    "12": "Autonomous vehicle infrastructure",
-    "13": "Fordist mass production",
-    "14": "Global technology governance"
+    "0": "Fourth Industrial Revolution Ethics",
+    "1": "First Industrial Revolution Urbanization",
+    "2": "Computing and Hardware Pioneers",
+    "3": "Modern AI and Quantum Computing",
+    "4": "Steel and Communication Infrastructure",
+    "5": "Political Economy and Capitalism",
+    "6": "Digital and Information Age",
+    "7": "Internet and Mobile Connectivity",
+    "8": "Evolution of Transportation Logistics",
+    "9": "Labor Reform and Factory Acts",
+    "10": "Agricultural Mechanization",
+    "11": "Robotic Manufacturing Efficiency"
   },
   "communities": [
     {
       "id": 0,
-      "name": "First Industrial Revolution",
+      "name": "Fourth Industrial Revolution Ethics",
       "top": [
-        "industrial revolution",
-        "steam engine",
-        "raw material production"
+        "Fourth Industrial Revolution",
+        "Technological Governance",
+        "Biotechnology advancements"
       ]
     },
     {
       "id": 1,
-      "name": "Electrification and computing industries",
+      "name": "First Industrial Revolution Urbanization",
       "top": [
-        "industries",
-        "modern computing devices",
-        "electrification"
+        "Manufacturing",
+        "Railways",
+        "trade"
       ]
     },
     {
       "id": 2,
-      "name": "Internet and blockchain economy",
+      "name": "Computing and Hardware Pioneers",
       "top": [
-        "internet",
-        "blockchain",
-        "e-commerce"
+        "Computing",
+        "Blockchain technology",
+        "Steve Jobs"
       ]
     },
     {
       "id": 3,
-      "name": "Third Industrial Revolution",
+      "name": "Modern AI and Quantum Computing",
       "top": [
-        "third industrial revolution",
-        "automation",
-        "personal computing"
+        "Artificial Intelligence",
+        "Quantum computing",
+        "Google"
       ]
     },
     {
       "id": 4,
-      "name": "Fourth Industrial Revolution",
+      "name": "Steel and Communication Infrastructure",
       "top": [
-        "fourth industrial revolution",
-        "crispr-cas9",
-        "biotechnology"
+        "e-commerce",
+        "Second Industrial Revolution",
+        "Bessemer Process"
       ]
     },
     {
       "id": 5,
-      "name": "British factory reform",
+      "name": "Political Economy and Capitalism",
       "top": [
-        "factory acts",
-        "railway",
-        "robert owen"
+        "Industrial Revolution",
+        "The Communist Manifesto",
+        "capitalism"
       ]
     },
     {
       "id": 6,
-      "name": "Textile factory industrialization",
+      "name": "Digital and Information Age",
       "top": [
-        "industrial cities",
-        "production",
-        "spinning jenny"
+        "Third Industrial Revolution",
+        "successive industrial revolutions",
+        "Electrification"
       ]
     },
     {
       "id": 7,
-      "name": "AI and quantum computing",
+      "name": "Internet and Mobile Connectivity",
       "top": [
-        "artificial intelligence",
-        "quantum computing",
-        "google"
+        "Internet",
+        "cellular technologies",
+        "Apple"
       ]
     },
     {
       "id": 8,
-      "name": "Capitalism and social theory",
+      "name": "Evolution of Transportation Logistics",
       "top": [
-        "socioeconomic shifts",
-        "adam smith",
-        "interplay"
+        "Autonomous vehicles",
+        "Transportation",
+        "Steam-powered locomotives"
       ]
     },
     {
       "id": 9,
-      "name": "Global communication technologies",
+      "name": "Labor Reform and Factory Acts",
       "top": [
-        "human interactions",
-        "global communications",
-        "technology"
+        "Labor Conditions",
+        "Britain's Factory Acts",
+        "Robert Owen"
       ]
     },
     {
       "id": 10,
-      "name": "Second Industrial Revolution",
+      "name": "Agricultural Mechanization",
       "top": [
-        "second industrial revolution",
-        "steel production",
-        "bessemer process"
+        "more efficient food and raw material production",
+        "cotton gin",
+        "mechanical reaper"
       ]
     },
     {
       "id": 11,
-      "name": "Mobile communications revolution",
+      "name": "Robotic Manufacturing Efficiency",
       "top": [
-        "cellular technologies",
-        "mobile communications",
-        "communications"
-      ]
-    },
-    {
-      "id": 12,
-      "name": "Autonomous vehicle infrastructure",
-      "top": [
-        "autonomous vehicles",
-        "infrastructure",
-        "infrastructure projects"
-      ]
-    },
-    {
-      "id": 13,
-      "name": "Fordist mass production",
-      "top": [
-        "assembly line",
-        "mass-production methods",
-        "consumer markets"
-      ]
-    },
-    {
-      "id": 14,
-      "name": "Global technology governance",
-      "top": [
-        "technological progress",
-        "institution",
-        "governments"
+        "robotic assembly lines",
+        "Toyota",
+        "efficiency"
       ]
     }
   ],
-  "generated": "2026-09-12 13:07",
-  "model": "deepseek-v4.1-flash:cloud"
+  "generated": "2026-11-30 21:11",
+  "model": "gemma4:31b-cloud"
 }

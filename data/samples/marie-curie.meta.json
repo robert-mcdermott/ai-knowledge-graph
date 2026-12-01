@@ -1,108 +1,68 @@
 {
   "community_names": {
-    "0": "Curie education and colleagues",
-    "1": "Curie family Nobel chemistry",
-    "2": "Radium institutes and Paris",
-    "3": "Pierre Curie family biography",
-    "4": "Early radioactivity research",
-    "5": "Radioactive Curie notebooks",
-    "6": "Curie Nobel and Solvay",
-    "7": "Curie Panthéon reburial",
-    "8": "Petites Curies wartime radiology",
-    "9": "Marie Curie timeline"
+    "0": "Marie Curie's academic career",
+    "1": "Radium and radioactivity research",
+    "2": "Joliot-Curie and artificial radioactivity",
+    "3": "Pierre Curie and burial",
+    "4": "Early physics and education",
+    "5": "Ève Curie and biography"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Curie education and colleagues",
+      "name": "Marie Curie's academic career",
       "top": [
-        "marie curie",
-        "mathematics degree",
-        "physics"
+        "Marie Curie",
+        "University of Paris",
+        "Flying University"
       ]
     },
     {
       "id": 1,
-      "name": "Curie family Nobel chemistry",
+      "name": "Radium and radioactivity research",
       "top": [
-        "radium",
-        "nobel prize in chemistry",
-        "irène joliot-curie"
+        "radioactivity",
+        "Radium",
+        "Marie Curie's laboratory notebooks"
       ]
     },
     {
       "id": 2,
-      "name": "Radium institutes and Paris",
+      "name": "Joliot-Curie and artificial radioactivity",
       "top": [
-        "paris",
-        "radium institute",
-        "radium institute in paris"
+        "Irène Joliot-Curie",
+        "Radium Institute",
+        "Frédéric Joliot-Curie"
       ]
     },
     {
       "id": 3,
-      "name": "Pierre Curie family biography",
+      "name": "Pierre Curie and burial",
       "top": [
-        "pierre curie",
-        "ève curie",
-        "1904"
+        "Pierre Curie",
+        "Panthéon",
+        "Paris"
       ]
     },
     {
       "id": 4,
-      "name": "Early radioactivity research",
+      "name": "Early physics and education",
       "top": [
-        "radiation",
-        "henri becquerel",
-        "uranium rays"
+        "Nobel Prize in Physics",
+        "Władysław Skłodowski",
+        "Uranium"
       ]
     },
     {
       "id": 5,
-      "name": "Radioactive Curie notebooks",
+      "name": "Ève Curie and biography",
       "top": [
-        "laboratory notebooks",
-        "bibliothèque nationale de france",
-        "france"
-      ]
-    },
-    {
-      "id": 6,
-      "name": "Curie Nobel and Solvay",
-      "top": [
-        "nobel prize in physics",
-        "nobel prize",
-        "albert einstein"
-      ]
-    },
-    {
-      "id": 7,
-      "name": "Curie Panthéon reburial",
-      "top": [
-        "curie",
-        "panthéon",
-        "marie curie remains"
-      ]
-    },
-    {
-      "id": 8,
-      "name": "Petites Curies wartime radiology",
-      "top": [
-        "mobile x-ray units",
-        "shrapnel",
-        "surgeons"
-      ]
-    },
-    {
-      "id": 9,
-      "name": "Marie Curie timeline",
-      "top": [
-        "1898",
-        "4 july 1934",
-        "july 1895"
+        "Ève Curie",
+        "The Curies",
+        "1904"
       ]
     }
   ],
-  "generated": "2026-09-12 13:07",
-  "model": "deepseek-v4.1-flash:cloud"
+  "generated": "2026-11-30 21:10",
+  "model": "gemma4:31b-cloud"
 }

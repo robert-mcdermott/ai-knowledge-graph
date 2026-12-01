@@ -1,118 +1,78 @@
 {
   "community_names": {
-    "0": "Origen de la Alhambra",
-    "1": "Conquista de Granada",
-    "2": "Generalife y UNESCO",
-    "3": "Palacios y patios nazaríes",
-    "4": "Arte nazarí y renacentista",
-    "5": "Washington Irving y Alhambra",
-    "6": "Sistema hidráulico nazarí",
-    "7": "Alcazaba y Torre Vela",
-    "8": "Cronología constructiva Alhambra",
-    "9": "Conservación de Torres Balbás",
-    "10": "Daños de tropas francesas"
+    "0": "Alhambra and Washington Irving",
+    "1": "Nasrid Dynasty and Art",
+    "2": "Renaissance Granada and Conquest",
+    "3": "Alhambra UNESCO World Heritage",
+    "4": "Alhambra Hydraulic Systems",
+    "5": "Comares Palace Architecture",
+    "6": "Sabika Hill and Alcazaba"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Origen de la Alhambra",
+      "name": "Alhambra and Washington Irving",
       "top": [
-        "alhambra",
-        "reino musulmán",
-        "al-hamra"
+        "Alhambra",
+        "Cuentos de la Alhambra",
+        "Washington Irving"
       ]
     },
     {
       "id": 1,
-      "name": "Conquista de Granada",
+      "name": "Nasrid Dynasty and Art",
       "top": [
-        "granada",
-        "2 de enero de 1492",
-        "boabdil"
+        "arte nazarí",
+        "Nazarí Dynasty",
+        "Boabdil"
       ]
     },
     {
       "id": 2,
-      "name": "Generalife y UNESCO",
+      "name": "Renaissance Granada and Conquest",
       "top": [
-        "generalife",
-        "acequia real",
-        "inscripción de alhambra"
-      ]
-    },
-    {
-      "id": 3,
-      "name": "Palacios y patios nazaríes",
-      "top": [
-        "palacio de comares",
-        "cúpula de madera",
-        "muhammad v"
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Arte nazarí y renacentista",
-      "top": [
-        "palacios nazaríes",
-        "cumbre de arte nazarí",
+        "Granada",
+        "Carlos V",
         "palacio renacentista"
       ]
     },
     {
-      "id": 5,
-      "name": "Washington Irving y Alhambra",
+      "id": 3,
+      "name": "Alhambra UNESCO World Heritage",
       "top": [
-        "cuentos de la alhambra",
-        "washington irving",
-        "estancia de washington irving"
+        "Alhambra and Generalife",
+        "Generalife",
+        "Patronato de la Alhambra y Generalife"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Alhambra Hydraulic Systems",
+      "top": [
+        "Hydraulic System",
+        "Patio de la Acequia",
+        "albercas"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Comares Palace Architecture",
+      "top": [
+        "El Palacio de Comares",
+        "cúpula de madera",
+        "el Patio de los Arrayanes"
       ]
     },
     {
       "id": 6,
-      "name": "Sistema hidráulico nazarí",
+      "name": "Sabika Hill and Alcazaba",
       "top": [
-        "ciudad palatina",
-        "fuente",
-        "sistema hidráulico"
-      ]
-    },
-    {
-      "id": 7,
-      "name": "Alcazaba y Torre Vela",
-      "top": [
-        "alcazaba",
-        "extremo occidental",
-        "torre de la vela"
-      ]
-    },
-    {
-      "id": 8,
-      "name": "Cronología constructiva Alhambra",
-      "top": [
-        "construcción de palacio renacentista",
-        "construcción",
-        "recinto actual"
-      ]
-    },
-    {
-      "id": 9,
-      "name": "Conservación de Torres Balbás",
-      "top": [
-        "leopoldo torres balbás",
-        "criterios científicos",
-        "arquitecto"
-      ]
-    },
-    {
-      "id": 10,
-      "name": "Daños de tropas francesas",
-      "top": [
-        "torres",
-        "tropas francesas",
-        "1812"
+        "colina de la Sabika",
+        "Alcazaba",
+        "el extremo occidental de la colina"
       ]
     }
   ],
-  "generated": "2026-09-12 13:07",
-  "model": "deepseek-v4.1-flash:cloud"
+  "generated": "2026-11-30 21:11",
+  "model": "gemma4:31b-cloud"
 }

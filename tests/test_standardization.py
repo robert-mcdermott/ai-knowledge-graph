@@ -13,7 +13,17 @@ def test_case_and_stopword_variants_are_merged():
     triples = [T("The Steam Engine", "powered", "mills"), T("steam engine", "invented by", "watt"),
                T("Steam engine", "spread to", "europe")]
     out = standardize_entities(triples, {"standardization": {}})
-    assert names(out) & {"The Steam Engine", "steam engine", "Steam engine"} == {"steam engine"}
+    # One spelling survives: the stop-word variant is dropped and a capitalized form wins the tie.
+    assert names(out) & {"The Steam Engine", "steam engine", "Steam engine"} == {"Steam engine"}
+
+
+def test_original_casing_is_kept_and_the_most_used_spelling_wins():
+    triples = [T("NASA", "launched", "Apollo 11"), T("nasa", "built", "Saturn V"), T("NASA", "trained", "astronauts"),
+               T("Apollo 11", "landed on", "the Moon")]
+    out = standardize_entities(triples, {"standardization": {}})
+    assert {"NASA", "Apollo 11", "Saturn V", "astronauts"} <= names(out)
+    assert "nasa" not in names(out)
+    assert all("subject_aliases" not in t for t in out)  # a casing change is not an alias
 
 
 def test_word_subset_merging_is_off_by_default():
@@ -34,7 +44,7 @@ def test_word_subset_merging_can_be_enabled():
 def test_extra_fields_and_long_predicates_are_preserved_or_trimmed():
     triples = [dict(T("a", "one two three four", "b"), source="s1")]
     out = standardize_entities(triples, {"standardization": {}})
-    assert out[0]["predicate"] == "one two three"
+    assert out[0]["predicate"] == "one two three four"
     assert out[0]["source"] == "s1" and out[0]["chunk"] == 1
 
 

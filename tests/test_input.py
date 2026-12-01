@@ -30,10 +30,22 @@ def test_cp1252_fallback(tmp_path, caplog):
     assert "decoded as cp1252" in caplog.text
 
 
-def test_pdf_rejected_with_hint(tmp_path):
+def test_pdf_rejected_with_hint(tmp_path, monkeypatch):
+    # The hint only applies when pypdf is missing, so simulate that whether or not it is installed.
+    monkeypatch.setitem(sys.modules, "pypdf", None)
     p = tmp_path / "doc.pdf"
     p.write_bytes(b"%PDF-1.4 \x80 binary")
     with pytest.raises(InputError, match="pdftotext"):
+        read_input_text(str(p))
+
+
+def test_unreadable_pdf_reports_the_reader_error(tmp_path, monkeypatch):
+    def broken_reader(path):
+        raise ValueError("Stream has ended unexpectedly")
+    monkeypatch.setitem(sys.modules, "pypdf", types.SimpleNamespace(PdfReader=broken_reader))
+    p = tmp_path / "doc.pdf"
+    p.write_bytes(b"%PDF-1.4 \x80 binary")
+    with pytest.raises(InputError, match="Could not read PDF .*Stream has ended"):
         read_input_text(str(p))
 
 
@@ -94,7 +106,7 @@ def test_pdf_text_is_extracted_with_fake_pypdf(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "pypdf", types.SimpleNamespace(PdfReader=PdfReader))
     p = tmp_path / "doc.pdf"
     p.write_bytes(b"%PDF-1.4")
-    assert read_input_text(str(p)) == "Page one.\n\nPage two."
+    assert read_input_text(str(p)) == "Page one.\f\fPage two."
     monkeypatch.setitem(sys.modules, "pypdf", types.SimpleNamespace(PdfReader=lambda path: types.SimpleNamespace(pages=[Page("")])))
     with pytest.raises(InputError, match="scanned"):
         read_input_text(str(p))
@@ -142,7 +154,7 @@ def test_process_documents_tags_triples_with_document(monkeypatch):
     out = process_documents(cfg, [("a.txt", "Alpha text here."), ("b.txt", "Beta text here.")])
     assert {(t["subject"], t["document"]) for t in out} == {("alpha", "a.txt"), ("beta", "b.txt")}
     single = process_documents(cfg, [("a.txt", "Alpha text here.")])
-    assert "document" not in single[0]  # a single document is not tagged
+    assert single[0]["document"] == "a.txt"  # provenance is kept even for one document
 
 
 def test_graph_meta_sidecar_round_trip(tmp_path):
@@ -157,4 +169,5 @@ def test_graph_meta_sidecar_round_trip(tmp_path):
     assert load_graph_meta(str(tmp_path / "missing.json")) == {}
     (tmp_path / "bad.meta.json").write_text("{not json")
     assert load_graph_meta(str(tmp_path / "bad.json")) == {}
-    assert save_graph_meta(json_path, {"meta": {"communities": [{"id": 0, "top": []}]}}) is None  # nothing to store
+    save_graph_meta(json_path, {"meta": {"communities": [{"id": 0, "top": []}]}})
+    assert load_graph_meta(json_path)["community_names"] == {}  # stale names are cleared

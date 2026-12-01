@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Knowledge Graph – examples</title>
+<script>/* Same setting as the explorer's Dark/Light button; the configured theme applies until someone chooses. */
+(function(){var t='{{ theme | default("light") }}';try{t=localStorage.getItem('kg-theme')||t}catch(_){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();</script>
 <style>
 :root { --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --panel: #f6f8fa; --border: #d0d7de; --accent: #0969da; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --panel: #161b22; --border: #30363d; --accent: #388bfd; } }
+:root { color-scheme: light; }
+html[data-theme=dark] { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --panel: #161b22; --border: #30363d; --accent: #388bfd; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 main { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
 h1 { font-size: 28px; margin: 0 0 6px; }
@@ -23,14 +26,16 @@ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: v
 code { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 13px; }
 a { color: var(--accent); }
 footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.top button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; }
 </style>
 </head>
 <body>
 <main>
-  <h1>AI Knowledge Graph</h1>
+  <div class="top"><h1>AI Knowledge Graph</h1><button id="theme" title="Switch between light and dark">Dark</button></div>
   <p class="lead">Interactive knowledge graphs extracted from plain text by an LLM. Each example below was generated from a short document with
-    <code>generate-graph</code>; click one to explore it: search, click a node for its relationships and source sentences, trace paths, filter by
-    community or entity type.</p>
+    <code>generate-graph</code>; click one to explore it: pick a theme to start from, click a node for its relationships, open the source passage behind
+    a claim, trace paths, and filter by community or entity type.</p>
   <div class="grid">
   {% for g in graphs %}
     <a class="card" href="{{ g.href }}">
@@ -44,8 +49,11 @@ footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
   <h2>How these were made</h2>
   <p class="how">Texts and graphs live in <code>data/samples/</code> of the repository. Extraction, entity standardization, relationship inference and
     community naming ran with <code>{{ model }}</code>; the pages were rendered with <code>generate-graph --from-json</code>. Solid lines are relationships
-    stated in the text (hover for the sentence); dashed lines were inferred and are labelled with their method.</p>
+    extracted from the text, each linked to the passage it came from; dashed lines were inferred and are labelled with their method.
+    A linked passage shows where a claim came from; it does not prove the claim.</p>
   <footer><a href="https://github.com/robert-mcdermott/ai-knowledge-graph">robert-mcdermott/ai-knowledge-graph</a> on GitHub · Apache 2.0</footer>
 </main>
+<script>(function(){var b=document.getElementById('theme'),root=document.documentElement;function show(){b.textContent=root.dataset.theme==='dark'?'Light':'Dark'}
+b.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kg-theme',root.dataset.theme)}catch(_){}show()};show()})();</script>
 </body>
 </html>

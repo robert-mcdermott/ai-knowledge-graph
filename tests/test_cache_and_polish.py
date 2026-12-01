@@ -82,7 +82,7 @@ def test_show_inferred_option_reaches_the_page(tmp_path):
     html2 = out.read_text(encoding="utf-8")
     data2 = json.loads(re.search(r"const KG = (\{.*?\});\n</script>", html2, re.DOTALL).group(1).replace("<\\/", "</"))
     assert data2["meta"]["theme"] == "dark" and data2["meta"]["edgeLabels"] == "none"
-    assert "localStorage" not in html2
+    assert "kg-theme" in html2  # explicit user theme choice now persists
     assert 'id="path-target"' in html and "function findPath" in html
     assert build_graph_data(SAMPLE_TRIPLES)["meta"]["showInferred"] is True
 
@@ -94,6 +94,10 @@ def test_display_name_title_cases_lowercase_names_only():
     assert display_name("mid-20th century") == "Mid-20th Century"
     assert display_name("self-driving cars") == "Self-Driving Cars"
     assert display_name("IBM") == "IBM" and display_name("Digital Revolution") == "Digital Revolution"
+    # Mixed-case names keep their spelling and only gain a leading capital, except brand-style names.
+    assert display_name("first Solvay Conference") == "First Solvay Conference"
+    assert display_name("mobile X-ray units") == "Mobile X-ray units"
+    assert display_name("iPhone") == "iPhone" and display_name("1965 and 1966") == "1965 and 1966"
     assert display_name("") == ""
 
 

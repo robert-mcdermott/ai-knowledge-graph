@@ -1,0 +1,114 @@
+# Roadmap
+
+Where the project is going after 0.9. Each item is a checkbox so this file can be worked through
+in order; tick items off as they land and move them to [CHANGELOG.md](CHANGELOG.md) at release.
+
+The constraints that shaped earlier releases still hold: a small Python core, any
+OpenAI-compatible model, collections stored as local files, and a portable offline HTML page.
+
+## Where things stand (0.9)
+
+Shipped: evidence-linked extraction, persistent collections with change previews, reversible
+corrections, saved views and offline stories, extraction profiles, `graph-chat`, `graph-serve`,
+and a five-sample gallery regenerated with source passages and dates.
+
+Known gaps, in rough order of how much they limit people:
+
+- **Collections do not resolve entities across documents.** Automatic standardization is off for
+  collections, so "Marie Curie" in one file and "Mme Curie" in another stay separate until
+  someone merges them by hand.
+- **Large graphs are hard to read.** A 900-node graph renders as one dense cluster; nothing
+  collapses or summarizes communities.
+- **Chat retrieval is keyword-based.** It matches names, aliases and passage terms. Paraphrased
+  questions can miss, and "overview" questions are detected by a fixed phrase list.
+- **Inference is recomputed from scratch** whenever a document in a collection changes.
+- **A linked passage is not a verified claim.** Extraction checks that the cited passage exists,
+  not that it supports the claim.
+- **The explorer's script and styles are dense.** `explorer.js.j2`, `workspace.css.j2`, and the
+  library and job templates are written as long single lines.
+
+## Phase 1: three signature features
+
+### 1. MCP server (`graph-mcp`)
+
+Let Claude and other agents use a collection as a knowledge source.
+
+- [ ] `graph-mcp` entry point behind an `[mcp]` extra, serving one graphs directory over stdio
+- [ ] Read tools: list collections, search entities, neighbours, shortest path, claims with their
+      source passages (reuse the pure functions in `query.py`)
+- [ ] Write tool: add a document to a collection, returning the same change preview the browser shows
+- [ ] Setup snippet for Claude Code and Claude Desktop in the README
+- [ ] Tests against a fake model and the sample collections
+
+### 2. Timeline and source reader
+
+Most claims in the new samples carry a date (57 of 98 for Marie Curie). Use them.
+
+- [ ] Normalize `time` values ("July 1895", "before 1894", "1965 and 1966") to sortable ranges,
+      keeping the original text
+- [ ] Time slider in the explorer that shows the graph as of a date, with play/pause
+- [ ] Source reader: the full document with each claim's passage highlighted, using the stored
+      character offsets; clicking a passage selects its claims in the graph
+- [ ] Both work in the offline HTML page
+
+### 3. Merge suggestions
+
+Close the cross-document gap without giving up reversible, reviewed merges.
+
+- [ ] Candidate pairs from name similarity, shared neighbours and aliases
+- [ ] Optional embeddings from the configured endpoint's `/v1/embeddings`, stored in a sidecar,
+      used for candidates when available
+- [ ] Review queue in the browser: accept, reject, or "keep separate", with keyboard shortcuts
+- [ ] "Keep separate" decisions stored so a pair is not suggested again
+- [ ] Reuse the embeddings for semantic entity search and chat retrieval
+
+## Phase 2: reach and depth
+
+- [ ] Publish to PyPI so `uvx --from ai-knowledge-graph graph-serve` works; add a Docker image
+- [ ] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
+- [ ] Cited, model-written summaries per entity and per community, stored in the workspace
+- [ ] Obsidian vault export (one note per entity with wikilinks and source passages)
+- [ ] Ingest a web page by URL
+- [ ] Carry the entity names seen so far into each chunk's prompt, so naming stays consistent
+      at extraction time
+- [ ] Recompute inference only for the part of the graph a document change touched
+- [ ] Structured output (`json_schema`) where the endpoint supports it, to cut malformed chunks
+
+## Phase 3: scale and health
+
+- [ ] Collapse communities into expandable super-nodes above a node-count threshold
+- [ ] Typed data model (`Triple`, `Evidence`, `Workspace`) in place of plain dicts
+- [ ] Move the explorer script and styles into readable source files
+- [ ] Browser tests for search, path, filter, evidence, review and story export
+- [ ] A small annotated evaluation corpus to compare models, prompts and profiles on claim
+      accuracy and citation support
+- [ ] Optional entailment check that scores whether a cited passage supports its claim
+- [ ] Keep a server restart from losing jobs and pending previews
+
+## Housekeeping
+
+- [ ] Decide whether the shipped `config.toml` should keep `chunk_size = 100` and
+      `concurrency = 1` (the code defaults are 500 and 4)
+- [ ] Remove the legacy shims `generate-graph.py`, `json_to_html.py` and `requirements.txt`, or
+      note in the README that they exist for old instructions
+- [ ] Sample collections are tracked files: using `graph-serve --graphs data/samples` to reject
+      a claim or save a view edits them. Serve a copy, or make the directory read-only in the app.
+
+## Open issues and pull requests
+
+| Item | Plan |
+|---|---|
+| #24 parallel Leiden | Optional extra if someone needs it; Louvain from networkx stays the default |
+| #23 xllamacpp for valid JSON | Declined as a dependency; structured output (Phase 2) covers the need |
+| #12 graphs for code projects | Out of scope for prompts aimed at prose; answer and close |
+| #11 graph readability | Largely addressed by the 0.7 explorer; community collapsing (Phase 3) finishes it |
+| #8 API cannot be requested | Ask for details; `generate-graph --check` now reports connection errors |
+| #20 collaboration | Personal decision; no code action |
+| PR #22 web interface | Superseded by `graph-serve`; close with thanks |
+| PR #16 Gemini config example | Merge as documentation in `docs/CONFIGURATION.md` |
+
+## History
+
+The v0.7 improvement plan and the September 2026 product review that led to 0.9 were removed
+from the tree when this file replaced them. Both remain in git history:
+`git show 4b50d31:IMPROVEMENT_PLAN.md` and `git show 4b50d31:REVIEW_RECOMMENDATIONS.md`.
