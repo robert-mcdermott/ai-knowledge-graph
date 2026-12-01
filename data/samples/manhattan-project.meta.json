@@ -1,46 +1,53 @@
 {
   "community_names": {
-    "0": "Hanford plutonium production",
-    "1": "Uranium-235 enrichment",
-    "2": "Atomic espionage",
-    "3": "Top policy oversight",
-    "4": "Postwar nuclear policy",
-    "5": "Atomic bomb advocacy",
-    "6": "Smyth Report and legislation",
-    "7": "Nuclear fission research",
-    "8": "Implosion bomb designs",
-    "9": "Groves and site selection",
-    "10": "Early graphite reactors",
+    "0": "Atomic espionage network",
+    "1": "Hanford plutonium production",
+    "2": "Uranium enrichment plants",
+    "3": "Early nuclear reactors",
+    "4": "US atomic bomb leadership",
+    "5": "Fission research and MAUD",
+    "6": "Metallurgical Laboratory scientists",
+    "7": "Oppenheimer and nuclear policy",
+    "8": "Manhattan Project governance",
+    "9": "Groves and project sites",
+    "10": "Plutonium implosion bombs",
     "11": "Uranium ore procurement",
-    "12": "Neutron physics research",
-    "13": "Hiroshima bombing mission",
-    "14": "Cold War nuclear production",
-    "15": "Oak Ridge site acquisition",
-    "16": "British atomic programme",
-    "17": "Los Alamos project office",
-    "18": "Explosive lens design",
-    "19": "Weapon physics divisions",
-    "20": "Hibakusha medical studies",
-    "21": "Hydroelectric power supply",
-    "22": "Detonator development",
-    "23": "Soviet atomic project",
-    "24": "K-25 enrichment building",
-    "25": "Segregated Oak Ridge housing",
-    "26": "Department of Energy history",
-    "27": "Congressional project knowledge",
+    "12": "Hiroshima bombing mission",
+    "13": "Oak Ridge operations",
+    "14": "Early atomic research",
+    "15": "Clinton Works and AEC",
+    "16": "Berkeley electromagnetic separation",
+    "17": "Bikini Atoll tests",
+    "18": "Los Alamos weapon divisions",
+    "19": "Hydroelectric power supply",
+    "20": "K-25 gaseous diffusion building",
+    "21": "Soviet atomic project",
+    "22": "Exploding-bridgewire detonators",
+    "23": "Black worker segregation",
+    "24": "Civilian atomic energy control",
+    "25": "Official US history",
+    "26": "1954 security decision",
+    "27": "Wanapum traditional lands",
     "28": "Japanese nuclear effort",
-    "29": "Gaseous diffusion barriers",
-    "30": "Atomic bombing casualties",
-    "31": "Civilian atomic control",
-    "32": "Early Anglo-American cooperation",
-    "33": "Los Alamos surveillance",
-    "34": "Official government history",
-    "35": "Scientist advocacy groups",
-    "36": "Wanapum traditional lands"
+    "29": "Early Anglo-American cooperation",
+    "30": "Gaseous diffusion barriers",
+    "31": "Hidden microphones surveillance",
+    "32": "Federation of American Scientists",
+    "33": "Hiroshima and Nagasaki casualties",
+    "34": "Manhattan Project public debate"
   },
   "communities": [
     {
       "id": 0,
+      "name": "Atomic espionage network",
+      "top": [
+        "United States",
+        "Los Alamos",
+        "Niels Bohr"
+      ]
+    },
+    {
+      "id": 1,
       "name": "Hanford plutonium production",
       "top": [
         "Plutonium",
@@ -49,8 +56,8 @@
       ]
     },
     {
-      "id": 1,
-      "name": "Uranium-235 enrichment",
+      "id": 2,
+      "name": "Uranium enrichment plants",
       "top": [
         "uranium",
         "uranium-235",
@@ -58,80 +65,8 @@
       ]
     },
     {
-      "id": 2,
-      "name": "Atomic espionage",
-      "top": [
-        "United States",
-        "Los Alamos",
-        "Niels Bohr"
-      ]
-    },
-    {
       "id": 3,
-      "name": "Top policy oversight",
-      "top": [
-        "Harry S. Truman",
-        "Franklin D. Roosevelt",
-        "James B. Conant"
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Postwar nuclear policy",
-      "top": [
-        "J. Robert Oppenheimer",
-        "Los Alamos laboratory",
-        "hydrogen bomb"
-      ]
-    },
-    {
-      "id": 5,
-      "name": "Atomic bomb advocacy",
-      "top": [
-        "bomb",
-        "Leo Szilard",
-        "atomic bomb"
-      ]
-    },
-    {
-      "id": 6,
-      "name": "Smyth Report and legislation",
-      "top": [
-        "Manhattan Project",
-        "Manhattan Project's combination",
-        "Quebec Agreement"
-      ]
-    },
-    {
-      "id": 7,
-      "name": "Nuclear fission research",
-      "top": [
-        "Otto Frisch",
-        "fission",
-        "Germany"
-      ]
-    },
-    {
-      "id": 8,
-      "name": "Implosion bomb designs",
-      "top": [
-        "Fat Man",
-        "Gadget",
-        "Nagasaki"
-      ]
-    },
-    {
-      "id": 9,
-      "name": "Groves and site selection",
-      "top": [
-        "Leslie R. Groves",
-        "Alsos Mission",
-        "Columbia River"
-      ]
-    },
-    {
-      "id": 10,
-      "name": "Early graphite reactors",
+      "name": "Early nuclear reactors",
       "top": [
         "Chicago Pile-1",
         "X-10 Graphite Reactor",
@@ -139,25 +74,79 @@
       ]
     },
     {
+      "id": 4,
+      "name": "US atomic bomb leadership",
+      "top": [
+        "Harry S. Truman",
+        "Franklin D. Roosevelt",
+        "James B. Conant"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Fission research and MAUD",
+      "top": [
+        "bomb",
+        "Otto Frisch",
+        "fission"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Metallurgical Laboratory scientists",
+      "top": [
+        "Enrico Fermi",
+        "Leo Szilard",
+        "Metallurgical Laboratory"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Oppenheimer and nuclear policy",
+      "top": [
+        "J. Robert Oppenheimer",
+        "Los Alamos laboratory",
+        "hydrogen bomb"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Manhattan Project governance",
+      "top": [
+        "Manhattan Project",
+        "Manhattan Project's combination",
+        "Quebec Agreement"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Groves and project sites",
+      "top": [
+        "Leslie R. Groves",
+        "Army",
+        "Los Alamos Ranch School"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Plutonium implosion bombs",
+      "top": [
+        "Fat Man",
+        "implosion",
+        "Gadget"
+      ]
+    },
+    {
       "id": 11,
       "name": "Uranium ore procurement",
       "top": [
+        "Alsos Mission",
         "uranium ore",
-        "ore",
-        "Canada"
+        "ore"
       ]
     },
     {
       "id": 12,
-      "name": "Neutron physics research",
-      "top": [
-        "Enrico Fermi",
-        "Columbia University",
-        "xenon-135"
-      ]
-    },
-    {
-      "id": 13,
       "name": "Hiroshima bombing mission",
       "top": [
         "Hiroshima",
@@ -166,8 +155,8 @@
       ]
     },
     {
-      "id": 14,
-      "name": "Cold War nuclear production",
+      "id": 13,
+      "name": "Oak Ridge operations",
       "top": [
         "Oak Ridge",
         "large areas of contaminated land",
@@ -175,8 +164,17 @@
       ]
     },
     {
+      "id": 14,
+      "name": "Early atomic research",
+      "top": [
+        "research",
+        "Einstein–Szilard letter",
+        "Eger Murphree"
+      ]
+    },
+    {
       "id": 15,
-      "name": "Oak Ridge site acquisition",
+      "name": "Clinton Works and AEC",
       "top": [
         "Clinton Engineer Works",
         "Atomic Energy Act",
@@ -185,34 +183,25 @@
     },
     {
       "id": 16,
-      "name": "British atomic programme",
+      "name": "Berkeley electromagnetic separation",
       "top": [
-        "Britain",
-        "Combined Development Trust",
-        "American officials"
+        "Ernest Lawrence",
+        "Mark Oliphant",
+        "Berkeley"
       ]
     },
     {
       "id": 17,
-      "name": "Los Alamos project office",
+      "name": "Bikini Atoll tests",
       "top": [
-        "Army",
-        "Los Alamos Ranch School",
-        "Santa Fe"
+        "Operation Crossroads",
+        "Bikini Atoll",
+        "Marshall Islands"
       ]
     },
     {
       "id": 18,
-      "name": "Explosive lens design",
-      "top": [
-        "explosive lenses",
-        "John von Neumann",
-        "shaped charges"
-      ]
-    },
-    {
-      "id": 19,
-      "name": "Weapon physics divisions",
+      "name": "Los Alamos weapon divisions",
       "top": [
         "Gadget Division",
         "Robert Bacher",
@@ -220,15 +209,7 @@
       ]
     },
     {
-      "id": 20,
-      "name": "Hibakusha medical studies",
-      "top": [
-        "Atomic Bomb Casualty Commission",
-        "hibakusha"
-      ]
-    },
-    {
-      "id": 21,
+      "id": 19,
       "name": "Hydroelectric power supply",
       "top": [
         "electricity",
@@ -237,16 +218,16 @@
       ]
     },
     {
-      "id": 22,
-      "name": "Detonator development",
+      "id": 20,
+      "name": "K-25 gaseous diffusion building",
       "top": [
-        "exploding-bridgewire detonators",
-        "Lawrence Johnston",
-        "Luis Alvarez"
+        "K-25 building",
+        "U-shaped structure",
+        "largest building in the world"
       ]
     },
     {
-      "id": 23,
+      "id": 21,
       "name": "Soviet atomic project",
       "top": [
         "Soviet atomic project",
@@ -255,17 +236,17 @@
       ]
     },
     {
-      "id": 24,
-      "name": "K-25 enrichment building",
+      "id": 22,
+      "name": "Exploding-bridgewire detonators",
       "top": [
-        "K-25 building",
-        "U-shaped structure",
-        "largest building in the world"
+        "exploding-bridgewire detonators",
+        "Lawrence Johnston",
+        "Luis Alvarez"
       ]
     },
     {
-      "id": 25,
-      "name": "Segregated Oak Ridge housing",
+      "id": 23,
+      "name": "Black worker segregation",
       "top": [
         "Black workers",
         "most skilled jobs",
@@ -273,8 +254,24 @@
       ]
     },
     {
+      "id": 24,
+      "name": "Civilian atomic energy control",
+      "top": [
+        "Brien McMahon",
+        "civilian control"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Official US history",
+      "top": [
+        "US government",
+        "official history"
+      ]
+    },
+    {
       "id": 26,
-      "name": "Department of Energy history",
+      "name": "1954 security decision",
       "top": [
         "1954 decision",
         "United States Department of Energy"
@@ -282,10 +279,10 @@
     },
     {
       "id": 27,
-      "name": "Congressional project knowledge",
+      "name": "Wanapum traditional lands",
       "top": [
-        "A handful of members of Congress",
-        "purpose of Manhattan Project"
+        "Wanapum people",
+        "traditional lands"
       ]
     },
     {
@@ -298,30 +295,6 @@
     },
     {
       "id": 29,
-      "name": "Gaseous diffusion barriers",
-      "top": [
-        "barrier material",
-        "corrosive gas"
-      ]
-    },
-    {
-      "id": 30,
-      "name": "Atomic bombing casualties",
-      "top": [
-        "burns and radiation sickness",
-        "people in Hiroshima and Nagasaki"
-      ]
-    },
-    {
-      "id": 31,
-      "name": "Civilian atomic control",
-      "top": [
-        "Brien McMahon",
-        "civilian control"
-      ]
-    },
-    {
-      "id": 32,
       "name": "Early Anglo-American cooperation",
       "top": [
         "cooperation",
@@ -329,38 +302,46 @@
       ]
     },
     {
-      "id": 33,
-      "name": "Los Alamos surveillance",
+      "id": 30,
+      "name": "Gaseous diffusion barriers",
+      "top": [
+        "barrier material",
+        "corrosive gas"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Hidden microphones surveillance",
       "top": [
         "hidden microphones",
         "reactions to news of Hiroshima"
       ]
     },
     {
-      "id": 34,
-      "name": "Official government history",
-      "top": [
-        "US government",
-        "official history"
-      ]
-    },
-    {
-      "id": 35,
-      "name": "Scientist advocacy groups",
+      "id": 32,
+      "name": "Federation of American Scientists",
       "top": [
         "Federation of American Scientists",
         "other scientists"
       ]
     },
     {
-      "id": 36,
-      "name": "Wanapum traditional lands",
+      "id": 33,
+      "name": "Hiroshima and Nagasaki casualties",
       "top": [
-        "Wanapum people",
-        "traditional lands"
+        "burns and radiation sickness",
+        "people in Hiroshima and Nagasaki"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Manhattan Project public debate",
+      "top": [
+        "public debate",
+        "scientists of the Manhattan Project"
       ]
     }
   ],
-  "generated": "2026-12-01 01:17",
+  "generated": "2026-12-01 07:32",
   "model": "deepseek-v4.1-flash:cloud"
 }

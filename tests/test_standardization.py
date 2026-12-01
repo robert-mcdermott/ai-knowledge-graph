@@ -151,6 +151,36 @@ def test_reworded_claims_about_the_same_pair_are_merged_and_keep_all_evidence():
     assert [(t["predicate"], t.get("time")) for t in twice] == [("named after", "later")]
 
 
+def test_one_statement_split_two_ways_between_predicate_and_object_is_one_claim():
+    from knowledge_graph.entity_standardization import merge_split_claims
+    crew = {"id": "p1", "text": "Frank Borman, Jim Lovell and William Anders became the first humans to leave Earth orbit."}
+    later = {"id": "p2", "text": "The command module returned to Earth orbit."}
+    trust = {"id": "p3", "text": "The Trust worked to buy up the world's known supplies of uranium and thorium."}
+    triples = [
+        dict(T("Frank Borman", "was one of", "first humans to leave Earth orbit"), evidence=[crew]),
+        dict(T("Frank Borman", "was among first humans to leave", "Earth orbit"), evidence=[crew]),
+        dict(T("command module", "returned to", "Earth orbit"), evidence=[later]),
+        # Not the same statement: a different word, a different passage, a denial.
+        dict(T("Trust", "worked to buy up", "world's known supplies of uranium"), evidence=[trust]),
+        dict(T("Trust", "worked to buy up", "world's known supplies of thorium"), evidence=[trust]),
+        dict(T("Oak Ridge", "grew to", "about 75,000 residents"), evidence=[crew]),
+        dict(T("Oak Ridge", "grew to", "75,000 residents"), evidence=[later]),
+        dict(T("Hopper", "designed", "the first compiler"), evidence=[crew], polarity="negative"),
+        dict(T("Hopper", "designed the first", "compiler"), evidence=[crew]),
+    ]
+    out = merge_split_claims(triples)
+    said = [(t["subject"], t["predicate"], t["object"]) for t in out]
+    # The object other claims use is kept, so no entity exists only as a longer phrase.
+    assert [c for c in said if c[0] == "Frank Borman"] == [("Frank Borman", "was among first humans to leave", "Earth orbit")]
+    assert len([c for c in said if c[0] == "Trust"]) == 2 and len([c for c in said if c[0] == "Oak Ridge"]) == 2
+    assert len([c for c in said if c[0] == "Hopper"]) == 2
+    assert merge_split_claims(out) is out  # nothing left to merge
+    # With nothing else to choose between them, the shorter object wins and both passages are kept.
+    same = merge_split_claims([dict(T("Oak Ridge", "grew to", "about 75,000 residents"), evidence=[crew, later]),
+                               dict(T("Oak Ridge", "grew to", "75,000 residents"), evidence=[later])])
+    assert [(t["object"], {e["id"] for e in t["evidence"]}) for t in same] == [("75,000 residents", {"p1", "p2"})]
+
+
 def test_predicates_are_lower_cased_except_for_names_inside_them():
     from knowledge_graph.entity_standardization import _tidy_pred, normalize_predicates
     assert _tidy_pred("Was  Born In") == "was born in" and _tidy_pred("INVENTED") == "invented"

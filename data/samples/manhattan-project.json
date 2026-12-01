@@ -6468,9 +6468,6 @@
         "document": "03-los-alamos.txt"
       }
     ],
-    "object_aliases": [
-      "core of the weapon"
-    ],
     "id": "claim_9a14bd806235afdf742f",
     "rejected": false
   },
@@ -14028,6 +14025,12 @@
     "chunk": 13,
     "document_id": "doc_f35a5dd227ca0d06a821",
     "document": "06-trinity-and-the-bombings.txt",
+    "origins": [
+      {
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt"
+      }
+    ],
     "id": "claim_6b1d6a8007e32b0cc0c7",
     "rejected": false
   },
@@ -14055,32 +14058,6 @@
     "document_id": "doc_f35a5dd227ca0d06a821",
     "document": "06-trinity-and-the-bombings.txt",
     "id": "claim_e46a95b566c99015bb56",
-    "rejected": false
-  },
-  {
-    "subject": "Target Committee",
-    "predicate": "selected",
-    "object": "Japanese cities not yet heavily bombed",
-    "subject_type": "organization",
-    "object_type": "group",
-    "evidence": [
-      {
-        "id": "passage_783cf6cec0ef1e43a4b3",
-        "text": "A Target Committee that included scientists from Los Alamos selected Japanese cities that had not yet been heavily bombed.",
-        "start": 2146,
-        "end": 2268,
-        "page": 1,
-        "document_id": "doc_f35a5dd227ca0d06a821",
-        "document": "06-trinity-and-the-bombings.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "A Target Committee that included scientists from Los Alamos selected Japanese cities that had not yet been heavily bombed.",
-    "evidence_status": "source-linked",
-    "chunk": 14,
-    "document_id": "doc_f35a5dd227ca0d06a821",
-    "document": "06-trinity-and-the-bombings.txt",
-    "id": "claim_67a756b45dad05f198c0",
     "rejected": false
   },
   {
@@ -20803,16 +20780,6 @@
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_828618c7914e4dd717cb",
-        "text": "The Manhattan Project also shaped how governments organise science.",
-        "start": 4652,
-        "end": 4719,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
-      },
-      {
         "id": "passage_9c1af60474fe8e38096d",
         "text": "Its combination of public money, university researchers, industrial contractors and military management became the model for later programmes, a pattern often called big science.",
         "start": 4720,
@@ -20823,7 +20790,7 @@
         "status": "source-linked"
       }
     ],
-    "source": "The Manhattan Project also shaped how governments organise science.",
+    "source": "Its combination of public money, university researchers, industrial contractors and military management became the model for later programmes, a pattern often called big science.",
     "evidence_status": "source-linked",
     "id": "claim_dc75eff3adcc6fac353d",
     "rejected": false
@@ -20836,16 +20803,6 @@
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_828618c7914e4dd717cb",
-        "text": "The Manhattan Project also shaped how governments organise science.",
-        "start": 4652,
-        "end": 4719,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
-      },
-      {
         "id": "passage_9c1af60474fe8e38096d",
         "text": "Its combination of public money, university researchers, industrial contractors and military management became the model for later programmes, a pattern often called big science.",
         "start": 4720,
@@ -20856,7 +20813,7 @@
         "status": "source-linked"
       }
     ],
-    "source": "The Manhattan Project also shaped how governments organise science.",
+    "source": "Its combination of public money, university researchers, industrial contractors and military management became the model for later programmes, a pattern often called big science.",
     "evidence_status": "source-linked",
     "id": "claim_6e0a2b49636d7691108c",
     "rejected": false
@@ -21033,55 +20990,78 @@
     "rejected": false
   },
   {
-    "subject": "Louis Slotin",
-    "predicate": "had accident with",
+    "subject": "plutonium core",
+    "predicate": "contained",
     "object": "Plutonium",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_8566c3b8b2908d31dedc",
-        "text": "Louis Slotin died in May 1946 after a similar accident with the same plutonium core, which became known as the demon core.",
-        "start": 3957,
-        "end": 4079,
+        "id": "passage_e35ae9cb6b085cee19b8",
+        "text": "The physicist Harry Daghlian died in September 1945 after an accident with a plutonium core in August 1945.",
+        "start": 3849,
+        "end": 3956,
         "page": 1,
         "document_id": "doc_a5b8f3beb8168ad7e08f",
         "document": "03-los-alamos.txt",
         "status": "source-linked"
       }
     ],
-    "source": "Louis Slotin died in May 1946 after a similar accident with the same plutonium core, which became known as the demon core.",
+    "source": "The physicist Harry Daghlian died in September 1945 after an accident with a plutonium core in August 1945.",
     "evidence_status": "source-linked",
-    "id": "claim_68fe3c0d6a2e898e7942",
+    "id": "claim_9dea78815107ff76d608",
     "rejected": false
   },
   {
-    "subject": "Target Committee",
-    "predicate": "included scientists from",
-    "object": "Los Alamos",
+    "subject": "John von Neumann",
+    "predicate": "contributed to",
+    "object": "implosion",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_783cf6cec0ef1e43a4b3",
-        "text": "A Target Committee that included scientists from Los Alamos selected Japanese cities that had not yet been heavily bombed.",
-        "start": 2146,
-        "end": 2268,
+        "id": "passage_ab6107e5fcbf7cd9dd41",
+        "text": "The mathematician John von Neumann showed how shaped charges called explosive lenses could produce a symmetrical inward shock wave.",
+        "start": 2087,
+        "end": 2218,
         "page": 1,
-        "document_id": "doc_f35a5dd227ca0d06a821",
-        "document": "06-trinity-and-the-bombings.txt",
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
         "status": "source-linked"
       }
     ],
-    "source": "A Target Committee that included scientists from Los Alamos selected Japanese cities that had not yet been heavily bombed.",
+    "source": "The mathematician John von Neumann showed how shaped charges called explosive lenses could produce a symmetrical inward shock wave.",
     "evidence_status": "source-linked",
-    "id": "claim_577c95a6a393925e1b49",
+    "id": "claim_428ebc1651fd1d78ced8",
     "rejected": false
   },
   {
-    "subject": "Gadget",
-    "predicate": "released",
-    "object": "energy equivalent to about 21,000 tons of TNT",
+    "subject": "explosive lenses",
+    "predicate": "enabled",
+    "object": "implosion",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_ab6107e5fcbf7cd9dd41",
+        "text": "The mathematician John von Neumann showed how shaped charges called explosive lenses could produce a symmetrical inward shock wave.",
+        "start": 2087,
+        "end": 2218,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The mathematician John von Neumann showed how shaped charges called explosive lenses could produce a symmetrical inward shock wave.",
+    "evidence_status": "source-linked",
+    "id": "claim_fe5f90439331480bbfb6",
+    "rejected": false
+  },
+  {
+    "subject": "trinitite",
+    "predicate": "created by",
+    "object": "Gadget",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
@@ -21108,45 +21088,35 @@
     ],
     "source": "The Gadget was detonated at 5:29 in the morning on 16 July 1945.",
     "evidence_status": "source-linked",
-    "id": "claim_0d55b26eab8a3098bdf8",
+    "id": "claim_e7a3d782a413713043a1",
     "rejected": false
   },
   {
-    "subject": "Formal surrender",
-    "predicate": "was surrender of",
+    "subject": "hibakusha",
+    "predicate": "known in",
     "object": "Japan",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_6a10862094f282d429ce",
-        "text": "Emperor Hirohito announced the surrender of Japan in a radio broadcast on 15 August 1945.",
-        "start": 3825,
-        "end": 3914,
-        "page": 1,
-        "document_id": "doc_f35a5dd227ca0d06a821",
-        "document": "06-trinity-and-the-bombings.txt",
-        "status": "source-linked"
-      },
-      {
-        "id": "passage_abddabb810ffd10ad4f2",
-        "text": "The formal surrender was signed aboard the battleship USS Missouri in Tokyo Bay on 2 September 1945.",
-        "start": 3915,
-        "end": 4015,
+        "id": "passage_7a6a13b117585004f5a2",
+        "text": "The effects of radiation on the survivors, known in Japan as hibakusha, were later studied by the Atomic Bomb Casualty Commission, which was established in 1946.",
+        "start": 4365,
+        "end": 4526,
         "page": 1,
         "document_id": "doc_f35a5dd227ca0d06a821",
         "document": "06-trinity-and-the-bombings.txt",
         "status": "source-linked"
       }
     ],
-    "source": "Emperor Hirohito announced the surrender of Japan in a radio broadcast on 15 August 1945.",
+    "source": "The effects of radiation on the survivors, known in Japan as hibakusha, were later studied by the Atomic Bomb Casualty Commission, which was established in 1946.",
     "evidence_status": "source-linked",
-    "id": "claim_013146c98f7e64ca8eb1",
+    "id": "claim_67fd3c6729bca2b0c6d0",
     "rejected": false
   },
   {
-    "subject": "USS Missouri",
-    "predicate": "hosted surrender in",
+    "subject": "Formal surrender",
+    "predicate": "signed in",
     "object": "September 1945",
     "inferred": true,
     "method": "llm_bridge",
@@ -21164,13 +21134,13 @@
     ],
     "source": "The formal surrender was signed aboard the battleship USS Missouri in Tokyo Bay on 2 September 1945.",
     "evidence_status": "source-linked",
-    "id": "claim_c82b4969b690e084c0f4",
+    "id": "claim_1141887d14cd054f80d3",
     "rejected": false
   },
   {
-    "subject": "hydrogen bomb",
-    "predicate": "was designed by",
-    "object": "Edward Teller",
+    "subject": "Edward Teller",
+    "predicate": "devised design for",
+    "object": "hydrogen bomb",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
@@ -21187,13 +21157,13 @@
     ],
     "source": "Truman ordered the hydrogen bomb programme to proceed in January 1950, and Edward Teller and Stanislaw Ulam devised the design that made the weapon possible.",
     "evidence_status": "source-linked",
-    "id": "claim_ade35d938a5bb72a7982",
+    "id": "claim_d3cb990fe817d1e558df",
     "rejected": false
   },
   {
-    "subject": "hydrogen bomb",
-    "predicate": "was designed by",
-    "object": "Stanislaw Ulam",
+    "subject": "Stanislaw Ulam",
+    "predicate": "devised design for",
+    "object": "hydrogen bomb",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
@@ -21210,7 +21180,30 @@
     ],
     "source": "Truman ordered the hydrogen bomb programme to proceed in January 1950, and Edward Teller and Stanislaw Ulam devised the design that made the weapon possible.",
     "evidence_status": "source-linked",
-    "id": "claim_b0d6a61c7a2f5f3de28c",
+    "id": "claim_517f9fd2048916a5221a",
+    "rejected": false
+  },
+  {
+    "subject": "Target Committee",
+    "predicate": "included scientists from",
+    "object": "Los Alamos",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_783cf6cec0ef1e43a4b3",
+        "text": "A Target Committee that included scientists from Los Alamos selected Japanese cities that had not yet been heavily bombed.",
+        "start": 2146,
+        "end": 2268,
+        "page": 1,
+        "document_id": "doc_f35a5dd227ca0d06a821",
+        "document": "06-trinity-and-the-bombings.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "A Target Committee that included scientists from Los Alamos selected Japanese cities that had not yet been heavily bombed.",
+    "evidence_status": "source-linked",
+    "id": "claim_577c95a6a393925e1b49",
     "rejected": false
   },
   {
@@ -21220,16 +21213,6 @@
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
-      {
-        "id": "passage_fe675ab7609a46017773",
-        "text": "The Smyth Report, written by the Princeton University physicist Henry DeWolf Smyth and published on 12 August 1945, described the science and organisation of the Manhattan Project while leaving out the details needed to build a weapon.",
-        "start": 1403,
-        "end": 1638,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
-      },
       {
         "id": "passage_51610995fa5d1f54d559",
         "text": "The May-Johnson bill, which would have kept the military in a strong position, was opposed by many of the project's scientists.",
@@ -21241,7 +21224,7 @@
         "status": "source-linked"
       }
     ],
-    "source": "The Smyth Report, written by the Princeton University physicist Henry DeWolf Smyth and published on 12 August 1945, described the science and organisation of the Manhattan Project while leaving out the details needed to build a weapon.",
+    "source": "The May-Johnson bill, which would have kept the military in a strong position, was opposed by many of the project's scientists.",
     "evidence_status": "source-linked",
     "id": "claim_dd2f56341ea2855dcade",
     "rejected": false
@@ -21369,6 +21352,29 @@
     "rejected": false
   },
   {
+    "subject": "A handful of members of Congress",
+    "predicate": "were told about",
+    "object": "Manhattan Project",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_db69160b16f8f595d254",
+        "text": "The money was hidden in the Army's budget under vague headings, and only a handful of members of Congress were told what it was for.",
+        "start": 3808,
+        "end": 3940,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The money was hidden in the Army's budget under vague headings, and only a handful of members of Congress were told what it was for.",
+    "evidence_status": "source-linked",
+    "id": "claim_af889d395c905b6773b1",
+    "rejected": false
+  },
+  {
     "subject": "Allied armies",
     "predicate": "advanced through",
     "object": "Germany",
@@ -21422,6 +21428,29 @@
     "source": "After the United States entered the war, American officials were at first reluctant to share information, and cooperation almost stopped in early 1943.",
     "evidence_status": "source-linked",
     "id": "claim_e8d57356e12920714b0a",
+    "rejected": false
+  },
+  {
+    "subject": "American officials",
+    "predicate": "were officials of",
+    "object": "United States",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_98da35dfe2e6a65f3d44",
+        "text": "After the United States entered the war, American officials were at first reluctant to share information, and cooperation almost stopped in early 1943.",
+        "start": 302,
+        "end": 453,
+        "page": 1,
+        "document_id": "doc_61775be38bd5fc957703",
+        "document": "07-allies-and-espionage.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "After the United States entered the war, American officials were at first reluctant to share information, and cooperation almost stopped in early 1943.",
+    "evidence_status": "source-linked",
+    "id": "claim_60fd6228c32ecae6836c",
     "rejected": false
   },
   {
@@ -21517,26 +21546,26 @@
     "rejected": false
   },
   {
-    "subject": "Espionage",
-    "predicate": "saved time for",
-    "object": "Soviet Union",
+    "subject": "Security officers",
+    "predicate": "objected to",
+    "object": "J. Robert Oppenheimer",
     "inferred": true,
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_c3bc274e11ec8a72b527",
-        "text": "Historians generally conclude that espionage saved the Soviet programme one to two years.",
-        "start": 4540,
-        "end": 4629,
+        "id": "passage_93752b33a983c78bae20",
+        "text": "Groves chose J. Robert Oppenheimer to lead Los Alamos despite objections from security officers about Oppenheimer's past associations with communists.",
+        "start": 3308,
+        "end": 3458,
         "page": 1,
-        "document_id": "doc_61775be38bd5fc957703",
-        "document": "07-allies-and-espionage.txt",
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
         "status": "source-linked"
       }
     ],
-    "source": "Historians generally conclude that espionage saved the Soviet programme one to two years.",
+    "source": "Groves chose J. Robert Oppenheimer to lead Los Alamos despite objections from security officers about Oppenheimer's past associations with communists.",
     "evidence_status": "source-linked",
-    "id": "claim_1d93dd1f109494198e40",
+    "id": "claim_c306dc75cc6b8de50c71",
     "rejected": false
   },
   {
@@ -21688,6 +21717,39 @@
     "rejected": false
   },
   {
+    "subject": "operating staff",
+    "predicate": "worked at",
+    "object": "Hanford Engineer Works",
+    "inferred": true,
+    "method": "llm_bridge",
+    "evidence": [
+      {
+        "id": "passage_753f1e2ae245d68398f3",
+        "text": "The site was named the Hanford Engineer Works.",
+        "start": 2319,
+        "end": 2365,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_b92ec5b8ec1da00d5ab2",
+        "text": "At the peak of construction in 1944 about 45,000 workers lived in a temporary camp at Hanford, and the town of Richland was rebuilt to house the operating staff.",
+        "start": 2366,
+        "end": 2527,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The site was named the Hanford Engineer Works.",
+    "evidence_status": "source-linked",
+    "id": "claim_26881fb08c510d39507a",
+    "rejected": false
+  },
+  {
     "subject": "United States Treasury",
     "predicate": "lent silver to",
     "object": "Manhattan Project",
@@ -21726,16 +21788,6 @@
         "document_id": "doc_86bdf38612ed4e006e34",
         "document": "08-aftermath.txt",
         "status": "source-linked"
-      },
-      {
-        "id": "passage_edbd11d6996353720070",
-        "text": "Edward Teller testified against Oppenheimer at the hearing.",
-        "start": 3978,
-        "end": 4037,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
       }
     ],
     "source": "In 1954, after a hearing before a board of the Atomic Energy Commission, the security clearance of J. Robert Oppenheimer was revoked.",
@@ -21751,16 +21803,6 @@
     "method": "llm_bridge",
     "evidence": [
       {
-        "id": "passage_cd53827cdce93d414fb7",
-        "text": "The first design was a gun-type weapon, in which one piece of fissile material is fired down a gun barrel into another piece to form a critical mass.",
-        "start": 1415,
-        "end": 1564,
-        "page": 1,
-        "document_id": "doc_a5b8f3beb8168ad7e08f",
-        "document": "03-los-alamos.txt",
-        "status": "source-linked"
-      },
-      {
         "id": "passage_1411ed4e9b4a24080742",
         "text": "The laboratory planned a uranium gun, later called Little Boy, and a plutonium gun called Thin Man.",
         "start": 1565,
@@ -21771,7 +21813,7 @@
         "status": "source-linked"
       }
     ],
-    "source": "The first design was a gun-type weapon, in which one piece of fissile material is fired down a gun barrel into another piece to form a critical mass.",
+    "source": "The laboratory planned a uranium gun, later called Little Boy, and a plutonium gun called Thin Man.",
     "evidence_status": "source-linked",
     "id": "claim_f8ca39b532c020910788",
     "rejected": false
@@ -21823,29 +21865,6 @@
     "rejected": false
   },
   {
-    "subject": "scientists of the Manhattan Project",
-    "predicate": "worked on",
-    "object": "Manhattan Project",
-    "inferred": true,
-    "method": "llm_bridge",
-    "evidence": [
-      {
-        "id": "passage_c88c0d28104081a0f283",
-        "text": "Many of the project's scientists turned to public debate.",
-        "start": 3037,
-        "end": 3094,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "Many of the project's scientists turned to public debate.",
-    "evidence_status": "source-linked",
-    "id": "claim_5c4d54431884f6cd1c53",
-    "rejected": false
-  },
-  {
     "subject": "public maps",
     "predicate": "omitted",
     "object": "Oak Ridge",
@@ -21893,7 +21912,7 @@
   },
   {
     "subject": "DuPont",
-    "predicate": "operated",
+    "predicate": "built",
     "object": "Hanford Engineer Works",
     "inferred": true,
     "method": "llm_hub",
@@ -21911,7 +21930,7 @@
     ],
     "source": "The DuPont company designed, built and operated the plutonium works at Hanford, and accepted a fee of one dollar.",
     "evidence_status": "source-linked",
-    "id": "claim_e253f115b82ed9b7c9af",
+    "id": "claim_86f75d1263105f01bf9b",
     "rejected": false
   },
   {
@@ -21938,6 +21957,62 @@
     "rejected": false
   },
   {
+    "subject": "Oak Ridge",
+    "predicate": "enriched uranium for",
+    "object": "Little Boy",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_1c4d57befae9f76196ec",
+        "text": "Nearly all the uranium-235 that Oak Ridge had produced by July 1945 went into that single weapon.",
+        "start": 3114,
+        "end": 3211,
+        "page": 1,
+        "document_id": "doc_95f804d1f950a0d25a53",
+        "document": "04-oak-ridge.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "Nearly all the uranium-235 that Oak Ridge had produced by July 1945 went into that single weapon.",
+    "evidence_status": "source-linked",
+    "id": "claim_a64683e59cc349d16f56",
+    "rejected": false
+  },
+  {
+    "subject": "Clinton Engineer Works",
+    "predicate": "supplied",
+    "object": "Little Boy",
+    "inferred": true,
+    "method": "llm_hub",
+    "evidence": [
+      {
+        "id": "passage_e166f178bc972d5acb62",
+        "text": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
+        "start": 2317,
+        "end": 2434,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_1411ed4e9b4a24080742",
+        "text": "The laboratory planned a uranium gun, later called Little Boy, and a plutonium gun called Thin Man.",
+        "start": 1565,
+        "end": 1664,
+        "page": 1,
+        "document_id": "doc_a5b8f3beb8168ad7e08f",
+        "document": "03-los-alamos.txt",
+        "status": "source-linked"
+      }
+    ],
+    "source": "The Clinton Engineer Works at Oak Ridge, Tennessee, selected in September 1942, housed the uranium enrichment plants.",
+    "evidence_status": "source-linked",
+    "id": "claim_9660ec1c3c40fe70fcc3",
+    "rejected": false
+  },
+  {
     "subject": "Hanford Engineer Works",
     "predicate": "supplied",
     "object": "Fat Man",
@@ -21949,6 +22024,26 @@
         "text": "Plutonium from Hanford was used in the device exploded in the Trinity test and in Fat Man, the bomb dropped on Nagasaki.",
         "start": 3710,
         "end": 3830,
+        "page": 1,
+        "document_id": "doc_459e76bbef83a6aa56b4",
+        "document": "05-chicago-and-hanford.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_f6fbbf67fb57e76c3f7b",
+        "text": "The Hanford Engineer Works on the Columbia River in Washington State, selected in January 1943, produced plutonium.",
+        "start": 2435,
+        "end": 2550,
+        "page": 1,
+        "document_id": "doc_0859dc7c98552e2a39ba",
+        "document": "02-organization.txt",
+        "status": "source-linked"
+      },
+      {
+        "id": "passage_753f1e2ae245d68398f3",
+        "text": "The site was named the Hanford Engineer Works.",
+        "start": 2319,
+        "end": 2365,
         "page": 1,
         "document_id": "doc_459e76bbef83a6aa56b4",
         "document": "05-chicago-and-hanford.txt",
@@ -22037,29 +22132,6 @@
     "source": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
     "evidence_status": "source-linked",
     "id": "claim_3cb04beb6744a8c1ccd4",
-    "rejected": false
-  },
-  {
-    "subject": "Hanford plants",
-    "predicate": "same as",
-    "object": "plants at Hanford",
-    "inferred": true,
-    "method": "llm_within",
-    "evidence": [
-      {
-        "id": "passage_2e1672e4bd99d1da2e8b",
-        "text": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
-        "start": 4421,
-        "end": 4542,
-        "page": 1,
-        "document_id": "doc_86bdf38612ed4e006e34",
-        "document": "08-aftermath.txt",
-        "status": "source-linked"
-      }
-    ],
-    "source": "The plants at Oak Ridge and Hanford produced material for the Cold War arsenal and left large areas of contaminated land.",
-    "evidence_status": "source-linked",
-    "id": "claim_3a232fbac2fd3610e854",
     "rejected": false
   },
   {
@@ -22551,15 +22623,6 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_cd16f9ad7c922fe5c1db",
-    "rejected": false
-  },
-  {
-    "subject": "plutonium core",
-    "predicate": "involves",
-    "object": "Plutonium",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_c43bfa585f6a6a61e523",
     "rejected": false
   },
   {

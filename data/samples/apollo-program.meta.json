@@ -1,51 +1,60 @@
 {
   "community_names": {
-    "0": "Apollo spacecraft and crews",
-    "1": "Apollo mission architecture",
-    "2": "Apollo 11 Moon landing",
-    "3": "US-Soviet space programs",
-    "4": "Apollo 1 fire",
-    "5": "Apollo launch vehicle development",
-    "6": "Apollo 17 lunar mission",
-    "7": "Apollo 15 lunar rover",
-    "8": "Apollo 13 accident",
-    "9": "Apollo 12 Surveyor 3",
-    "10": "Apollo Guidance Computer software",
-    "11": "Houston Mission Control",
-    "12": "Mission Control crisis response",
+    "0": "Apollo program management",
+    "1": "Apollo command module",
+    "2": "Apollo crewed flights",
+    "3": "Apollo Moon landings",
+    "4": "Apollo era spaceflight",
+    "5": "Saturn V development",
+    "6": "Apollo 13 accident",
+    "7": "Apollo 15 lunar exploration",
+    "8": "Apollo 17 geology",
+    "9": "Apollo 12 Surveyor retrieval",
+    "10": "Apollo launch facilities",
+    "11": "Apollo guidance software",
+    "12": "Apollo 11 recovery",
     "13": "Apollo 16 landing site"
   },
   "communities": [
     {
       "id": 0,
-      "name": "Apollo spacecraft and crews",
-      "top": [
-        "Jim Lovell",
-        "lunar module",
-        "Apollo 7"
-      ]
-    },
-    {
-      "id": 1,
-      "name": "Apollo mission architecture",
+      "name": "Apollo program management",
       "top": [
         "Apollo program",
-        "Launch Complex 39",
+        "Mission Control",
         "Project Gemini"
       ]
     },
     {
-      "id": 2,
-      "name": "Apollo 11 Moon landing",
+      "id": 1,
+      "name": "Apollo command module",
       "top": [
-        "Moon",
-        "Buzz Aldrin",
-        "Neil Armstrong"
+        "command module fire",
+        "Apollo 1 fire investigation",
+        "Apollo 7"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Apollo crewed flights",
+      "top": [
+        "Earth orbit",
+        "Jim Lovell",
+        "lunar module"
       ]
     },
     {
       "id": 3,
-      "name": "US-Soviet space programs",
+      "name": "Apollo Moon landings",
+      "top": [
+        "Moon",
+        "Apollo 11",
+        "Neil Armstrong"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Apollo era spaceflight",
       "top": [
         "John F. Kennedy",
         "Alan Shepard",
@@ -53,17 +62,8 @@
       ]
     },
     {
-      "id": 4,
-      "name": "Apollo 1 fire",
-      "top": [
-        "command module fire",
-        "Apollo 1 fire investigation",
-        "Apollo 1"
-      ]
-    },
-    {
       "id": 5,
-      "name": "Apollo launch vehicle development",
+      "name": "Saturn V development",
       "top": [
         "Saturn V",
         "F-1 engines",
@@ -72,24 +72,6 @@
     },
     {
       "id": 6,
-      "name": "Apollo 17 lunar mission",
-      "top": [
-        "Gene Cernan",
-        "Harrison Schmitt",
-        "Taurus-Littrow valley"
-      ]
-    },
-    {
-      "id": 7,
-      "name": "Apollo 15 lunar rover",
-      "top": [
-        "Lunar Roving Vehicle",
-        "David Scott",
-        "Hadley Rille region"
-      ]
-    },
-    {
-      "id": 8,
       "name": "Apollo 13 accident",
       "top": [
         "Apollo 13",
@@ -98,8 +80,26 @@
       ]
     },
     {
+      "id": 7,
+      "name": "Apollo 15 lunar exploration",
+      "top": [
+        "Lunar Roving Vehicle",
+        "David Scott",
+        "Hadley Rille region"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Apollo 17 geology",
+      "top": [
+        "Taurus-Littrow valley",
+        "Gene Cernan",
+        "Harrison Schmitt"
+      ]
+    },
+    {
       "id": 9,
-      "name": "Apollo 12 Surveyor 3",
+      "name": "Apollo 12 Surveyor retrieval",
       "top": [
         "parts of Surveyor 3",
         "Surveyor 3",
@@ -108,7 +108,16 @@
     },
     {
       "id": 10,
-      "name": "Apollo Guidance Computer software",
+      "name": "Apollo launch facilities",
+      "top": [
+        "Launch Complex 39",
+        "Kennedy Space Center",
+        "Apollo launches"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Apollo guidance software",
       "top": [
         "Apollo Guidance Computer",
         "Apollo Guidance Computer flight software",
@@ -116,21 +125,12 @@
       ]
     },
     {
-      "id": 11,
-      "name": "Houston Mission Control",
-      "top": [
-        "Mission Control",
-        "Johnson Space Center",
-        "Apollo flights"
-      ]
-    },
-    {
       "id": 12,
-      "name": "Mission Control crisis response",
+      "name": "Apollo 11 recovery",
       "top": [
-        "improvised procedures",
-        "Gene Kranz",
-        "Mission Control team"
+        "Apollo 11 crew",
+        "Pacific Ocean",
+        "USS Hornet"
       ]
     },
     {
@@ -142,6 +142,6 @@
       ]
     }
   ],
-  "generated": "2026-12-01 00:47",
+  "generated": "2026-12-01 07:25",
   "model": "deepseek-v4.1-flash:cloud"
 }
