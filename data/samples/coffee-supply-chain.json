@@ -23,7 +23,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_24be6ddfc5b67f176944",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffee plant",
@@ -49,7 +52,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0ab26fbbc5a14ea8616e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffee plant",
@@ -75,7 +81,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_d8b31c367f8bdcf485c3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea arabica",
@@ -101,7 +110,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_7c17fa8b6e29926e5688",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -127,7 +139,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0147335271881f775368",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea arabica",
@@ -153,7 +168,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e4ee2f8e377bbcab707a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea arabica",
@@ -179,7 +197,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_5c451ecdf4bb2ab01ba5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea arabica",
@@ -205,7 +226,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_73f24954526164d57ba4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -231,7 +255,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0ca9f7b9fa13d3eb57bc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -257,7 +284,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_3309cf2a168bb2f24c69",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -283,7 +313,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_70574cc465aaede5e362",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -309,7 +342,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e509ece24017d9e9fb88",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -335,7 +371,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_47d9622e7b7f02259446",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea arabica",
@@ -361,7 +400,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_4e3d963db1f7f0b24f84",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Ethiopia",
@@ -387,7 +429,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_55231c22d6681a04f5f4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -413,7 +458,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_30c2820222bab431c551",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Brazil",
@@ -439,7 +487,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_72d8d88298ba1dfaa905",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Vietnam",
@@ -465,7 +516,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_ae47b6e0304f6ed12ede",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Colombian arabica",
@@ -491,7 +545,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_88d814931d50c4591ce0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "smallholder farmers",
@@ -517,7 +574,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_ee52932aa78d067ca303",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "smallholder farmers",
@@ -543,7 +603,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_4d57bcf9cc581bb93ac1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "smallholder farmers",
@@ -569,7 +632,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_af0bb9dbf80218a00ef4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cooperatives",
@@ -595,7 +661,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_a3523c9c2483c4937449",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cooperatives",
@@ -621,7 +690,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_56034b6355f76e2b3412",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cooperatives",
@@ -647,7 +719,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_b3ffdc21e07ea5dcbaff",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "pickers",
@@ -673,7 +748,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_9e25aafac8bb9cb7dabc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "strip harvesting",
@@ -700,7 +778,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_aa3b1f5bfcd45dca0162",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "strip harvesting",
@@ -726,7 +807,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_6a5698a2edd039f013bf",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "processing",
@@ -752,7 +836,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_d04798eaab09ab2bd733",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "depulper",
@@ -778,7 +865,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_cd3ea22d6f2976eebd5a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "coffee beans",
@@ -805,7 +895,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0df5f66d2b11d47dcd2e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "enzymes",
@@ -831,7 +924,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_8fa8acf566aedc909760",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "washed process",
@@ -857,7 +953,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_9052860896d488aa27de",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "natural process",
@@ -884,7 +983,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_5d9dda1d6916843337ed",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "natural process",
@@ -910,7 +1012,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_41b92c429be09f8a64d0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "honey process",
@@ -936,7 +1041,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_85a69501ad54f10fe401",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "honey process",
@@ -962,7 +1070,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_9942512b47da5e230273",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "dried coffee beans",
@@ -988,7 +1099,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_73a4b861651c9fa80ad9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "parchment coffee",
@@ -1014,7 +1128,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_2a8473a4213f079d0e74",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "milling",
@@ -1040,7 +1157,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_5f37e3b1831bddb27a8d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "milling",
@@ -1066,7 +1186,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_a4c9a1e410ebd22417f3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "green coffee",
@@ -1092,7 +1215,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_a72f1a8d12eed9bbeb3f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "green coffee",
@@ -1118,7 +1244,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_5155ff500773689a5512",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "green coffee",
@@ -1144,7 +1273,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_7d0e05782fb5f3f3dbdc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cuppers",
@@ -1170,7 +1302,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_04852d5a9a64f02d5761",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "exporters",
@@ -1196,7 +1331,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e3c9b1d4c795217993dc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Port of Santos",
@@ -1222,7 +1360,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_06da627ca292e22bb33d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Port of Antwerp",
@@ -1248,7 +1389,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_47f8341c8a7785306f03",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Port of Santos",
@@ -1274,7 +1418,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_362fee1ebaa00fa04c86",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Port of Antwerp",
@@ -1300,7 +1447,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_b63c46c66dda3b05a138",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "arabica commodity price",
@@ -1326,7 +1476,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e7156ff12a203f1b96db",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Intercontinental Exchange",
@@ -1352,7 +1505,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_40672da4563db21d3d1e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffea canephora",
@@ -1378,7 +1534,11 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_26ec7466317e4f3fde53",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "unsupported",
+      "reason": "The passage mentions 'robusta', not 'Coffea canephora'."
+    }
   },
   {
     "subject": "Certification schemes",
@@ -1404,7 +1564,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_10590e008f506e8fd1b1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fairtrade",
@@ -1439,7 +1602,10 @@
       "certification scheme"
     ],
     "id": "claim_a1215eaf49e2d2df5df4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Rainforest Alliance",
@@ -1474,7 +1640,10 @@
       "certification scheme"
     ],
     "id": "claim_9833a08ccd43781f2fd2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Specialty roasters",
@@ -1500,7 +1669,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_ac847b76a5dd2d2054bc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "roasting",
@@ -1532,7 +1704,10 @@
       }
     ],
     "id": "claim_890bcc05662934f7c5b1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Certification schemes",
@@ -1558,7 +1733,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_709c5e0fef793ca40041",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Certification schemes",
@@ -1584,7 +1762,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_b7c73139e23f7d640c5a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Specialty roasters",
@@ -1610,7 +1791,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_d3bf5d8d88741b88b002",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Drum roaster",
@@ -1636,7 +1820,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_cca44ae10d73565702a9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Maillard reaction",
@@ -1662,7 +1849,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_666914f4c7c2e015998a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Maillard reaction",
@@ -1688,7 +1878,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_3daa3ec4bdf59c7ed85c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Maillard reaction",
@@ -1714,7 +1907,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_775d1dbc1263781e088a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Maillard reaction",
@@ -1740,7 +1936,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_cd689c0c5656c3521a5c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Maillard reaction",
@@ -1766,7 +1965,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_b2d4843513ae66f46139",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "First crack",
@@ -1792,7 +1994,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_3e9ef50483804b08ed6c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Steam",
@@ -1819,7 +2024,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_dd85d3edf28c886436f8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Carbon dioxide",
@@ -1846,7 +2054,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_f08d51153ab0a42c38c1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Light roasts",
@@ -1872,7 +2083,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_3ef3ab4e19e55f7c1709",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Light roasts",
@@ -1898,7 +2112,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_694ced415863b96f6443",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Dark roasts",
@@ -1924,7 +2141,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_c431c8b3c18a9a4dfb3f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Dark roasts",
@@ -1950,7 +2170,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e83fcdcbc10ca2d9d494",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Carbon dioxide",
@@ -1976,7 +2199,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_d00b62467d30152956e0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Roasters",
@@ -2002,7 +2228,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_08a1568b237df122da8f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Brewing",
@@ -2028,7 +2257,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_1b934a211eae2be5ee01",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Brewing",
@@ -2054,7 +2286,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_a43c55ac6292b145442a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Espresso",
@@ -2081,7 +2316,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_ca81fb99c31b8fa0e66c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Espresso",
@@ -2107,7 +2345,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_006d40653f267e5d1bd4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Espresso",
@@ -2134,7 +2375,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_d855c561a3cde4e171f5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Concentrated shot",
@@ -2160,7 +2404,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_c2a030e441100139b802",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Pour-over",
@@ -2189,7 +2436,10 @@
       "Filter method"
     ],
     "id": "claim_5b2eec4b0d5b342ee503",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Drip",
@@ -2218,7 +2468,10 @@
       "Filter method"
     ],
     "id": "claim_ba37120b919c2b022b34",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Filter methods",
@@ -2244,7 +2497,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_874e113f775d0717bfe5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Filter methods",
@@ -2270,7 +2526,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_91abd30a41b87f8d2668",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "French press",
@@ -2297,7 +2556,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_7a1e15c99f8dfc18bd8d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Metal mesh",
@@ -2323,7 +2585,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_eed6897ab62622aac2e5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Cold brew",
@@ -2350,7 +2615,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_8fdbd1b56795a29c91fa",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Cold brew",
@@ -2376,7 +2644,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_40203225cc7e94e625a2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Baristas",
@@ -2402,7 +2673,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_9105778c878f8469f96b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Baristas",
@@ -2428,7 +2702,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_77191f404f63b581326e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Baristas",
@@ -2454,7 +2731,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0fea70bd6d29c292e4d1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Baristas",
@@ -2480,7 +2760,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_791ba435fb2aaf4817ea",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Baristas",
@@ -2506,7 +2789,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_299323dd13e76b3d1166",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Under-extracted coffee",
@@ -2532,7 +2818,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e1e9436420d2cc90b863",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Over-extracted coffee",
@@ -2558,7 +2847,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_bc0fcc74557c150b6e59",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Caffeine",
@@ -2584,7 +2876,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_542ea1baa3948a8fece2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Coffee",
@@ -2610,7 +2905,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_92e8e052571683f5628b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Swiss Water process",
@@ -2636,7 +2934,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_e9eb33cc0ac6fe5042ed",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Supercritical carbon dioxide extraction",
@@ -2662,7 +2963,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_c9464e381776c880aec5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Swiss Water process",
@@ -2688,7 +2992,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_08f4a7300af895a6b1ae",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Swiss Water process",
@@ -2714,7 +3021,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_35deb946c446cbb7fe89",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Supercritical carbon dioxide extraction",
@@ -2740,7 +3050,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_8f7a933c3ccc953e799a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Spent grounds",
@@ -2766,7 +3079,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_850bc69ad1cebd9be41a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Pulp from processing",
@@ -2792,7 +3108,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_f430d378a5b6ab2e411b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Shade-grown coffee",
@@ -2818,7 +3137,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_0b798c9a2f9c665af5ec",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Shade-grown coffee",
@@ -2844,7 +3166,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_9aa099bc6a03663b11fb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Shade-grown coffee",
@@ -2870,7 +3195,10 @@
     "document_id": "doc_032f36a985ef21056dea",
     "document": "coffee-supply-chain.txt",
     "id": "claim_7c74a53c58170726dcb6",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "green coffee",

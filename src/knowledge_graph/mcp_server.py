@@ -188,6 +188,10 @@ class Collections:
             claim["checked_against"] = "source passage"  # a model judged that the passage supports it
         else:
             claim["kind"] = "extracted"
+            if t.get("check"):  # a model's second opinion on whether the passage supports the claim
+                claim["passage_check"] = t["check"]["verdict"]
+                if t["check"].get("reason"):
+                    claim["passage_check_reason"] = t["check"]["reason"]
         documents = list(dict.fromkeys([o.get("document") for o in origins_for(t) if o.get("document")]
                                        + [p["document"] for p in passages if p.get("document")]))
         if documents:

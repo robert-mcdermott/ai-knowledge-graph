@@ -217,6 +217,10 @@ def format_facts(index, indices):
         for qualifier in ("time", "polarity", "attribution"):
             if t.get(qualifier):
                 line += f" [{qualifier}: {t[qualifier]}]"
+        check = t.get("check") or {}
+        if check.get("verdict") in ("partly", "unsupported") and not check.get("confirmed"):
+            line += (f" [doubted: a check found the passage {'only partly supports' if check['verdict'] == 'partly' else 'does not support'} this"
+                     + (f" ({check['reason']})" if check.get("reason") else "") + "]")
         for evidence in t.get("evidence", [])[1:4]:
             line += f"\n    Additional passage ({evidence.get('document', 'source')}, page {evidence.get('page', '?')}): {evidence['text']}"
         lines.append(line)

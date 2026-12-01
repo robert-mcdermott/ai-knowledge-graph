@@ -36,6 +36,14 @@ def claim_id(t):
     return identity("claim", *claim_key(t))
 
 
+CHECK_VERDICTS = ("supported", "partly", "unsupported")
+
+
+def check_basis(t):
+    """What a check of a claim was made against: the claim and the text of the passages it cites."""
+    return identity("checked", claim_key(t), [e.get("text", "") for e in evidence_for(t)])
+
+
 def validate_triples(triples):
     if not isinstance(triples, list):
         raise WorkspaceError("Expected a list of subject/predicate/object triples")
@@ -269,6 +277,14 @@ def validate_workspace(data):
         for group in summaries.values()
     ):
         raise WorkspaceError("Invalid workspace summaries")
+    checks = data.get("checks", {})
+    if not isinstance(checks, dict) or any(
+        not isinstance(c, dict) or c.get("verdict") not in CHECK_VERDICTS or not isinstance(c.get("reason", ""), str)
+        for c in checks.values()
+    ):
+        raise WorkspaceError("Invalid workspace claim checks")
+    if any(not isinstance(v, str) for v in overrides.get("confirmed", [])):
+        raise WorkspaceError("Invalid workspace confirmed claims")
     data.setdefault("documents", [])
     data.setdefault("views", [])
     data.setdefault("runs", [])
@@ -303,6 +319,7 @@ def projected_claims(workspace, include_rejected=False):
     rejected = set(overrides.get("rejected", []))
     merges = overrides.get("merges", {})
     types = overrides.get("types", {})
+    checks, confirmed = workspace.get("checks") or {}, set(overrides.get("confirmed", []))
     result = []
     for original in workspace["claims"] + workspace.get("inferred", []):
         t = copy.deepcopy(original)
@@ -310,6 +327,11 @@ def projected_claims(workspace, include_rejected=False):
         t["rejected"] = t["id"] in rejected
         if t["rejected"] and not include_rejected:
             continue
+        # A check counts only for the claim and passages it was made against.
+        check = checks.get(t["id"])
+        if check and check.get("basis") == check_basis(original):
+            t["check"] = {"verdict": check["verdict"], **({"reason": check["reason"]} if check.get("reason") else {}),
+                          **({"confirmed": True} if t["id"] in confirmed else {})}
         for field in ("subject", "object"):
             seen = set()
             while t[field] in merges and t[field] not in seen:
@@ -441,6 +463,14 @@ def set_correction(workspace, action, body):
         if kind not in known:
             raise WorkspaceError("Unknown entity type")
         types[entity] = kind
+    elif action in ("confirm", "unconfirm"):
+        # The reviewer has read a claim the check doubted and keeps it, so it leaves the list of doubts.
+        cid = body.get("claim_id")
+        if cid not in {claim_id(t) for t in workspace["claims"]}:
+            raise WorkspaceError("Unknown claim")
+        confirmed = set(overrides.get("confirmed", []))
+        confirmed.add(cid) if action == "confirm" else confirmed.discard(cid)
+        overrides["confirmed"] = sorted(confirmed)
     elif action == "separate":
         # The reviewer says these two are different, so stop suggesting the merge.
         source, target = body.get("source"), body.get("target")

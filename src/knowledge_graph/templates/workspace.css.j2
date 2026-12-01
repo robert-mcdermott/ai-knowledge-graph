@@ -80,3 +80,13 @@ body[data-theme=dark] { --accent:#a89bff; --accent-fg:#17132b; --bg:#10121d; --p
 .summary-ask { margin:0 0 8px; }
 #d-summary .summary { margin-top:8px; padding:9px 11px; border:1px solid var(--panel-border); border-radius:9px; background:var(--bg); }
 #d-summary .summary.clamp p { -webkit-line-clamp:6; }
+.status-pill.ok { color:#1d7a46; background:#e6f6ec; border-color:#bfe5cd; }
+body[data-theme="dark"] .status-pill.ok { color:#8fe0ae; background:#16301f; border-color:#28533a; }
+body[data-theme="dark"] .status-pill.warning { color:#f2c46b; background:#3a2c10; border-color:#5c4718; }
+.check-note { margin:8px 0; font-size:12px; line-height:1.5; }
+.check-note small { display:block; font-size:10px; margin:4px 0; }
+.check-note.partly, .check-note.unsupported { padding:9px 11px; border:1px solid var(--panel-border); border-left:3px solid #d9962b; border-radius:8px; background:var(--bg); }
+.evidence-card.doubt { border-left:3px solid #d9962b; }
+#details .tag.doubt { color:#a06400; border:1px solid #e3c27a; }
+body[data-theme="dark"] #details .tag.doubt { color:#f2c46b; border-color:#6d5520; }
+.check-status { margin:10px 0; }

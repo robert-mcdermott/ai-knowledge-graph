@@ -461,6 +461,8 @@ def attach_workspace(graph_data, workspace):
     from knowledge_graph.workspace import projected_claims
     graph_data["meta"]["sourceTexts"] = source_texts(workspace)
     graph_data["meta"]["summaries"] = current_summaries(workspace, graph_data)
+    from knowledge_graph.verification import check_summary
+    graph_data["meta"]["checks"] = check_summary(projected_claims(workspace))
     graph_data["meta"].update({"workspaceTitle": readable_title(workspace.get("title")), "revision": workspace.get("revision", 0),
                               "views": workspace.get("views", []), "runs": workspace.get("runs", [])[-1:],
                               "sourceDocuments": [{k: d[k] for k in ("id", "name", "hash", "partial") if k in d}

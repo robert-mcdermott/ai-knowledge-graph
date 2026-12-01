@@ -44,6 +44,7 @@ from knowledge_graph.query import GraphChat
 from knowledge_graph.suggestions import suggest_merges
 from knowledge_graph.summaries import KINDS as SUMMARY_KINDS
 from knowledge_graph.summaries import current_summaries, store_summary, summarize
+from knowledge_graph.verification import check_claims, check_summary, checkable, pending_claims
 from knowledge_graph.visualization import (
     ENTITY_TYPES,
     TEMPLATE_DIR,
@@ -57,6 +58,7 @@ from knowledge_graph.workspace import (
     WorkspaceError,
     apply_document_update,
     atomic_json,
+    check_basis,
     empty_workspace,
     load_workspace,
     preview_documents,
@@ -157,6 +159,7 @@ class GraphStore:
             graph_data["meta"]["entityTypes"] = list(ENTITY_TYPES) + sorted(used - set(ENTITY_TYPES))
             graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
             graph_data["meta"]["summaryEndpoint"] = f"/api/summaries/{quote(name)}"
+            graph_data["meta"]["checkEndpoint"] = f"/api/check/{quote(name)}"
             graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
         graph_data["meta"]["libraryUrl"] = "/"
         html = render_html(graph_data)
@@ -536,7 +539,7 @@ def documents_from_upload(text, uploads, text_name=""):
     return documents
 
 
-READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/")
+READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/", "/api/check/")
 
 
 def create_app(config, graphs_dir, read_only=False):
@@ -726,6 +729,46 @@ def create_app(config, graphs_dir, read_only=False):
             current = current_summaries(workspace, store.graph_data_for(path, projected_claims(workspace)))
         group = "themes" if kind == "theme" else "entities"
         return {"summary": current[group].get(key) or dict(record, stale=True), "revision": workspace["revision"]}
+
+    @app.post("/api/check/{name}")
+    def check_passages(name: str, body: dict):
+        """Check claims against their passages: one claim (``claim_id``), or the next ``limit`` unchecked ones.
+
+        The page calls this repeatedly until ``remaining`` is 0, so a large collection is checked in
+        steps that each save, and stopping part way loses nothing.
+        """
+        workspace = workspace_for(name)
+        one = body.get("claim_id")
+        if one is not None and one not in {cid for cid, _ in checkable(workspace)}:
+            raise HTTPException(status_code=409, detail="This claim cites no passage, so there is nothing to check it against")
+        try:
+            limit = max(1, min(int(body.get("limit", 40)), 200))
+        except (TypeError, ValueError):
+            limit = 40
+        only = [one] if one else [cid for cid, _ in pending_claims(workspace)[:limit]]
+        if not only:
+            return {"counts": {"checked": 0}, "remaining": 0, "revision": workspace.get("revision", 0),
+                    "summary": check_summary(projected_claims(workspace))}
+        try:
+            counts = check_claims(workspace, config, refresh=bool(one), only=only)
+        except LLMError as e:
+            return JSONResponse(status_code=502, content={"detail": str(e)})
+        if not counts["checked"]:
+            return JSONResponse(status_code=502, content={"detail": "The model's reply could not be read; nothing was checked."})
+        fresh = workspace["checks"]
+        with store.mutation_lock:
+            # Requests took a while: write the verdicts into the collection as it is now.
+            workspace = workspace_for(name)
+            current = {cid: check_basis(t) for cid, t in checkable(workspace)}
+            checks = workspace.setdefault("checks", {})
+            for cid in only:
+                if cid in fresh and current.get(cid) == fresh[cid].get("basis"):
+                    checks[cid] = fresh[cid]
+            store.save(name, workspace)
+        claims = projected_claims(workspace, True)
+        return {"counts": counts, "remaining": len(pending_claims(workspace)), "revision": workspace["revision"],
+                "summary": check_summary([t for t in claims if not t.get("rejected")]),
+                "checks": {t["id"]: t["check"] for t in claims if t["id"] in only and t.get("check")}}
 
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel_job(job_id: str):

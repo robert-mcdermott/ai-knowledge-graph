@@ -24,7 +24,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_36a6ab3d327c2adbbb7a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Industrial Revolution",
@@ -50,7 +53,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e1c5327162659ec83734",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Industrial Revolution",
@@ -76,7 +82,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_0012d4634b9ec2ff9b05",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Industrial Revolution",
@@ -102,7 +111,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f3b04a0bf034dd9ad032",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Industrial Revolution",
@@ -128,7 +140,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d55496d4c0fcc060b689",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Industrial Revolution",
@@ -154,7 +169,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4cd7d26c7efdec6dfe7c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Industrial Revolution",
@@ -180,7 +198,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4add8ded1e7ae7bd4b0e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "spinning jenny",
@@ -206,7 +227,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d2da3b1da6ee43aa7555",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "water frame",
@@ -232,7 +256,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ea8361f0adb9f657c8fb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "spinning jenny",
@@ -258,7 +285,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_afe14a10f24c4f9810c9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "water frame",
@@ -284,7 +314,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d8a08213ecadcab5773f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "early textile innovations",
@@ -310,7 +343,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_427bda8e49020ce5ee26",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "James Watt",
@@ -336,7 +372,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f14bf44048bf624841b8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam engine refinement",
@@ -362,7 +401,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f783ecec58858166ace9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam engine refinement",
@@ -388,7 +430,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f985c252da27281ed500",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam engine refinement",
@@ -414,7 +459,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2888b423a5ec26e77d17",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam engine refinement",
@@ -440,7 +488,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_295b1ab6afe8b08352c5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam-powered locomotives",
@@ -469,7 +520,10 @@
       "transport"
     ],
     "id": "claim_762dd2ddf1234d7cfd4d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam-powered ships",
@@ -498,7 +552,10 @@
       "transport"
     ],
     "id": "claim_8a02662f95a1dfd1a22b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam-powered locomotives",
@@ -524,7 +581,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_a88e1233aeb02b55f417",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "steam-powered ships",
@@ -550,7 +610,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_21a75238a22f780ec3e8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Liverpool-Manchester Railway",
@@ -576,7 +639,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_38c53acd6314c0b73aab",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Transcontinental Railroad",
@@ -602,7 +668,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_bfaa5c964c75f94ce8c2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "railways",
@@ -628,7 +697,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_9f2c897cc0c27328b505",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "railways",
@@ -654,7 +726,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4fb0facb3b6a9dff6795",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Manchester",
@@ -680,7 +755,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_0da1e71dcb25e67f7866",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Birmingham",
@@ -706,7 +784,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4b200ddb009d904bdeab",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Pittsburgh",
@@ -732,7 +813,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_03959a7b21ed12f7cb94",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Lowell",
@@ -758,7 +842,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b02eda7319209a2a15dd",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "industrial city",
@@ -787,7 +874,10 @@
       "industrial cities"
     ],
     "id": "claim_5cc481897b4ab9ad4e53",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "industrial city",
@@ -816,7 +906,10 @@
       "industrial cities"
     ],
     "id": "claim_20e42348b98ba0d4c822",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "industrial city",
@@ -845,7 +938,10 @@
       "industrial cities"
     ],
     "id": "claim_9df1beba38794d457054",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "industrial city",
@@ -874,7 +970,10 @@
       "industrial cities"
     ],
     "id": "claim_d2f50f5e1856cc269dec",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "industrial city",
@@ -903,7 +1002,10 @@
       "industrial cities"
     ],
     "id": "claim_1990a54719b758c225a2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "cotton gin",
@@ -929,7 +1031,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2b0fdc917d1b9bbb66cc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "mechanical reaper",
@@ -955,7 +1060,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_99c4df9a9fa5625602f3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "agricultural advances",
@@ -981,7 +1089,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_fb389e8ae2dadf2b933c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "agricultural advances",
@@ -1007,7 +1118,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_7f01333a3d0994f40d4a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "agricultural advances",
@@ -1033,7 +1147,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_aee800960580d6fec4ac",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Adam Smith",
@@ -1059,7 +1176,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f8b48b7a666e067adef0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "The Wealth of Nations",
@@ -1085,7 +1205,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b0be71e26c87d7d1992a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "The Wealth of Nations",
@@ -1111,7 +1234,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c409bcd611df61b7365f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "initial industrial boom",
@@ -1137,7 +1263,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3ca06ed131b880c5dbe5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "harsh labor conditions",
@@ -1163,7 +1292,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_bb581a629ecfb6e8e8af",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Robert Owen",
@@ -1189,7 +1321,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2edbdd4f42b0d70df49e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Robert Owen",
@@ -1215,7 +1350,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_fd7ecf65e2e1add9088d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "New Lanark",
@@ -1241,7 +1379,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e5bd909fd823675e0dcb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "reform activism",
@@ -1267,7 +1408,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1fe086135786e5d3c11c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Factory Acts",
@@ -1293,7 +1437,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_965bd7a22213d504f2bc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Factory Acts",
@@ -1319,7 +1466,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_71b0a013a52054831150",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Factory Acts",
@@ -1345,7 +1495,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_91414a029b81ec715b4e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -1372,7 +1525,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_9115823a84f8d53522df",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -1398,7 +1554,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4c3b0281200d1aefbc3c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -1424,7 +1583,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_6cb7d8056016e73e4841",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -1450,7 +1612,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3523374c3e35fc78c1d5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -1476,7 +1641,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_5da4c720fe435acbc597",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Henry Ford",
@@ -1505,7 +1673,10 @@
       "mass-production methods"
     ],
     "id": "claim_5bd5c4065d81fa0e8cab",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "assembly line",
@@ -1531,7 +1702,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_269b46d14a7986d80e92",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "assembly line",
@@ -1557,7 +1731,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ccc4e6786ce67f7ed2e3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "assembly line",
@@ -1583,7 +1760,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_94547afd747807e19ccb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "assembly line",
@@ -1609,7 +1789,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ed3a6bf69ea495e4e268",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alexander Graham Bell",
@@ -1635,7 +1818,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_097fbee95ea1f9d4f325",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Guglielmo Marconi",
@@ -1661,7 +1847,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_898309a037436d92e268",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "telephone",
@@ -1687,7 +1876,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c618bb48f3ecab50ddd6",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "radio",
@@ -1713,7 +1905,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f5ea262d89b9a3565e51",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "telephone",
@@ -1739,7 +1934,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_eca006d0f3cee39280ab",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "telephone",
@@ -1765,7 +1963,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_26c8a5e69bacf4506495",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "radio",
@@ -1791,7 +1992,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_0dac84e0c2e971981afb",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "radio",
@@ -1817,7 +2021,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ff7e446d9992cbcdeb75",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Henry Bessemer",
@@ -1843,7 +2050,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3335e9f8461a511adeb0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Bessemer Process",
@@ -1869,7 +2079,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_418d1c9349558846359c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Bessemer Process",
@@ -1895,7 +2108,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_5c943f59d085ba64491e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Bessemer Process",
@@ -1921,7 +2137,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e4bad67afea56ea26cb8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Thomas Edison",
@@ -1953,7 +2172,10 @@
       }
     ],
     "id": "claim_dcedadc7ec413d3a8c8c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Nikola Tesla",
@@ -1985,7 +2207,10 @@
       }
     ],
     "id": "claim_f19393de74584bfcff82",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2011,7 +2236,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_65ecb26dec24f245efc0",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2037,7 +2265,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_6be439443daee5357755",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2063,7 +2294,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_362f929d4fcd27bd4b1b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2089,7 +2323,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b6ffdef07979b55a6202",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2115,7 +2352,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_89f4577d9c32797700f2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2141,7 +2381,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_fa345c6013d410b0cb3d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2173,7 +2416,10 @@
       }
     ],
     "id": "claim_7321dabcc219325891ea",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2205,7 +2451,10 @@
       }
     ],
     "id": "claim_21054d6913b711c19e1a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -2231,7 +2480,11 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e90911d213e28349d8f7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "unsupported",
+      "reason": "The passages refer to 'This period', but neither the passages nor the provided context explicitly name it as the 'Second Industrial Revolution'."
+    }
   },
   {
     "subject": "Second Industrial Revolution",
@@ -2257,7 +2510,11 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f3a2db57fc6b413a05a5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "unsupported",
+      "reason": "The passages refer to 'This period', but neither the passages nor the provided context explicitly name it as the 'Second Industrial Revolution'."
+    }
   },
   {
     "subject": "labor movements",
@@ -2289,7 +2546,10 @@
       }
     ],
     "id": "claim_8041219a9a33db9aebef",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "workers' rights organizations",
@@ -2321,7 +2581,10 @@
       }
     ],
     "id": "claim_b5bf4b25e98e75badd5f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2347,7 +2610,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_db82eafb6ca377fe3f06",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2373,7 +2639,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ef99fbcb071bfe9835d5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "electrification",
@@ -2399,7 +2668,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_a02bcc93e491cc9047fc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Ideological critiques of capitalism",
@@ -2425,7 +2697,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_38d32c043689afc262d2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Ideological critiques of capitalism",
@@ -2451,7 +2726,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1c711c45ea53d27a126d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "The Communist Manifesto",
@@ -2477,7 +2755,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_15c00ce04c717915eb25",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "The Communist Manifesto",
@@ -2503,7 +2784,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_94be597bdd05d5a2874c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "The Communist Manifesto",
@@ -2529,7 +2813,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ae97c0988b26bd88ca56",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Humanity",
@@ -2556,7 +2843,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_47ea3aece61fae88c097",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Third Industrial Revolution",
@@ -2582,7 +2872,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1c1a66e5792915f5c6cc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Third Industrial Revolution",
@@ -2608,7 +2901,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c53663551c43365daa74",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Third Industrial Revolution",
@@ -2634,7 +2930,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_53cc714bb155a3c49107",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Third Industrial Revolution",
@@ -2673,7 +2972,10 @@
       "Digital Revolution"
     ],
     "id": "claim_b72fc851a9f1c3b61207",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Third Industrial Revolution",
@@ -2712,7 +3014,10 @@
       "Digital Revolution"
     ],
     "id": "claim_44c913237fb65551a73d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Third Industrial Revolution",
@@ -2751,7 +3056,10 @@
       "Digital Revolution"
     ],
     "id": "claim_0d99d39f6c21efbe30c7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Researchers at Bell Labs",
@@ -2777,7 +3085,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_09a6d1e3cf7b2aa67026",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Transistor",
@@ -2803,7 +3114,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_7ad0d74ce508ebdf6784",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Integrated circuit",
@@ -2829,7 +3143,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1254a37d2b5e64fb64ab",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Steve Jobs",
@@ -2855,7 +3172,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_fcb4bae01b5767083289",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Steve Wozniak",
@@ -2881,7 +3201,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_9df94341611cf0103f03",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Bill Gates",
@@ -2907,7 +3230,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_8cbb153d5a1140107c35",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Personal computing",
@@ -2933,7 +3259,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_cf6d945c647b8fc7aad1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Personal computing",
@@ -2959,7 +3288,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_9fb3b2cced84828dbfc4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Personal computing",
@@ -2985,7 +3317,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c70404f3a60bacae9356",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "DARPA",
@@ -3012,7 +3347,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_96ad9789fb82233f2bb9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Tim Berners-Lee",
@@ -3038,7 +3376,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_a63e8b1ef363be51cf34",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Internet",
@@ -3064,7 +3405,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_47ef506f33195464a1cc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Internet",
@@ -3090,7 +3434,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_8de3f8765d659b2e4342",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Internet",
@@ -3116,7 +3463,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ea02a8e90c4119b13a8e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Advancements in automation and robotics",
@@ -3142,7 +3492,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2bc108f4363350906bac",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Toyota",
@@ -3168,7 +3521,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2b21ae4c9fd565fcf245",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Automation and robotics technologies",
@@ -3204,7 +3560,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_7621a2cfd66a054d1cb3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Automation and robotics technologies",
@@ -3240,7 +3599,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_9e3a29340e1b498ee8e7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Automation and robotics technologies",
@@ -3276,7 +3638,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c985720750e25b326040",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Automation and robotics technologies",
@@ -3312,7 +3677,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ef22464b8f3e4d9b613a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Motorola",
@@ -3338,7 +3706,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_46173d9a4edf4bff163c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Nokia",
@@ -3364,7 +3735,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_9e3876e3b19d353f321f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Apple",
@@ -3391,7 +3765,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ab6faab90716144b0e81",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Samsung",
@@ -3418,7 +3795,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_479f7b0ff2a4477aa854",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Mobile communications",
@@ -3444,7 +3824,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ee084ec759e886ed06b9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Amazon",
@@ -3470,7 +3853,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_61e331ddce3fad30dfb6",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Alibaba",
@@ -3496,7 +3882,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e4155565924667dddbe1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "E-commerce",
@@ -3522,7 +3911,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_205b77621a18907d6f1f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "E-commerce",
@@ -3548,7 +3940,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e600b688bf8df87043b2",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "E-commerce",
@@ -3574,7 +3969,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d2431e0836c976f32226",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Humanity",
@@ -3601,7 +3999,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4f485e275fec439cff99",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3627,7 +4028,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b6780e096a364d765d77",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3663,7 +4067,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2da1d0a4d889a959f671",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3699,7 +4106,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_86ec6184c9c96c3c4f8f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3735,7 +4145,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_dd824dbf644e4aa4f304",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3771,7 +4184,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_852c36f0ab8ed3eda510",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3807,7 +4223,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b7d2aad2e588946c70ce",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3843,7 +4262,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_6b106aa294d481c5c468",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Fourth Industrial Revolution",
@@ -3879,7 +4301,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_43f3c21ac2365db26f9b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "OpenAI",
@@ -3905,7 +4330,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1a490eb7d08380da0641",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Google",
@@ -3931,7 +4359,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_bb38817e049e3baeca5d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Microsoft",
@@ -3957,7 +4388,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_406fc8889d4dde35d55c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "IBM",
@@ -3983,7 +4417,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_aa60e6ec5d030ea9a857",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "AI development",
@@ -4009,7 +4446,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f1e5f670e57abb71e665",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "AI development",
@@ -4035,7 +4475,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3d0726864299b31004ca",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "AI development",
@@ -4061,7 +4504,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_92e5910549ec1e773f8e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "AI development",
@@ -4090,7 +4536,10 @@
       "smart assistants"
     ],
     "id": "claim_aecc8a5cc981d902e8a3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "ChatGPT",
@@ -4116,7 +4565,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e1f7dbdca2b58921f925",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4148,7 +4600,10 @@
       }
     ],
     "id": "claim_b2d59f42c9d8c3a4d6b1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4180,7 +4635,10 @@
       }
     ],
     "id": "claim_1f774887ff29271c5704",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4212,7 +4670,10 @@
       }
     ],
     "id": "claim_dc9a9db09c78bffeab62",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4238,7 +4699,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_4faf16110586d064c10e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4264,7 +4728,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_eb5fed41d71fd5bbecae",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4290,7 +4757,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c860fc01dccc17385c45",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Machine learning algorithms",
@@ -4316,7 +4786,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_37c8cdab8651d527266b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Tesla",
@@ -4342,7 +4815,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_8241f50c7253553c56c7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Waymo",
@@ -4368,7 +4844,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ec6c8b352670122fa1d8",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Cruise",
@@ -4394,7 +4873,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e90364e227299e34b121",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Autonomous vehicles",
@@ -4420,7 +4902,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_bc18778a4e2613f353c7",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Autonomous vehicles",
@@ -4446,7 +4931,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_2f9d9c2039ce329dfa00",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Autonomous vehicles",
@@ -4472,7 +4960,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_595365892464dd58d3e3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Autonomous vehicles",
@@ -4498,7 +4989,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ce1594850051a34142a4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Bitcoin",
@@ -4524,7 +5018,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1e70d690f057ce60cae9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Ethereum",
@@ -4550,7 +5047,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_05e2c7bbd74204e9fe47",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Blockchain technology",
@@ -4576,7 +5076,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_413da1a1e42a2cecb874",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Blockchain technology",
@@ -4602,7 +5105,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_328683d1424f1096820c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Blockchain technology",
@@ -4628,7 +5134,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_16268b27f35a33bb2b17",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Blockchain technology",
@@ -4654,7 +5163,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3ce165db6d62cf8cd79f",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "CRISPR-Cas9 gene editing",
@@ -4680,7 +5192,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b04bb9330661303cb0c4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Biotechnology advancements",
@@ -4706,7 +5221,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_6b8e2965d510f5860250",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Biotechnology advancements",
@@ -4732,7 +5250,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_652fd072389ded58bf07",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Biotechnology advancements",
@@ -4758,7 +5279,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_77f73a3696d0bc31111e",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "IBM",
@@ -4784,7 +5308,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_89fd8f6544f2af74f93a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Google",
@@ -4810,7 +5337,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d06884b9fedaeb415b4c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "MIT",
@@ -4836,7 +5366,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_19b666fd6737b698dee3",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Quantum computing",
@@ -4862,7 +5395,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_96e2fb665fdb6dce8405",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Quantum computing",
@@ -4888,7 +5424,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_dd8e7fe02fe389347adc",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Quantum computing",
@@ -4915,7 +5454,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3ee0230d06c221df0a97",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Quantum computing",
@@ -4942,7 +5484,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1fea95740af9cfa818f9",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Quantum computing",
@@ -4969,7 +5514,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d01f0142c386fa808d0c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Critical questions",
@@ -4995,7 +5543,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_186bf3144d187725cf76",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Critical questions",
@@ -5021,7 +5572,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e4fb8e4e4e6cd78b299d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Critical questions",
@@ -5047,7 +5601,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_1fd7f4b2331fc617176a",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Critical questions",
@@ -5073,7 +5630,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_3bc49a3e9faff43ef277",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Critical questions",
@@ -5099,7 +5659,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d80045d3e0f4d106f9b1",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Automation",
@@ -5125,7 +5688,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_f7a228ca28f3f86efe16",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Pervasive data collection",
@@ -5151,7 +5717,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_ea29ad72ce5db2424f8c",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Artificial intelligence",
@@ -5177,7 +5746,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_46e1c4615e748be6e123",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Biotechnology",
@@ -5203,7 +5775,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c5a1b85d1fa8a6a73eb4",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Debates on managing technological progress",
@@ -5229,7 +5804,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_e87baf8801434268328d",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Debates on managing technological progress",
@@ -5255,7 +5833,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_511646a64abffa1f6139",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Debates on managing technological progress",
@@ -5281,7 +5862,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_261debea291470bf2526",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Debates on managing technological progress",
@@ -5307,7 +5891,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_46e315a8410708102ecf",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "World Economic Forum",
@@ -5333,7 +5920,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_b8feeeec53e925e00473",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "United Nations",
@@ -5359,7 +5949,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_198f6de1d79c31bb08d5",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Governments globally",
@@ -5385,7 +5978,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_57c55f1940ab8f21beaa",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Successive industrial revolutions",
@@ -5411,7 +6007,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_d60d7f3681cad5e620bf",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Successive industrial revolutions",
@@ -5437,7 +6036,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_7b2f0dae4ee6b094bc04",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Successive industrial revolutions",
@@ -5463,7 +6065,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c74f325887e4048bea19",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Successive industrial revolutions",
@@ -5489,7 +6094,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_c0ac25ed6318b1b3ea59",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Successive industrial revolutions",
@@ -5515,7 +6123,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_bb745370fc6f211cb022",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "Understanding the narrative",
@@ -5541,7 +6152,10 @@
     "document_id": "doc_f504b8b9c7dd5fd04731",
     "document": "industrial-revolution.txt",
     "id": "claim_762c8529a94c90f0249b",
-    "rejected": false
+    "rejected": false,
+    "check": {
+      "verdict": "supported"
+    }
   },
   {
     "subject": "spinning jenny",

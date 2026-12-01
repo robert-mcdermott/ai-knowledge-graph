@@ -111,7 +111,8 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [x] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
 - [x] Cited, model-written summaries per entity and per community, stored in the workspace and
       marked out of date when their claims change
-- [ ] Offer "summarize all" in the browser, and summaries of a document
+- [x] Offer "summarize all" in the browser
+- [ ] Summaries of a document
 - [x] Obsidian vault export (one note per entity with wikilinks and source passages)
 - [x] Ingest a web page by URL (static pages; a page drawn by JavaScript is refused with a reason)
 - [x] Make inference trustworthy: check each model-proposed claim against the passages about its
@@ -134,7 +135,10 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] Browser tests for search, path, filter, evidence, review and story export
 - [ ] A small annotated evaluation corpus to compare models, prompts and profiles on claim
       accuracy and citation support
-- [ ] Optional entailment check that scores whether a cited passage supports its claim
+- [x] Optional check of whether a cited passage supports its claim (`--verify`), with the doubted
+      claims listed for review
+- [ ] Let the check see more of the document when a name was defined far from the passage
+      ("robusta" for Coffea canephora, "this period"), and check inferred claims again after a merge
 - [x] Keep a server restart from losing jobs and pending previews
 
 ## Housekeeping

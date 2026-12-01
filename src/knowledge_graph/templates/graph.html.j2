@@ -666,6 +666,8 @@ const KG = {{ data_json }};
   const methodLabel = r => (METHOD_LABEL[r.method] || 'inferred') + (r.evidence && r.evidence.length ? ' · checked' : '');
   const methodHelp = r => (METHOD_HELP[r.method] || 'Inferred') + (r.evidence && r.evidence.length ? '; a model judged that the linked passage supports it' : '') + (r.method ? ' (' + r.method + ')' : '');
   // Qualifiers worth showing: a date, who said it, and polarity only when the claim is negated or uncertain.
+  // A claim whose passage a check found wanting, and that nobody has since read and kept.
+  const doubted = r => { const c = (r.triple || {}).check; return !!c && c.verdict !== 'supported' && !c.confirmed; };
   const qualifiers = t => ['time','polarity','attribution'].filter(k => t && t[k] && !(k === 'polarity' && t[k] === 'positive'));
   function renderDetails(id) {
     const n = base.node.get(id);
@@ -695,6 +697,7 @@ const KG = {{ data_json }};
     const row = (e, other, arrow) => `<div class="rel" data-node="${esc(other)}" title="${esc(e.title || '')}">` +
       `<span class="pred">${arrow} ${esc(e.label)} ${arrow}</span><span class="other">${esc(labelOf(other))}</span>` +
       `<span class="rel-meta"><span class="tag ${e.inferred ? '' : 'extracted'}" title="${e.inferred ? esc(methodHelp(e)) : 'Stated in a source document'}">${e.inferred ? esc(methodLabel(e)) : 'extracted'}</span>` +
+      (doubted(e) ? `<span class="tag doubt" title="${esc('A check found that the passage ' + (e.triple.check.verdict === 'partly' ? 'only partly supports' : 'does not support') + ' this claim' + (e.triple.check.reason ? ': ' + e.triple.check.reason : '') )}">check the passage</span>` : '') +
       `<button class="evidence-link" data-evidence="${esc(e.claim_id)}">${e.evidence&&e.evidence.length?e.evidence.length+' source passage'+(e.evidence.length>1?'s':''):'Inspect claim'}</button>` +
       qualifiers(e.triple).map(k=>`<span class="status-pill">${esc(k)}: ${esc(e.triple[k])}</span>`).join('') + `</span></div>`;
     const dated = facts.filter(f => f.from === id && (state.inferred || !f.inferred));

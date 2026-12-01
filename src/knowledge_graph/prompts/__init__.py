@@ -1,5 +1,6 @@
 """Prompt factory and centralized prompt registry for the knowledge graph system."""
 
+from .check_prompts import CLAIM_CHECK_SYSTEM_PROMPT, get_claim_check_user_prompt
 from .community_prompts import (
     COMMUNITY_NAMING_SYSTEM_PROMPT,
     get_community_naming_user_prompt,
@@ -95,6 +96,8 @@ class PromptFactory:
             "query_user": get_query_user_prompt,
             "entity_pick_system": ENTITY_PICK_SYSTEM_PROMPT,
             "entity_pick_user": get_entity_pick_user_prompt,
+            "claim_check_system": CLAIM_CHECK_SYSTEM_PROMPT,
+            "claim_check_user": get_claim_check_user_prompt,
             "summary_system": SUMMARY_SYSTEM_PROMPT,
             "summary_user": get_summary_user_prompt,
         }

@@ -12,6 +12,7 @@ Turn documents into a knowledge map you can explore, question, correct, and grow
 - **Build a lasting collection.** Add, update, or remove documents without re-extracting unchanged files. Preview document changes before generation and inspect claim changes before applying a browser update.
 - **Correct your graph.** Reject and restore claims, merge entity names, and undo merges. Corrections and saved views live alongside the original claims.
 - **Follow a story.** Start with community discovery cards, focus on a neighborhood, expand outward, trace a path, and save annotated views. Export a sequence of views as an offline interactive story.
+- **Find the claims worth a second look.** `--verify` asks the model whether each claim's passage really supports it, and lists the ones it doubts for you to reject or keep.
 - **Read a summary you can check.** Themes and entities can carry a few model-written sentences, each ending with numbers that open the claims behind it. They are marked when the claims they were written from change.
 - **Ask better questions.** Chat retrieves Unicode names, aliases, and source-passage terms. Overview questions draw facts from across communities. Inline citations open evidence; an extracted-only option excludes inferred facts from retrieved context.
 - **Choose the task.** General reading, research literature, and organizations profiles guide extraction. Relationships preserve negation, time, attribution, and full predicate text when supplied by the model.
@@ -81,6 +82,9 @@ uv run generate-graph --collection out/research.json --input new-paper.txt
 # Remove one document and only its evidence
 uv run generate-graph --collection out/research.json --remove-document new-paper.txt
 
+# Check every claim against the passage it cites, and list the doubted ones
+uv run generate-graph --collection out/research.json --verify
+
 # Write a short cited summary of each theme (one model request per theme)
 uv run generate-graph --collection out/research.json --summarize
 
@@ -118,7 +122,7 @@ Then ask, for example, "What does my research collection say about radium, and w
 1. Pick a theme in **Explore**, or search for an entity with `/`.
 2. Select **Focus nearby**, then **Expand** to grow the visible neighborhood. **Full map** clears the neighborhood restriction; other filters still apply.
 3. Open a **source passage** to inspect a claim. Source-linked means the cited passage exists, not that the claim has been independently verified. Legacy source text is explicitly marked unverified.
-4. Use **Review** in the local app to reject/restore claims or merge/unmerge names.
+4. Use **Review** in the local app to reject/restore claims or merge/unmerge names. Claims a check doubted are listed there first.
 5. Save a title and note in **Stories**. Saved views retain selection, filters, path, and camera position. **Play story** walks through the views; **Export HTML** packages them for offline viewing.
 
 **Share view** copies a link with the current view in its URL. Recipients need access to the same graph URL; a localhost link only works on your machine. For a portable result, export the HTML story instead.
@@ -133,7 +137,7 @@ Static pages can save views in browser storage and export stories, and show the 
 
 Extraction first gives the model labeled passages and then checks its returned source IDs against those passages. It never guesses a citation by matching entity names. With `--strict-evidence`, any claim lacking a valid source reference fails its chunk, allowing an explicit retry. Without it, such claims are retained as **unverified**.
 
-Source references do not establish entailment: a model can still link a real passage to an incorrect claim. Review the passage before relying on a relationship. Inferred edges are dashed and record their method. A relationship a model proposed is kept only when the model, shown the passages about both entities, points at one that supports it; that passage is shown with the claim. The check is made by a model and can be wrong. Rule-based links, such as “steel production is a production”, follow from the names and are not checked; a path through a graph is a connection, not proof of causation. Chat citation validation resolves fact numbers but does not independently verify the answer.
+Source references do not establish entailment: a model can still link a real passage to an incorrect claim. `--verify` (or **Check all claims** in the Review panel) asks the model a second time, claim by claim, whether the passage says it, and lists the claims it doubts with a reason so that you can reject or keep them. That check is also a model's judgement and can be wrong either way, so review the passage before relying on a relationship. Inferred edges are dashed and record their method. A relationship a model proposed is kept only when the model, shown the passages about both entities, points at one that supports it; that passage is shown with the claim. The check is made by a model and can be wrong. Rule-based links, such as “steel production is a production”, follow from the names and are not checked; a path through a graph is a connection, not proof of causation. Chat citation validation resolves fact numbers but does not independently verify the answer.
 
 Full relationship text and qualifiers remain in JSON and exports. Claim identity includes polarity, time, and attribution, so differently qualified claims are not silently collapsed. Duplicate evidence references are deduplicated; multiple documents are not automatically treated as independent corroboration.
 
@@ -155,7 +159,7 @@ The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no acc
 
 ## Examples and development
 
-The six committed examples cover the Manhattan Project, the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. The Manhattan Project example is built from eight documents (about 6,000 words, in `data/samples/manhattan-project/`) and has about 640 entities; use its **Sources** panel to see the graph one document at a time. The others are single short texts. Every extracted claim links to its source passage, and many carry a date. Each example has cited summaries of its themes and of its most connected entities. They can be explored offline. Chat and regenerating the examples require your model.
+The six committed examples cover the Manhattan Project, the Industrial Revolutions, Marie Curie, the Apollo Program, a coffee supply chain, and the Alhambra in Spanish. The Manhattan Project example is built from eight documents (about 6,000 words, in `data/samples/manhattan-project/`) and has about 640 entities; use its **Sources** panel to see the graph one document at a time. The others are single short texts. Every extracted claim links to its source passage, and many carry a date. Each example has cited summaries of its themes and of its most connected entities, and its claims have been checked against their passages: open **Review** to see the few the check doubted. They can be explored offline. Chat and regenerating the examples require your model.
 
 ```bash
 uv sync --extra dev --extra all

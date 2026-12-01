@@ -439,3 +439,24 @@ def test_stored_summaries_reach_agents_with_the_claims_they_cite(graphs, kg, mon
     kg.reject_claim("history", entity["summary_cites"]["2"])
     entity = kg.get_entity("history", "steam engine")
     assert entity["summary_out_of_date"] is True and "2" not in entity["summary_cites"]
+
+
+def test_claims_carry_the_passage_check_when_there_is_one(graphs, kg):
+    from knowledge_graph.verification import check_claims
+    from knowledge_graph.workspace import load_workspace
+
+    class Doubter:
+        model = "fake"
+
+        def complete(self, user, system=None):
+            n = user.count("\nClaim ") + user.startswith("Claim ") + 1
+            return json.dumps({"results": [{"claim": i, "verdict": "unsupported" if i == 1 else "supported",
+                                            "reason": "The passage does not say this." if i == 1 else ""} for i in range(1, n)]})
+
+    path = str(graphs / "history.json")
+    workspace = load_workspace(path)
+    assert check_claims(workspace, CFG, Doubter())["checked"] == 4
+    save_workspace(path, workspace)
+    claims = kg.get_entity("history", "James Watt")["claims"]
+    assert claims[0]["passage_check"] == "unsupported" and claims[0]["passage_check_reason"] == "The passage does not say this."
+    assert kg.get_entity("history", "railways", extracted_only=True)["claims"][0]["passage_check"] == "supported"
