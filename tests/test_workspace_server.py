@@ -231,3 +231,20 @@ def test_a_job_names_new_themes_and_a_correction_does_not(tmp_path, monkeypatch)
     assert len(calls) == 1 and len(load_graph_meta(path)['community_names']) == 2
     store.save('two', load_workspace(path), name_new_themes=True)   # nothing is unnamed, so nothing is asked
     assert len(calls) == 1
+
+
+def test_a_read_only_library_can_be_explored_but_not_changed(app, tmp_path):
+    before = (tmp_path / 'Collection.workspace.json').read_bytes() if (tmp_path / 'Collection.workspace.json').exists() else (tmp_path / 'Collection.json').read_bytes()
+    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
+    ws = client.get('/api/workspaces/Collection').json()
+    cid = claim_id(ws['claims'][0])
+    for path, body in (('/api/review/Collection', {'revision': 1, 'action': 'reject', 'claim_id': cid}),
+                       ('/api/views/Collection', {'revision': 1, 'view': {'title': 'v', 'state': {}}})):
+        refused = client.post(path, json=body)
+        assert refused.status_code == 403 and 'read-only' in refused.json()['detail']
+    assert client.post('/api/ingest', data={'name': 'New', 'text': 'Carol founded Gamma.'}).status_code == 403
+    page = client.get('/graph/Collection').text
+    assert '"reviewEndpoint"' not in page and '"viewsEndpoint"' not in page and '"chatEndpoint"' in page
+    assert 'read-only-note' in client.get('/').text and 'read-only-note' not in TestClient(app).get('/').text
+    after = (tmp_path / 'Collection.workspace.json').read_bytes() if (tmp_path / 'Collection.workspace.json').exists() else (tmp_path / 'Collection.json').read_bytes()
+    assert before == after

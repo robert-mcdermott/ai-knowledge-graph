@@ -152,12 +152,14 @@ class GraphStore:
         attach_workspace(graph_data, workspace)
         graph_data["meta"]["chatEndpoint"] = f"/api/chat/{quote(name)}"
         graph_data["meta"]["workspaceEndpoint"] = f"/api/workspaces/{quote(name)}"
-        graph_data["meta"]["reviewEndpoint"] = f"/api/review/{quote(name)}"
-        graph_data["meta"]["mergeSuggestions"] = suggest_merges(workspace, limit=12)
-        used = {t.get(k) for t in triples for k in ("subject_type", "object_type")} - {None, ""}
-        graph_data["meta"]["entityTypes"] = list(ENTITY_TYPES) + sorted(used - set(ENTITY_TYPES))
-        graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
-        graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
+        graph_data["meta"]["readOnly"] = bool(getattr(self, "read_only", False))
+        if not getattr(self, "read_only", False):  # a read-only library offers no corrections, saved views or updates
+            graph_data["meta"]["reviewEndpoint"] = f"/api/review/{quote(name)}"
+            graph_data["meta"]["mergeSuggestions"] = suggest_merges(workspace, limit=12)
+            used = {t.get(k) for t in triples for k in ("subject_type", "object_type")} - {None, ""}
+            graph_data["meta"]["entityTypes"] = list(ENTITY_TYPES) + sorted(used - set(ENTITY_TYPES))
+            graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
+            graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
         graph_data["meta"]["libraryUrl"] = "/"
         html = render_html(graph_data)
         with self._lock:
@@ -427,8 +429,16 @@ def documents_from_upload(text, uploads, text_name=""):
     return documents
 
 
-def create_app(config, graphs_dir):
-    """Build the FastAPI application."""
+READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/")
+
+
+def create_app(config, graphs_dir, read_only=False):
+    """Build the FastAPI application.
+
+    With ``read_only`` the collections can be browsed and questioned but not changed: corrections,
+    saved views and document updates are refused, and the pages do not offer them. Use it to serve
+    files that are tracked in a repository, such as the sample collections.
+    """
     _require_web_deps()
     from fastapi import FastAPI, File, Form, HTTPException, UploadFile
     from fastapi.responses import HTMLResponse, JSONResponse
@@ -436,6 +446,7 @@ def create_app(config, graphs_dir):
 
     os.makedirs(graphs_dir, exist_ok=True)
     store = GraphStore(graphs_dir, config)
+    store.read_only = bool(read_only)
     jobs = JobManager(store)
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=True)
     app = FastAPI(title="AI Knowledge Graph", docs_url=None, redoc_url=None)
@@ -455,6 +466,8 @@ def create_app(config, graphs_dir):
         origin = request.headers.get("origin")
         if request.method == "POST" and origin and origin.rstrip("/") != str(request.base_url).rstrip("/"):
             return JSONResponse(status_code=403, content={"detail": "Use the local application to make changes"})
+        if read_only and request.method == "POST" and request.url.path.startswith(READ_ONLY_PATHS):
+            return JSONResponse(status_code=403, content={"detail": "This library is read-only (graph-serve was started with --read-only)"})
         return await call_next(request)
 
     @app.get("/", response_class=HTMLResponse)
@@ -462,12 +475,12 @@ def create_app(config, graphs_dir):
         template = env.get_template("library.html.j2")
         return template.render(graphs=store.list_graphs(), graphs_dir=store.graphs_dir,
                                model=config.get("llm", {}).get("model", ""), active_job=jobs.active(), profiles=PROFILES,
-                               theme=config.get("visualization", {}).get("theme", "light"))
+                               theme=config.get("visualization", {}).get("theme", "light"), read_only=read_only)
 
     @app.post("/api/ingest")
     async def api_ingest(name: str = Form(""), text: str = Form(""), files: list[UploadFile] = File(default=[]),  # noqa: B008
                          target: str = Form(""), remove: str = Form("[]"), profile: str = Form("general"),
-                         text_name: str = Form(""),
+                         text_name: str = Form(""), url: str = Form(""),
                          dry_run: bool = Form(False), strict: bool = Form(False)):  # noqa: B008
         uploads = []
         for upload in files:
@@ -483,8 +496,17 @@ def create_app(config, graphs_dir):
             if not isinstance(removed, list) or any(not isinstance(n, str) for n in removed):
                 raise InputError("remove must be a JSON list of document names")
             documents = documents_from_upload(text, uploads, text_name) if text.strip() or uploads else []
+            addresses = [line.strip() for line in url.splitlines() if line.strip()]
+            if len(addresses) > 10:
+                raise InputError("Add at most ten web pages at a time.")
+            if addresses:
+                from knowledge_graph.web import fetch_page
+                for address in addresses:
+                    documents.append(fetch_page(address))
+                if len({n for n, _ in documents}) < len(documents):
+                    raise InputError("Two of these documents have the same name; add them one at a time.")
             if not documents and not (target and removed):
-                raise InputError("Add text, upload documents, or choose documents to remove.")
+                raise InputError("Add text, a web page, documents, or choose documents to remove.")
             workspace = load_workspace(store.path_for(target)) if target else empty_workspace(name)
             diff = preview_documents(workspace, documents, removed)
             if dry_run:
@@ -675,6 +697,9 @@ def main(argv=None):
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default 127.0.0.1; the server has no authentication)")
     parser.add_argument("--port", type=int, default=8008)
     parser.add_argument("--open", action="store_true", help="Open the library in your browser")
+    parser.add_argument("--read-only", action="store_true",
+                        help="Browse and chat only: refuse corrections, saved views and document updates "
+                             "(use this to serve tracked files such as data/samples)")
     args = parser.parse_args(argv)
 
     configure_logging(logging.INFO)
@@ -685,9 +710,9 @@ def main(argv=None):
     _require_web_deps()
     import uvicorn
 
-    app = create_app(config, args.graphs)
+    app = create_app(config, args.graphs, read_only=args.read_only)
     url = f"http://{args.host}:{args.port}/"
-    print(f"Serving graphs from {os.path.abspath(args.graphs)} at {url}  (Ctrl-C to stop)")
+    print(f"Serving graphs from {os.path.abspath(args.graphs)} at {url}{' (read-only)' if args.read_only else ''}  (Ctrl-C to stop)")
     if args.open:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")

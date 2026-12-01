@@ -32,7 +32,7 @@
     openPanel('evidence-panel');
   }
   async function correct(action, data) {
-    if(!meta.reviewEndpoint) { toast('Open this graph with graph-serve to save corrections.'); return; }
+    if(!meta.reviewEndpoint) { toast(meta.readOnly?'This library is read-only, so corrections are not saved.':'Open this graph with graph-serve to save corrections.'); return; }
     try { await post(meta.reviewEndpoint,{action,revision:meta.revision||0,...data}); try{if(!$('review-panel').classList.contains('hidden'))sessionStorage.setItem('kg-reopen-review','1');}catch(_){} location.reload(); }
     catch(e){toast(e.message);}
   }

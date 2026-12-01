@@ -110,7 +110,7 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 - [ ] Streaming chat answers, with the cited claims highlighted on the graph as they arrive
 - [ ] Cited, model-written summaries per entity and per community, stored in the workspace
 - [x] Obsidian vault export (one note per entity with wikilinks and source passages)
-- [ ] Ingest a web page by URL
+- [x] Ingest a web page by URL (static pages; a page drawn by JavaScript is refused with a reason)
 - [x] Make inference trustworthy: check each model-proposed claim against the passages about its
       entities, stop the taxonomy rule treating a word after a preposition as the head, and drop
       "is" and "related to" proposals
@@ -135,12 +135,12 @@ Close the cross-document gap without giving up reversible, reviewed merges.
 
 ## Housekeeping
 
-- [ ] Decide whether the shipped `config.toml` should keep `chunk_size = 100` and
-      `concurrency = 1` (the code defaults are 500 and 4)
-- [ ] Remove the legacy shims `generate-graph.py`, `json_to_html.py` and `requirements.txt`, or
-      note in the README that they exist for old instructions
-- [ ] Sample collections are tracked files: using `graph-serve --graphs data/samples` to reject
-      a claim or save a view edits them. Serve a copy, or make the directory read-only in the app.
+- [x] Shipped `config.toml`: `chunk_size` is 400 after the chunk-size comparison; `concurrency = 1`
+      stays, with a comment, because local servers often rate-limit
+- [x] The legacy shims `generate-graph.py`, `json_to_html.py` and `requirements.txt` stay, and the
+      README says they exist for old instructions
+- [x] Sample collections are tracked files: `graph-serve --read-only` serves them without allowing
+      corrections, saved views or updates, and the README uses it
 
 ## Open issues and pull requests
 

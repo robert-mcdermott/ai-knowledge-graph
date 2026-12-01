@@ -463,17 +463,25 @@ const KG = {{ data_json }};
     members.forEach(m => { const h = home[m]; if (h) { home[m] = { x: h.x + at.x - from.x, y: h.y + at.y - from.y }; network.moveNode(m, home[m].x, home[m].y); } });
     return at;
   }
-  // Let the circles and the opened themes find room, then put the physics setting back.
+  // Let the circles and the opened themes find room for a moment, then put the physics setting back.
+  // Timed, not tied to vis-network's stabilization events: a style update during a stabilization
+  // restarts the simulation and the "done" event never arrives.
+  let settleTimer = null, settleFrozen = false;
   function settle(fit, zoomTo) {
-    const frozen = !state.physics;
-    network.once('stabilizationIterationsDone', () => {
-      if (frozen && !state.physics) { network.setOptions({ physics: { enabled: false } }); network.stopSimulation(); }
+    if (!settleTimer) settleFrozen = !state.physics;
+    clearTimeout(settleTimer);
+    if (settleFrozen) network.setOptions({ physics: { enabled: true } });
+    network.startSimulation();
+    if (fit) setTimeout(() => { if (settleTimer) network.fit({ animation: true }); }, 1400);   // follow the circles while they spread
+    settleTimer = setTimeout(() => {
+      settleTimer = null;
+      if (settleFrozen && !state.physics) { network.setOptions({ physics: { enabled: false } }); network.stopSimulation(); }
       if (fit) network.fit({ animation: true });
       else if (zoomTo && zoomTo.length) network.fit({ nodes: zoomTo, animation: true });
+      else if (state.path) network.fit({ nodes: Array.from(new Set([state.path[0].from].concat(state.path.map(st => st.to)))), animation: true });
+      else if (state.selected && nodes.get(state.selected)) network.focus(state.selected, { scale: Math.max(network.getScale(), 1.2), animation: true });
       refreshStyles();
-    });
-    if (frozen) network.setOptions({ physics: { enabled: true } });
-    network.stabilize(fit ? 220 : 90);
+    }, fit ? 3600 : 900);
   }
   function showGroupState() {
     const any = collapsed.size > 0, btn = $('btn-groups');
