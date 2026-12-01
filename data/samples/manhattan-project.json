@@ -21116,24 +21116,6 @@
     "rejected": false
   },
   {
-    "subject": "Advisory Committee on Uranium first grant",
-    "predicate": "involves",
-    "object": "Advisory Committee on Uranium",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_65ea88f491fa172d09ad",
-    "rejected": false
-  },
-  {
-    "subject": "Army Corps of Engineers construction plan",
-    "predicate": "involves",
-    "object": "Army Corps of Engineers",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_4cbf28d674e4a0160b04",
-    "rejected": false
-  },
-  {
     "subject": "Arrest of Harry Gold",
     "predicate": "involves",
     "object": "Harry Gold",
@@ -21161,57 +21143,12 @@
     "rejected": false
   },
   {
-    "subject": "British conclusion",
-    "predicate": "involves",
-    "object": "British",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_b010010bd38f9e153b92",
-    "rejected": false
-  },
-  {
     "subject": "British research",
     "predicate": "is a",
     "object": "research",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_c2786c9cd62e1665d5fb",
-    "rejected": false
-  },
-  {
-    "subject": "British research",
-    "predicate": "involves",
-    "object": "British",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_3a01174e5903a08551f4",
-    "rejected": false
-  },
-  {
-    "subject": "Chicago Pile-1",
-    "predicate": "involves",
-    "object": "Chicago",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_8f8bc731bada4b4ef03a",
-    "rejected": false
-  },
-  {
-    "subject": "Chicago Pile-2",
-    "predicate": "involves",
-    "object": "Chicago",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_55178e2b23301aa61182",
-    "rejected": false
-  },
-  {
-    "subject": "Chicago Pile-3",
-    "predicate": "involves",
-    "object": "Chicago",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_e4c12ced9aa37daf7e93",
     "rejected": false
   },
   {
@@ -21242,15 +21179,6 @@
     "rejected": false
   },
   {
-    "subject": "Interim Committee recommendation",
-    "predicate": "involves",
-    "object": "Interim Committee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_778dbd969e50810de78c",
-    "rejected": false
-  },
-  {
     "subject": "J. Robert Oppenheimer's past associations with communists",
     "predicate": "involves",
     "object": "J. Robert Oppenheimer",
@@ -21260,57 +21188,12 @@
     "rejected": false
   },
   {
-    "subject": "K-25 plant engineering effort",
-    "predicate": "involves",
-    "object": "K-25 plant",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_a8be1ae4247bd8c6f3a6",
-    "rejected": false
-  },
-  {
     "subject": "Leo Szilard's experiments",
     "predicate": "involves",
     "object": "Leo Szilard",
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_4566750ebd02a1723684",
-    "rejected": false
-  },
-  {
-    "subject": "Los Alamos Primer",
-    "predicate": "involves",
-    "object": "Los Alamos",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_1320bc5c65d599c04dc9",
-    "rejected": false
-  },
-  {
-    "subject": "Manhattan Project funding",
-    "predicate": "involves",
-    "object": "Manhattan Project",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_5b25ba4dc49bf0c985b5",
-    "rejected": false
-  },
-  {
-    "subject": "Manhattan Project plants, laboratories and weapons",
-    "predicate": "involves",
-    "object": "Manhattan Project",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_a6a180589d876e75c7c4",
-    "rejected": false
-  },
-  {
-    "subject": "Manhattan Project's combination",
-    "predicate": "involves",
-    "object": "Manhattan Project",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_aa142808074911bb0d62",
     "rejected": false
   },
   {
@@ -21386,15 +21269,6 @@
     "rejected": false
   },
   {
-    "subject": "atomic bomb use against Japan without prior warning",
-    "predicate": "involves",
-    "object": "Japan",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_e578950f7dce434fd0f3",
-    "rejected": false
-  },
-  {
     "subject": "atomic research",
     "predicate": "is a",
     "object": "research",
@@ -21410,15 +21284,6 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_bd2512c43df3bf336a1d",
-    "rejected": false
-  },
-  {
-    "subject": "bombing of Hiroshima",
-    "predicate": "involves",
-    "object": "Hiroshima",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_2b007e0aecba78f86677",
     "rejected": false
   },
   {
@@ -21518,15 +21383,6 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_d141e8ad40d2248df3d9",
-    "rejected": false
-  },
-  {
-    "subject": "fifth-largest city in Tennessee",
-    "predicate": "involves",
-    "object": "Tennessee",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_06a6225f0f820b35f9a3",
     "rejected": false
   },
   {
@@ -21773,24 +21629,6 @@
     "rejected": false
   },
   {
-    "subject": "purpose of Manhattan Project",
-    "predicate": "involves",
-    "object": "Manhattan Project",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_e56c5ca7120f154f0aba",
-    "rejected": false
-  },
-  {
-    "subject": "reactions to news of Hiroshima",
-    "predicate": "involves",
-    "object": "Hiroshima",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_9d6eae2ac5e14ee109e7",
-    "rejected": false
-  },
-  {
     "subject": "research on centrifuges",
     "predicate": "involves",
     "object": "research",
@@ -21806,15 +21644,6 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_1c354346f1a843c654e1",
-    "rejected": false
-  },
-  {
-    "subject": "science and organisation of the Manhattan Project",
-    "predicate": "involves",
-    "object": "Manhattan Project",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_5fcab3ddcf4188784f36",
     "rejected": false
   },
   {
@@ -21842,15 +21671,6 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_5786b22db5120145e9d9",
-    "rejected": false
-  },
-  {
-    "subject": "surrender of Japan",
-    "predicate": "involves",
-    "object": "Japan",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_3905ea52e8672aea6a9b",
     "rejected": false
   },
   {
@@ -21950,15 +21770,6 @@
     "inferred": true,
     "method": "taxonomy",
     "id": "claim_834a9a10e145a0c692be",
-    "rejected": false
-  },
-  {
-    "subject": "use of atomic bomb against Japan unless Japan refused public surrender terms",
-    "predicate": "involves",
-    "object": "Japan",
-    "inferred": true,
-    "method": "taxonomy",
-    "id": "claim_28a11d8fc8feb17e25b2",
     "rejected": false
   },
   {

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed and fixed
+
+- The name rule no longer links a name to a place, organization or date inside it ("Chicago Pile-3" to "Chicago").
+- When a code name or alias is merged into another name, the claim that only introduced it is dropped instead of reading "was code-named Los Alamos National Laboratory". The alias is kept on the entity.
+- The explorer keeps your zoom and position when the window is resized.
+- File-style collection names are shown as titles in the library and explorer ("manhattan-project" as "Manhattan Project").
+- All six samples are regenerated with these rules and the surname merge.
+
 ### Explorer
 
 - Labels follow the zoom level. With the whole graph on screen only the most connected entities are labelled, in a size that stays readable; zooming in brings the rest. Labels have a halo so they stay legible over edges.
@@ -27,7 +35,7 @@
 
 - The shipped `config.toml` uses 400-word chunks (was 100) and `deepseek-v4.1-flash:cloud` with `reasoning_effort = "low"`. `docs/CONFIGURATION.md` has the comparison behind this.
 - The sample graphs are regenerated with that configuration.
-- A sixth, larger example: the Manhattan Project, from eight documents of about 750 words each (about 640 entities and 875 relationships).
+- A sixth, larger example: the Manhattan Project, from eight documents of about 750 words each (about 640 entities and 850 relationships).
 - A person named by surname alone is merged into the full name when exactly one person in the graph has that surname.
 
 ## 0.10.0 — MCP server and checked inference

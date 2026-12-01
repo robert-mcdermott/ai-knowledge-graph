@@ -49,7 +49,9 @@ application shows is right and reads well.
       separate groups in the larger samples
 - [ ] Merge claims that say the same thing with different objects across a chunk boundary
       ("was one of | first humans to leave Earth orbit" and "was among first humans to leave | Earth orbit")
-- [ ] Review the library, job and update-review pages of `graph-serve` with the same care
+- [x] Library and review flow of `graph-serve` checked on the 640-entity collection: reject,
+      restore and merge each save in well under a second and keep nearly all theme names
+- [ ] Job and update-review pages of `graph-serve` still need the same look
 - [ ] A hand-checked evaluation text per sample, so a prompt or model change can be scored
 - [ ] Dates as values, not entities: stop "1897" and "April 1906" appearing as nodes
 - [ ] Entity types the model gets wrong ("Apollo 11" as technology) and a way to correct a type in review

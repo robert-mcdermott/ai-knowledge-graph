@@ -60,6 +60,15 @@ def test_taxonomy_links_a_possessive_name_to_its_owner():
     assert pairs == {("Marie Curie's laboratory notebooks", "involves", "Marie Curie")}
 
 
+def test_taxonomy_does_not_link_a_name_to_a_place_or_date_inside_it():
+    typed = [T("Chicago", "is in", "Illinois", subject_type="place", object_type="place"),
+             T("Fermi", "built", "Chicago Pile-3", object_type="technology"),
+             T("plutonium", "is", "element", subject_type="concept"), T("x", "made", "plutonium production", object_type="concept")]
+    entities = {t[k] for t in typed for k in ("subject", "object")}
+    pairs = {(t["subject"], t["object"]) for t in _infer_taxonomy(entities, typed)}
+    assert ("Chicago Pile-3", "Chicago") not in pairs and ("plutonium production", "plutonium") in pairs
+
+
 def test_taxonomy_never_invents_nodes_or_duplicates_pairs():
     triples = [T("quantum computing", "extends", "computing")]
     assert _infer_taxonomy({"quantum computing", "computing", "lonely term"}, triples) == []

@@ -477,7 +477,7 @@ def _person_names_conflict(a, b):
 _NAMING = re.compile(
     r"\b(known|referred to) as\b|\bnicknamed\b|\brenamed\b|\bborn as\b|\baka\b|\bshort for\b|\bstands for\b"
     r"|\babbreviat|\b(adopted|took|changed|assumed) (the|a|her|his|its|their) (new )?name\b"
-    r"|\b(is|was|are|were|also|sometimes|often|commonly|later|formerly|now) called\b")
+    r"|\b(is|was|are|were|also|sometimes|often|commonly|later|formerly|now) called\b|\bcode-?named\b")
 _NAMED_AFTER = re.compile(r"\bnamed (after|for)\b")
 
 
@@ -569,12 +569,24 @@ def _resolve_entities_with_llm(triples, config):
         if rejected:
             log.info(f"Kept {len(rejected)} proposed merges apart (different people, related entities or pronouns)")
 
+        kept = []
         for triple in triples:
+            renamed = False
             for side in ("subject", "object"):
                 old = triple[side]
                 triple[side] = entity_to_standard.get(old, old)
                 if old != triple[side]:
                     triple[side + "_aliases"] = sorted(set(triple.get(side + "_aliases", [])) | {old})
+                    renamed = True
+            # "the laboratory was code-named Project Y" told us a name. Once Project Y is merged into
+            # another name the sentence would read "was code-named Los Alamos National Laboratory".
+            # The name survives as an alias, so the claim is dropped rather than left saying that.
+            if renamed and not triple.get("inferred") and _is_naming(triple["predicate"]):
+                continue
+            kept.append(triple)
+        if len(kept) < len(triples):
+            log.info(f"Dropped {len(triples) - len(kept)} naming claims whose name was merged into another")
+        triples[:] = kept
         log.info(f"Applied LLM-based entity standardization: {len(entity_to_standard)} names merged "
                  f"into {len(set(entity_to_standard.values()))} entities")
     except Exception as e:  # optional phase: never abort the run
@@ -1054,6 +1066,8 @@ def _infer_taxonomy(entities, triples, predicates=("is a", "involves"), head_fir
                 continue  # "the curie" does not involve "curie"; it is the same words with an article
             if any(f" {other_lower} " in f" {longer} " for longer in contained):
                 continue
+            if types.get(other) in ("place", "organization", "date"):
+                continue  # a place or date inside a name says where or when: "Chicago Pile-3" is not about Chicago
             contained.append(other_lower)
             if _pair_key(entity, other) not in connected:
                 new_triples.append(_make_inferred(entity, predicates[1], other, "taxonomy"))

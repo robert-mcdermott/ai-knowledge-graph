@@ -44,6 +44,7 @@ from knowledge_graph.visualization import (
     TEMPLATE_DIR,
     attach_workspace,
     build_graph_data,
+    readable_title,
     render_html,
     render_knowledge_graph,
 )
@@ -100,6 +101,7 @@ class GraphStore:
             nodes = {t["subject"] for t in triples} | {t["object"] for t in triples}
             entries.append({
                 "name": name[:-5],
+                "title": readable_title(name[:-5]),
                 "file": name,
                 "documents": len(workspace.get("documents", [])),
                 "partial": any(d.get("partial") for d in workspace.get("documents", [])),

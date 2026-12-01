@@ -1672,27 +1672,6 @@
       ],
       "source": "Los nuevos monarcas conservaron los palacios, y en 1527 su nieto, el emperador Carlos V, ordenó construir dentro del recinto un palacio renacentista diseñado por Pedro Machuca, con un patio circular único en la arquitectura española.",
       "evidence_status": "source-linked"
-    },
-    {
-      "subject": "construcción del recinto actual de la Alhambra",
-      "predicate": "incluye",
-      "object": "Alhambra",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "cúpula de madera del Salón de Embajadores",
-      "predicate": "incluye",
-      "object": "Salón de Embajadores",
-      "inferred": true,
-      "method": "taxonomy"
-    },
-    {
-      "subject": "restauraciones de la Alhambra",
-      "predicate": "incluye",
-      "object": "Alhambra",
-      "inferred": true,
-      "method": "taxonomy"
     }
   ],
   "overrides": {
@@ -1706,14 +1685,10 @@
       "failures": [],
       "chunks_total": 2,
       "chunks_done": 2,
-      "usage": {
-        "prompt_tokens": 2430,
-        "completion_tokens": 5418,
-        "total_tokens": 7848
-      },
-      "cache_hits": 0,
-      "elapsed_seconds": 152.19
+      "usage": {},
+      "cache_hits": 2,
+      "elapsed_seconds": 0.01
     }
   ],
-  "updated": "2026-12-01T06:56:03.395986+00:00"
+  "updated": "2026-12-01T07:30:25.585689+00:00"
 }
