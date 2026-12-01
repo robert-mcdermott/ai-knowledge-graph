@@ -33,15 +33,22 @@
   }
   async function correct(action, data) {
     if(!meta.reviewEndpoint) { toast('Open this graph with graph-serve to save corrections.'); return; }
-    try { await post(meta.reviewEndpoint,{action,revision:meta.revision||0,...data}); location.reload(); }
+    try { await post(meta.reviewEndpoint,{action,revision:meta.revision||0,...data}); try{if(!$('review-panel').classList.contains('hidden'))sessionStorage.setItem('kg-reopen-review','1');}catch(_){} location.reload(); }
     catch(e){toast(e.message);}
   }
   function renderCorrections() {
-    const rejected=meta.reviewClaims||[], merges=(meta.corrections||{}).merges||{};
-    $('corrections-list').innerHTML='<h4>Rejected claims</h4>'+ (rejected.length?rejected.map(t=>`<div class="evidence-card"><p>${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}</p><button class="btn small" data-restore="${esc(t.id)}">Restore</button></div>`).join(''):'<p class="muted">No rejected claims.</p>')+
-      '<h4>Entity merges</h4>'+Object.entries(merges).map(([a,b])=>`<div class="evidence-card">${esc(a)} → ${esc(b)} <button class="btn small" data-unmerge="${esc(a)}">Undo merge</button></div>`).join('');
-    $('corrections-list').querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>correct('restore',{claim_id:b.dataset.restore}));
-    $('corrections-list').querySelectorAll('[data-unmerge]').forEach(b=>b.onclick=()=>correct('unmerge',{source:b.dataset.unmerge}));
+    const rejected=meta.reviewClaims||[], merges=(meta.corrections||{}).merges||{}, suggested=meta.mergeSuggestions||[];
+    const count=$('review-count'); if(count){count.textContent=suggested.length||'';count.classList.toggle('hidden',!suggested.length);}
+    $('corrections-list').innerHTML=(suggested.length?'<h4>Possible duplicates</h4><p class="muted">Names that may be the same thing. Merging can be undone below.</p>'+
+      suggested.map((s,i)=>`<div class="evidence-card suggestion"><p><button class="evidence-link pair-name" data-show="${esc(s.source)}">${esc(labelOf(s.source))}</button> <span class="muted">and</span> <button class="evidence-link pair-name" data-show="${esc(s.target)}">${esc(labelOf(s.target))}</button></p><small class="muted">${esc(s.reason)}${s.shared.length?' · both linked to '+esc(s.shared.map(labelOf).join(', ')):''}</small><div class="compact-row"><button class="btn small on" data-accept="${i}">Merge</button><button class="btn small" data-separate="${i}">Keep separate</button></div></div>`).join(''):'')+
+      '<h4>Rejected claims</h4>'+ (rejected.length?rejected.map(t=>`<div class="evidence-card"><p>${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}</p><button class="btn small" data-restore="${esc(t.id)}">Restore</button></div>`).join(''):'<p class="muted">No rejected claims.</p>')+
+      '<h4>Entity merges</h4>'+(Object.entries(merges).map(([a,b])=>`<div class="evidence-card">${esc(a)} → ${esc(b)} <button class="btn small" data-unmerge="${esc(a)}">Undo merge</button></div>`).join('')||'<p class="muted">No merges yet.</p>');
+    const list=$('corrections-list');
+    list.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>correct('restore',{claim_id:b.dataset.restore}));
+    list.querySelectorAll('[data-unmerge]').forEach(b=>b.onclick=()=>correct('unmerge',{source:b.dataset.unmerge}));
+    list.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>{const s=suggested[b.dataset.accept];correct('merge',{source:s.source,target:s.target});});
+    list.querySelectorAll('[data-separate]').forEach(b=>b.onclick=()=>{const s=suggested[b.dataset.separate];correct('separate',{source:s.source,target:s.target});});
+    list.querySelectorAll('.suggestion').forEach((card,i)=>card.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const pair=[suggested[i].source,suggested[i].target].filter(n=>nodes.get(n));if(pair.length){network.selectNodes(pair);network.fit({nodes:pair,animation:true});}}));
   }
   const resolveName = value => KG.nodes.find(n=>n.id.toLowerCase()===value.toLowerCase()||(n.label||'').toLowerCase()===value.toLowerCase())?.id;
   $('merge-entities').onclick=()=>correct('merge',{source:resolveName($('merge-source').value),target:resolveName($('merge-target').value)});
@@ -229,6 +236,7 @@
   try{if(!meta.viewsEndpoint&&!savedViews.length)savedViews=JSON.parse(localStorage.getItem(storageKey)||'[]');}catch(_){}
   if(!Array.isArray(savedViews))savedViews=[];
   renderDiscoveries();renderViews();renderCorrections();renderSources();
+  try{if(sessionStorage.getItem('kg-reopen-review')){sessionStorage.removeItem('kg-reopen-review');togglePanel('review-panel');}}catch(_){}  // keep working through the queue
   const latestRun=(meta.runs||[]).slice(-1)[0];
   if(latestRun&&latestRun.status==='partial'){$('run-banner').textContent='Partial collection · '+latestRun.failures.length+' chunks need retrying';$('run-banner').classList.remove('hidden');}
   if(meta.initialView)network.once('stabilizationIterationsDone',()=>restoreView(meta.initialView));

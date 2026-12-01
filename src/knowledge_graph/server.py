@@ -41,6 +41,7 @@ from knowledge_graph.main import (
 )
 from knowledge_graph.profiles import PROFILES
 from knowledge_graph.query import GraphChat
+from knowledge_graph.suggestions import suggest_merges
 from knowledge_graph.visualization import (
     TEMPLATE_DIR,
     attach_workspace,
@@ -149,6 +150,7 @@ class GraphStore:
         graph_data["meta"]["chatEndpoint"] = f"/api/chat/{quote(name)}"
         graph_data["meta"]["workspaceEndpoint"] = f"/api/workspaces/{quote(name)}"
         graph_data["meta"]["reviewEndpoint"] = f"/api/review/{quote(name)}"
+        graph_data["meta"]["mergeSuggestions"] = suggest_merges(workspace, limit=12)
         graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
         graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
         graph_data["meta"]["libraryUrl"] = "/"

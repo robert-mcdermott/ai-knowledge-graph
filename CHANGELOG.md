@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Possible duplicates.** A collection keeps names as they were extracted, so the same thing can appear under two names. The Review panel in `graph-serve` now lists likely pairs: one name a shorter form of the other, a small spelling difference, or a claim that says one is called the other. Each shows why it was suggested and what both are linked to. **Merge** applies the usual reversible merge; **Keep separate** records the decision in the workspace so the pair is not offered again. No model is called, and pairs the merge guard would refuse (different types, different numbers such as "Apollo 1" and "Apollo 11", or two entities a claim relates) are never offered.
 - **Timeline.** When at least five relationships carry a year, the explorer offers a Timeline button (or press `t`): a slider shows the graph as it stood up to a chosen year, and Play steps through the years in which something happened. Relationships with no year are left out unless "with undated" is ticked. A saved view remembers the year.
 - **Source reader.** In the explorer's Sources panel, **Read** opens a document's full text with every passage that a claim cites highlighted. Clicking a passage lists the claims drawn from it, and clicking a claim selects it in the graph. From a claim's evidence, **Show in the document** jumps to its passage. The text is stored in the page, so this works in the offline HTML too.
 
