@@ -43,6 +43,7 @@ from knowledge_graph.profiles import PROFILES
 from knowledge_graph.query import GraphChat
 from knowledge_graph.suggestions import suggest_merges
 from knowledge_graph.visualization import (
+    ENTITY_TYPES,
     TEMPLATE_DIR,
     attach_workspace,
     build_graph_data,
@@ -151,6 +152,8 @@ class GraphStore:
         graph_data["meta"]["workspaceEndpoint"] = f"/api/workspaces/{quote(name)}"
         graph_data["meta"]["reviewEndpoint"] = f"/api/review/{quote(name)}"
         graph_data["meta"]["mergeSuggestions"] = suggest_merges(workspace, limit=12)
+        used = {t.get(k) for t in triples for k in ("subject_type", "object_type")} - {None, ""}
+        graph_data["meta"]["entityTypes"] = list(ENTITY_TYPES) + sorted(used - set(ENTITY_TYPES))
         graph_data["meta"]["viewsEndpoint"] = f"/api/views/{quote(name)}"
         graph_data["meta"]["manageUrl"] = "/#collection=" + quote(name)
         graph_data["meta"]["libraryUrl"] = "/"

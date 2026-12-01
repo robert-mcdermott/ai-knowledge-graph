@@ -253,6 +253,9 @@ def validate_workspace(data):
         not isinstance(k, str) or not isinstance(v, str) for k, v in overrides.get("merges", {}).items()
     ):
         raise WorkspaceError("Invalid workspace correction identifiers")
+    types = overrides.get("types", {})
+    if not isinstance(types, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not v for k, v in types.items()):
+        raise WorkspaceError("Invalid workspace type corrections")
     separate = overrides.get("separate", [])
     if not isinstance(separate, list) or any(
         not isinstance(pair, list) or len(pair) != 2 or any(not isinstance(n, str) for n in pair) for pair in separate
@@ -291,6 +294,7 @@ def projected_claims(workspace, include_rejected=False):
     overrides = workspace.get("overrides", {})
     rejected = set(overrides.get("rejected", []))
     merges = overrides.get("merges", {})
+    types = overrides.get("types", {})
     result = []
     for original in workspace["claims"] + workspace.get("inferred", []):
         t = copy.deepcopy(original)
@@ -305,6 +309,8 @@ def projected_claims(workspace, include_rejected=False):
                 t[field] = merges[t[field]]
             if seen:
                 t[field + "_aliases"] = sorted(seen | set(t.get(field + "_aliases", [])))
+            if t[field] in types:
+                t[field + "_type"] = types[t[field]]
         if t["subject"] != t["object"]:
             result.append(t)
     return result
@@ -412,6 +418,21 @@ def set_correction(workspace, action, body):
         if current in seen:
             raise WorkspaceError("This merge would create an alias cycle")
         overrides["merges"][source] = target
+    elif action == "retype":
+        # The reviewer says what kind of thing this is; an empty type goes back to what was extracted.
+        from knowledge_graph.visualization import ENTITY_TYPES
+        entity, kind = body.get("entity"), body.get("type") or ""
+        types = overrides.setdefault("types", {})
+        if not kind:
+            types.pop(entity, None)
+            return
+        claims = workspace["claims"] + workspace.get("inferred", [])
+        known = set(ENTITY_TYPES) | {t.get(k) for t in claims for k in ("subject_type", "object_type")}
+        if entity not in {t[k] for t in projected_claims(workspace, True) for k in ("subject", "object")}:
+            raise WorkspaceError("Unknown entity")
+        if kind not in known:
+            raise WorkspaceError("Unknown entity type")
+        types[entity] = kind
     elif action == "separate":
         # The reviewer says these two are different, so stop suggesting the merge.
         source, target = body.get("source"), body.get("target")

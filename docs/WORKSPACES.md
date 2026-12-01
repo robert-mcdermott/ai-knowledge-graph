@@ -22,6 +22,8 @@ Select an entity and open a source passage to inspect its claim. **Reject this c
 
 The Review panel also lists **possible duplicates**: pairs where one name is a shorter form of the other, the spelling differs slightly, or a claim says one is called the other. Each card gives the reason and the entities both are linked to; clicking a name shows the pair on the map. **Merge** applies the same reversible merge. **Keep separate** stores the pair under `overrides.separate` in the workspace so it is not suggested again. Suggestions come from the names and the graph only; no model is called and nothing is merged until you choose.
 
+An entity's **type** can be corrected too. Select the entity and pick another type from the menu at the top of its details. The correction is stored under `overrides.types`, applies to every claim that mentions the entity, and is listed in the Review panel with **Undo**. The extracted claims keep the type the model gave them.
+
 Collections preserve original extracted names and use these reversible merges. The ordinary single-run CLI still supports automatic entity standardization; that preprocessing is separate from the reversible review layer. Re-rendering preserves workspace decisions. Re-running ordinary generation to the same output also carries forward decisions and saved views, though a changed extraction may produce new claim IDs requiring a new review.
 
 ## Evidence and qualifiers

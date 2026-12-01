@@ -55,7 +55,8 @@ application shows is right and reads well.
 - [x] A hand-written answer key and scorer for the Marie Curie text (`scripts/evaluate.py`)
 - [ ] Answer keys for the other samples, so a prompt or model change is scored on more than one text
 - [ ] Dates as values, not entities: stop "1897" and "April 1906" appearing as nodes
-- [ ] Entity types the model gets wrong ("Apollo 11" as technology) and a way to correct a type in review
+- [x] A way to correct an entity's type in review
+- [ ] Entity types the model gets wrong ("Apollo 11" as technology): fewer wrong in the first place
 
 ## Phase 1: three signature features
 
