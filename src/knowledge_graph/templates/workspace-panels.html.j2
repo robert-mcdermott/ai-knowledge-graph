@@ -11,9 +11,15 @@
 </aside>
 <aside class="panel hidden" id="sources-panel">
  <h3>Source documents <button class="close" data-close="sources-panel" aria-label="Close sources">×</button></h3>
- <p class="muted">Filter the map by source. A claim can appear in several documents.</p>
+ <p class="muted">Filter the map by source, or read a document with the passages behind its claims highlighted.</p>
  <div id="source-list"></div>
  <a class="btn hidden" id="manage-collection">Add or update documents</a>
+</aside>
+<aside class="panel hidden" id="reader" aria-label="Source document">
+ <h3><span id="reader-title">Source document</span><span><select id="reader-pick" aria-label="Choose a document"></select> <button class="close" data-close="reader" aria-label="Close the document">×</button></span></h3>
+ <p class="muted" id="reader-hint">Highlighted passages are cited by a claim. Click one to see what was drawn from it.</p>
+ <div id="reader-claims" class="hidden"></div>
+ <div id="reader-text"></div>
 </aside>
 <aside class="panel hidden" id="stories">
  <h3>Stories & saved views <button class="close" data-close="stories" aria-label="Close stories">×</button></h3>

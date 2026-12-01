@@ -122,3 +122,28 @@ def test_community_partition_is_independent_of_input_order():
     a = {n["id"]: n["community"] for n in build_graph_data(triples)["nodes"]}
     b = {n["id"]: n["community"] for n in build_graph_data(shuffled)["nodes"]}
     assert a == b
+
+
+def test_source_texts_travel_with_the_page_for_the_reader(tmp_path, monkeypatch):
+    import json
+    import re
+
+    from knowledge_graph import visualization as vis
+    from knowledge_graph.workspace import apply_document_update, document_record, empty_workspace
+
+    text = "Alice founded Acme. Bob joined Acme in 1999."
+    doc = document_record("a.txt", text)
+    claims = [{"subject": "Alice", "predicate": "founded", "object": "Acme", "document": "a.txt", "document_id": doc["id"],
+               "evidence": [doc["passages"][0]]}]
+    workspace, _ = apply_document_update(empty_workspace("demo"), [("a.txt", text)], claims)
+    assert vis.source_texts(workspace) == [{"name": "a.txt", "text": text}]
+    out = tmp_path / "g.html"
+    vis.render_knowledge_graph(claims, str(out), workspace=workspace)
+    html = out.read_text(encoding="utf-8")
+    data = json.loads(re.search(r"const KG = (\{.*?\});\n</script>", html, re.DOTALL).group(1).replace("<\\/", "</"))
+    assert data["meta"]["sourceTexts"] == [{"name": "a.txt", "text": text}]
+    passage = data["edges"][0]["evidence"][0]
+    assert text[passage["start"]:passage["end"]] == "Alice founded Acme."   # the offsets the reader highlights
+    assert 'id="reader"' in html and "Show in the document" in html
+    monkeypatch.setattr(vis, "MAX_EMBEDDED_TEXT", 10)
+    assert vis.source_texts(workspace) == []                              # too large to embed: the reader is not offered

@@ -625,7 +625,7 @@ const KG = {{ data_json }};
   function setInferred(on) { state.inferred = on; setBtn('btn-inferred', on); $('show-inferred').checked = on; applyFilters(); }
   function togglePanel(id) { if($(id).classList.contains('hidden'))openPanel(id);else $(id).classList.add('hidden'); }
   // Panels are bottom sheets on a phone, so only one can be open; on a wide screen they sit side by side.
-  const SHEETS = ['discover', 'evidence-panel', 'stories', 'review-panel', 'sources-panel', 'details', 'legend', 'stats', 'physics', 'help', 'chat'];
+  const SHEETS = ['discover', 'evidence-panel', 'stories', 'review-panel', 'sources-panel', 'details', 'legend', 'stats', 'physics', 'help', 'chat', 'reader'];
   const isNarrow = () => window.matchMedia('(max-width: 760px)').matches;
   function soloOnNarrow(id) {
     if (!isNarrow()) return;
@@ -787,7 +787,7 @@ const KG = {{ data_json }};
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
     switch (e.key) {
       case '/': e.preventDefault(); $('search').focus(); $('search').select(); break;
-      case 'Escape': clearSelection(); ['legend', 'stats', 'physics', 'help', 'chat', 'discover', 'stories', 'evidence-panel', 'review-panel', 'sources-panel', 'tour-caption'].forEach(id => $(id).classList.add('hidden')); document.body.classList.remove('chat-open'); break;
+      case 'Escape': clearSelection(); ['legend', 'stats', 'physics', 'help', 'chat', 'discover', 'stories', 'evidence-panel', 'review-panel', 'sources-panel', 'tour-caption', 'reader'].forEach(id => $(id).classList.add('hidden')); document.body.classList.remove('chat-open'); break;
       case 'f': network.fit({ animation: true }); break;
       case 'l': setLabels(!state.labels); break;
       case 'e': cycleEdgeLabels(); break;

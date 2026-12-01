@@ -8,7 +8,7 @@
     const data=await res.json(); if(!res.ok) throw new Error(data.detail||data.error||'Request failed'); return data;
   }
   function openPanel(id) {
-    ['discover','evidence-panel','stories','review-panel','sources-panel','details','legend','stats','physics','help'].forEach(p=>$(p).classList.toggle('hidden',p!==id));
+    ['discover','evidence-panel','stories','review-panel','sources-panel','details','legend','stats','physics','help','reader'].forEach(p=>$(p).classList.toggle('hidden',p!==id));
     soloOnNarrow(id);
     syncNav();
   }
@@ -24,9 +24,10 @@
       `<p><strong>${esc(labelOf(r.from))}</strong> → ${esc(r.label)} → <strong>${esc(labelOf(r.to))}</strong></p>`+
       qualifiers(t).map(k=>`<span class="status-pill">${esc(k)}: ${esc(t[k])}</span> `).join('')+
       `<p class="muted">${r.inferred?(evidence.length?esc(METHOD_HELP[r.method]||'Inferred')+', and checked against the passage below. The check is made by a model and can be wrong.':esc(METHOD_HELP[r.method]||'Inferred')+'. No passage supports it directly; treat it as a suggestion.'):evidence.length?'Source passages linked below. Linking a passage does not independently verify the claim.':'No supporting passage was provided. This claim is unverified.'}</p>`+
-      evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote><span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
+      evidence.map(e=>`<div class="evidence-card"><div class="location">${esc(e.document||'Source passage')}${e.page?' · page '+esc(e.page):''}${Number.isInteger(e.start)?' · characters '+e.start+'–'+e.end:''}</div><blockquote>${esc(e.text)}</blockquote>${sourceTexts.has(e.document)&&Number.isInteger(e.start)?`<button class="evidence-link" data-in-doc="${esc(e.document)}" data-at="${e.start}">Show in the document</button> `:''}<span class="status-pill ${e.status==='unverified'?'warning':''}">${e.status==='unverified'?'Legacy citation · unverified':'Source linked'}</span></div>`).join('')+
       (meta.reviewEndpoint?'<button class="btn" id="reject-claim">Reject this claim</button>':'<p class="muted">Open this graph in the local app to save corrections.</p>');
     if($('reject-claim')) $('reject-claim').onclick=()=>correct('reject',{claim_id:id});
+    $('evidence-content').querySelectorAll('[data-in-doc]').forEach(b=>b.onclick=()=>openReader(b.dataset.inDoc,Number(b.dataset.at)));
     if($('evidence-back')) $('evidence-back').onclick=()=>{ if(state.selected) renderDetails(state.selected); openPanel('details'); };
     openPanel('evidence-panel');
   }
@@ -142,9 +143,43 @@
     const hash='#view='+encodeURIComponent(JSON.stringify(snapshotView()));history.replaceState(null,'',hash);
     try{await navigator.clipboard.writeText(location.href);toast('View link copied.');}catch(_){toast('View saved in the address bar. Copy its link to share.');}
   };
+  // ---------- source reader: a document's text with the passages behind its claims highlighted ----------
+  const sourceTexts=new Map((meta.sourceTexts||[]).map(d=>[d.name,Array.from(d.text)]));  // code points, to match stored offsets
+  let readerDoc=null;
+  function passagesOf(name) {
+    const spans=new Map();
+    relations.forEach(r=>evidenceFor(r).forEach(e=>{
+      if(e.document!==name||!Number.isInteger(e.start)||!Number.isInteger(e.end))return;
+      const key=e.start+':'+e.end; if(!spans.has(key))spans.set(key,{start:e.start,end:e.end,claims:[]});
+      if(!spans.get(key).claims.includes(r))spans.get(key).claims.push(r);
+    }));
+    // Passages can overlap where chunks did; keep the earlier one and trim the later.
+    const ordered=[...spans.values()].sort((a,b)=>a.start-b.start||b.end-a.end), kept=[];
+    ordered.forEach(sp=>{const last=kept[kept.length-1]; if(last&&sp.start<last.end){ sp.claims.forEach(c=>{if(!last.claims.includes(c))last.claims.push(c);}); if(sp.end>last.end)last.end=sp.end; } else kept.push(sp);});
+    return kept;
+  }
+  function openReader(name, start) {
+    const chars=sourceTexts.get(name); if(!chars){toast('The text of this document is not stored with the page.');return;}
+    readerDoc=name; const spans=passagesOf(name); let html='', at=0;
+    spans.forEach((sp,i)=>{ html+=esc(chars.slice(at,sp.start).join(''))+`<mark data-span="${i}" title="${sp.claims.length} claim${sp.claims.length===1?'':'s'} from this passage">${esc(chars.slice(sp.start,sp.end).join(''))}</mark>`; at=sp.end; });
+    $('reader-text').innerHTML=html+esc(chars.slice(at).join(''));
+    $('reader-title').textContent=name; $('reader-pick').value=name; $('reader-claims').classList.add('hidden');
+    $('reader-hint').textContent=spans.length?`${spans.length} highlighted passage${spans.length===1?' is':'s are'} cited by claims. Click one to see what was drawn from it.`:'No claim cites a passage of this document.';
+    const show=i=>{ const sp=spans[i]; $('reader-text').querySelectorAll('mark').forEach(m=>m.classList.toggle('on',Number(m.dataset.span)===i));
+      $('reader-claims').innerHTML=sp.claims.map(r=>`<button class="claim" data-node="${esc(r.from)}" data-claim="${esc(r.claim_id)}"><strong>${esc(labelOf(r.from))}</strong> <i>${esc(r.label)}</i> <strong>${esc(labelOf(r.to))}</strong>${r.inferred?' <span class="status-pill">'+esc(methodLabel(r))+'</span>':''}</button>`).join('');
+      $('reader-claims').classList.remove('hidden');
+      $('reader-claims').querySelectorAll('.claim').forEach(b=>b.onclick=()=>{ const keep=$('reader'); select(b.dataset.node,true); keep.classList.remove('hidden'); }); };
+    $('reader-text').querySelectorAll('mark').forEach(m=>m.onclick=()=>show(Number(m.dataset.span)));
+    openPanel('reader');
+    if(Number.isInteger(start)){ const i=spans.findIndex(sp=>start>=sp.start&&start<sp.end); if(i>=0){ show(i); const el=$('reader-text').querySelector(`mark[data-span="${i}"]`); if(el)el.scrollIntoView({block:'center'}); } }
+    else $('reader-text').scrollTop=0;
+  }
+  $('reader-pick').innerHTML=[...sourceTexts.keys()].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('reader-pick').onchange=()=>openReader($('reader-pick').value);
   function renderSources() {
     const sourceNames=meta.documents||[];
-    $('source-list').innerHTML='<button class="discovery" data-document=""><strong>All documents</strong></button>'+sourceNames.filter(Boolean).map(name=>`<button class="discovery" data-document="${esc(name)}"><strong>${esc(name)}</strong><small>${relations.filter(r=>evidenceFor(r).some(e=>e.document===name)||r.document===name||(r.triple.origins||[]).some(o=>o.document===name)).length} relationships</small></button>`).join('');
+    $('source-list').innerHTML='<button class="discovery" data-document=""><strong>All documents</strong></button>'+sourceNames.filter(Boolean).map(name=>`<div class="source-row"><button class="discovery" data-document="${esc(name)}"><strong>${esc(name)}</strong><small>${relations.filter(r=>evidenceFor(r).some(e=>e.document===name)||r.document===name||(r.triple.origins||[]).some(o=>o.document===name)).length} relationships</small></button>${sourceTexts.has(name)?`<button class="btn small" data-read="${esc(name)}" title="Read this document with the passages behind its claims highlighted">Read</button>`:''}</div>`).join('');
+    $('source-list').querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>openReader(b.dataset.read));
     $('source-list').querySelectorAll('[data-document]').forEach(b=>b.onclick=()=>{state.document=b.dataset.document;applyFilters();toast(state.document?'Showing '+state.document:'Showing all documents');});
     if(meta.manageUrl){$('manage-collection').href=meta.manageUrl;$('manage-collection').classList.remove('hidden');}
   }
