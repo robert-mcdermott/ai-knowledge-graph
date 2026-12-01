@@ -176,3 +176,67 @@ def test_only_one_job_at_a_time(client, monkeypatch):
     assert "being prepared" in client.get("/").text
     gate.set()
     _wait(client, first.json()["job_id"])
+
+
+ARTICLE = ("<html><head><title>Marie  Curie – Example</title><style>p{color:red}</style></head><body>"
+           "<nav><a href='/'>Home</a> <a href='/about'>About us and other links</a></nav>"
+           "<main><h1>Marie Curie</h1><p>Marie Curie was born in Warsaw in 1867 &amp; moved to Paris in 1891.</p>"
+           "<p>She discovered polonium<br>and radium with Pierre Curie, and won two Nobel Prizes for work on radioactivity.</p>"
+           "<script>track()</script><form><button>Subscribe</button></form>"
+           "<p>" + "Her notebooks are still radioactive. " * 6 + "</p></main>"
+           "<footer>Copyright Example Media</footer></body></html>")
+
+
+def test_a_web_page_is_read_as_its_article_text_without_navigation_or_scripts():
+    from knowledge_graph.web import page_text
+    title, text = page_text(ARTICLE)
+    assert title == "Marie Curie – Example"
+    assert text.startswith("Marie Curie\n") and "born in Warsaw in 1867 & moved to Paris" in text
+    assert "She discovered polonium\nand radium with Pierre Curie" in text
+    for unwanted in ("Home", "About us", "track()", "Subscribe", "Copyright", "color:red"):
+        assert unwanted not in text
+    # With no <main> or <article>, the whole body is used.
+    assert "plain page text" in page_text("<body><div>plain page text</div></body>")[1]
+
+
+def test_only_public_web_addresses_are_fetched(monkeypatch):
+    import io
+    from email.message import Message
+
+    from knowledge_graph import web
+    from knowledge_graph.main import InputError
+    for bad in ("file:///etc/passwd", "ftp://example.com/a", "example.com/page", "http://127.0.0.1:8008/", "http://10.0.0.5/", "http://[::1]/"):
+        with pytest.raises(InputError):
+            web.check_url(bad)
+    monkeypatch.setattr(web.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 443))])
+    assert web.check_url(" https://example.com/curie ") == "https://example.com/curie"
+
+    class Response(io.BytesIO):
+        def __init__(self, body, kind):
+            super().__init__(body)
+            self.headers = Message()
+            self.headers["Content-Type"] = kind
+
+    class Opener:
+        def __init__(self, body, kind="text/html; charset=utf-8"):
+            self.body, self.kind = body, kind
+
+        def open(self, request, timeout=None):
+            return Response(self.body, self.kind)
+
+    name, text = web.fetch_page("https://www.example.com/curie", opener=Opener(ARTICLE.encode()))
+    assert name == "Marie Curie – Example (example.com)" and "radioactive" in text
+    with pytest.raises(InputError, match="almost no readable text"):
+        web.fetch_page("https://example.com/app", opener=Opener(b"<html><body><div id='root'></div><script>app()</script></body></html>"))
+    with pytest.raises(InputError, match="application/pdf"):
+        web.fetch_page("https://example.com/a.pdf", opener=Opener(b"%PDF", "application/pdf"))
+
+
+def test_the_library_adds_a_web_page_as_a_document(client, monkeypatch):
+    from knowledge_graph import web
+    monkeypatch.setattr(web, "fetch_page", lambda url: ("Marie Curie (example.com)", "Marie Curie was born in Warsaw. " * 10))
+    plan = client.post("/api/ingest", data={"name": "Curie", "url": "https://example.com/curie", "dry_run": "true"})
+    assert plan.status_code == 200 and plan.json()["diff"]["added"] == ["Marie Curie (example.com)"]
+    monkeypatch.setattr(web, "fetch_page", lambda url: (_ for _ in ()).throw(web.InputError("Could not find the site nowhere.invalid")))
+    refused = client.post("/api/ingest", data={"name": "Curie", "url": "https://nowhere.invalid/", "dry_run": "true"})
+    assert refused.status_code == 400 and "Could not find the site" in refused.json()["detail"]

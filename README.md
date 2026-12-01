@@ -32,8 +32,10 @@ uv sync --extra web
 Try the included graphs without calling a model:
 
 ```bash
-uv run graph-serve --graphs data/samples --open
+uv run graph-serve --graphs data/samples --read-only --open
 ```
+
+`--read-only` lets you explore and ask questions but refuses corrections, saved views and document updates, so the tracked sample files are not edited. Copy them elsewhere and drop the flag to try the review tools.
 
 Or render an example as an offline file:
 
@@ -65,6 +67,9 @@ For PDF and DOCX input, install their extras with `uv sync --extra all` or `pip 
 ```bash
 # Create a collection, retaining its sources and corrections
 uv run generate-graph --collection out/research.json --input papers/ --profile research
+
+# Add a web page: the readable text of the page becomes a document named after its title
+uv run generate-graph --collection out/research.json --url https://example.org/an-article
 
 # Preview an addition or revision without extraction or writes
 uv run generate-graph --collection out/research.json --input new-paper.txt --preview-update
@@ -139,6 +144,8 @@ Full relationship text and qualifiers remain in JSON and exports. Claim identity
 | `name.csv`, `.graphml`, `.cypher`, `name-vault/` | Optional exports (`--export csv,graphml,cypher,obsidian`); the vault is a folder of linked Obsidian notes |
 
 Keep the workspace sidecar with its JSON file. It is authoritative when present; edit through the app instead of modifying only the flat export. Older triples files still open without a migration. Their old source snippets remain unverified until regenerated from the original documents.
+
+`generate-graph.py`, `json_to_html.py` and `requirements.txt` at the repository root exist only so that older instructions keep working: the two scripts run the same code as the installed commands, and `requirements.txt` is an export of the dependencies for `pip`. New set-ups should use `uv run generate-graph` and the other commands above.
 
 The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no accounts or authentication and is intended for personal local use. Generation sends source text to your configured model endpoint. Workspace files retain the extracted text; back up or share them accordingly. One generation or pending update runs at a time.
 

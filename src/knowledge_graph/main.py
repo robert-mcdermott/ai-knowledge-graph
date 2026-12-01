@@ -592,6 +592,9 @@ def main():
     parser.add_argument('--input', type=str, nargs='+', metavar='PATH',
                         help='Input file(s) or directories: .txt/.md/.rst, .pdf (needs [pdf] extra), .docx (needs [docx] extra). '
                              'Required unless --test or --from-json is used')
+    parser.add_argument('--url', type=str, nargs='+', metavar='URL',
+                        help='Web page(s) to read as documents, alone or together with --input '
+                             '(the readable text of the page is used; public http/https addresses only)')
     parser.add_argument('--from-json', type=str, metavar='FILE',
                         help='Render a visualization from a previously saved triples JSON file (no LLM calls)')
     parser.add_argument('--debug', '--verbose', action='store_true', help='Enable debug output (raw LLM responses and extracted JSON)')
@@ -677,8 +680,8 @@ def main():
         return
 
     # For normal processing, input file is required
-    if not args.input and not (args.collection and args.remove_document):
-        print("Error: --input is required unless --test or --from-json is used")
+    if not args.input and not args.url and not (args.collection and args.remove_document):
+        print("Error: --input or --url is required unless --test or --from-json is used")
         parser.print_help()
         sys.exit(2)
 
@@ -693,6 +696,11 @@ def main():
     # Load input text from file(s)
     try:
         documents = read_documents(args.input or [])
+        if args.url:
+            from knowledge_graph.web import fetch_page
+            for url in args.url:
+                documents.append(fetch_page(url))
+                print(f"Read {len(documents[-1][1]):,} characters from {url}")
         if args.preview and documents:
             documents = [(documents[0][0], documents[0][1][:2000])]
         if len(documents) == 1:
