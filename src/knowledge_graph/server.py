@@ -9,6 +9,7 @@ to localhost by default because it wraps your configured LLM and reads local fil
 
 import argparse
 import copy
+import hashlib
 import ipaddress
 import json
 import logging
@@ -26,6 +27,7 @@ from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader
 
 from knowledge_graph.config import load_config
+from knowledge_graph.library import archive, main_themes, move_to_trash, thumbnail
 from knowledge_graph.llm import LLMClient, LLMError
 from knowledge_graph.logging_utils import ROOT_LOGGER, ConsoleFormatter, configure_logging
 from knowledge_graph.main import (
@@ -92,6 +94,7 @@ class GraphStore:
         self.config = config
         self._pages: dict[str, tuple[float, str]] = {}
         self._chats: dict[str, GraphChat] = {}
+        self._cards: dict[str, tuple] = {}
         self._lock = threading.Lock()
         self.mutation_lock = threading.RLock()
 
@@ -112,7 +115,7 @@ class GraphStore:
             nodes = {t["subject"] for t in triples} | {t["object"] for t in triples}
             entries.append({
                 "name": name[:-5],
-                "title": readable_title(name[:-5]),
+                "title": readable_title(workspace.get("title") or name[:-5]),
                 "file": name,
                 "documents": len(workspace.get("documents", [])),
                 "partial": any(d.get("partial") for d in workspace.get("documents", [])),
@@ -134,6 +137,29 @@ class GraphStore:
             if os.path.lexists(sidecar) and os.path.commonpath([os.path.realpath(sidecar), os.path.realpath(self.graphs_dir)]) != os.path.realpath(self.graphs_dir):
                 raise KeyError(name)
         return path
+
+    def card_for(self, name):
+        """``(version, themes, drawing)`` for a collection's card, worked out again only when its files change."""
+        path = self.path_for(name)
+        stamp = self.fingerprint(path)
+        with self._lock:
+            cached = self._cards.get(name)
+        if not cached or cached[0] != stamp:
+            triples = self.triples_for(name)
+            version = hashlib.sha256(repr(stamp).encode()).hexdigest()[:12]
+            names = load_graph_meta(path).get("community_names") or {}
+            cached = (stamp, version, main_themes(triples, names), thumbnail(triples))
+            with self._lock:
+                self._cards[name] = cached
+        return cached[1:]
+
+    def offline_page(self, name):
+        """The explorer page as a file that needs no server."""
+        path = self.path_for(name)
+        workspace = load_workspace(path)
+        graph_data = self.graph_data_for(path, projected_claims(workspace))
+        attach_workspace(graph_data, workspace)
+        return render_html(graph_data)
 
     def triples_for(self, name):
         return projected_claims(load_workspace(self.path_for(name)))
@@ -208,6 +234,7 @@ class GraphStore:
     def forget(self, name):
         with self._lock:
             self._pages.pop(name, None)
+            self._cards.pop(name, None)
             for key in list(self._chats):
                 if key[0] == name:
                     self._chats.pop(key, None)
@@ -541,7 +568,8 @@ def documents_from_upload(text, uploads, text_name=""):
     return documents
 
 
-READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/", "/api/check/", "/api/fix/")
+READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/", "/api/check/", "/api/fix/",
+                   "/api/rename/", "/api/delete/")
 
 
 def host_allowed(header, allowed=()):
@@ -577,7 +605,7 @@ def create_app(config, graphs_dir, read_only=False, allowed_hosts=()):
     """
     _require_web_deps()
     from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-    from fastapi.responses import HTMLResponse, JSONResponse
+    from fastapi.responses import HTMLResponse, JSONResponse, Response
     from starlette.requests import Request
 
     os.makedirs(graphs_dir, exist_ok=True)
@@ -612,7 +640,10 @@ def create_app(config, graphs_dir, read_only=False, allowed_hosts=()):
     @app.get("/", response_class=HTMLResponse)
     def library():
         template = env.get_template("library.html.j2")
-        return template.render(graphs=store.list_graphs(), graphs_dir=store.graphs_dir,
+        graphs = store.list_graphs()
+        for entry in graphs:
+            entry["version"], entry["themes"], _ = store.card_for(entry["name"])
+        return template.render(graphs=graphs, graphs_dir=store.graphs_dir,
                                model=config.get("llm", {}).get("model", ""), active_job=jobs.active(), profiles=PROFILES,
                                theme=config.get("visualization", {}).get("theme", "light"), read_only=read_only)
 
@@ -810,6 +841,53 @@ def create_app(config, graphs_dir, read_only=False, allowed_hosts=()):
             return suggest_fix(workspace, claim, config)
         except LLMError as e:
             return JSONResponse(status_code=502, content={"detail": str(e)})
+
+    def idle(name):
+        """The path of a collection no job is working on; renaming or deleting it then loses no work."""
+        try:
+            path = store.path_for(name)
+        except KeyError:
+            raise HTTPException(status_code=404, detail=f"Unknown graph: {name}") from None
+        job = jobs.active()
+        if job is not None and job.name == name:
+            raise HTTPException(status_code=409, detail="An update of this collection is in progress. Apply or cancel it first.")
+        return path
+
+    @app.post("/api/rename/{name}")
+    def rename(name: str, body: dict):
+        """Change the title people see. The file name stays, so links and scripts keep working."""
+        title = " ".join(str(body.get("title") or "").split())[:80]
+        if not title:
+            raise HTTPException(status_code=400, detail="Type a name")
+        with store.mutation_lock:
+            workspace = load_workspace(idle(name))
+            workspace["title"] = title
+            store.save(name, workspace)
+        return {"ok": True, "title": readable_title(title)}
+
+    @app.post("/api/delete/{name}")
+    def delete(name: str):
+        """Move a collection to the trash folder. Nothing is erased."""
+        with store.mutation_lock:
+            folder = move_to_trash(idle(name))
+            store.forget(name)
+        return {"ok": True, "folder": folder}
+
+    @app.get("/api/download/{name}")
+    def download(name: str):
+        try:
+            data = archive(name, store.path_for(name), store.offline_page(name))
+        except KeyError:
+            raise HTTPException(status_code=404, detail=f"Unknown graph: {name}") from None
+        return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}.zip"'})
+
+    @app.get("/api/thumbnail/{name}")
+    def card_drawing(name: str):
+        try:
+            _, _, drawing = store.card_for(name)
+        except KeyError:
+            raise HTTPException(status_code=404, detail=f"Unknown graph: {name}") from None
+        return Response(drawing, media_type="image/svg+xml", headers={"Cache-Control": "private, max-age=86400"})
 
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel_job(job_id: str):

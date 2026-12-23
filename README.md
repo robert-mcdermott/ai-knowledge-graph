@@ -60,7 +60,11 @@ uv run generate-graph --check
 uv run graph-serve --graphs out --open
 ```
 
-In the browser, paste text or upload documents, choose an extraction profile, and select **Preview changes**. **Try a short extraction** tests the first 2,000 characters of pasted text. The preview of document changes makes no model calls; connection checks, trial extraction, generation, and chat use your configured endpoint.
+In the browser, choose **New collection**, then drop files, or paste text or a web link, and select **Preview changes**. The extraction profile is under **Options**. **Try a short extraction** tests the first 2,000 characters of pasted text. The preview of document changes makes no model calls; connection checks, trial extraction, generation, and chat use your configured endpoint.
+
+Each collection has a card with a small drawing and its main themes. The three dots on a card add documents, rename, download (a zip with an offline page and the data files) or delete. Deleting asks first and moves the files to a `.trash` folder beside your other graphs.
+
+![The library, with a card for each collection](data/ai-knowledge-graph-library.png)
 
 For PDF and DOCX input, install their extras with `uv sync --extra all` or `pip install -e ".[all]"`. Scanned PDFs need OCR before import.
 
@@ -119,15 +123,19 @@ Then ask, for example, "What does my research collection say about radium, and w
 
 ## Explore, review, and share
 
-1. Pick a theme in **Explore**, or search for an entity with `/`.
-2. Select **Focus nearby**, then **Expand** to grow the visible neighborhood. **Full map** clears the neighborhood restriction; other filters still apply.
-3. Open a **source passage** to inspect a claim. Source-linked means the cited passage exists, not that the claim has been independently verified. Legacy source text is explicitly marked unverified.
-4. Use **Review** in the local app to reject/restore claims or merge/unmerge names, and **Edit this claim** in a claim's evidence to correct its wording. Claims a check doubted are listed in Review first.
-5. Save a title and note in **Stories**. Saved views retain selection, filters, path, and camera position. **Play story** walks through the views; **Export HTML** packages them for offline viewing.
+1. Pick a theme in **Explore**, or search for an entity with `/`. Rest the pointer on an entity for its type, theme and main connections; click it for everything the graph says about it.
+2. **Ask** a question in the panel beside the map (with `graph-serve`). Answers carry numbered citations, list the passages they rest on, and can be copied or saved as a story.
+3. Switch from **Map** to **Claims** for a table of every claim with its passage. Sort it by any column, filter it by text, theme, type, relationship, check result or document, and download the rows you see.
+4. Select **Focus nearby**, then **Expand** to grow the visible neighborhood. **Full map** clears the neighborhood restriction; other filters still apply.
+5. Open a **source passage** to inspect a claim. Source-linked means the cited passage exists, not that the claim has been independently verified. Legacy source text is explicitly marked unverified.
+6. Use **Review** in the local app to reject/restore claims or merge/unmerge names, and **Edit this claim** in a claim's evidence to correct its wording. Claims a check doubted are listed in Review first.
+7. Save a title and note in **Stories**. Saved views retain selection, filters, path, and camera position. **Play story** walks through the views; **Export HTML** packages them for offline viewing.
 
-**Share view** copies a link with the current view in its URL. Recipients need access to the same graph URL; a localhost link only works on your machine. For a portable result, export the HTML story instead.
+The three dots at the top right hold the rest: grouping, **Themes and filters**, **Display settings** (names, inferred relationships, physics), statistics, sources, stories, and the exports: a picture of the map, or the visible claims as CSV or JSON. Everything has a key; press `?` for the list. On a phone the panels become tabs at the bottom.
 
-A graph of more than 300 entities opens with each theme drawn as one circle; click a circle to open it, or use **Group themes** (`g`) to regroup or open them all. **Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow, by day or month when the dates name them and by year otherwise, with a line saying what each step adds. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. **Communities** filters by community, entity type, relationship, and minimum connections. **Display** contains physics, labels, inferred-edge visibility, fitting, and statistics. **Export** writes visible triples as JSON/CSV or an image as PNG. Dark mode is remembered in the browser.
+**Copy a link to this view** puts the current view in a link. Recipients need access to the same graph URL; a localhost link only works on your machine. For a portable result, export the HTML story instead.
+
+A graph of more than 300 entities opens with each theme drawn as one circle; click a circle to open it, or press `g` to regroup or open them all. **Timeline** appears when claims carry dates: drag the slider or press Play to watch the graph grow, by day or month when the dates name them and by year otherwise, with a line saying what each step adds. **Sources** filters by document, and **Read** opens a document with the passages behind its claims highlighted; click a passage to see what was drawn from it. Dark mode is remembered in the browser.
 
 Static pages can save views in browser storage and export stories, and show the summaries stored with the collection. Persistent claim corrections, collection changes, writing a summary, and model-backed chat require `graph-serve`.
 

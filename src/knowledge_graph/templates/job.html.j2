@@ -1,4 +1,6 @@
+{% from "icons.html.j2" import tab_icon -%}
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparing {{ job.name }}</title>
+{{ tab_icon() }}
 <script>/* Same setting as the explorer's Dark/Light button; the configured theme applies until someone chooses. */
 (function(){var t='{{ theme | default("light") }}';try{t=localStorage.getItem('kg-theme')||t}catch(_){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();</script>
 <style>

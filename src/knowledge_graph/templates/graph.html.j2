@@ -1,216 +1,95 @@
+{% from "icons.html.j2" import icon, tab_icon -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }}</title>
+{{ tab_icon() }}
 {% if vis_css_href %}<link rel="stylesheet" href="{{ vis_css_href }}">{% else %}<style>{{ vis_css }}</style>{% endif %}
 <style>
-:root {
-  --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --panel: #f6f8fa; --panel-border: #d0d7de;
-  --accent: #0969da; --accent-fg: #ffffff; --graph-bg: #ffffff; --shadow: 0 2px 10px rgba(0,0,0,.12);
-  --node-font: #000000; --edge-font: #333333; --edge-stroke: #ffffff; --danger: #cf222e;
-  color-scheme: light;
-}
-body[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --panel: #161b22; --panel-border: #30363d;
-  --accent: #388bfd; --accent-fg: #ffffff; --graph-bg: #0d1117; --shadow: 0 2px 12px rgba(0,0,0,.6);
-  --node-font: #ffffff; --edge-font: #f0c000; --edge-stroke: #0d1117;
-}
-* { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
-body { background: var(--bg); color: var(--fg); overflow: hidden; display: flex; flex-direction: column;
-       font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-button, input, select { font: inherit; }
-.topbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--panel-border);
-          background: var(--panel); flex-wrap: wrap; }
-.brand { font-weight: 650; white-space: nowrap; }
-.brand .counts { color: var(--muted); font-weight: 400; margin-left: 6px; }
-.search { flex: 1 1 220px; min-width: 160px; display: flex; }
-.search input { width: 100%; padding: 6px 10px; border: 1px solid var(--panel-border); border-radius: 6px; background: var(--bg); color: var(--fg); }
-.actions { display: flex; gap: 4px; flex-wrap: wrap; }
-.btn { padding: 5px 10px; border: 1px solid var(--panel-border); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; white-space: nowrap; }
-.btn:hover { border-color: var(--accent); }
-.btn.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-.btn.small { padding: 3px 8px; font-size: 12px; }
-main { position: relative; flex: 1; min-height: 0; }
-#graph { position: absolute; inset: 0; background: var(--graph-bg); }
-.panel { position: absolute; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; box-shadow: var(--shadow);
-         padding: 10px 12px; z-index: 20; max-height: calc(100% - 24px); overflow: auto; }
-.panel h3 { margin: 0 0 8px 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-.panel h3 .close { cursor: pointer; color: var(--muted); border: 0; background: none; font-size: 16px; }
-#legend { left: 12px; top: 12px; width: 260px; overflow-x: hidden; }
-#legend .row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
-#legend .row input { margin: 0; }
-.type-select { font: inherit; color: inherit; background: transparent; border: 1px dashed var(--panel-border); border-radius: 6px; padding: 1px 4px; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
-.type-select option { color: var(--fg); background: var(--panel); text-transform: none; }
-#legend .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-#legend .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#legend .size { color: var(--muted); font-size: 12px; }
-#legend .group-toggle { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
-#legend .top { color: var(--muted); font-size: 11px; margin-left: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.control { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; }
-#legend h4, #details h4 { margin: 10px 0 4px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-#legend .glyph { width: 14px; text-align: center; flex: none; }
-#details .source { display: block; color: var(--muted); font-size: 11px; font-style: italic; margin: -2px 0 4px 26px; white-space: normal; }
-#details .rel { flex-wrap: wrap; }
-#details .path-form { display: flex; gap: 6px; margin: 4px 0; }
-#details .path-form input { flex: 1; min-width: 0; padding: 4px 8px; border: 1px solid var(--panel-border); border-radius: 6px; background: var(--bg); color: var(--fg); }
-#details .path-step { display: flex; gap: 6px; align-items: baseline; padding: 3px 6px; border-radius: 6px; cursor: pointer; }
-#details .path-step:hover { background: var(--bg); }
-#details .path-step .pred { color: var(--muted); font-style: italic; }
-#details .note { color: var(--muted); font-size: 12px; }
-.control input[type=range] { flex: 1; }
-#details { right: 12px; top: 12px; width: 320px; }
-#details .name { font-size: 16px; font-weight: 650; word-break: break-word; }
-#details .meta { color: var(--muted); font-size: 12px; margin: 4px 0 10px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-#details .meta .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
-#details h4 { margin: 10px 0 4px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-#details .rel { display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
-#details .rel:hover { background: var(--bg); }
-#details .rel.fact { cursor: default; }
-#details .rel.fact:hover { background: transparent; }
-#details .rel .pred { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
-#details .rel .other { font-weight: 550; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-#details #rel-filter { width: 100%; margin: 4px 0 2px; }
-#details .rel .rel-meta { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-#details .tag { font-size: 10px; padding: 1px 6px; border-radius: 10px; border: 1px dashed var(--muted); color: var(--muted); white-space: nowrap; }
-#details .tag.extracted { border-style: solid; }
-#stats { left: 12px; bottom: 12px; min-width: 240px; }
-#stats table { border-collapse: collapse; font-size: 13px; }
-#stats td { padding: 2px 8px 2px 0; }
-#stats td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-#physics { right: 12px; bottom: 12px; width: 280px; }
-#physics label { display: block; font-size: 12px; margin-top: 6px; color: var(--muted); }
-#physics select, #physics input[type=range] { width: 100%; }
-#progress { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); width: min(360px, 80%); z-index: 30;
-            background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px; box-shadow: var(--shadow); text-align: center; }
-#progress .bar { height: 6px; background: var(--panel-border); border-radius: 3px; overflow: hidden; margin-top: 8px; }
-#progress .bar div { height: 100%; width: 0; background: var(--accent); transition: width .1s; }
-#type-key { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 12; display: flex; gap: 2px; flex-wrap: wrap;
-            justify-content: center; max-width: calc(100% - 240px); padding: 3px 6px; border-radius: 9px; background: color-mix(in srgb, var(--graph-bg) 82%, transparent); }
-#type-key button { border: 0; background: none; color: var(--muted); font-size: 11px; padding: 2px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
-#type-key button:hover { color: var(--fg); background: var(--panel); }
-#type-key button.off { opacity: .4; text-decoration: line-through; }
-#timeline { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 14; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
-            width: min(680px, calc(100% - 140px)); padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 12px;
-            background: var(--panel); box-shadow: var(--shadow); font-size: 12px; }
-#timeline input[type=range] { flex: 1; min-width: 80px; accent-color: var(--accent); }
-#timeline output { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; min-width: 150px; text-align: right; white-space: nowrap; }
-#timeline label { color: var(--muted); white-space: nowrap; }
-#timeline-news { flex-basis: 100%; margin: 0; color: var(--muted); line-height: 1.45; max-height: 4.4em; overflow: hidden; }
-#timeline-news:empty { display: none; }
-#timeline-news b { color: var(--fg); font-weight: 600; }
-#timeline .close { border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
-#zoom { position: absolute; left: 12px; bottom: 12px; z-index: 15; display: flex; flex-direction: column; border: 1px solid var(--panel-border);
-        border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
-#zoom button { width: 34px; height: 32px; border: 0; background: none; color: var(--fg); font-size: 17px; line-height: 1; cursor: pointer; }
-#zoom button + button { border-top: 1px solid var(--panel-border); }
-#zoom button:hover { background: var(--bg); color: var(--accent); }
-#help { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, 90%); }
-#chat { right: 12px; bottom: 12px; width: 380px; max-height: 55%; display: flex; flex-direction: column; }
-#chat.hidden { display: none; }
-#chat-log { flex: 1; overflow: auto; min-height: 120px; font-size: 13px; }
-#chat-log .q { font-weight: 600; margin: 8px 0 2px 0; }
-#chat-log .a { white-space: pre-wrap; }
-#chat-log .a .bullet { padding-left: 12px; }
-#chat-log .fact { display: flex; gap: 6px; align-items: baseline; padding: 2px 6px; border-radius: 6px; cursor: pointer; font-size: 12px; }
-#chat-log .fact:hover { background: var(--bg); }
-#chat-log .fact .pred { color: var(--muted); font-style: italic; }
-#chat-log .fact .tag { font-size: 10px; padding: 0 5px; border-radius: 10px; border: 1px dashed var(--muted); color: var(--muted); }
-#chat-log .fact .tag.extracted { border-style: solid; }
-#chat-log .thinking, #chat-log .err { color: var(--muted); font-style: italic; }
-#chat-log .err { color: var(--danger); }
-#chat-form { display: flex; gap: 6px; margin-top: 8px; }
-#chat-form input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid var(--panel-border); border-radius: 6px; background: var(--bg); color: var(--fg); }
-body.chat-open #details { max-height: 40%; }
-.topbar .back { color: var(--muted); text-decoration: none; font-size: 13px; margin-right: 4px; }
-#help table { font-size: 13px; }
-#help td { padding: 2px 10px 2px 0; }
-#help kbd { border: 1px solid var(--panel-border); border-radius: 4px; padding: 0 5px; background: var(--bg); }
-footer { position: absolute; bottom: 8px; left: 58px; font-size: 11px; color: var(--muted); z-index: 10; opacity: .7; }
-footer a { color: inherit; text-decoration: none; }
-.hidden { display: none !important; }
-.menu { position: relative; }
-.menu .items { position: absolute; right: 0; top: 110%; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px;
-               box-shadow: var(--shadow); z-index: 40; min-width: 160px; }
-.menu .items button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 12px; color: var(--fg); cursor: pointer; }
-.menu .items button:hover { background: var(--bg); }
-.vis-tooltip { background: var(--panel) !important; color: var(--fg) !important; border: 1px solid var(--panel-border) !important;
-               border-radius: 6px !important; padding: 6px 8px !important; font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-               white-space: pre-line !important; box-shadow: var(--shadow); }
-@media (max-width: 760px) {
-  .brand .counts { display: none; }
-  #legend, #details, #stats, #physics { left: 8px; right: 8px; width: auto; max-height: 45%; }
-  #legend { top: auto; bottom: 8px; }
-  #details { top: 8px; }
-  #stats, #physics { bottom: 8px; }
-  #zoom { left: 8px; bottom: 8px; flex-direction: row; }
-  #type-key { display: none; }
-  #timeline { left: 8px; right: 8px; bottom: 52px; transform: none; width: auto; flex-wrap: wrap; }
-  #timeline output { min-width: 0; }
-  #zoom button + button { border-top: 0; border-left: 1px solid var(--panel-border); }
-  footer { display: none; }
-}
 {% include "workspace.css.j2" %}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="back hidden" id="library-link" href="/" title="Back to the graph library">◀ Library</a>
-  <div class="brand"><span id="brand-title">Knowledge Graph</span><span class="counts" id="counts"></span></div>
-  <div class="search"><input id="search" list="node-list" placeholder="Search entities  ( / )" autocomplete="off"><datalist id="node-list"></datalist></div>
-  <div class="actions">
-    <button class="btn" id="btn-discover">Explore</button>
-    <button class="btn" id="btn-sources">Sources</button>
-    <button class="btn" id="btn-stories">Stories</button>
-    <button class="btn" id="btn-review">Review<span class="count-badge hidden" id="review-count"></span></button>
-    <button class="btn hidden" id="btn-timeline" title="Show the graph as it stood in a given year (t)">Timeline</button>
-    <button class="btn" id="btn-share-view">Share view</button>
-    <button class="btn hidden" id="btn-groups" title="Draw each theme as one circle; click a circle to open it (g)">Group themes</button>
-    <button class="btn" id="btn-legend" title="Communities and filters (c)">Communities</button>
-    <details class="menu controls-menu"><summary class="btn">Display ▾</summary><div class="items">
-    <button class="btn on" id="btn-physics" title="Toggle physics (p)">Physics</button>
-    <button class="btn on" id="btn-labels" title="Toggle node labels (l)">Labels</button>
-    <button class="btn" id="btn-edge-labels" title="Edge labels: when zoomed in / all / none / on selection (e)">Edge labels</button>
-    <button class="btn on" id="btn-inferred" title="Toggle inferred relationships (i)">Inferred</button>
-    <button class="btn" id="btn-fit" title="Fit graph to view (f)">Fit</button>
-    <button class="btn" id="btn-stats" title="Statistics (s)">Stats</button>
-    <button class="btn" id="btn-physics-settings" title="Physics settings">Settings</button>
-    </div></details>
-    <div class="menu"><button class="btn" id="btn-export">Export ▾</button>
-      <div class="items hidden" id="export-menu">
-        <button id="export-png">PNG image</button>
-        <button id="export-json">JSON (visible triples)</button>
-        <button id="export-csv">CSV (visible triples)</button>
-      </div>
+  <a class="icon-btn hidden" id="library-link" href="/" title="Back to the library" aria-label="Back to the library">{{ icon('back') }}</a>
+  <div class="brand"><h1 id="brand-title">Knowledge Graph</h1><span class="counts" id="counts"></span></div>
+  <div class="views" role="group" aria-label="Show as">
+    <button id="view-map" class="on" aria-pressed="true" title="The graph as a map (v)">{{ icon('map', 16) }}<span class="label">Map</span></button>
+    <button id="view-table" aria-pressed="false" title="Every claim in a table (v)">{{ icon('table', 16) }}<span class="label">Claims</span></button>
+  </div>
+  <div class="search">{{ icon('search') }}<input id="search" list="node-list" placeholder="Search entities  ( / )" aria-label="Search entities" autocomplete="off"><datalist id="node-list"></datalist></div>
+  <nav class="actions" aria-label="Panels">
+    <button class="btn" id="btn-discover" title="Themes: a place to start (h)">{{ icon('explore') }}<span class="label">Explore</span></button>
+    <button class="btn hidden" id="btn-chat" title="Ask questions about this graph (a)">{{ icon('ask') }}<span class="label">Ask</span></button>
+    <button class="btn" id="btn-review" title="Claims to read again, possible duplicates and corrections (r)">{{ icon('review') }}<span class="label">Review</span><span class="count-badge hidden" id="review-count"></span></button>
+    <button class="btn hidden" id="btn-timeline" title="Show the graph as it stood in a given year (t)">{{ icon('time') }}<span class="label">Timeline</span></button>
+  </nav>
+  <button class="icon-btn" id="btn-search" title="Search entities" aria-label="Search entities">{{ icon('search') }}</button>
+  <div class="menu">
+    <button class="icon-btn" id="btn-more" title="More tools" aria-label="More tools" aria-expanded="false" aria-controls="more-menu">{{ icon('more') }}</button>
+    <div class="items hidden" id="more-menu">
+      <h2>The map</h2>
+      <button class="hidden" id="btn-groups" title="Draw each theme as one circle; click a circle to open it">{{ icon('groups') }}<span class="label">Group themes into circles</span><kbd>g</kbd></button>
+      <button id="btn-legend">{{ icon('filter') }}<span class="label">Themes and filters</span><kbd>c</kbd></button>
+      <button id="btn-physics-settings">{{ icon('sliders') }}<span class="label">Display settings</span></button>
+      <button id="btn-stats">{{ icon('stats') }}<span class="label">Statistics</span><kbd>s</kbd></button>
+      <button id="btn-theme">{{ icon('theme') }}<span class="label">Dark theme</span><kbd>d</kbd></button>
+      <h2>Your material</h2>
+      <button id="btn-sources">{{ icon('sources') }}<span class="label">Sources</span></button>
+      <button id="btn-stories">{{ icon('stories') }}<span class="label">Stories and saved views</span></button>
+      <h2>Take it elsewhere</h2>
+      <button id="btn-share-view">{{ icon('share') }}<span class="label">Copy a link to this view</span></button>
+      <button id="export-png">{{ icon('download') }}<span class="label">Picture of the map (PNG)</span></button>
+      <button id="export-csv">{{ icon('download') }}<span class="label">Visible claims (CSV)</span></button>
+      <button id="export-json">{{ icon('download') }}<span class="label">Visible claims (JSON)</span></button>
+      <h2>Help</h2>
+      <button id="btn-help">{{ icon('keys') }}<span class="label">Keyboard shortcuts</span><kbd>?</kbd></button>
     </div>
-    <button class="btn" id="btn-theme" title="Toggle dark mode (d)">Dark</button>
-    <button class="btn hidden" id="btn-chat" title="Ask questions about this graph (a)">Ask</button>
-    <button class="btn" id="btn-help" title="Keyboard shortcuts (?)">?</button>
   </div>
 </header>
 <main>
-  <div id="graph"></div>
-  <div id="timeline" class="hidden" role="group" aria-label="Timeline">
-    <button class="btn small" id="timeline-play" title="Play through the years">Play</button>
-    <input type="range" id="timeline-year" aria-label="Show relationships up to this year">
-    <output id="timeline-label" for="timeline-year"></output>
-    <label title="Also show relationships that have no year; they are on screen at every point in time"><input type="checkbox" id="timeline-undated"> with undated</label>
-    <button class="close" id="timeline-close" title="Close the timeline" aria-label="Close the timeline">×</button>
-    <p id="timeline-news" aria-live="polite"></p>
+  <div id="stage">
+    <div id="graph"></div>
+    <div id="hover-card" class="hidden" aria-hidden="true"></div>
+    <div id="timeline" class="hidden" role="group" aria-label="Timeline">
+      <button class="btn small" id="timeline-play" title="Play through the years">Play</button>
+      <input type="range" id="timeline-year" aria-label="Show relationships up to this year">
+      <output id="timeline-label" for="timeline-year"></output>
+      <label title="Also show relationships that have no year; they are on screen at every point in time"><input type="checkbox" id="timeline-undated"> with undated</label>
+      <button class="close" id="timeline-close" title="Close the timeline" aria-label="Close the timeline">{{ icon('close') }}</button>
+      <p id="timeline-news" aria-live="polite"></p>
+    </div>
+    <div id="type-key" role="group" aria-label="Entity types"></div>
+    <div id="zoom" role="group" aria-label="Map controls">
+      <button id="zoom-in" title="Zoom in" aria-label="Zoom in">{{ icon('plus') }}</button>
+      <button id="zoom-out" title="Zoom out" aria-label="Zoom out">{{ icon('minus') }}</button>
+      <button id="zoom-fit" title="Fit the graph to the view (f)" aria-label="Fit the graph to the view">{{ icon('fit') }}</button>
+      <button id="zoom-physics" title="Physics: let the map arrange itself (p)" aria-label="Physics: let the map arrange itself" aria-pressed="true">{{ icon('physics') }}</button>
+    </div>
+    <div id="progress"><div>Laying out the graph…</div><div class="bar"><div id="progress-bar"></div></div></div>
+    <footer><a href="https://github.com/robert-mcdermott/ai-knowledge-graph" target="_blank" rel="noopener">Project: AI-Knowledge-Graph</a></footer>
   </div>
-  <div id="type-key" aria-label="Entity types"></div>
-  <div id="zoom" role="group" aria-label="Zoom">
-    <button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
-    <button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
-    <button id="zoom-fit" title="Fit the graph to the view (f)" aria-label="Fit the graph to the view">⤢</button>
-  </div>
-  <div id="progress"><div>Laying out the graph…</div><div class="bar"><div id="progress-bar"></div></div></div>
+
+  <section id="claims-view" class="hidden" aria-label="Claims">
+    <div class="table-tools">
+      <label class="search">{{ icon('filter') }}<input id="t-text" type="search" placeholder="Filter claims" aria-label="Filter claims" autocomplete="off"></label>
+      <select id="t-theme" aria-label="Theme"></select>
+      <select id="t-type" aria-label="Entity type"></select>
+      <select id="t-predicate" aria-label="Relationship"></select>
+      <select id="t-kind" aria-label="Stated or inferred"><option value="">Stated and inferred</option><option value="stated">Stated only</option><option value="inferred">Inferred only</option></select>
+      <select id="t-check" aria-label="Check result"></select>
+      <select id="t-document" aria-label="Source document"></select>
+      <button class="btn" id="t-clear">Clear filters</button>
+      <span id="t-count" role="status"></span>
+      <button class="btn" id="t-export" title="Download the claims listed here as a spreadsheet file">{{ icon('download', 16) }}Download CSV</button>
+    </div>
+    <div class="table-scroll"><table id="claims-table"><thead></thead><tbody></tbody></table><p id="t-empty" class="muted hidden">No claim matches these filters.</p><button class="btn hidden" id="t-more" title="List more of the claims"></button></div>
+  </section>
 
   <aside class="panel hidden" id="legend">
-    <h3>Communities <button class="close" data-close="legend" title="Close">×</button></h3>
+    <h3>Themes and filters <button class="close" data-close="legend" title="Close" aria-label="Close">{{ icon('close') }}</button></h3>
     <div id="legend-list"></div>
     <div class="control"><button class="btn small" id="legend-all">All</button><button class="btn small" id="legend-none">None</button></div>
     <div id="type-legend"></div>
@@ -220,11 +99,11 @@ footer a { color: inherit; text-decoration: none; }
   </aside>
 
   <aside class="panel hidden" id="details">
-    <h3><span id="d-kind">Entity</span> <button class="close" data-close="details" title="Close (Esc)">×</button></h3>
+    <h3><span id="d-kind">Entity</span> <button class="close" data-close="details" title="Close (Esc)" aria-label="Close">{{ icon('close') }}</button></h3>
     <div class="name" id="d-name"></div>
     <div class="meta" id="d-meta"></div>
     <div id="d-summary"></div>
-    <div class="compact-row"><button class="btn small" id="focus-nearby">Focus nearby</button><button class="btn small" id="expand-nearby">Expand</button><button class="btn small" id="clear-focus">Full map</button></div>
+    <div class="compact-row"><button class="btn small" id="focus-nearby">Focus nearby</button><button class="btn small" id="expand-nearby">Expand</button><button class="btn small" id="clear-focus">Full map</button><button class="btn small hidden" id="ask-about">Ask about this</button></div>
     <div id="d-relations"></div>
     <h4>Path to another entity</h4>
     <div class="path-form"><input id="path-target" list="node-list" placeholder="entity name…" autocomplete="off"><button class="btn small" id="path-go">Find</button></div>
@@ -233,42 +112,48 @@ footer a { color: inherit; text-decoration: none; }
   </aside>
 
   <div class="panel hidden" id="stats">
-    <h3>Statistics <button class="close" data-close="stats" title="Close">×</button></h3>
+    <h3>Statistics <button class="close" data-close="stats" title="Close" aria-label="Close">{{ icon('close') }}</button></h3>
     <table id="stats-table"></table>
   </div>
 
   <div class="panel hidden" id="physics">
-    <h3>Physics settings <button class="close" data-close="physics" title="Close">×</button></h3>
+    <h3>Display settings <button class="close" data-close="physics" title="Close" aria-label="Close">{{ icon('close') }}</button></h3>
+    <div class="setting"><span id="set-labels">Names of entities</span><button class="switch on" id="btn-labels" aria-pressed="true" aria-labelledby="set-labels" title="Toggle entity names (l)"></button></div>
+    <div class="setting"><span>Names of relationships</span><button class="btn small" id="btn-edge-labels" title="When zoomed in, always, never, or around a selection (e)"></button></div>
+    <div class="setting"><span id="set-inferred">Inferred relationships</span><button class="switch on" id="btn-inferred" aria-pressed="true" aria-labelledby="set-inferred" title="Toggle inferred relationships (i)"></button></div>
+    <div class="setting"><span id="set-physics">Physics</span><button class="switch on" id="btn-physics" aria-pressed="true" aria-labelledby="set-physics" title="Let the map arrange itself (p)"></button></div>
+    <details><summary>Physics settings</summary>
     <label>Solver <select id="ph-solver"><option value="forceAtlas2Based">Force Atlas 2</option><option value="barnesHut">Barnes-Hut</option><option value="repulsion">Repulsion</option></select></label>
     <label>Gravitational constant <span id="ph-grav-v"></span><input type="range" id="ph-grav" min="-200" max="0" step="1"></label>
     <label>Central gravity <span id="ph-central-v"></span><input type="range" id="ph-central" min="0" max="1" step="0.01"></label>
     <label>Spring length <span id="ph-spring-v"></span><input type="range" id="ph-spring" min="10" max="500" step="5"></label>
     <label>Spring constant <span id="ph-springk-v"></span><input type="range" id="ph-springk" min="0" max="0.5" step="0.005"></label>
     <div class="control"><button class="btn small on" id="ph-apply">Apply</button><button class="btn small" id="ph-reset">Reset</button></div>
+    </details>
   </div>
 
   <div class="panel hidden" id="help">
-    <h3>Keyboard shortcuts <button class="close" data-close="help" title="Close">×</button></h3>
+    <h3>Keyboard shortcuts <button class="close" data-close="help" title="Close" aria-label="Close">{{ icon('close') }}</button></h3>
     <table>
-      <tr><td><kbd>/</kbd></td><td>Focus search</td><td><kbd>Esc</kbd></td><td>Clear selection / close panels</td></tr>
-      <tr><td><kbd>f</kbd></td><td>Fit graph to view</td><td><kbd>c</kbd></td><td>Communities &amp; filters</td></tr>
-      <tr><td><kbd>l</kbd></td><td>Toggle node labels</td><td><kbd>e</kbd></td><td>Cycle edge labels</td></tr>
-      <tr><td><kbd>i</kbd></td><td>Toggle inferred edges</td><td><kbd>p</kbd></td><td>Toggle physics</td></tr>
-      <tr><td><kbd>s</kbd></td><td>Statistics</td><td><kbd>d</kbd></td><td>Toggle dark mode</td></tr>
+      <tr><td><kbd>/</kbd></td><td>Focus search</td><td><kbd>Esc</kbd></td><td>Close what is on top</td></tr>
+      <tr><td><kbd>f</kbd></td><td>Fit the map to the view</td><td><kbd>c</kbd></td><td>Themes and filters</td></tr>
+      <tr><td><kbd>l</kbd></td><td>Names of entities</td><td><kbd>e</kbd></td><td>Names of relationships</td></tr>
+      <tr><td><kbd>i</kbd></td><td>Inferred relationships</td><td><kbd>p</kbd></td><td>Physics on or off</td></tr>
+      <tr><td><kbd>s</kbd></td><td>Statistics</td><td><kbd>d</kbd></td><td>Light or dark theme</td></tr>
       <tr><td><kbd>a</kbd></td><td>Ask the graph (when served)</td><td><kbd>t</kbd></td><td>Timeline (when claims are dated)</td></tr>
-      <tr><td><kbd>g</kbd></td><td>Group or open the themes</td><td></td><td></td></tr>
+      <tr><td><kbd>g</kbd></td><td>Group or open the themes</td><td><kbd>v</kbd></td><td>Switch between the map and the claims table</td></tr>
+      <tr><td><kbd>h</kbd></td><td>Explore the themes</td><td></td><td></td></tr>
       <tr><td><kbd>r</kbd></td><td>Review (when served)</td><td><kbd>m</kbd> <kbd>k</kbd> <kbd>n</kbd></td><td>In Review: merge, keep separate, next pair</td></tr>
     </table>
-    <p style="color: var(--muted); font-size: 12px; margin: 10px 0 0 0;">Click a node to highlight its neighbourhood and see its relationships. Double-click to zoom to it. Use "Path to another node" in the details panel to trace how two entities connect. Drag the canvas to pan, scroll to zoom.</p>
+    <p style="color: var(--muted); font-size: 12px; margin: 10px 0 0 0;">Click an entity to see its relationships, double-click to zoom to it, and drag it to move it. Drag the background to pan, scroll to zoom. "Path to another entity" in the details shows how two entities connect.</p>
   </div>
-  <div class="panel hidden" id="chat">
-    <h3>Ask the graph <span><button class="btn small" id="chat-reset" title="Forget the conversation">Reset</button> <button class="close" data-close="chat" title="Close">×</button></span></h3>
-    <div id="chat-log"><p class="note" style="color: var(--muted); font-size: 12px; margin: 0;">Answers use only the relationships in this graph and cite the facts they rely on. Click a cited fact to jump to it.</p></div>
-    <label class="muted"><input type="checkbox" id="chat-extracted"> Use extracted claims only</label>
-    <form id="chat-form"><input id="chat-input" placeholder="Ask a question…" autocomplete="off"><button class="btn on" type="submit">Send</button></form>
-  </div>
+  <aside class="panel hidden" id="chat">
+    <h3>Ask the graph <span><button class="link" id="chat-reset" title="Forget this conversation and start again">New chat</button> <button class="close" data-close="chat" title="Close" aria-label="Close">{{ icon('close') }}</button></span></h3>
+    <div id="chat-log"></div>
+    <form id="chat-form"><input id="chat-input" placeholder="Ask a question" aria-label="Your question" autocomplete="off"><button class="send" type="submit" title="Send" aria-label="Send">{{ icon('send') }}</button></form>
+    <label class="check"><input type="checkbox" id="chat-extracted"> Use only what the text states</label>
+  </aside>
   {% include "workspace-panels.html.j2" %}
-  <footer><a href="https://github.com/robert-mcdermott/ai-knowledge-graph" target="_blank" rel="noopener">Project: AI-Knowledge-Graph</a></footer>
 </main>
 
 {% if vis_js_href %}<script src="{{ vis_js_href }}"></script>{% else %}<script>{{ vis_js }}</script>{% endif %}
@@ -280,7 +165,7 @@ const KG = {{ data_json }};
   'use strict';
   const $ = (id) => document.getElementById(id);
   const meta = KG.meta;
-  const nodes = new vis.DataSet(KG.nodes.map(n => Object.assign({}, n)));
+  const nodes = new vis.DataSet(KG.nodes.map(n => Object.assign({}, n, { title: undefined })));  // the hover card replaces the library's tooltip
   // `relations` is every relationship (used by the details panel, paths, stats and exports).
   // `edges` is what is drawn: with collapseParallelEdges, one edge per (from, to) pair with a "+N" badge.
   const relations = KG.edges;
@@ -318,6 +203,9 @@ const KG = {{ data_json }};
   const base = { node: new Map(KG.nodes.map(n => [n.id, n])), edge: new Map(visualEdges.map(e => [e.id, e])) };
   const degree = new Map(KG.nodes.map(n => [n.id, n.degree || 0]));
   const labelOf = id => (base.node.get(id) || {}).label || id;
+  const themeName = c => c.name || (c.top && c.top.length ? 'Around ' + labelOf(c.top[0]) : 'Theme');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');   // no camera flights for people who ask for less motion
+  const flight = options => calm.matches ? false : options || true;
   const state = { labels: true, edgeLabels: meta.edgeLabels || 'auto', inferred: true, minDegree: 1,
                   hiddenCommunities: new Set(), hiddenTypes: new Set(), selected: null, path: null, dark: false, physics: true,
                   untilYear: null, undated: false };
@@ -331,7 +219,7 @@ const KG = {{ data_json }};
   function applyTheme(dark) {
     state.dark = dark;
     document.body.dataset.theme = dark ? 'dark' : 'light';
-    $('btn-theme').textContent = dark ? 'Light' : 'Dark';
+    $('btn-theme').querySelector('.label').textContent = dark ? 'Light theme' : 'Dark theme';
     if (window.network) applyFonts();
   }
   // Every node/edge style (opacity, colour, width, label size) is derived from `state` here and
@@ -340,24 +228,39 @@ const KG = {{ data_json }};
   // How much to label at the current zoom: every label on a small or zoomed-in graph, only the
   // most connected entities when the whole graph is on screen. Returns how many nodes get a label.
   const byDegree = KG.nodes.slice().sort((a, b) => (b.degree || 0) - (a.degree || 0)).map(n => n.id);
-  const degreeRank = new Map(byDegree.map((id, i) => [id, i]));
   const sizes = KG.nodes.map(n => n.size || 10), minSize = Math.min(...sizes, 10), maxSize = Math.max(...sizes, 11);
   function labelBudget() {
     const scale = window.network ? network.getScale() : 1;
     if (KG.nodes.length <= 40 || scale >= 0.85) return Infinity;
-    if (scale >= 0.6) return 60;
-    if (scale >= 0.4) return 30;
-    return 15;
+    if (scale >= 0.6) return 120;    // names that would overlap are left out, so these are upper limits
+    if (scale >= 0.4) return 60;
+    return 30;
   }
   const edgeLabelsFit = () => !window.network || network.getScale() >= 1.05;
   // Labels are drawn in graph units, so a zoomed-out graph would shrink them to nothing; the few
   // labels that remain are enlarged to stay readable.
   const labelBoost = () => { const scale = window.network ? network.getScale() : 1; return scale >= 0.85 ? 1 : Math.min(3.4, 0.85 / Math.max(scale, 0.2)); };
   const currentDetail = () => labelBudget() + '|' + edgeLabelsFit() + '|' + labelBoost().toFixed(1) + '|' + (window.network && network.getScale() >= 1.6);
-  let detailLevel = '';
+  let detailLevel = '', shownLabels = '';
+  const labelSize = (b, boost) => Math.round((12 + 5 * ((b.size || minSize) - minSize) / (maxSize - minSize)) * boost);
+  // The entities whose names are drawn: those in focus, or the best connected the zoom has room for,
+  // minus any whose name would land on another.
+  function labelPlan(nodeSet) {
+    if (!state.labels) return { ids: new Set(), key: '' };
+    const inFocus = nodeSet || focusSet(), budget = inFocus ? Infinity : labelBudget(), boost = labelBoost();
+    const grouped = id => collapsed.has((base.node.get(id) || {}).community);
+    const wanted = byDegree.filter(id => (!inFocus || inFocus.has(id)) && !grouped(id) && !(nodes.get(id) || {}).hidden).slice(0, budget);
+    if (state.selected && inFocus && inFocus.has(state.selected)) wanted.unshift(...wanted.splice(wanted.indexOf(state.selected), 1));
+    const ids = fittingLabels(wanted, b => labelSize(b, boost));
+    return { ids, key: [...ids].join('\u0000') };
+  }
+  function focusSet() {
+    if (state.path) return new Set([state.path[0].from].concat(state.path.map(st => st.to)));
+    return state.selected ? neighbourhood(state.selected).ids : null;
+  }
   function refreshStyles() {
     const t = theme();
-    const budget = labelBudget(), roomForEdgeLabels = edgeLabelsFit(), boost = labelBoost();
+    const roomForEdgeLabels = edgeLabelsFit(), boost = labelBoost();
     detailLevel = currentDetail();
     let nodeSet = null, edgeSet = null, onPath = false;
     if (state.path) {
@@ -368,12 +271,12 @@ const KG = {{ data_json }};
       const nb = neighbourhood(state.selected);
       nodeSet = nb.ids; edgeSet = nb.connected;
     }
-    const focused = nodeSet !== null;
+    const focused = nodeSet !== null, plan = labelPlan(nodeSet);
+    shownLabels = plan.key;
     nodes.update(nodes.get().map(n => {
       const on = !focused || nodeSet.has(n.id);
       const b = base.node.get(n.id);
-      const labelled = state.labels && on && (focused || degreeRank.get(n.id) < budget);
-      const size = Math.round((12 + 5 * ((b.size || minSize) - minSize) / (maxSize - minSize)) * boost);
+      const labelled = plan.ids.has(n.id), size = labelSize(b, boost);
       return { id: n.id, opacity: on ? 1 : 0.15,
                font: { color: t.node, size: labelled ? size : 0, strokeWidth: 3, strokeColor: t.stroke,
                        bold: { color: t.node, size: labelled ? size : 0 } } };
@@ -438,7 +341,7 @@ const KG = {{ data_json }};
     const names = c.top.slice(0, 4).map(labelOf).join(', ');
     network.cluster({
       joinCondition: n => n.community === id && !n.hidden,
-      clusterNodeProperties: { id: themeId(id), label: (c.name || 'Around ' + labelOf(c.top[0] || '')) + '\u00a0·\u00a0' + shown.length,
+      clusterNodeProperties: { id: themeId(id), label: themeName(c) + '\u00a0·\u00a0' + shown.length,
         title: (c.name || 'Theme') + ' · ' + shown.length + (shown.length === 1 ? ' entity' : ' entities') + '\n' + names + (c.size > 4 ? '…' : '') + '\nClick to open',
         shape: 'dot', size: 14 + 4 * Math.sqrt(c.size), color: { background: c.color, border: c.color, highlight: { background: c.color, border: c.color }, hover: { background: c.color, border: c.color } },
         borderWidth: 3, opacity: 0.92, mass: 5 + c.size / 5, allowSingleNodeCluster: true, ...themeLook() },
@@ -473,22 +376,20 @@ const KG = {{ data_json }};
     clearTimeout(settleTimer);
     if (settleFrozen) network.setOptions({ physics: { enabled: true } });
     network.startSimulation();
-    if (fit) setTimeout(() => { if (settleTimer) network.fit({ animation: true }); }, 1400);   // follow the circles while they spread
+    if (fit) setTimeout(() => { if (settleTimer) network.fit({ animation: flight() }); }, 1400);   // follow the circles while they spread
     settleTimer = setTimeout(() => {
       settleTimer = null;
       if (settleFrozen && !state.physics) { network.setOptions({ physics: { enabled: false } }); network.stopSimulation(); }
-      if (fit) network.fit({ animation: true });
-      else if (zoomTo && zoomTo.length) network.fit({ nodes: zoomTo, animation: true });
-      else if (state.path) network.fit({ nodes: Array.from(new Set([state.path[0].from].concat(state.path.map(st => st.to)))), animation: true });
-      else if (state.selected && nodes.get(state.selected)) network.focus(state.selected, { scale: Math.max(network.getScale(), 1.2), animation: true });
+      if (fit) network.fit({ animation: flight() });
+      else if (zoomTo && zoomTo.length) network.fit({ nodes: zoomTo, animation: flight() });
+      else if (state.path) network.fit({ nodes: Array.from(new Set([state.path[0].from].concat(state.path.map(st => st.to)))), animation: flight() });
+      else if (state.selected && nodes.get(state.selected)) lookAt(state.selected, { scale: Math.max(network.getScale(), 1.2), animation: flight() });
       refreshStyles();
     }, fit ? 3600 : 900);
   }
   function showGroupState() {
     const any = collapsed.size > 0, btn = $('btn-groups');
-    btn.classList.toggle('on', any);
-    btn.textContent = any && collapsed.size < themes.length ? 'Regroup themes' : 'Group themes';
-    btn.title = any && collapsed.size === themes.length ? 'Open every theme (g)' : 'Draw each theme as one circle; click a circle to open it (g)';
+    btn.querySelector('.label').textContent = any && collapsed.size === themes.length ? 'Open every theme' : any ? 'Regroup the themes' : 'Group themes into circles';
     renderLegend();
   }
   function groupThemes(on) {
@@ -498,7 +399,7 @@ const KG = {{ data_json }};
       [...collapsed].forEach(expandTheme);
       Object.keys(home0).forEach(id => network.moveNode(id, home0[id].x, home0[id].y));  // the layout the page opened with
       home = Object.assign({}, home0);
-      network.fit({ animation: true });
+      network.fit({ animation: flight() });
     }
     showGroupState(); refreshStyles();
   }
@@ -537,12 +438,13 @@ const KG = {{ data_json }};
       const asked = /^#(node|view)=/.test(location.hash);   // a link to an entity or a saved view decides for itself
       if (!asked && meta.groupThemesAbove > 0 && KG.nodes.length > meta.groupThemesAbove) groupThemes(true);
     }
+    if (!location.hash) fitWhenStill();
     applyHash();
   });
   if (!KG.nodes.length) $('progress').classList.add('hidden');
   if (meta.showInferred === false) setTimeout(() => setInferred(false), 0);
   network.on('click', params => { const id = params.nodes[0]; if (isTheme(id)) openTheme(Number(id.slice(6))); else if (params.nodes.length) select(id); else clearSelection(); });
-  network.on('doubleClick', params => { if (params.nodes.length && !isTheme(params.nodes[0])) network.focus(params.nodes[0], { scale: 1.6, animation: true }); });
+  network.on('doubleClick', params => { if (params.nodes.length && !isTheme(params.nodes[0])) lookAt(params.nodes[0], { scale: 1.6, animation: flight() }); });
   window.addEventListener('resize', () => refreshStyles());  // keep the reader's view; refitting on resize threw away their zoom
   window.addEventListener('hashchange', () => applyHash());  // a pasted #node= or #view= link in an open page
   // Re-label only when the zoom crosses a level of detail, not on every wheel tick.
@@ -551,10 +453,10 @@ const KG = {{ data_json }};
     if (currentDetail() !== detailLevel) refreshStyles();
   }, 120); });
   network.on('animationFinished', () => { if (currentDetail() !== detailLevel) refreshStyles(); });
-  const zoomBy = factor => network.moveTo({ scale: network.getScale() * factor, animation: { duration: 180, easingFunction: 'easeInOutQuad' } });
+  const zoomBy = factor => network.moveTo({ scale: network.getScale() * factor, animation: flight({ duration: 180, easingFunction: 'easeInOutQuad' }) });
   $('zoom-in').addEventListener('click', () => zoomBy(1.35));
   $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
-  $('zoom-fit').addEventListener('click', () => network.fit({ animation: true }));
+  $('zoom-fit').addEventListener('click', () => fitWhenStill());
   $('btn-groups').addEventListener('click', toggleGroups);
 
   // ---------- selection & highlighting ----------
@@ -571,6 +473,8 @@ const KG = {{ data_json }};
   function unhighlight() { refreshStyles(); }
   function select(id, focus) {
     if (!nodes.get(id)) return;
+    showTable(false);
+    hideCard();
     reveal([id]);
     openPanel('details');
     state.selected = id;
@@ -578,7 +482,7 @@ const KG = {{ data_json }};
     network.selectNodes([id]);
     refreshStyles();
     renderDetails(id);
-    if (focus) network.focus(id, { scale: Math.max(network.getScale(), 1.2), animation: { duration: 600, easingFunction: 'easeInOutQuad' } });
+    if (focus) lookAt(id, { scale: Math.max(network.getScale(), 1.2), animation: flight({ duration: 600, easingFunction: 'easeInOutQuad' }) });
     history.replaceState(null, '', '#node=' + encodeURIComponent(id));
   }
   function clearSelection() {
@@ -631,7 +535,8 @@ const KG = {{ data_json }};
     state.path = steps;
     reveal([steps[0].from].concat(steps.map(st => st.to)));
     refreshStyles();
-    network.fit({ nodes: Array.from(new Set([steps[0].from].concat(steps.map(st => st.to)))), animation: true });
+    keepView();
+    network.fit({ nodes: Array.from(new Set([steps[0].from].concat(steps.map(st => st.to)))), animation: flight() });
   }
   function runPath() {
     const target = $('path-target').value.trim();
@@ -683,7 +588,9 @@ const KG = {{ data_json }};
       $('d-type').onchange = e => { if (e.target.value !== (n.type || '') || fixed) correct('retype', {entity: id, type: e.target.value}); };
     }
     const comm = meta.communities[n.community] || {};
-    $('d-meta').innerHTML = `<span><span class="dot" style="background:${esc(n.color)}"></span>${esc(comm.name || ('Community ' + (n.community + 1)))}</span>` +
+    $('ask-about').classList.toggle('hidden', !chatEndpoint);
+    $('ask-about').onclick = () => openChat(questionAbout(id));
+    $('d-meta').innerHTML = `<span><span class="dot" style="background:${esc(n.color)}"></span>${esc(themeName(comm))}</span>` +
                             `<span>${degree.get(id)} connection${degree.get(id) === 1 ? '' : 's'}</span>`;
     // A summary is offered once there is something to summarize: three extracted claims or more.
     const stated = relations.concat(facts).filter(r => !r.inferred && (r.from === id || r.to === id)).length;
@@ -722,8 +629,7 @@ const KG = {{ data_json }};
     });
     $('d-relations').querySelectorAll('.rel[data-node]').forEach(el => el.addEventListener('click', () => select(el.dataset.node, true)));
     $('d-relations').querySelectorAll('[data-evidence]').forEach(b=>b.onclick=event=>{event.stopPropagation();inspectClaim(b.dataset.evidence);});
-    $('details').classList.remove('hidden');
-    soloOnNarrow('details');
+    openPanel('details');
   }
 
   // ---------- filters (communities, degree, inferred) ----------
@@ -754,7 +660,7 @@ const KG = {{ data_json }};
   function renderLegend() {
     $('legend-list').innerHTML = meta.communities.map(c =>
       `<label class="row"><input type="checkbox" data-community="${c.id}" ${state.hiddenCommunities.has(c.id) ? '' : 'checked'}>` +
-      `<span class="dot" style="background:${esc(c.color)}"></span><span class="name" title="${esc(c.name || '')}">${esc(c.name || ('Community ' + (c.id + 1)))}</span><span class="size">${c.size}</span></label>` +
+      `<span class="dot" style="background:${esc(c.color)}"></span><span class="name" title="${esc(c.name || '')}">${esc(themeName(c))}</span><span class="size">${c.size}</span></label>` +
       `<div class="top">${esc(c.top.slice(0, 3).join(', '))}${themeById.has(c.id) && home ? ` · <button class="group-toggle" data-group="${c.id}">${collapsed.has(c.id) ? 'open' : 'group'}</button>` : ''}</div>`).join('');
     $('legend-list').querySelectorAll('[data-group]').forEach(b => b.addEventListener('click', () => {
       const id = Number(b.dataset.group);
@@ -795,17 +701,16 @@ const KG = {{ data_json }};
   $('show-inferred').addEventListener('change', () => setInferred($('show-inferred').checked));
 
   // ---------- toolbar ----------
-  function setBtn(id, on) { $(id).classList.toggle('on', on); }
+  function setBtn(id, on) { $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); }
   function showEdgeLabelMode() {
-    $('btn-edge-labels').textContent = 'Edge labels: ' + ({ auto: 'when zoomed in', selection: 'on selection' }[state.edgeLabels] || state.edgeLabels);
-    setBtn('btn-edge-labels', state.edgeLabels === 'all' || state.edgeLabels === 'auto');
+    $('btn-edge-labels').textContent = { auto: 'When zoomed in', selection: 'Around a selection', all: 'Always', none: 'Never' }[state.edgeLabels];
   }
   showEdgeLabelMode();
   function setPhysics(on) {
     state.physics = on;
     network.setOptions({ physics: { enabled: on } });
     if (on) network.startSimulation(); else network.stopSimulation();
-    setBtn('btn-physics', on);
+    setBtn('btn-physics', on); setBtn('zoom-physics', on);
   }
   function setLabels(on) { state.labels = on; setBtn('btn-labels', on); refreshStyles(); }
   function cycleEdgeLabels() {
@@ -814,29 +719,29 @@ const KG = {{ data_json }};
     refreshStyles();
   }
   function setInferred(on) { state.inferred = on; setBtn('btn-inferred', on); $('show-inferred').checked = on; applyFilters(); }
-  function togglePanel(id) { if($(id).classList.contains('hidden'))openPanel(id);else $(id).classList.add('hidden'); }
-  // Panels are bottom sheets on a phone, so only one can be open; on a wide screen they sit side by side.
+  function togglePanel(id) { if ($(id).classList.contains('hidden')) { openPanel(id); focusPanel(id); } else { $(id).classList.add('hidden'); returnFocus(); } }
+  // Panels are bottom sheets on a phone, so only one can be open. On a wide screen the themes stand
+  // left of the map, the chat right of it, and one other panel can lie over the map.
+  const LEFT = ['discover', 'legend'];
   const SHEETS = ['discover', 'evidence-panel', 'stories', 'review-panel', 'sources-panel', 'details', 'legend', 'stats', 'physics', 'help', 'chat', 'reader'];
   const isNarrow = () => window.matchMedia('(max-width: 760px)').matches;
-  function soloOnNarrow(id) {
-    if (!isNarrow()) return;
-    SHEETS.forEach(p => { if (p !== id) $(p).classList.add('hidden'); });
-    if (id !== 'chat') document.body.classList.remove('chat-open');
+  const roomForDocks = () => window.matchMedia('(min-width: 1101px)').matches;
+  function openPanel(id) {
+    const beside = roomForDocks() ? (LEFT.includes(id) ? LEFT : SHEETS.filter(p => p !== 'chat' && !LEFT.includes(p))) : SHEETS;
+    beside.forEach(p => $(p).classList.toggle('hidden', p !== id));
+    if (LEFT.includes(id) && window.innerWidth < 1500) $('chat').classList.add('hidden');   // a map between both would be too narrow
+    syncNav();
   }
-  $('btn-physics').addEventListener('click', () => setPhysics(!state.physics));
+  ['btn-physics', 'zoom-physics'].forEach(id => $(id).addEventListener('click', () => setPhysics(!state.physics)));
   $('btn-labels').addEventListener('click', () => setLabels(!state.labels));
   $('btn-edge-labels').addEventListener('click', cycleEdgeLabels);
   $('btn-inferred').addEventListener('click', () => setInferred(!state.inferred));
-  $('btn-fit').addEventListener('click', () => network.fit({ animation: true }));
   $('btn-legend').addEventListener('click', () => togglePanel('legend'));
   $('btn-stats').addEventListener('click', () => { updateStats(); togglePanel('stats'); });
   $('btn-physics-settings').addEventListener('click', () => { syncPhysicsPanel(); togglePanel('physics'); });
   $('btn-theme').addEventListener('click', () => {applyTheme(!state.dark);try{localStorage.setItem('kg-theme',state.dark?'dark':'light');}catch(_){}});
   $('btn-help').addEventListener('click', () => togglePanel('help'));
-  $('btn-export').addEventListener('click', e => { e.stopPropagation(); $('export-menu').classList.toggle('hidden'); });
-  document.addEventListener('click', () => $('export-menu').classList.add('hidden'));
-  document.querySelectorAll('.controls-menu .items button').forEach(b=>b.addEventListener('click',()=>b.closest('details').removeAttribute('open')));
-  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).classList.add('hidden'); if (b.dataset.close === 'details') clearSelection(); }));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).classList.add('hidden'); if (b.dataset.close === 'details') clearSelection(); returnFocus(); }));
 
   // ---------- search ----------
   const list = $('node-list');
@@ -869,7 +774,7 @@ const KG = {{ data_json }};
       .concat(meta.types && meta.types.length ? [['Typed entities', meta.types.reduce((a, t) => a + t.count, 0)]] : [])
       .concat([['Communities', meta.communities.length], ['Generated', meta.generated || '']]);
     $('stats-table').innerHTML = rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-    $('counts').textContent = ` ${KG.nodes.length} entities · ${KG.edges.length} relationships · ${meta.communities.length} themes`;
+    $('counts').textContent = `${KG.nodes.length} entities, ${meta.communities.length} theme${meta.communities.length === 1 ? '' : 's'}`;
   }
   updateStats();
 
@@ -909,22 +814,45 @@ const KG = {{ data_json }};
     canvas.toBlob(b => download('knowledge-graph.png', b), 'image/png');
   });
   $('export-json').addEventListener('click', () => download('knowledge-graph.json', new Blob([JSON.stringify(visibleTriples(), null, 2)], { type: 'application/json' })));
-  $('export-csv').addEventListener('click', () => {
+  function saveCsv(triples, name) {
     const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
     const fields=['subject','predicate','object','subject_type','object_type','inferred','method','via','chunk','document','source','time','polarity','attribution','evidence','evidence_status','subject_aliases','object_aliases','origins'];
-    const lines=[fields.join(',')].concat(visibleTriples().map(t=>fields.map(k=>q(k==='inferred'?!!t[k]:typeof t[k]==='object'?JSON.stringify(t[k]):t[k])).join(',')));
-    download('knowledge-graph.csv', new Blob([lines.join('\n')], { type: 'text/csv' }));
-  });
+    const lines=[fields.join(',')].concat(triples.map(t=>fields.map(k=>q(k==='inferred'?!!t[k]:typeof t[k]==='object'?JSON.stringify(t[k]):t[k])).join(',')));
+    download(name, new Blob([lines.join('\n')], { type: 'text/csv' }));
+  }
+  $('export-csv').addEventListener('click', () => saveCsv(visibleTriples(), 'knowledge-graph.csv'));
 
   // ---------- chat (only when served by graph-serve) ----------
   if (meta.libraryUrl) { const l = $('library-link'); l.href = meta.libraryUrl; l.classList.remove('hidden'); }
   const chatEndpoint = meta.chatEndpoint || null;
   if (chatEndpoint) $('btn-chat').classList.remove('hidden');
-  function toggleChat() {
+  function toggleChat() { if ($('chat').classList.contains('hidden')) openChat(); else { $('chat').classList.add('hidden'); returnFocus(); } }
+  function openChat(question) {
     if (!chatEndpoint) return;
-    const open = $('chat').classList.toggle('hidden') === false;
-    document.body.classList.toggle('chat-open', open);
-    if (open) { soloOnNarrow('chat'); $('chat-input').focus(); }
+    if (!roomForDocks()) SHEETS.forEach(p => $(p).classList.toggle('hidden', p !== 'chat'));
+    else { $('chat').classList.remove('hidden'); if (window.innerWidth < 1500) LEFT.forEach(p => $(p).classList.add('hidden')); }
+    if (!$('chat-log').children.length) showStarters();
+    if (!$('chat').contains(document.activeElement)) opener = document.activeElement;
+    if (question) $('chat-input').value = question;
+    if (question || !isNarrow()) $('chat-input').focus(); else focusPanel('chat');   // on a phone the keyboard would cover the suggestions
+  }
+  // Questions the graph can answer, made from its best connected entities without asking a model.
+  const asked = new Set();
+  const askable = id => { const n = base.node.get(id); return !!n && n.type !== 'date' && id.length <= 60 && !/^[\d\s.,%$€£-]+$/.test(id); };
+  function questionAbout(id) {
+    const type = (base.node.get(id) || {}).type;
+    return type === 'person' ? `Who is ${id}?` : type === 'organization' || type === 'group' ? `What did ${id} do?` : `What is known about ${id}?`;
+  }
+  function linkQuestion(a, b) { return a && b && a !== b && findPath(a, b, false) ? `How is ${a} connected to ${b}?` : null; }
+  function suggest(list, count) { return [...new Set(list)].filter(q => q && !asked.has(q)).slice(0, count); }
+  function suggestionsHtml(title, list) { return list.length ? `<section class="suggested"><h4>${title}</h4>${list.map(q => `<button class="ask-this">${esc(q)}</button>`).join('')}</section>` : ''; }
+  function wireSuggestions(root) { root.querySelectorAll('.ask-this').forEach(b => b.onclick = () => askGraph(b.textContent)); }
+  function showStarters() {
+    const top = byDegree.filter(askable), person = top.find(id => base.node.get(id).type === 'person');
+    const heads = meta.communities.slice(0, 5).map(c => (c.top || []).find(askable)).filter(Boolean);
+    const list = suggest([top[0] && questionAbout(top[0]), person && questionAbout(person), linkQuestion(heads[0], heads[1]), heads[2] && questionAbout(heads[2]), heads[3] && questionAbout(heads[3])], 4);
+    $('chat-log').innerHTML = '<p class="muted">Answers use only the claims in this graph and show the passages they rest on.</p>' + suggestionsHtml('You could ask', list);
+    wireSuggestions($('chat-log'));
   }
   // Minimal, safe rendering of the model's markdown: escape first, then bold and bullet lines.
   function renderAnswer(text) {
@@ -934,12 +862,6 @@ const KG = {{ data_json }};
       return bullet ? `<div class="bullet">• ${body}</div>` : body;
     }).join('\n').replace(/\n{2,}/g, '\n');
   }
-  function factRow(t) {
-    const tag = t.inferred ? esc(t.method || 'inferred') : 'extracted';
-    const title = t.source ? esc(t.source) : (t.via ? 'via ' + esc(t.via) : '');
-    return `<div class="fact" data-node="${esc(t.subject)}" title="${title}"><span>${esc(t.subject)}</span>` +
-           `<span class="pred">→ ${esc(t.predicate)} →</span><span>${esc(t.object)}</span><span class="tag ${t.inferred ? '' : 'extracted'}">${tag}</span></div>`;
-  }
   // The claims an answer cites are selected on the graph, while it is being written and afterwards.
   function showCited(claimIds) {
     const cited = relations.filter(r => claimIds.has(r.claim_id));
@@ -948,18 +870,58 @@ const KG = {{ data_json }};
     try { network.setSelection({ nodes: [], edges: drawn }, { unselectAll: true, highlightEdges: false }); } catch (_) {}
     return [...new Set(cited.flatMap(r => [r.from, r.to]))];
   }
-  function renderReply(node, data) {
-    // "[2]" and each number in "[2, 47, 50]" link to the claim they cite.
-    const answerHtml=renderAnswer(data.answer||'').replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g,(all,group)=>{const ns=group.split(/\s*,\s*/);return ns.some(n=>data.citations&&data.citations[n])?'['+ns.map(n=>data.citations[n]?`<button class="citation" data-citation="${n}">${n}</button>`:n).join(', ')+']':all;});
-    node.innerHTML = `<div class="a">${answerHtml}</div><p class="muted">${data.citation_status==='linked'?'Citations linked to graph evidence.':data.citation_status==='invalid'?'Some citations could not be resolved. Treat this answer as unverified.':'No citations supplied. Treat this answer as unverified.'}</p>` + (data.facts || []).map(factRow).join('');
-    node.querySelectorAll('[data-citation]').forEach(b=>b.onclick=()=>{const t=data.citations[b.dataset.citation];const r=relations.concat(facts).find(r=>t.id?r.claim_id===t.id:r.from===t.subject&&r.to===t.object&&r.label===t.predicate); if(r)inspectClaim(r.claim_id);});
-    node.querySelectorAll('.fact[data-node]').forEach(el => el.onclick = () => select(el.dataset.node, true));
+  // Claims are numbered by their place in the list the model was given (47, 102); a reader wants 1, 2, 3.
+  const CITED = /\[(\d+(?:\s*,\s*\d+)*)\]/g;
+  function citationOrder(text, known) {
+    const order = new Map();
+    for (const m of text.matchAll(CITED)) m[1].split(/\s*,\s*/).forEach(n => { if (known(n) && !order.has(n)) order.set(n, order.size + 1); });
+    return order;
+  }
+  function citedHtml(text, order) {
+    return renderAnswer(text).replace(/\s*\[(\d+(?:\s*,\s*\d+)*)\]/g, (all, group) => {
+      const known = group.split(/\s*,\s*/).filter(n => order.has(n));
+      return known.length ? known.map(n => `<button class="citation" data-citation="${n}" title="Read the passage behind this">${order.get(n)}</button>`).join('') : all;
+    });
+  }
+  const claimOf = t => claims.find(r => t.id ? r.claim_id === t.id : r.from === t.subject && r.to === t.object && r.label === t.predicate);
+  function renderReply(node, data, question) {
+    const text = data.answer || '', citations = data.citations || {}, order = citationOrder(text, n => !!citations[n]);
+    const entries = order.size ? [...order].map(([n, place]) => [place, citations[n]]) : (data.facts || []).map(t => ['', t]);
+    const source = ([place, t], i) => {
+      const r = claimOf(t), quote = r && evidenceFor(r)[0] ? evidenceFor(r)[0].text : t.source || '';
+      return `<li class="${i > 3 ? 'extra hidden' : ''}"><button data-source="${i}"><span class="n">${place}</span><span><b>${esc(t.subject)}</b> ${esc(t.predicate)} <b>${esc(t.object)}</b>` +
+        `${t.inferred ? ' <span class="status-pill">inferred</span>' : ''}${quote ? `<q>${esc(quote)}</q>` : ''}</span></button></li>`;
+    };
+    const warning = data.citation_status === 'invalid' ? 'Some sources of this answer could not be found in the graph. Treat it as unverified.'
+      : data.citation_status === 'linked' ? '' : 'This answer names no sources. Treat it as unverified.';
+    const cited = [...new Set(entries.flatMap(([, t]) => [t.subject, t.object]))].filter(askable).sort((a, b) => (degree.get(b) || 0) - (degree.get(a) || 0));
+    const fresh = cited.filter(id => !question.toLowerCase().includes(id.toLowerCase()));
+    const next = suggest([fresh[0] && questionAbout(fresh[0]), fresh[1] && questionAbout(fresh[1]), linkQuestion(cited[0], fresh[2]), fresh[2] && questionAbout(fresh[2])], 3);
+    node.innerHTML = `<div class="a">${citedHtml(text, order)}</div>` + (warning ? `<p class="status-pill warning">${warning}</p>` : '') +
+      `<div class="reply-tools"><button class="link" data-copy>Copy answer</button><button class="link" data-story>Save as story</button></div>` +
+      (entries.length ? `<h4>Where this comes from</h4><ol class="sources">${entries.map(source).join('')}</ol>` + (entries.length > 4 ? `<button class="link" data-all>Show all ${entries.length}</button>` : '') : '') +
+      suggestionsHtml('You could also ask', next);
+    const open = t => { const r = claimOf(t); if (r) { fromChat = true; inspectClaim(r.claim_id); } };
+    node.querySelectorAll('[data-citation]').forEach(b => b.onclick = () => open(citations[b.dataset.citation]));
+    node.querySelectorAll('[data-source]').forEach(b => b.onclick = () => open(entries[b.dataset.source][1]));
+    const plain = text.replace(/\s*\[(\d+(?:\s*,\s*\d+)*)\]/g, (all, group) => { const ns = group.split(/\s*,\s*/).filter(n => order.has(n)); return ns.length ? ' [' + ns.map(n => order.get(n)).join(', ') + ']' : all; }).replace(/\*\*(.+?)\*\*/g, '$1');
+    const sources = entries.map(([place, t]) => `${place ? place + '. ' : '- '}${t.subject} ${t.predicate} ${t.object}`).join('\n');
+    node.querySelector('[data-copy]').onclick = async e => {
+      try { await navigator.clipboard.writeText(plain + (sources ? '\n\nSources in the graph:\n' + sources : '')); e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy answer'; }, 2000); }
+      catch (_) { toast('The browser did not allow copying. Select the text instead.'); }
+    };
+    node.querySelector('[data-story]').onclick = () => { openPanel('stories'); $('view-title').value = question.slice(0, 120); $('view-note').value = plain.slice(0, 2000); $('view-title').focus(); };
+    if (node.querySelector('[data-all]')) node.querySelector('[data-all]').onclick = e => { node.querySelectorAll('.extra').forEach(li => li.classList.remove('hidden')); e.target.remove(); };
+    wireSuggestions(node);
   }
   async function askGraph(question) {
     const log = $('chat-log');
-    log.insertAdjacentHTML('beforeend', `<div class="q">${esc(question)}</div><div class="thinking">Thinking…</div>`);
+    if (log.querySelector('.thinking')) return;                       // one question at a time
+    asked.add(question);
+    log.querySelectorAll('.suggested').forEach(el => el.remove());    // suggestions belong to the latest answer
+    log.insertAdjacentHTML('beforeend', `<div class="q">${esc(question)}</div><div class="thinking" role="status">Thinking…</div>`);
     log.scrollTop = log.scrollHeight;
-    const thinking = log.lastElementChild;
+    const thinking = log.lastElementChild, questionNode = thinking.previousElementSibling;
     const replyNode = document.createElement('div');
     const request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, session:sessionId, extracted_only:$('chat-extracted').checked }) };
     try {
@@ -968,7 +930,7 @@ const KG = {{ data_json }};
         const plain = res.status === 404 || !res.body ? await fetch(chatEndpoint, request) : res;
         const data = await plain.json();
         if (!plain.ok || data.error) throw new Error(data.error || data.detail || plain.statusText);
-        renderReply(replyNode, data); thinking.replaceWith(replyNode);
+        renderReply(replyNode, data, question); thinking.replaceWith(replyNode);
       } else {
         const reader = res.body.getReader(), decoder = new TextDecoder();
         let pending = '', written = '', numbered = {}, result = null, started = false;
@@ -979,7 +941,8 @@ const KG = {{ data_json }};
             written += event.text;
             if (!started) { started = true; replyNode.innerHTML = '<div class="a"></div>'; thinking.replaceWith(replyNode); }
             // The reply ends with a "Facts used: [...]" line for the program; keep it off the screen.
-            replyNode.firstChild.innerHTML = renderAnswer(written.replace(/\n?\s*facts?\s+used\s*:[\s\S]*$/i, ''));
+            const visible = written.replace(/\n?\s*facts?\s+used\s*:[\s\S]*$/i, '');
+            replyNode.firstChild.innerHTML = citedHtml(visible, citationOrder(visible, n => !!numbered[n]));
             let grew = false;
             (written.match(/\[(\d+(?:\s*,\s*\d+)*)\]/g) || []).forEach(group => (group.match(/\d+/g) || []).forEach(n => { const id = numbered[n]; if (id && !citedSoFar.has(id)) { citedSoFar.add(id); grew = true; } }));
             if (grew) showCited(citedSoFar);
@@ -997,17 +960,17 @@ const KG = {{ data_json }};
         }
         if (pending.trim()) handle(JSON.parse(pending));
         if (!result) throw new Error('The answer stopped before it was finished.');
-        renderReply(replyNode, result);
+        renderReply(replyNode, result, question);
         if (!started) thinking.replaceWith(replyNode);
         // Bring what the answer rests on into view: open grouped themes and fit to the cited entities.
         const ends = showCited(new Set(Object.values(result.citations || {}).map(t => t.id).filter(Boolean)));
-        if (ends.length && !state.selected) { reveal(ends); showCited(new Set(Object.values(result.citations).map(t => t.id))); network.fit({ nodes: ends.filter(n => nodes.get(n) && !nodes.get(n).hidden), animation: true }); }
+        if (ends.length && !state.selected) { keepView(); reveal(ends); showCited(new Set(Object.values(result.citations).map(t => t.id))); network.fit({ nodes: ends.filter(n => nodes.get(n) && !nodes.get(n).hidden), animation: flight() }); }
       }
     } catch (e) {
       const failed = `<div class="err">Error: ${esc(e.message || e)}</div>`;
       if (thinking.isConnected) thinking.outerHTML = failed; else replyNode.insertAdjacentHTML('beforeend', failed);
     }
-    log.scrollTop = log.scrollHeight;
+    log.scrollTop = questionNode.offsetTop - log.offsetTop - 8;   // start reading at the question, not at the end of the sources
   }
   $('btn-chat').addEventListener('click', toggleChat);
   $('chat-form').addEventListener('submit', e => {
@@ -1020,18 +983,27 @@ const KG = {{ data_json }};
   $('chat-reset').addEventListener('click', async () => {
     if (!chatEndpoint) return;
     await fetch(chatEndpoint + '/reset', { method: 'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:sessionId}) }).catch(() => {});
-    $('chat-log').innerHTML = '<p class="note" style="color: var(--muted); font-size: 12px; margin: 0;">Conversation reset.</p>';
+    asked.clear(); showStarters(); $('chat-input').focus();
   });
 
+  {% include "interface.js.j2" %}
   {% include "explorer.js.j2" %}
   // ---------- keyboard ----------
+  // Escape closes what lies on top: the menu, then the panel over the map, then the docked ones.
+  function closeTop() {
+    if (!$('more-menu').classList.contains('hidden')) { toggleMenu(false); $('btn-more').focus(); return; }
+    const over = SHEETS.concat('tour-caption').filter(p => p !== 'chat' && !LEFT.includes(p) && !$(p).classList.contains('hidden'));
+    if (over.length || state.selected) { clearSelection(); over.forEach(p => $(p).classList.add('hidden')); }
+    else LEFT.concat('chat').forEach(p => $(p).classList.add('hidden'));
+    returnFocus();
+  }
   document.addEventListener('keydown', e => {
-    if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape') { if (e.target.id !== 'search' && !e.target.closest('.claim-edit')) closeTop(); return; }
+    if ((['SELECT','TEXTAREA'].includes(e.target.tagName) || (e.target.tagName === 'INPUT' && !['checkbox', 'range'].includes(e.target.type))) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
     if (reviewKey(e.key)) { e.preventDefault(); return; }
     switch (e.key) {
       case '/': e.preventDefault(); $('search').focus(); $('search').select(); break;
-      case 'Escape': clearSelection(); ['legend', 'stats', 'physics', 'help', 'chat', 'discover', 'stories', 'evidence-panel', 'review-panel', 'sources-panel', 'tour-caption', 'reader'].forEach(id => $(id).classList.add('hidden')); document.body.classList.remove('chat-open'); break;
-      case 'f': network.fit({ animation: true }); break;
+      case 'f': fitWhenStill(); break;
       case 'l': setLabels(!state.labels); break;
       case 'e': cycleEdgeLabels(); break;
       case 'i': setInferred(!state.inferred); break;
@@ -1040,9 +1012,11 @@ const KG = {{ data_json }};
       case 'c': togglePanel('legend'); break;
       case 's': updateStats(); togglePanel('stats'); break;
       case '?': togglePanel('help'); break;
-      case 'a': toggleChat(); break;
+      case 'a': e.preventDefault(); toggleChat(); break;
       case 't': if (!$('btn-timeline').classList.contains('hidden')) toggleTimeline(); break;
-      case 'r': if ($('btn-review').offsetParent) togglePanel('review-panel'); break;
+      case 'r': togglePanel('review-panel'); break;
+      case 'h': togglePanel('discover'); break;
+      case 'v': showTable(!tableOpen()); break;
       case 'g': if (!$('btn-groups').classList.contains('hidden')) toggleGroups(); break;
     }
   });

@@ -563,6 +563,7 @@ def _get_visualization_options(edge_smooth=False):
     return {
         "physics": {
             "enabled": True,
+            "minVelocity": 2.5,  # come to rest within seconds instead of drifting on; names are placed at rest
             "solver": "forceAtlas2Based",
             "forceAtlas2Based": {"gravitationalConstant": -50, "centralGravity": 0.01, "springLength": 100, "springConstant": 0.08},
             "stabilization": {"iterations": 200, "enabled": True},

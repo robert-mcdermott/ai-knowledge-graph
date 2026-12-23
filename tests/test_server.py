@@ -54,7 +54,7 @@ def test_static_render_has_no_chat_endpoint(tmp_path):
     html = out.read_text(encoding="utf-8")
     data = json.loads(re.search(r"const KG = (\{.*?\});\n</script>", html, re.DOTALL).group(1).replace("<\\/", "</"))
     assert "chatEndpoint" not in data["meta"] and "libraryUrl" not in data["meta"]
-    assert 'id="btn-chat" title="Ask questions about this graph (a)">Ask</button>' in html  # present but hidden
+    assert 'class="btn hidden" id="btn-chat"' in html  # present but hidden
 
 
 def test_unknown_and_unsafe_names_are_404(client):

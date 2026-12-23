@@ -64,28 +64,28 @@ application shows is right and reads well.
 - [x] A way to correct an entity's type in review
 - [ ] Entity types the model gets wrong ("Apollo 11" as technology): fewer wrong in the first place
 
-## Interface, for 0.14
+## Interface, for 0.13
 
-From a walk through the library and graph pages in December 2026. Mock up first, then build.
+From a walk through the library and graph pages in December 2026. Mocked up first, then built.
 
 Graph page:
 
-- [ ] Toolbar with an order of importance: Explore, Ask, Review and Timeline in view with icons, the rest in one menu;
+- [x] Toolbar with an order of importance: Explore, Ask, Review and Timeline in view with icons, the rest in one menu;
       one row on a phone
-- [ ] Chat as a full-height side panel, with questions suggested from the graph's themes and a copy button
-- [ ] No overlapping labels: when two collide the less connected one is hidden and shown on hover
-- [ ] A hover card with an entity's type, summary and main connections
-- [ ] A table view of the claims that sorts and filters, with their sources; also the base for comparing documents
+- [x] Chat as a full-height side panel, with questions suggested from the graph's themes and a copy button
+- [x] No overlapping labels: when two collide the less connected one is hidden and shown on hover
+- [x] A hover card with an entity's type, summary and main connections
+- [x] A table view of the claims that sorts and filters, with their sources; also the base for comparing documents
 
 Library page:
 
-- [ ] Rename, delete, download, search and sort collections; deleting asks first and moves the files to a trash folder
-- [ ] Cards that differ: a small preview of the graph and its main themes
-- [ ] A shorter form: one drop area for files, text or a link, with the other settings under "Options"
+- [x] Rename, delete, download, search and sort collections; deleting asks first and moves the files to a trash folder
+- [x] Cards that differ: a small preview of the graph and its main themes
+- [x] A shorter form: one drop area for files, text or a link, with the other settings under "Options"
 
 Both:
 
-- [ ] A tab icon, names for controls that screen readers use, keyboard focus kept in open panels, and less motion
+- [x] A tab icon, names for controls that screen readers use, keyboard focus kept in open panels, and less motion
       for people who ask for it
 
 ## Phase 1: three signature features
