@@ -25,7 +25,8 @@ For each claim give a verdict:
 - "partly": the passages relate the two things, but the claim gets something wrong or adds something:
   a different date, the wrong direction or role, a stronger or weaker statement, a detail that is not there.
 - "unsupported": the passages do not say this. Two names appearing in the same passage is not support.
-A pronoun, short name or reference in the passage that plainly points to the claim's subject, object
+A claim with an attribution reports what that person or source said: it is supported when the passage
+says they said it, whether or not the passage agrees. A pronoun, short name or reference in the passage that plainly points to the claim's subject, object
 or date is fine. Wording does not have to match: judge the meaning. A name listed as "also written"
 is the same thing under another name, so a passage that uses that name supports the claim. But a
 different name for a different thing is not fine: a claim that names one institution, place or person where the passage

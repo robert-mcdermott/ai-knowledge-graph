@@ -2,8 +2,8 @@
 import copy
 
 import pytest
-from fastapi.testclient import TestClient
 
+from fakes import local_client
 from knowledge_graph import server
 from knowledge_graph.config import apply_defaults
 from knowledge_graph.suggestions import suggest_merges
@@ -95,7 +95,7 @@ def test_merging_or_keeping_separate_removes_the_suggestion():
 def test_the_review_panel_gets_suggestions_and_remembers_a_refusal(tmp_path):
     save_workspace(tmp_path / 'Collection.json',
                    workspace(('US Army', 'ran', 'Manhattan Project'), ('Army', 'ran', 'Manhattan Project')))
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     assert '"mergeSuggestions": [{"source": "Army", "target": "US Army"' in client.get('/graph/Collection').text
     body = {'revision': 1, 'action': 'separate', 'source': 'Army', 'target': 'US Army'}
     assert client.post('/api/review/Collection', json=body).status_code == 200
@@ -121,7 +121,7 @@ def test_a_type_correction_applies_to_every_claim_and_can_be_undone(tmp_path):
         validate_workspace({**ws, 'overrides': {'types': {'Apollo 11': 5}}})
 
     save_workspace(tmp_path / 'Collection.json', ws)
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     page = client.get('/graph/Collection').text
     assert '"entityTypes": ["person"' in page and '"types": {"Apollo 11": "event"}' in page
     undo = {'revision': 1, 'action': 'retype', 'entity': 'Apollo 11', 'type': ''}

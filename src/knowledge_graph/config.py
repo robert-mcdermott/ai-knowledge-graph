@@ -28,8 +28,8 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     },
     "chunking": {"chunk_size": 500, "overlap": 50},
     "extraction": {"language": "auto", "profile": "general", "strict_evidence": False},
-    "query": {"hops": 2, "max_triples": 150, "max_seed_entities": 8, "use_llm_for_entity_matching": True,
-              "history_turns": 3, "max_context_tokens": 6000},
+    "query": {"hops": 2, "max_triples": 300, "max_seed_entities": 8, "use_llm_for_entity_matching": True,
+              "history_turns": 3, "max_context_tokens": 12000},
     "summaries": {"max_themes": 12},
     "standardization": {"enabled": True, "use_llm_for_entities": True, "merge_word_subsets": False},
     "inference": {

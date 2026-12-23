@@ -660,7 +660,7 @@ const KG = {{ data_json }};
   const METHOD_HELP = { llm_bridge: 'Proposed by a model to connect a separate group of entities, from the passages around it',
                         llm_hub: 'Proposed by a model between central entities',
                         llm_within: 'Proposed by a model between entities with similar names',
-                        taxonomy: 'Follows from the names: one name contains the other',
+                        taxonomy: 'Follows from the two names',
                         transitive: 'Follows from a chain of two relationships of the same kind',
                         lexical: 'The two names share a significant word' };
   const methodLabel = r => (METHOD_LABEL[r.method] || 'inferred') + (r.evidence && r.evidence.length ? ' · checked' : '');

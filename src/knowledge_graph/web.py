@@ -23,21 +23,43 @@ _BLOCK = {"p", "div", "section", "article", "main", "br", "li", "ul", "ol", "tr"
           "h1", "h2", "h3", "h4", "h5", "h6", "dd", "dt", "hr"}
 # Class or id words that mark page furniture, not the text: menus, reference lists, infoboxes, banners.
 _FURNITURE = re.compile(r"(?:^|[\s_-])(?:nav|navbox|navigation|menu|sidebar|infobox|toc|breadcrumbs?|reflist|references|"
-                        r"footnotes|citations?|catlinks|editsection|hatnote|metadata|noprint|cookies?|banner|advert\w*|ads?|"
+                        r"footnotes|citations?|catlinks|printfooter|editsection|hatnote|metadata|noprint|cookies?|banner|advert\w*|ads?|"
                         r"promo|share|social|related|newsletter|subscribe|comments|footer|masthead|skip\w*)(?:$|[\s_-])", re.IGNORECASE)
+# Headings that open the end matter of an article: lists of sources and links, not the text itself.
+# Everything from such a heading to the next heading of the same or a higher level is left out.
+_END_MATTER = {
+    "references", "footnotes", "citations", "works cited", "bibliography", "further reading",
+    "see also", "external links", "notes and references", "references and notes", "explanatory notes", "general and cited sources",
+    "literatur", "weblinks", "einzelnachweise", "siehe auch",
+    "références", "notes et références", "voir aussi", "liens externes", "bibliographie", "articles connexes",
+    "referencias", "véase también", "enlaces externos", "bibliografía",
+    "voci correlate", "collegamenti esterni", "bibliografia", "altri progetti",
+    "referências", "ver também", "ligações externas",
+}
+_HEADINGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 _FURNITURE_ROLES = {"navigation", "banner", "contentinfo", "complementary", "search", "note", "doc-endnotes"}
+# Elements whose closing tag HTML lets an author leave out; the next one of the same kind closes them.
+_CLOSED_BY_SIBLING = {"li": {"li"}, "dt": {"dt", "dd"}, "dd": {"dt", "dd"}, "tr": {"tr"}, "td": {"td", "th", "tr"},
+                      "th": {"td", "th", "tr"}, "option": {"option"}, "p": _BLOCK - {"br"}}
 _VOID = {"br", "hr", "img", "input", "meta", "link", "source", "wbr", "area", "base", "col", "embed", "track"}
 _USER_AGENT = "ai-knowledge-graph (document reader)"
 
 
 class _Reader(HTMLParser):
-    """Collects the page title, all readable text, and the text inside <article> / <main>."""
+    """Collects the page title, all readable text, and the text inside <article> / <main>.
+
+    Text is kept one block per line: line breaks inside a paragraph are only how the HTML was
+    wrapped, so they become spaces (except in ``<pre>``).
+    """
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.title, self.all, self.focus = [], [], []
-        self._skip = self._focus = 0
+        self._skip = []           # elements open inside the part being left out, outermost first
+        self._focus = self._pre = 0
         self._in_title = False
+        self._heading = None      # (level, text parts, where it starts in all / focus) while inside <h1>..<h6>
+        self._end_matter = 0      # level of the end-matter heading whose section is being left out, or 0
 
     def handle_starttag(self, tag, attrs):
         if tag == "title":
@@ -46,11 +68,19 @@ class _Reader(HTMLParser):
             if tag in _BLOCK:
                 self._emit("\n")
             return
+        while self._skip and tag in _CLOSED_BY_SIBLING.get(self._skip[-1], ()):
+            self._skip.pop()
         if self._skip or tag in _SKIP or tag == "sup" or (tag not in ("html", "body", "main", "article") and self._furniture(dict(attrs))):
-            self._skip += 1
+            self._skip.append(tag)
             return
         if tag in ("article", "main"):
             self._focus += 1
+        if tag == "pre":
+            self._pre += 1
+        if tag in _HEADINGS and self._heading is None:
+            if self._end_matter and _HEADINGS[tag] <= self._end_matter:
+                self._end_matter = 0  # a new section at this level: the article goes on
+            self._heading = (_HEADINGS[tag], [], len(self.all), len(self.focus))
         if tag in _BLOCK:
             self._emit("\n")
 
@@ -68,8 +98,23 @@ class _Reader(HTMLParser):
         if tag in _VOID:
             return
         if self._skip:
-            self._skip -= 1
-            return
+            if tag in self._skip:  # also closes anything inside it that was never closed
+                while self._skip.pop() != tag:
+                    pass
+                return
+            if tag not in ("ul", "ol", "dl", "table", "div", "section", "nav", "aside", "header", "footer", "main", "article", "body"):
+                return  # a stray closing tag
+            self._skip.clear()  # it closes something around the part being left out
+        if tag == "pre" and self._pre:
+            self._pre -= 1
+        if tag in _HEADINGS and self._heading is not None and _HEADINGS[tag] == self._heading[0]:
+            level, parts, at_all, at_focus = self._heading
+            self._heading = None
+            name = re.sub(r"[\s:.\[\]]+", " ", "".join(parts)).strip().casefold()
+            name = re.sub(r"^(?:\d+|[ivx]+) ", "", name)  # "7. References"
+            if name in _END_MATTER and not self._end_matter:
+                self._end_matter = level
+                del self.all[at_all:], self.focus[at_focus:]  # the heading itself goes too
         if tag in _BLOCK:
             self._emit("\n")
         if tag in ("article", "main") and self._focus:
@@ -79,9 +124,13 @@ class _Reader(HTMLParser):
         if self._in_title:
             self.title.append(data)
         elif not self._skip:
-            self._emit(data)
+            if self._heading is not None:
+                self._heading[1].append(data)
+            self._emit(data if self._pre else re.sub(r"\s+", " ", data))
 
     def _emit(self, text):
+        if self._end_matter and self._heading is None:
+            return
         self.all.append(text)
         if self._focus:
             self.focus.append(text)

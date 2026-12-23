@@ -9,6 +9,7 @@ to localhost by default because it wraps your configured LLM and reads local fil
 
 import argparse
 import copy
+import ipaddress
 import json
 import logging
 import os
@@ -543,12 +544,36 @@ def documents_from_upload(text, uploads, text_name=""):
 READ_ONLY_PATHS = ("/api/ingest", "/api/review/", "/api/views/", "/api/jobs/", "/api/summaries/", "/api/check/", "/api/fix/")
 
 
-def create_app(config, graphs_dir, read_only=False):
+def host_allowed(header, allowed=()):
+    """Whether a request's ``Host`` header names this server.
+
+    A web page can point its own domain name at 127.0.0.1 (DNS rebinding); the browser then treats
+    this server as part of that site and lets the page read collections and submit changes. Such a
+    request always carries the page's domain name, so only an IP address, ``localhost`` and names
+    given at start-up are answered.
+    """
+    host = (header or "").strip().lower()
+    if host.startswith("["):  # [::1]:8008
+        name = host[1:].partition("]")[0]
+    else:
+        name = host.rpartition(":")[0] if host.count(":") == 1 else host
+    name = name.rstrip(".")
+    if name == "localhost" or name.endswith(".localhost") or name in {a.strip().lower().rstrip(".") for a in allowed}:
+        return True
+    try:
+        ipaddress.ip_address(name)
+    except ValueError:
+        return False
+    return True
+
+
+def create_app(config, graphs_dir, read_only=False, allowed_hosts=()):
     """Build the FastAPI application.
 
     With ``read_only`` the collections can be browsed and questioned but not changed: corrections,
     saved views and document updates are refused, and the pages do not offer them. Use it to serve
-    files that are tracked in a repository, such as the sample collections.
+    files that are tracked in a repository, such as the sample collections. ``allowed_hosts`` are
+    names, besides ``localhost`` and IP addresses, by which the server may be reached.
     """
     _require_web_deps()
     from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -574,6 +599,9 @@ def create_app(config, graphs_dir, read_only=False):
 
     @app.middleware("http")
     async def same_origin(request: Request, call_next):
+        if not host_allowed(request.headers.get("host"), allowed_hosts):
+            return JSONResponse(status_code=403, content={
+                "detail": "This server does not answer to that host name. Open it as localhost, or start graph-serve with --allow-host NAME"})
         origin = request.headers.get("origin")
         if request.method == "POST" and origin and origin.rstrip("/") != str(request.base_url).rstrip("/"):
             return JSONResponse(status_code=403, content={"detail": "Use the local application to make changes"})
@@ -914,6 +942,10 @@ def main(argv=None):
     parser.add_argument("--read-only", action="store_true",
                         help="Browse and chat only: refuse corrections, saved views and document updates "
                              "(use this to serve tracked files such as data/samples)")
+    parser.add_argument("--allow-host", action="append", default=[], metavar="NAME",
+                        help="Also answer to this host name, for example the name of this machine on your network or of a "
+                             "proxy in front of it (repeatable). localhost and IP addresses always work; other names are "
+                             "refused so that a web page cannot reach the server through its own domain name")
     args = parser.parse_args(argv)
 
     configure_logging(logging.INFO)
@@ -924,7 +956,7 @@ def main(argv=None):
     _require_web_deps()
     import uvicorn
 
-    app = create_app(config, args.graphs, read_only=args.read_only)
+    app = create_app(config, args.graphs, read_only=args.read_only, allowed_hosts=[args.host, *args.allow_host])
     url = f"http://{args.host}:{args.port}/"
     print(f"Serving graphs from {os.path.abspath(args.graphs)} at {url}{' (read-only)' if args.read_only else ''}  (Ctrl-C to stop)")
     if args.open:

@@ -1,0 +1,60 @@
+{
+  "about": "Questions a reader might ask about the example collections, worded differently from the text. 'answer' lists alternatives; each alternative is a list of strings that must all appear in one retrieved fact, including its source passage. Scored without a model by scripts/evaluate_retrieval.py.",
+  "marie-curie": [
+    {"q": "Who was Marie's husband?", "answer": [["Marie Curie", "Pierre Curie", "married"]]},
+    {"q": "What illness killed her?", "answer": [["aplastic"]]},
+    {"q": "Where did she study before leaving Poland?", "answer": [["Flying University"]]},
+    {"q": "What did she discover?", "answer": [["Marie Curie", "polonium"], ["Marie Curie", "radium"]]},
+    {"q": "How did she help injured troops?", "answer": [["X-ray"]]},
+    {"q": "Who paid for the gram of radium she was given in America?", "answer": [["Meloney"]]},
+    {"q": "Which scientist became her friend for life?", "answer": [["Einstein"]]},
+    {"q": "Where are her notebooks kept?", "answer": [["Bibliothèque nationale"], ["lead-lined"]]}
+  ],
+  "apollo-program": [
+    {"q": "Who was the last man on the lunar surface?", "answer": [["Cernan", "last"]]},
+    {"q": "Why did Apollo 13 turn back?", "answer": [["oxygen tank"]]},
+    {"q": "Who wrote the software for the onboard computer?", "answer": [["Margaret Hamilton"]]},
+    {"q": "Which company made the lander?", "answer": [["Grumman"]]},
+    {"q": "Who died in the launch pad fire?", "answer": [["Grissom"]]},
+    {"q": "How much moon rock was collected in total?", "answer": [["382 kilograms"]]},
+    {"q": "What did the whole thing cost?", "answer": [["25.4 billion"]]},
+    {"q": "Who took the famous picture of Earth?", "answer": [["Anders", "Earthrise"]]}
+  ],
+  "coffee-supply-chain": [
+    {"q": "How is the stimulant removed?", "answer": [["Swiss Water"], ["supercritical"]]},
+    {"q": "Which countries grow the most?", "answer": [["Brazil", "largest"]]},
+    {"q": "Where did the plant first come from?", "answer": [["Ethiopia"]]},
+    {"q": "What makes beans turn brown?", "answer": [["Maillard"]]},
+    {"q": "Why does my drink taste sour?", "answer": [["under-extracted"]]},
+    {"q": "Where are prices decided?", "answer": [["Intercontinental Exchange"], ["London"]]}
+  ],
+  "la-alhambra": [
+    {"q": "¿Quién hizo el palacio renacentista?", "answer": [["Machuca"]]},
+    {"q": "¿Quién fue el último rey musulmán?", "answer": [["Boabdil"]]},
+    {"q": "¿Qué escritor vivió allí?", "answer": [["Irving"]]},
+    {"q": "¿Cuántas personas la visitan cada año?", "answer": [["dos millones"]]}
+  ],
+  "industrial-revolution": [
+    {"q": "Who improved the steam engine?", "answer": [["Watt", "steam engine"]]},
+    {"q": "Who invented the machine that cleans cotton?", "answer": [["Whitney"]]},
+    {"q": "Which country did it start in?", "answer": [["Great Britain"]]},
+    {"q": "Who made cars on a production line?", "answer": [["Ford"]]}
+  ],
+  "manhattan-project": [
+    {"q": "Who ran the bomb laboratory?", "answer": [["Oppenheimer", "Los Alamos"], ["Oppenheimer", "laborator"]]},
+    {"q": "Where was the first nuclear explosion?", "answer": [["Trinity", "Jornada del Muerto"], ["Trinity", "Alamogordo"], ["Trinity", "New Mexico"]]},
+    {"q": "How many people died in the Japanese cities?", "answer": [["140,000"]]},
+    {"q": "Which spies leaked secrets?", "answer": [["Fuchs"], ["Nunn May"]]},
+    {"q": "Who convinced Einstein to write to the president?", "answer": [["Szilard", "Einstein"]]},
+    {"q": "Where did the silver for the magnets come from?", "answer": [["Treasury", "silver"]]},
+    {"q": "Why was Kyoto spared?", "answer": [["Kyoto", "cultural"]]},
+    {"q": "Which plane carried the bombs?", "answer": [["B-29"]]},
+    {"q": "Under a football stadium, what was built?", "answer": [["Chicago Pile-1", "Stagg Field"], ["squash court"]]},
+    {"q": "What happened to the families living at Oak Ridge?", "answer": [["1,000 families"]]},
+    {"q": "Did the Germans get close to a weapon?", "answer": [["German", "never come close"]]},
+    {"q": "Who told Stalin about the new weapon?", "answer": [["Truman", "Stalin"]]},
+    {"q": "Which civilian body took over after the war?", "answer": [["Atomic Energy Commission"]]},
+    {"q": "Who guessed the strength of the blast with bits of paper?", "answer": [["Fermi", "paper"]]},
+    {"q": "Who asked for the weapon to be shown off somewhere empty first?", "answer": [["Franck"]]}
+  ]
+}

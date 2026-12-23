@@ -3,8 +3,8 @@ import copy
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 
+from fakes import local_client
 from knowledge_graph import server, verification
 from knowledge_graph.config import apply_defaults
 from knowledge_graph.llm import LLMError
@@ -167,7 +167,7 @@ def app(tmp_path, monkeypatch):
 
 
 def test_the_server_suggests_then_saves_an_edit_and_undoes_it(app, tmp_path):
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     assert '"fixEndpoint"' in client.get("/graph/Coffee").text
     workspace = load_workspace(tmp_path / "Coffee.json")
     cid = find(workspace, "cooperatives")["id"]
@@ -185,7 +185,7 @@ def test_the_server_suggests_then_saves_an_edit_and_undoes_it(app, tmp_path):
     assert undone.status_code == 200 and "many smallholder farmers" not in (tmp_path / "Coffee.json").read_text(encoding="utf-8")
 
     assert client.post("/api/fix/Coffee", json={"claim_id": "claim_nope"}).status_code == 409
-    read_only = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
+    read_only = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
     assert read_only.post("/api/fix/Coffee", json={"claim_id": cid}).status_code == 403
     assert '"fixEndpoint"' not in read_only.get("/graph/Coffee").text
 

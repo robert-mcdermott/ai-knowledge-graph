@@ -16,8 +16,12 @@ To judge a prompt or model change, generate a graph of `data/samples/marie-curie
 uv run python scripts/evaluate.py out/marie-curie.json data/eval/marie-curie.json
 ```
 
-It reports how many of 55 expected facts were found, any known wrong claims, and any entities that
+Do the same with `data/samples/apollo-program.txt` and `data/eval/apollo-program.json`, so a prompt is not tuned to one
+text, and repeat each run: results vary. It reports how many of the expected facts were found, any known wrong claims, and any entities that
 were merged when they should not be. Compare the numbers before and after the change.
+
+To judge a change to chat retrieval, run `uv run python scripts/evaluate_retrieval.py`. It asks 45 questions of the six
+examples and reports which ones have their answer among the facts chat would send. No model is called.
 
 Tests use fake model responses and temporary directories. They must not require credentials, spend API tokens, or modify the committed sample corpus. Run browser checks with a temporary graphs directory and an explicit test model endpoint.
 

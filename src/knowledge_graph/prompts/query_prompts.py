@@ -4,6 +4,7 @@ QUERY_SYSTEM_PROMPT = """
 You answer questions about a document using ONLY the knowledge-graph facts supplied with the question.
 Each fact is numbered and marked either "extracted" (stated in the document, with the source sentence)
 or "inferred" (added by an inference method; treat these as plausible, not certain).
+"same passage as [3]" means the fact comes from the sentence quoted at fact 3.
 Rules:
 - Base every statement on the supplied facts. Do not use outside knowledge to add claims.
 - Prefer extracted facts; when you rely on an inferred fact, say that it is inferred.

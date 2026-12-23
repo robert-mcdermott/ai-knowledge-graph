@@ -56,3 +56,9 @@ class FakeStream(FakeResponse):
 
     def close(self):
         self.closed = True
+
+
+def local_client(app):
+    """A test client that addresses the server the way a browser on this machine does."""
+    from fastapi.testclient import TestClient
+    return TestClient(app, base_url="http://localhost")

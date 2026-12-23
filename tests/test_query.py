@@ -81,7 +81,8 @@ def test_chat_ask_returns_cited_facts_and_keeps_history():
     chat = GraphChat(TRIPLES, CFG, client=client)
     result = chat.ask("How did the steam engine change cities?")
     assert result["seeds"] == ["steam engine", "cities"]
-    assert [t["predicate"] for t in result["facts"]] == ["powered", "connected"]
+    shown = [line.split(" → ")[1] for line in client.prompts[0][1].splitlines() if line.startswith("[")]
+    assert [t["predicate"] for t in result["facts"]] == shown[:2]  # the cited numbers are the facts the model was shown
     assert "Facts used" not in result["answer"]
     follow_up = chat.ask("And who built it?")
     assert follow_up["seeds"] == ["steam engine", "cities"]  # previous context reused, no LLM entity pick
@@ -109,3 +110,42 @@ def test_cli_single_question_json(tmp_path, monkeypatch, capsys):
     main([str(graph), "Did James Watt refine the steam engine?", "--config", str(cfg), "--json"])
     out = json.loads(capsys.readouterr().out)
     assert out["answer"] == "Yes." and out["facts"][0]["subject"] == "james watt"
+
+
+def test_a_passage_is_quoted_once_however_many_facts_come_from_it():
+    sentence = "Watt refined the steam engine and patented the separate condenser."
+    triples = [{"subject": "Watt", "predicate": "refined", "object": "steam engine", "source": sentence},
+               {"subject": "Watt", "predicate": "patented", "object": "separate condenser", "source": sentence}]
+    text, numbering = format_facts(GraphIndex.build(triples), [0, 1])
+    assert text.count(sentence) == 1 and "same passage as [1]" in text.splitlines()[1]
+    assert numbering == {1: 0, 2: 1}
+
+
+def test_a_passage_that_matches_the_question_survives_a_tight_budget():
+    # A busy entity named in the question has far more claims than fit; the one that answers it is found by its words.
+    triples = [{"subject": "city", "predicate": "has", "object": f"district number {i}", "source": f"The city has district number {i}."}
+               for i in range(200)]
+    triples.append({"subject": "survey", "predicate": "counted", "object": "about 140,000 deaths",
+                    "source": "A survey counted about 140,000 deaths."})
+    chat = GraphChat(triples, {"llm": {}, "query": {"max_context_tokens": 400}}, client=FakeClient("x"))
+    context = chat._prepare("How many deaths were counted in the city?")
+    assert 200 in context["kept"] and len(context["kept"]) < 40 and context["used"] <= 400
+
+
+def test_a_small_graph_is_sent_whole_when_it_fits():
+    chat = GraphChat(TRIPLES, CFG, client=FakeClient("x"))
+    assert sorted(chat._prepare("what about the steam engine?")["kept"]) == list(range(len(TRIPLES)))
+
+
+def test_retrieval_answers_the_question_set_over_the_examples():
+    import os
+    import sys
+    scripts = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
+    sys.path.insert(0, scripts)
+    try:
+        from evaluate_retrieval import evaluate
+    finally:
+        sys.path.remove(scripts)
+    rows = [row for rows in evaluate().values() for row in rows]
+    missed = [row[0] for row in rows if not row[1]]
+    assert len(rows) >= 40 and len(missed) <= 2, missed

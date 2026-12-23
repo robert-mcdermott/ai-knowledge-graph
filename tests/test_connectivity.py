@@ -197,3 +197,43 @@ def test_priority_order_llm_before_taxonomy(monkeypatch):
     cfg = {"inference": {"use_llm_for_inference": True, "llm_bridge": False, "hub_entities": 5}}
     new = inferred(infer_relationships(triples, cfg))
     assert [(t["predicate"], t["method"]) for t in new] == [("extends", "llm_hub")]
+
+
+def _series(*names, types=None, predicate="is part of"):
+    from knowledge_graph.entity_standardization import _infer_series
+    triples = [T(n, "is mentioned with", "something", **({"subject_type": types[n]} if types and n in types else {})) for n in names]
+    return [(t["subject"], t["predicate"], t["object"]) for t in _infer_series(set(names), triples, predicate)]
+
+
+def test_a_numbered_name_is_part_of_the_program_it_is_named_after():
+    assert _series("Apollo 11", "Apollo 13", "Apollo program", "Saturn V", "Apollo Guidance Computer") == [
+        ("Apollo 11", "is part of", "Apollo program"), ("Apollo 13", "is part of", "Apollo program")]
+    assert _series("Gemini 8", "Project Gemini") == [("Gemini 8", "is part of", "Project Gemini")]
+    assert _series("Voyager 2", "the Voyager space program") == [("Voyager 2", "is part of", "the Voyager space program")]
+    assert _series("Luna-9", "Luna programme") == [("Luna-9", "is part of", "Luna programme")]
+
+
+def test_the_series_rule_works_in_the_detected_languages():
+    for member, whole in (("Apollo 11", "Apollo-Programm"), ("Apollo 11", "programme Apollo"), ("Apolo 11", "programa Apolo"),
+                          ("Apollo 11", "programma Apollo"), ("Apolo 11", "Projeto Apolo"), ("Apollo 11", "missions Apollo")):
+        assert _series(member, whole) == [(member, "is part of", whole)], whole
+    from knowledge_graph.entity_standardization import part_of_predicate
+    assert part_of_predicate("Spanish") == "es parte de" and part_of_predicate("German") == "ist Teil von"
+    assert part_of_predicate("auto") == part_of_predicate(None) == "is part of"
+
+
+def test_the_series_rule_leaves_other_numbered_names_alone():
+    assert _series("Apollo 11") == []                                                     # no program in the graph: none is invented
+    assert _series("Phase 2", "building project", "Building 7", "Chicago Pile-1", "Chicago") == []
+    assert _series("Elizabeth II", "Elizabeth project", types={"Elizabeth II": "person"}) == []
+    assert _series("World War II", "World War I", "Manhattan Project") == []
+    assert _series("Apollo 11", "Apollo program", "Apollo missions") and len(_series("Apollo 11", "Apollo program", "Apollo missions")) == 1
+
+
+def test_series_links_come_first_and_respect_what_the_text_already_says():
+    triples = [T("Apollo program", "was run by", "NASA"), T("Apollo 7", "was first crewed flight of", "Apollo program"),
+               T("Apollo 16", "landed in", "Descartes Highlands"), T("Apollo 12", "landed near", "Surveyor 3")]
+    new = inferred(infer_relationships(triples, {"inference": {"use_llm_for_inference": False}}))
+    assert [(t["subject"], t["object"], t["method"]) for t in new] == [
+        ("Apollo 12", "Apollo program", "taxonomy"), ("Apollo 16", "Apollo program", "taxonomy")]
+    assert inferred(infer_relationships(triples, {"inference": {"use_llm_for_inference": False, "taxonomy": False}})) == []

@@ -155,7 +155,7 @@ Keep the workspace sidecar with its JSON file. It is authoritative when present;
 
 `generate-graph.py`, `json_to_html.py` and `requirements.txt` at the repository root exist only so that older instructions keep working: the two scripts run the same code as the installed commands, and `requirements.txt` is an export of the dependencies for `pip`. New set-ups should use `uv run generate-graph` and the other commands above.
 
-The local server defaults to `out/` and binds to `127.0.0.1:8008`. It has no accounts or authentication and is intended for personal local use. Generation sends source text to your configured model endpoint. Workspace files retain the extracted text; back up or share them accordingly. One generation or pending update runs at a time; jobs are kept in `.jobs/` inside the graphs folder, so an update waiting to be applied survives a restart.
+The local server defaults to `out/` and binds to `127.0.0.1:8008`. It answers only to `localhost` and IP addresses, so that a web page cannot reach it through a domain name of its own; add `--allow-host NAME` for a machine name or a proxy. It has no accounts or authentication and is intended for personal local use. Generation sends source text to your configured model endpoint. Workspace files retain the extracted text; back up or share them accordingly. One generation or pending update runs at a time; jobs are kept in `.jobs/` inside the graphs folder, so an update waiting to be applied survives a restart.
 
 ## Examples and development
 
