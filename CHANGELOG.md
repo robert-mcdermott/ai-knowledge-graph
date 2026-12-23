@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 — a new interface, checked claims, and summaries
 
 ### Added
 
