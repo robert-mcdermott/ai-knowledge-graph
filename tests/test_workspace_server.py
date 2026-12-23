@@ -3,8 +3,8 @@ import copy
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 
+from fakes import local_client
 from knowledge_graph import main as pipeline
 from knowledge_graph import server
 from knowledge_graph.config import apply_defaults
@@ -45,7 +45,7 @@ def app(tmp_path, monkeypatch):
 
 
 def test_sidecars_not_listed_and_primary_reads_authoritative_corrections(app, tmp_path):
-    client = TestClient(app)
+    client = local_client(app)
     assert [g['name'] for g in client.get('/api/graphs').json()['graphs']] == ['Collection']
     ws = client.get('/api/workspaces/Collection').json()
     cid = claim_id(ws['claims'][0])
@@ -58,7 +58,7 @@ def test_sidecars_not_listed_and_primary_reads_authoritative_corrections(app, tm
 
 
 def test_saved_view_revision_matches_export_and_rejects_invalid_state(app, tmp_path):
-    client = TestClient(app)
+    client = local_client(app)
     bad = client.post('/api/views/Collection', json={'revision': 1, 'view': {'title': 'Bad', 'state': {'hiddenTypes': 5}}})
     assert bad.status_code == 409
     response = client.post('/api/views/Collection', json={'revision': 1, 'view': {'title': 'My view', 'note': 'Useful', 'state': {'selected': 'Alice'}}})
@@ -76,7 +76,7 @@ def test_incremental_update_is_staged_and_only_applied_once(app, tmp_path):
     assert job.state == 'ready'
     assert (tmp_path / 'Collection.workspace.json').read_bytes() == before
     assert job.diff['added_examples'][0]['subject'] == 'Bob'
-    client = TestClient(app)
+    client = local_client(app)
     assert client.post(f'/api/jobs/{job.id}/apply').status_code == 200
     assert client.post(f'/api/jobs/{job.id}/apply').status_code == 409
     ws = load_workspace(tmp_path / 'Collection.json')
@@ -86,7 +86,7 @@ def test_incremental_update_is_staged_and_only_applied_once(app, tmp_path):
 
 def test_revision_conflict_preserves_both_review_and_staged_update(app):
     job = app.state.jobs.start('', [('b.txt', 'Bob founded Beta.')], target='Collection', background=False)
-    client = TestClient(app)
+    client = local_client(app)
     assert client.post('/api/views/Collection', json={'revision': 1, 'view': {'title': 'Keep me'}}).status_code == 200
     assert client.post(f'/api/jobs/{job.id}/apply').status_code == 409
     ws = client.get('/api/workspaces/Collection').json()
@@ -98,7 +98,7 @@ def test_revision_conflict_preserves_both_review_and_staged_update(app):
 
 def test_preview_and_noop_never_extract(app, monkeypatch):
     monkeypatch.setattr(pipeline, 'process_documents', lambda *a, **k: pytest.fail('Unexpected extraction'))
-    client = TestClient(app)
+    client = local_client(app)
     res = client.post('/api/ingest', data={'target': 'Collection', 'dry_run': 'true', 'text': 'New text'})
     assert res.status_code == 200 and res.json()['chunks'] == 1
     res = client.post('/api/ingest', data={'target': 'Collection'}, files={'files': ('a.txt', b'Alice founded Acme.', 'text/plain')})
@@ -113,7 +113,7 @@ def test_removal_keeps_other_evidence_and_saved_views(app, tmp_path):
     save_workspace(tmp_path / 'Collection.json', ws)
     job = app.state.jobs.start('', [], target='Collection', remove=['a.txt'], background=False)
     assert job.state == 'ready' and job.diff['removed_claims'] == 0
-    client = TestClient(app)
+    client = local_client(app)
     assert client.post(f'/api/jobs/{job.id}/apply').status_code == 200
     ws = load_workspace(tmp_path / 'Collection.json')
     assert len(ws['claims']) == 1 and ws['claims'][0]['evidence'][0]['document'] == 'b.txt'
@@ -121,7 +121,7 @@ def test_removal_keeps_other_evidence_and_saved_views(app, tmp_path):
 
 
 def test_cross_origin_mutations_rejected(app):
-    response = TestClient(app).post('/api/views/Collection', json={}, headers={'Origin': 'https://unrelated.example'})
+    response = local_client(app).post('/api/views/Collection', json={}, headers={'Origin': 'https://unrelated.example'})
     assert response.status_code == 403
 
 
@@ -146,7 +146,7 @@ def test_partial_run_is_marked_and_retry_retains_strict_setting(app, monkeypatch
         return [claim('b.txt', 'Bob founded Beta.', 'Bob', 'Beta')]
     monkeypatch.setattr(pipeline, 'process_documents', partial)
     job = app.state.jobs.start('', [('b.txt', 'Bob founded Beta.')], target='Collection', strict=True, background=False)
-    client = TestClient(app)
+    client = local_client(app)
     assert client.post(f'/api/jobs/{job.id}/apply').json()['state'] == 'partial'
     ws = client.get('/api/workspaces/Collection').json()
     assert next(d for d in ws['documents'] if d['name'] == 'b.txt')['partial'] is True
@@ -163,7 +163,7 @@ def test_partial_run_is_marked_and_retry_retains_strict_setting(app, monkeypatch
 def test_corrupt_workspace_is_not_a_library_card(app, tmp_path):
     (tmp_path / 'Broken.json').write_text(json.dumps([]))
     (tmp_path / 'Broken.workspace.json').write_text(json.dumps({'schema_version': 1, 'claims': [], 'documents': 42}))
-    assert [g['name'] for g in TestClient(app).get('/api/graphs').json()['graphs']] == ['Collection']
+    assert [g['name'] for g in local_client(app).get('/api/graphs').json()['graphs']] == ['Collection']
 
 
 def test_saving_a_correction_keeps_community_names_that_still_fit(tmp_path):
@@ -235,7 +235,7 @@ def test_a_job_names_new_themes_and_a_correction_does_not(tmp_path, monkeypatch)
 
 def test_a_read_only_library_can_be_explored_but_not_changed(app, tmp_path):
     before = (tmp_path / 'Collection.workspace.json').read_bytes() if (tmp_path / 'Collection.workspace.json').exists() else (tmp_path / 'Collection.json').read_bytes()
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
     ws = client.get('/api/workspaces/Collection').json()
     cid = claim_id(ws['claims'][0])
     for path, body in (('/api/review/Collection', {'revision': 1, 'action': 'reject', 'claim_id': cid}),
@@ -245,7 +245,7 @@ def test_a_read_only_library_can_be_explored_but_not_changed(app, tmp_path):
     assert client.post('/api/ingest', data={'name': 'New', 'text': 'Carol founded Gamma.'}).status_code == 403
     page = client.get('/graph/Collection').text
     assert '"reviewEndpoint"' not in page and '"viewsEndpoint"' not in page and '"chatEndpoint"' in page
-    assert 'read-only-note' in client.get('/').text and 'read-only-note' not in TestClient(app).get('/').text
+    assert 'read-only-note' in client.get('/').text and 'read-only-note' not in local_client(app).get('/').text
     after = (tmp_path / 'Collection.workspace.json').read_bytes() if (tmp_path / 'Collection.workspace.json').exists() else (tmp_path / 'Collection.json').read_bytes()
     assert before == after
 
@@ -257,7 +257,7 @@ def test_an_update_waiting_to_be_applied_survives_a_restart(app, tmp_path):
     assert record['state'] == 'ready' and record['pending']['claims']
 
     restarted = server.create_app(copy.deepcopy(CFG), str(tmp_path))
-    client = TestClient(restarted)
+    client = local_client(restarted)
     status = client.get(f'/api/jobs/{job.id}').json()
     assert status['state'] == 'ready' and status['diff']['added'] == ['b.txt'] and status['documents'] == ['b.txt']
     assert restarted.state.jobs.active().id == job.id  # still the one job in progress
@@ -268,7 +268,7 @@ def test_an_update_waiting_to_be_applied_survives_a_restart(app, tmp_path):
     # Applied: a further restart remembers the outcome and no longer holds the text or the pending copy.
     record = json.loads((tmp_path / '.jobs' / f'{job.id}.json').read_text(encoding='utf-8'))
     assert record['state'] == 'done' and record['pending'] is None and record['documents'] == [['b.txt', '']]
-    again = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    again = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     assert again.get(f'/api/jobs/{job.id}').json()['graph_url'] == '/graph/Collection'
     assert [g['name'] for g in again.get('/api/graphs').json()['graphs']] == ['Collection']  # .jobs is not a collection
 
@@ -277,7 +277,7 @@ def test_a_stale_pending_update_is_still_refused_after_a_restart(app, tmp_path):
     job = app.state.jobs.start('', [('b.txt', 'Bob founded Beta.')], target='Collection', background=False)
     ws = load_workspace(tmp_path / 'Collection.json')
     save_workspace(tmp_path / 'Collection.json', ws)  # the collection moved on while the server was down
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     refused = client.post(f'/api/jobs/{job.id}/apply')
     assert refused.status_code == 409 and 'fresh preview' in refused.json()['detail']
 
@@ -292,7 +292,7 @@ def test_work_cut_short_by_a_restart_is_reported_and_can_be_retried(app, tmp_pat
     (tmp_path / '.jobs' / 'aaaaaaaaaaaa.json').write_text(json.dumps({'id': '../x', 'name': 'x'}), encoding='utf-8')
 
     restarted = server.create_app(copy.deepcopy(CFG), str(tmp_path))
-    client = TestClient(restarted)
+    client = local_client(restarted)
     assert set(restarted.state.jobs.jobs) == {job.id}  # the unreadable records are ignored
     status = client.get(f'/api/jobs/{job.id}').json()
     assert status['state'] == 'error' and 'server stopped' in status['error']

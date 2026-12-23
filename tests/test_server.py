@@ -3,8 +3,7 @@ import json
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-
+from fakes import local_client  # noqa: E402
 from knowledge_graph import server as srv  # noqa: E402
 
 TRIPLES = [
@@ -29,7 +28,7 @@ def client(tmp_path, monkeypatch):
     (tmp_path / "other.txt").write_text("ignored")
     from knowledge_graph.query import GraphChat
     monkeypatch.setattr(srv, "GraphChat", lambda triples, config: GraphChat(triples, config, client=FakeClient()))
-    return TestClient(srv.create_app(CFG, str(tmp_path)))
+    return local_client(srv.create_app(CFG, str(tmp_path)))
 
 
 def test_library_lists_only_triple_files(client):
@@ -55,7 +54,7 @@ def test_static_render_has_no_chat_endpoint(tmp_path):
     html = out.read_text(encoding="utf-8")
     data = json.loads(re.search(r"const KG = (\{.*?\});\n</script>", html, re.DOTALL).group(1).replace("<\\/", "</"))
     assert "chatEndpoint" not in data["meta"] and "libraryUrl" not in data["meta"]
-    assert 'id="btn-chat" title="Ask questions about this graph (a)">Ask</button>' in html  # present but hidden
+    assert 'class="btn hidden" id="btn-chat"' in html  # present but hidden
 
 
 def test_unknown_and_unsafe_names_are_404(client):
@@ -277,3 +276,55 @@ def test_a_model_error_while_streaming_is_reported_in_the_stream(client, monkeyp
     monkeypatch.setattr(srv, "GraphChat", lambda triples, config: GraphChat(triples, config, client=Failing()))
     events = [json.loads(line) for line in client.post("/api/chat/industrial/stream", json={"question": "Watt?"}).text.splitlines()]
     assert events[-1] == {"type": "error", "error": "the model went away"}
+
+
+def test_a_web_page_loses_its_reference_sections_and_keeps_paragraphs_whole():
+    from knowledge_graph.web import page_text
+    html = """<html><head><title>Ada</title></head><body><main>
+      <h1>Ada Lovelace</h1>
+      <p>Ada Lovelace was an English
+         mathematician and writer.</p>
+      <h2>Work</h2><p>She wrote notes on the Analytical Engine. These words pad the page so it is long enough to count.</p>
+      <pre>line one
+line two</pre>
+      <h2>See also</h2><ul><li>Timeline of women in science</li></ul>
+      <h3>Lists</h3><p>A list nested under see also.</p>
+      <h2>Legacy</h2><p>Ada Lovelace Day is held in October.</p>
+      <h2><span>References</span></h2><ol><li>Uglow, Jenny (2018), Stepping Out of Byron's Shadow.</li></ol>
+      <h2>7. Further reading</h2><p>Works by Ada Lovelace at Open Library</p>
+      <div class="printfooter">Retrieved from "https://example.org/Ada"</div>
+    </main></body></html>"""
+    _, text = page_text(html)
+    assert "Ada Lovelace was an English mathematician and writer." in text  # one line, not split where the HTML wrapped
+    assert "line one\nline two" in text                                      # preformatted text keeps its lines
+    assert "Ada Lovelace Day is held in October." in text                    # a later section is still read
+    for gone in ("See also", "Timeline of women", "nested under see also", "References", "Uglow", "Further reading",
+                 "Open Library", "Retrieved from"):
+        assert gone not in text
+
+
+def test_requests_that_name_another_host_are_refused(tmp_path):
+    from fastapi.testclient import TestClient
+    (tmp_path / "industrial.json").write_text(json.dumps(TRIPLES))
+    app = srv.create_app(CFG, str(tmp_path), allowed_hosts=["127.0.0.1", "graphs.example"])
+    evil = TestClient(app, base_url="http://attacker.example:8008")  # a page whose domain points at 127.0.0.1
+    for reply in (evil.get("/api/graphs"), evil.get("/graph/industrial"),
+                  evil.post("/api/chat/industrial", json={"question": "x"}, headers={"Origin": "http://attacker.example:8008"})):
+        assert reply.status_code == 403 and "Watt" not in reply.text and "watt" not in reply.text
+    for host in ("localhost:8008", "127.0.0.1:8008", "[::1]:8008", "192.168.1.20:8008", "graphs.example", "LOCALHOST"):
+        assert srv.host_allowed(host, ["graphs.example"]), host
+    for host in ("", None, "attacker.example", "localhost.attacker.example", "127.0.0.1.attacker.example", "graphs.example.attacker.example"):
+        assert not srv.host_allowed(host, ["graphs.example"]), host
+
+
+def test_a_menu_with_unclosed_list_items_does_not_swallow_the_page():
+    from knowledge_graph.web import page_text
+    body = "The engine is small and is used in phones, browsers and aircraft. " * 6
+    page = """<html><head><title>T</title></head><body>
+      <div class="menu"><ul><li><a href=x>MENUITEM</a><li><a href=y>MENUITEM</a><p>MENUITEM</ul></div>
+      <ul><li class="nav">MENUITEM<li>First kept item<li class="nav">MENUITEM</ul>
+      <p class="promo">MENUITEM<h2>Uses</h2><p>BODY</p><p>LAST PARAGRAPH</body></html>""".replace("BODY", body)
+    _, text = page_text(page)
+    assert "MENUITEM" not in text
+    for kept in ("First kept item", "Uses", "phones, browsers and aircraft", "LAST PARAGRAPH"):
+        assert kept in text

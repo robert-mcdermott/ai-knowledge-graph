@@ -4,11 +4,11 @@ A collection combines source documents, extracted claims, optional inferences, r
 
 ## Add, revise, and remove sources
 
-Start `graph-serve --graphs out --open`. Choose a new collection or select an existing one in **Collection**. Add text or files and choose **Preview changes** to see which documents are added, changed, unchanged, or removed, plus the planned extraction chunk count. This step makes no model calls.
+Start `graph-serve --graphs out --open`. Choose **New collection**, or **Add documents** from the three dots on a collection's card. Drop files, or paste text or a web link, and choose **Preview changes** to see which documents are added, changed, unchanged, or removed, plus how many passages will be read. This step makes no model calls.
 
 For an existing collection, **Prepare update for review** extracts only added or changed documents. The resulting page shows claim counts and up to 20 added/removed examples. **Apply update** publishes the result; **Discard update** leaves the collection alone. If another edit changes the collection revision first, applying the stale update is refused.
 
-A filename identifies a source within the collection. Upload a revised file with the same name to replace its evidence. Use a different name to add a different source. Pasted text is a source called `pasted text` unless you give it a name in **Name this passage**. Pasting again under the same name updates that source; a new name adds one. Duplicate uploaded filenames are rejected. CLI directory input with duplicate basenames uses absolute paths as the names; keep paths stable, or give files unique names before import.
+A filename identifies a source within the collection. Upload a revised file with the same name to replace its evidence. Use a different name to add a different source. Pasted text is a source called `pasted text` unless you give it a name under **Options**. Pasting again under the same name updates that source; a new name adds one. Duplicate uploaded filenames are rejected. CLI directory input with duplicate basenames uses absolute paths as the names; keep paths stable, or give files unique names before import.
 
 Removing a source deletes its evidence from claims. A claim remains if another source still supports it. Claims from legacy imports without identifiable source documents cannot be removed by removing a newly added document; reject those claims in Review instead. Existing inferences are discarded and, if enabled, recomputed after a document change.
 
@@ -80,9 +80,13 @@ Summaries are stored in the workspace and travel with the offline page. Each one
 
 A saved view contains a title, note, selected entity, source/relationship/community/type filters, neighborhood focus, path destination, and camera position. Views are stored in the workspace when served, or in browser storage for standalone pages. A view referring to a removed entity restores the remaining available context.
 
-**Play story** presents the views in saved order. **Export HTML** includes those views and their notes with the graph, sources linked to claims, and embedded visualization assets. Model endpoints are removed from the exported page. The HTML contains the whole active graph even when the initial view is filtered; to export only visible claims, use **Export → JSON/CSV**.
+**Play story** presents the views in saved order. **Export HTML** includes those views and their notes with the graph, sources linked to claims, and embedded visualization assets. Model endpoints are removed from the exported page. The HTML contains the whole active graph even when the initial view is filtered; to export only visible claims, use **Visible claims (CSV)** or **(JSON)** in the menu behind the three dots.
 
 Saved notes are plain text. HTML exports contain source evidence and review metadata; inspect them before sharing. Browser-only views can disappear if browser storage is cleared, so export stories you want to keep.
+
+## Rename, download, delete
+
+The three dots on a card in the library offer all three. **Rename** changes the title people see; the file and its address stay the same, so links and scripts keep working. **Download** gives a zip with a page that works offline and the collection's data files. To restore it, or to move it to another machine, put those files into a folder of collections. **Delete** asks first, then moves the files to a dated folder inside `.trash`, beside your other graphs. Nothing is erased: move the files back to restore the collection, or empty `.trash` yourself. A collection with an update in progress can be neither renamed nor deleted, and a `--read-only` library offers only the download.
 
 ## Storage and backup
 

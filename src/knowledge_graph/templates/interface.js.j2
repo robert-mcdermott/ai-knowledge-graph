@@ -1,0 +1,226 @@
+  // The page around the map: labels that do not overlap, the hover card, docked panels, the menu
+  // and the claims table. Function declarations are hoisted, so earlier parts of the page use them.
+
+  // ---------- labels ----------
+  // Two names drawn on top of each other can be read by nobody. The better connected entity keeps
+  // its name and the other one's is left out; its hover card still shows it.
+  function fittingLabels(candidates, sizeOf) {
+    const fits = new Set(), cells = new Map(), CELL = 120;
+    if (!window.network) return new Set(candidates);
+    const ctx = fittingLabels.ctx || (fittingLabels.ctx = document.createElement('canvas').getContext('2d'));
+    const at = network.getPositions();
+    const cellsOf = b => { const out = []; for (let x = Math.floor(b[0] / CELL); x <= Math.floor(b[2] / CELL); x++) for (let y = Math.floor(b[1] / CELL); y <= Math.floor(b[3] / CELL); y++) out.push(x + ':' + y); return out; };
+    const hits = b => cellsOf(b).some(c => (cells.get(c) || []).some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]));
+    const take = b => cellsOf(b).forEach(c => { if (!cells.has(c)) cells.set(c, []); cells.get(c).push(b); });
+    collapsed.forEach(id => {          // the circle and the name of a grouped theme come first
+      const p = drawn(id) && at[themeId(id)]; if (!p) return;
+      const box = network.getBoundingBox(themeId(id)); if (box) take([box.left, box.top, box.right, box.bottom]);
+    });
+    candidates.forEach(id => {
+      const p = at[id], n = base.node.get(id); if (!p) return;
+      const size = sizeOf(n), lines = String(n.label || n.id).split('\n'), r = n.size || 10;
+      ctx.font = size + 'px arial';
+      const w = Math.max(...lines.map(l => ctx.measureText(l).width)) / 2 + 2;
+      const box = [p.x - w, p.y + r + 1, p.x + w, p.y + r + 1 + size * 1.15 * lines.length];
+      if (hits(box)) return;
+      take(box); take([p.x - r * .8, p.y - r * .8, p.x + r * .8, p.y + r * .8]);
+      fits.add(id);
+    });
+    return fits;
+  }
+  // Moving entities changes which names fit. This runs once they rest, and only redraws when the
+  // answer changed: a redraw wakes the physics, which would otherwise never come to rest.
+  let relabelTimer = null;
+  function relabel() {
+    clearTimeout(relabelTimer);
+    relabelTimer = setTimeout(() => { if (labelPlan().key !== shownLabels) refreshStyles(); }, 200);
+  }
+  network.on('dragEnd', p => { if (p.nodes.length) relabel(); });
+  network.on('stabilized', relabel);
+
+  // ---------- camera ----------
+  // Centre an entity in the part of the map that no panel covers.
+  function lookAt(id, options) {
+    keepView();
+    const over = SHEETS.map($).find(p => !p.classList.contains('hidden') && !['discover', 'legend', 'chat'].includes(p.id)), stage = $('stage').getBoundingClientRect();
+    const box = over && over.getBoundingClientRect();
+    const offset = !box ? { x: 0, y: 0 } : isNarrow() ? { x: 0, y: -Math.max(0, stage.bottom - box.top) / 2 } : { x: -Math.max(0, stage.right - box.left) / 2, y: 0 };
+    network.focus(id, Object.assign({ offset }, options));
+  }
+  // Fit now, once more when the entities have come to rest, and again when a panel changes the room
+  // there is, until someone moves the map or picks an entity: from then on the view is theirs.
+  let fitted = null;     // { ids } while the view is ours; ids undefined means everything
+  const frame = (ids, animation) => network.fit(Object.assign({ animation }, ids && { nodes: ids }));
+  function fitWhenStill(ids) {
+    const mine = fitted = { ids };
+    frame(ids, flight());
+    network.once('stabilized', () => { if (mine === fitted) frame(ids, flight()); });
+  }
+  function keepView() { fitted = null; }
+  ['wheel', 'pointerdown'].forEach(e => $('graph').addEventListener(e, keepView, { passive: true, capture: true }));
+  $('zoom-in').addEventListener('click', keepView); $('zoom-out').addEventListener('click', keepView);
+
+  // ---------- motion ----------
+  // `calm` is asked for in the system settings of people whom moving pictures make unwell.
+  network.once('stabilizationIterationsDone', () => { if (calm.matches) setPhysics(false); });
+
+  // ---------- hover card ----------
+  let cardTimer = null;
+  function hideCard() { clearTimeout(cardTimer); $('hover-card').classList.add('hidden'); }
+  function showCard(id) {
+    const n = base.node.get(id); if (!n || !nodes.get(id)) return;
+    const c = meta.communities[n.community] || {}, seen = new Set(), links = [];
+    relations.filter(r => relVisible(r) && (r.from === id || r.to === id))
+      .sort((a, b) => (a.inferred ? 1 : 0) - (b.inferred ? 1 : 0))
+      .forEach(r => { const other = r.from === id ? r.to : r.from; if (!seen.has(other)) { seen.add(other); links.push([r, other]); } });
+    const s = (summaries.entities || {})[id];
+    const text = s && !s.stale ? s.text.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '') : '';
+    const rows = links.slice(0, text ? 2 : 4).map(([r, other]) => r.from === id
+      ? `<li><span>${esc(r.label)}</span> <b>${esc(labelOf(other))}</b></li>` : `<li><b>${esc(labelOf(other))}</b> <span>${esc(r.label)}</span></li>`).join('');
+    const d = degree.get(id) || 0, card = $('hover-card');
+    card.innerHTML = `<strong>${esc(labelOf(id))}</strong><small>${esc(n.type ? n.type.charAt(0).toUpperCase() + n.type.slice(1) + ' in ' : '')}${esc(themeName(c))}</small>` +
+      (text ? `<p>${esc(text)}</p>` : '') + (rows ? `<ul>${rows}</ul>` : '') +
+      `<small class="foot">${d} connection${d === 1 ? '' : 's'}. Click to open.</small>`;
+    card.classList.remove('hidden');
+    const at = network.canvasToDOM(network.getPosition(id)), r = (n.size || 10) * network.getScale() + 12;
+    const W = $('stage').clientWidth, H = $('stage').clientHeight, w = card.offsetWidth, h = card.offsetHeight;
+    const left = at.x + r + w < W - 8 ? at.x + r : at.x - r - w;
+    card.style.left = Math.max(8, Math.min(left, W - w - 8)) + 'px';
+    card.style.top = Math.max(8, Math.min(at.y - h / 3, H - h - 8)) + 'px';
+  }
+  network.on('hoverNode', p => { clearTimeout(cardTimer); if (!isTheme(p.node)) cardTimer = setTimeout(() => showCard(p.node), 180); });
+  ['blurNode', 'dragStart', 'zoom', 'click'].forEach(e => network.on(e, hideCard));
+  $('graph').addEventListener('mouseleave', hideCard);
+
+  // ---------- docked panels ----------
+  // Explore and Ask stand beside the map and take their width from it, so neither hides anything.
+  // Everything else opens over the map: a click on an entity must not move the entity.
+  function openIn(ids) { return ids.some(id => !$(id).classList.contains('hidden')); }
+  let docked = '';
+  function layoutDocks() {
+    const left = openIn(LEFT), right = openIn(['chat']), key = left + '|' + right;
+    if (key === docked) return;
+    docked = key;
+    document.body.classList.toggle('dock-left', left);
+    document.body.classList.toggle('chat-open', right);
+    hideCard();
+    network.redraw();
+    setTimeout(() => { if (fitted) frame(fitted.ids, false); }, 80);   // once the map has its new width
+  }
+
+  // ---------- focus ----------
+  // A panel opened from a button or a key receives the focus, and closing it gives the focus back.
+  let opener = null;
+  function focusPanel(id) {
+    if (!$(id).contains(document.activeElement)) opener = document.activeElement;
+    $(id).tabIndex = -1; $(id).focus({ preventScroll: true });
+  }
+  function returnFocus() {
+    if (opener && opener.isConnected && opener.offsetParent && opener !== document.body) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+  SHEETS.forEach(id => { const h = $(id).querySelector('h3'); if (h && !$(id).hasAttribute('aria-label')) $(id).setAttribute('aria-label', h.firstChild.textContent.trim() || h.textContent.trim()); });
+
+  // ---------- menu ----------
+  function toggleMenu(open) {
+    const show = open === undefined ? $('more-menu').classList.contains('hidden') : open;
+    $('more-menu').classList.toggle('hidden', !show);
+    $('btn-more').setAttribute('aria-expanded', show);
+    if (show) { const first = $('more-menu').querySelector('button:not(.hidden)'); if (first) first.focus({ preventScroll: true }); }
+  }
+  $('btn-more').addEventListener('click', e => { e.stopPropagation(); toggleMenu(); });
+  document.addEventListener('click', e => { if (!$('more-menu').contains(e.target)) toggleMenu(false); });
+  $('more-menu').addEventListener('click', e => { if (e.target.closest('button')) { if ($('more-menu').contains(document.activeElement)) $('btn-more').focus({ preventScroll: true }); toggleMenu(false); } }, true);
+  $('more-menu').addEventListener('keydown', e => {
+    const items = [...$('more-menu').querySelectorAll('button:not(.hidden)')], i = items.indexOf(document.activeElement);
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); items[(to + items.length) % items.length].focus();
+  });
+  $('btn-search').addEventListener('click', () => { document.body.classList.add('searching'); $('search').focus(); });
+  $('search').addEventListener('blur', () => document.body.classList.remove('searching'));
+
+  // ---------- claims table ----------
+  const claims = relations.concat(facts);
+  const table = { theme: '', type: '', predicate: '', kind: '', check: '', document: '', sort: 'from', down: false, limit: 200 };
+  const nameOf = id => base.node.has(id) ? labelOf(id) : id;
+  const anyDated = claims.some(r => r.triple && r.triple.time), checkedAny = claims.some(r => r.triple && r.triple.check);
+  const documentsOf = r => [...new Set(evidenceFor(r).map(e => e.document).concat(r.document || [], ((r.triple || {}).origins || []).map(o => o.document)).filter(Boolean))];
+  const checkOf = r => { const c = (r.triple || {}).check; return !c ? 'none' : c.verdict === 'supported' || c.confirmed ? 'supported' : 'doubted'; };
+  const CHECK_WORD = { supported: 'Supported', doubted: 'Read again', none: 'Not checked' };
+  const passageOf = r => { const e = evidenceFor(r)[0]; return e ? e.text : r.inferred ? methodHelp(r).replace(/ \([a-z_]+\)$/, '') : 'No passage was recorded'; };
+  const COLUMNS = [
+    { key: 'from', label: 'Entity', value: r => nameOf(r.from) },
+    { key: 'label', label: 'Relationship', value: r => r.label },
+    { key: 'to', label: 'Connected to', value: r => nameOf(r.to) },
+    ...(anyDated ? [{ key: 'when', label: 'When', value: r => r.when == null ? null : r.when }] : []),
+    { key: 'kind', label: 'Kind', value: r => r.inferred ? 1 : 0 },
+    ...(checkedAny ? [{ key: 'check', label: 'Check', value: r => ({ doubted: 0, none: 1, supported: 2 }[checkOf(r)]) }] : []),
+    { key: 'passage', label: 'Passage' } ];
+  function tableRows() {
+    const words = $('t-text').value.trim().toLowerCase().split(/\s+/).filter(Boolean), column = COLUMNS.find(c => c.key === table.sort);
+    const side = (r, test) => [r.from, r.to].some(id => base.node.has(id) && test(base.node.get(id)));
+    const rows = claims.filter(r => (!table.predicate || r.label === table.predicate) && (!table.kind || (table.kind === 'inferred') === !!r.inferred) &&
+      (!table.check || checkOf(r) === table.check) && (!table.document || documentsOf(r).includes(table.document)) &&
+      (table.theme === '' || side(r, n => n.community === Number(table.theme))) && (!table.type || side(r, n => n.type === table.type)) &&
+      (!words.length || (t => words.every(w => t.includes(w)))([nameOf(r.from), r.label, nameOf(r.to), (r.triple || {}).time || '', passageOf(r)].join(' ').toLowerCase())));
+    const compare = (a, b) => typeof a === 'number' ? a - b : a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+    return rows.sort((x, y) => {
+      const a = column.value(x), b = column.value(y);
+      if (a === null || b === null) return (a === null) - (b === null);   // claims without a date stay at the end
+      return (table.down ? -1 : 1) * compare(a, b) || compare(nameOf(x.from), nameOf(y.from)) || compare(x.label, y.label);
+    });
+  }
+  function renderTable() {
+    const rows = tableRows(), shown = rows.slice(0, table.limit), several = (meta.documents || []).filter(Boolean).length > 1;
+    $('claims-table').tHead.innerHTML = '<tr>' + COLUMNS.map(c => `<th scope="col" class="c-${c.key}"${c.key === table.sort ? ` aria-sort="${table.down ? 'descending' : 'ascending'}"` : ''}>` +
+      (c.value ? `<button data-sort="${c.key}">${c.label}<span aria-hidden="true">${c.key === table.sort ? (table.down ? ' ↓' : ' ↑') : ''}</span></button>` : c.label) + '</th>').join('') + '</tr>';
+    const entity = id => base.node.has(id) ? `<button class="entity" data-node="${esc(id)}" title="Show on the map">${esc(labelOf(id))}</button>` : `<b>${esc(id)}</b>`;
+    const cell = { from: r => entity(r.from), label: r => `<button class="claim-open" data-claim="${esc(r.claim_id)}" title="Read the passage behind this claim">${esc(r.label)}</button>` +
+        ((r.triple || {}).polarity && r.triple.polarity !== 'positive' ? ` <span class="status-pill warning">${esc(r.triple.polarity)}</span>` : ''),
+      to: r => entity(r.to), when: r => esc((r.triple || {}).time || ''),
+      kind: r => `<span class="kind${r.inferred ? '' : ' stated'}">${r.inferred ? 'Inferred' : 'Stated'}</span>`,
+      check: r => `<span class="verdict ${checkOf(r)}">${CHECK_WORD[checkOf(r)]}</span>`,
+      passage: r => `<div class="passage">${esc(passageOf(r))}</div>${several && documentsOf(r).length ? `<small>${esc(documentsOf(r).join(', '))}</small>` : ''}` };
+    $('claims-table').tBodies[0].innerHTML = shown.map(r => `<tr data-claim="${esc(r.claim_id)}">` + COLUMNS.map((c, i) => i ? `<td class="c-${c.key}">${cell[c.key](r)}</td>` : `<th scope="row" class="c-from">${cell.from(r)}</th>`).join('') + '</tr>').join('');
+    const inferred = rows.filter(r => r.inferred).length, all = rows.length === claims.length;
+    $('t-count').textContent = (all ? `${claims.length} claims` : `${rows.length} of ${claims.length} claims`) + `: ${rows.length - inferred} stated, ${inferred} inferred`;
+    $('t-clear').classList.toggle('hidden', all);
+    $('t-empty').classList.toggle('hidden', !!rows.length);
+    $('claims-table').classList.toggle('hidden', !rows.length);
+    $('t-more').classList.toggle('hidden', rows.length <= shown.length);
+    $('t-more').textContent = `Show ${Math.min(200, rows.length - shown.length)} more of ${rows.length}`;
+  }
+  const FILTERS = ['theme', 'type', 'predicate', 'kind', 'check', 'document'];
+  function fillTableFilters() {
+    const options = (id, first, list) => { $(id).innerHTML = `<option value="">${first}</option>` + list.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(''); $(id).classList.toggle('hidden', list.length < 2); };
+    options('t-theme', 'All themes', meta.communities.filter(c => c.size > 1).map(c => [c.id, themeName(c)]));
+    options('t-type', 'All types', (meta.types || []).map(t => [t.type, t.type.charAt(0).toUpperCase() + t.type.slice(1)]));
+    options('t-predicate', 'All relationships', [...new Set(claims.map(r => r.label))].sort((a, b) => a.localeCompare(b)).map(p => [p, p]));
+    options('t-check', 'Any check result', checkedAny ? Object.entries(CHECK_WORD) : []);
+    options('t-document', 'All documents', (meta.documents || []).filter(Boolean).map(d => [d, d]));
+    $('t-kind').classList.toggle('hidden', !claims.some(r => r.inferred));
+    FILTERS.forEach(k => { $('t-' + k).onchange = () => { table[k] = $('t-' + k).value; table.limit = 200; renderTable(); }; });
+  }
+  function filterTable(wanted) { FILTERS.forEach(k => { table[k] = String(wanted[k] ?? ''); $('t-' + k).value = table[k]; }); if (!('text' in wanted)) $('t-text').value = ''; table.limit = 200; renderTable(); }
+  const tableOpen = () => !$('claims-view').classList.contains('hidden');
+  function showTable(on) {
+    if (on === tableOpen()) return;
+    $('claims-view').classList.toggle('hidden', !on);
+    document.body.classList.toggle('table-open', on);
+    [['view-map', !on], ['view-table', on]].forEach(([id, lit]) => { $(id).classList.toggle('on', lit); $(id).setAttribute('aria-pressed', lit); });
+    if (on) { hideCard(); if (!$('timeline').classList.contains('hidden')) toggleTimeline(false); ['discover', 'legend', 'details', 'physics', 'stats'].forEach(id => $(id).classList.add('hidden')); if (!$('t-kind').onchange) fillTableFilters(); renderTable(); }
+    else network.redraw();
+  }
+  $('view-map').addEventListener('click', () => showTable(false));
+  $('view-table').addEventListener('click', () => showTable(true));
+  $('t-text').addEventListener('input', () => { table.limit = 200; renderTable(); });
+  $('t-clear').addEventListener('click', () => filterTable({}));
+  $('t-more').addEventListener('click', () => { table.limit += 200; renderTable(); });
+  $('t-export').addEventListener('click', () => saveCsv(tableRows().map(r => r.triple), 'claims.csv'));
+  $('claims-table').addEventListener('click', e => {
+    const sort = e.target.closest('[data-sort]'), node = e.target.closest('[data-node]'), row = e.target.closest('tr[data-claim]');
+    if (sort) { table.down = table.sort === sort.dataset.sort && !table.down; table.sort = sort.dataset.sort; renderTable(); $('claims-table').querySelector(`[data-sort="${table.sort}"]`).focus(); }
+    else if (node) select(node.dataset.node, true);
+    else if (row) { inspectClaim(row.dataset.claim); $('claims-table').querySelectorAll('tr.on').forEach(t => t.classList.remove('on')); row.classList.add('on'); if (e.target.closest('.claim-open')) focusPanel('evidence-panel'); }
+  });

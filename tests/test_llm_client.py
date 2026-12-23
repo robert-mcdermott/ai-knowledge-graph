@@ -153,3 +153,41 @@ def test_a_reply_can_be_read_as_it_is_written():
     client, _ = make_client([FakeResponse(500, text="boom")])
     with pytest.raises(LLMRequestError, match="HTTP 500"):
         list(client.stream("user"))
+
+
+def test_a_server_that_refuses_the_temperature_is_asked_again_without_it():
+    err = FakeResponse(400, {"error": {"message": "temperature: only the default value is supported for this model"}})
+    client, session = make_client([err, completion("ok"), completion("ok2")], temperature=0.2)
+    assert client.complete("u") == "ok"
+    assert session.calls[0]["json"]["temperature"] == 0.2 and "temperature" not in session.calls[1]["json"]
+    assert client.complete("again") == "ok2" and "temperature" not in session.calls[2]["json"]  # remembered
+    client, session = make_client([err, err], temperature=0.2)  # still refused: reported, not repeated forever
+    with pytest.raises(LLMRequestError, match="temperature"):
+        client.complete("u")
+    assert len(session.calls) == 2
+
+
+def test_requests_in_flight_together_all_recover_from_a_refused_temperature():
+    # Chunks are sent in parallel: both requests carry the temperature before either refusal arrives.
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    together = threading.Barrier(2, timeout=5)
+
+    class Server:
+        def post(self, url, json=None, **kwargs):
+            if "temperature" in json:
+                together.wait()
+                return FakeResponse(400, {"error": {"message": "`temperature` is deprecated for this model."}})
+            return completion("ok")
+
+    client = LLMClient(model="m", base_url="http://x", temperature=0.2, _session=Server(), _sleep=lambda s: None)
+    with ThreadPoolExecutor(2) as pool:
+        assert list(pool.map(client.complete, ["first chunk", "second chunk"])) == ["ok", "ok"]
+
+
+def test_a_temperature_set_in_extra_body_is_reported_not_retried_forever():
+    err = FakeResponse(400, {"error": {"message": "`temperature` is deprecated for this model."}})
+    client, session = make_client([err, err, err], temperature=0.2, extra_body={"temperature": 0.5})
+    with pytest.raises(LLMRequestError, match="temperature"):
+        client.complete("u")
+    assert len(session.calls) == 1

@@ -61,7 +61,8 @@ def test_chunks_run_in_parallel_and_keep_order(monkeypatch):
 
 def test_failed_chunk_aborts_unless_continue(monkeypatch):
     text = " ".join(f"Sentence {i} is here now." for i in range(1, 9))
-    client = FakeClient({"Sentence 1 is": LLMTruncatedError("cut off"),
+    # "[P1] " ties the reply to the chunk whose first passage this is: later chunks show it only as context.
+    client = FakeClient({"[P1] Sentence 1 is": LLMTruncatedError("cut off"),
                          "Sentence 4 is": json.dumps([{"subject": "s", "predicate": "p", "object": "o"}])})
     patch(monkeypatch, client)
     try:
@@ -114,3 +115,48 @@ def test_a_year_written_as_a_number_does_not_fail_the_chunk():
     validate_triples(items[:2])
     with pytest.raises(Exception, match="time must be a string"):   # a real mistake is still reported
         validate_triples(items[2:])
+
+
+def test_later_chunks_are_given_the_sentences_before_them_as_context(monkeypatch):
+    text = ("Ada Lovelace was an English mathematician. " + " ".join(f"Filler sentence number {i} goes here." for i in range(1, 7))
+            + " She bequeathed him the heirlooms.")
+    client = FakeClient({})
+    patch(monkeypatch, client)
+    prompts = []
+    original = client.complete
+    client.complete = lambda user, system=None, **kw: (prompts.append(user), original(user, system, **kw))[1]
+    cfg = dict(CFG, chunking={"chunk_size": 14, "overlap": 0})
+    m.process_text_in_chunks(cfg, text, continue_on_error=True)
+    first = next(p for p in prompts if "[P1] Ada Lovelace was" in p)
+    last = next(p for p in prompts if "She bequeathed him the heirlooms." in p.split("```")[1])
+    assert "Context from the same document" not in first              # nothing comes before the first chunk
+    assert 'The document begins: "Ada Lovelace was an English mathematician."' in last
+    before = last.split("```")[0]
+    assert "Just before the passages:" in before and "Filler sentence number" in before
+    assert "Ada Lovelace was" not in last.split("```")[1]             # context is not among the passages that can be cited
+    assert m.chunk_context([], batch=[]) == ""
+
+
+def test_a_predicate_that_already_denies_is_not_also_marked_negative():
+    base = {"subject": "error", "object": "statement", "source_ids": []}
+    assert m.normalize_triple(dict(base, predicate="will not bubble out of", polarity="negative"), "")["polarity"] == "positive"
+    assert m.normalize_triple(dict(base, predicate="doesn't leave", polarity="negative"), "")["polarity"] == "positive"
+    assert m.normalize_triple(dict(base, predicate="bubbles out of", polarity="negative"), "")["polarity"] == "negative"
+    assert m.normalize_triple(dict(base, predicate="is noted in", polarity="negative"), "")["polarity"] == "negative"
+    for denied in ("has no", "no pudo entrar en", "n'a pas rejoint", "ne fut pas", "non fu", "não foi", "war kein"):
+        assert m.normalize_triple(dict(base, predicate=denied, polarity="negative"), "")["polarity"] == "positive", denied
+    assert m.normalize_triple(dict(base, predicate="began im Mai in", polarity="negative"), "")["polarity"] == "negative"
+
+
+def test_a_year_the_text_does_not_mention_is_not_kept_as_a_date(monkeypatch):
+    text = "Grace was admitted the next year. She graduated in 1928. The unit flew in 1965-66."
+    claims = [("Grace", "was admitted to", "Vassar", "1929"), ("Grace", "graduated from", "Vassar", "1928"),
+              ("unit", "flew in", "missions", "1966"), ("Grace", "sat", "exam", "the next year")]
+    client = FakeClient({"Grace was admitted": json.dumps([
+        {"subject": s, "predicate": p, "object": o, "time": when, "source_ids": ["P1"]} for s, p, o, when in claims])})
+    patch(monkeypatch, client)
+    out = m.process_with_llm(CFG, text)
+    assert [t.get("time") for t in out] == [None, "1928", "1966", "the next year"]
+    assert len(out) == 4  # only the date goes, never the claim
+    shown = m.process_with_llm(CFG, text, context='The document begins: "Classes began in 1929."')
+    assert shown[0]["time"] == "1929"  # the context was shown to the model, so its years count

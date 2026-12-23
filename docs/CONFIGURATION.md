@@ -9,7 +9,7 @@ model = "gemma3"                 # any model name your endpoint accepts
 api_key = "sk-1234"              # or "env:OPENAI_API_KEY" to read it from the environment
 base_url = "http://localhost:11434/v1/chat/completions"  # any OpenAI-compatible chat completions URL
 max_tokens = 32768               # reasoning models need a large budget, see note below
-temperature = 0.2                # omit for models that only accept the default (e.g. gpt-5)
+temperature = 0.2                # dropped automatically when the model only accepts its default
 #reasoning_effort = "low"        # passed through to servers/models that support it
 #timeout = 300                   # seconds per request
 #max_retries = 3                 # retries on 429/5xx/connection errors
@@ -47,7 +47,7 @@ use_llm_for_inference = true     # master switch for the LLM methods below
 #llm_hub = true                  # well-known relationships among the most central entities
 #hub_entities = 25
 #hub_max_new = 25
-#taxonomy = true                 # rule: "quantum computing" is a "computing" (deterministic)
+#taxonomy = true                 # rules from names: "quantum computing" is a "computing"; "Apollo 11" is part of "Apollo program"
 apply_transitive = false         # rule: A->B->C => A->C for transitive predicate families only
 #transitive_predicate_groups = ["is a", "part of", "located in", "led to"]
 #transitive_max_hub_degree = 10  # never chain through nodes with more connections than this
@@ -58,9 +58,9 @@ apply_transitive = false         # rule: A->B->C => A->C for transitive predicat
 
 [query]                          # used by the optional graph-chat command
 hops = 2                         # neighbourhood radius around the entities a question mentions
-max_triples = 150                # facts sent to the model per question
+max_triples = 300                # most facts sent to the model per question
 max_seed_entities = 8
-max_context_tokens = 6000        # estimated token budget for retrieved facts
+max_context_tokens = 12000       # estimated token budget for retrieved facts; lower it for a small local context
 use_llm_for_entity_matching = true
 history_turns = 3                # previous Q&A pairs kept for follow-up questions
 
@@ -93,9 +93,25 @@ Collections preserve extracted entity names and use reversible manual merges; au
 
 Use `generate-graph --check` or **Check connection** to make a small uncached request. The check has a 30-second request timeout and no retries; a reasoning model may need a larger budget for actual extraction. Request limits and model parameters depend on your configured endpoint.
 
+## Using Claude
+
+Anthropic offers an OpenAI-compatible endpoint, so Claude models need only these settings:
+
+```toml
+[llm]
+model = "claude-haiku-5-5"
+api_key = "env:ANTHROPIC_API_KEY"
+base_url = "https://api.anthropic.com/v1/chat/completions"
+max_tokens = 32768
+```
+
+Leave `json_mode` off and remove `reasoning_effort`: the endpoint rejects the first and ignores the second.
+Recent Claude models refuse a temperature below 1; the client notices and stops sending it. Anthropic
+describes this endpoint as meant for testing and comparing models rather than for production.
+
 ## Choosing a model and a chunk size
 
-Both matter more for correctness than any other setting. These are results from one test, a 700-word
+Both matter more for correctness than any other setting. These are results from an earlier test, a 700-word
 biography of Marie Curie run through Ollama, read claim by claim against the text:
 
 | Model | Chunk size | Claims | Time | Expected facts found | What went wrong |
@@ -104,7 +120,23 @@ biography of Marie Curie run through Ollama, read claim by claim against the tex
 | `gemma4:31b-cloud` | 400 words | 59 | 13 s | 41 of 55 | Wrong claims such as "Marie Curie isolated Radium Institute in Paris". |
 | `gemma4:31b-cloud` | 100 words | 106 | 22 s | 52 of 55 | Mother and sister merged into one person; "Curie" became one entity for the person and the unit of radioactivity. |
 
-The "expected facts" column comes from `python scripts/evaluate.py <graph.json> data/eval/marie-curie.json`,
+In December 2026 the current extraction prompt was tried on two texts with 400-word chunks, extraction only,
+with `reasoning_effort = "low"` for DeepSeek and Ergo. No run produced a claim listed as wrong in the answer keys:
+
+| Model | Marie Curie, of 55 | Apollo, of 63 | Claims per text | Time per text | Runs per text |
+|---|---|---|---|---|---|
+| `deepseek-v4.1-flash:cloud` | 53 to 55 | 61 to 62 | 102 to 130 | 42 to 123 s | 2 |
+| `deepseek-v4.1-flash:1214-cloud` | 53 to 55 | 58 to 61 | 108 to 135 | 66 to 176 s | 2 |
+| `claude-haiku-5-5` | not run | 62 | 108 | not measured | 1 |
+| `ergo:cloud` | 51 to 52 | 57 to 61 | 109 to 145 | 49 to 85 s | 2 |
+| `gemma4:31b-cloud` | 50 to 54 | 54 to 56 | 84 to 93 | 8 to 35 s | 4 |
+
+Times include waiting when several runs shared the endpoint. DeepSeek remains the default; the December
+version and Ergo do about as well, and gemma4 is close behind on this prompt and much faster.
+Claude Haiku 5.5 was run once, on the Apollo text only, through Anthropic's endpoint. It matched the best DeepSeek
+run there; read claim by claim, one was garbled ("Apollo 13 used lunar module as Aquarius") and a few repeated each other.
+
+The "expected facts" numbers come from `python scripts/evaluate.py <graph.json> data/eval/marie-curie.json`,
 which scores a graph of `data/samples/marie-curie.txt` against a hand-written answer key: 55 facts a
 careful reader would expect, six claims that would be wrong, and two pairs of entities that must stay
 separate. Run it on your own model's output of that text before a large job. It measures coverage of
@@ -123,9 +155,11 @@ known facts and catches known mistakes; it does not prove the other claims are r
   language yourself for any other language, or when a text is short or mixed. Before detection was
   added, DeepSeek mixed English names and predicates into a graph of a Spanish text.
 
-One text and two models is not a benchmark; it is the evidence behind the defaults in the shipped
+Two texts are not a benchmark; they are the evidence behind the defaults in the shipped
 `config.toml`.
 
 Extraction profiles guide the model; they are not rigid ontologies. Custom entity types are accepted and shown with a default shape. Preferred predicates never truncate a more precise relationship.
+
+A question about a graph that fits within `max_triples` and `max_context_tokens` is answered from the whole graph. For a larger one, the claims whose words match the question and those around the entities it names are taken in turn until the budget is used. A local model may be running with a context of only a few thousand tokens and silently drop the start of a longer prompt; raise its context or lower `max_context_tokens`.
 
 The query context limit is a conservative estimate for retrieved facts, not a provider tokenizer count or a cap on total billed tokens. Conversation history and instructions add context. Run usage displays extraction tokens reported by the provider; inference and community naming may make additional calls.

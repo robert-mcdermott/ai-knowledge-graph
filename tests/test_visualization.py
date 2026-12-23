@@ -36,7 +36,7 @@ def test_stats_count_every_triple_including_parallel_edges(page):
 def test_output_is_self_contained(page):
     html, _ = page
     assert "<!DOCTYPE html>" in html
-    assert re.search(r'<script[^>]+src=|<link[^>]+href=', html) is None  # nothing loaded from elsewhere
+    assert re.search(r'<script[^>]+src=|<link[^>]+href="(?!data:)', html) is None  # nothing loaded from elsewhere
     assert "vis-network" in html and "@version" in html  # embedded library header
 
 

@@ -108,6 +108,7 @@ class LLMClient:
     _session: Any = field(default_factory=lambda: requests.Session(), repr=False)
     _sleep: Callable[[float], None] = field(default=time.sleep, repr=False)
     _resolved_token_param: str | None = field(default=None, repr=False)
+    _no_temperature: bool = field(default=False, repr=False)
 
     def __post_init__(self) -> None:
         if not self.model:
@@ -242,6 +243,9 @@ class LLMClient:
                 token_param = self._resolved_token_param = "max_completion_tokens"
                 continue
 
+            if self._drop_temperature(status, body, payload):
+                continue
+
             if status in RETRYABLE_STATUS and attempt < self.max_retries:
                 self._backoff(attempt, reason=f"HTTP {status}", retry_after=http.headers.get("Retry-After"))
                 attempt += 1
@@ -263,7 +267,7 @@ class LLMClient:
         reply is empty; a reply cut off by the output limit ends where it was cut.
         """
         token_param = self._resolved_token_param or "max_tokens"
-        for _ in range(2):  # at most one switch to max_completion_tokens
+        for _ in range(3):  # at most one switch to max_completion_tokens and one without a temperature
             payload = dict(self._build_payload(user_prompt, system_prompt, token_param), stream=True)
             try:
                 http = self._session.post(self.base_url, headers=self._headers(), json=payload, timeout=self.timeout, stream=True)
@@ -272,6 +276,8 @@ class LLMClient:
             if (http.status_code == 400 and token_param == "max_tokens" and self.token_param == "auto"
                     and "max_completion_tokens" in (http.text or "")):
                 token_param = self._resolved_token_param = "max_completion_tokens"
+                continue
+            if http.status_code == 400 and self._drop_temperature(400, http.text or "", payload):
                 continue
             break
         if http.status_code != 200:
@@ -315,6 +321,23 @@ class LLMClient:
                 f"limit thinking; raise llm.max_tokens (now {self.max_tokens}).")
 
     # ---- helpers ---------------------------------------------------------- #
+    def _drop_temperature(self, status: int, body: str, payload: dict[str, Any]) -> bool:
+        """After a 400 about the temperature, stop sending one; True when the request is worth repeating.
+
+        Some models (recent Claude and GPT reasoning models) accept only their own default. What counts is
+        whether ``payload``, the refused request, carried our temperature: with chunks sent in parallel,
+        another request may have been refused first and already switched it off.
+        """
+        if status != 400 or "temperature" not in body.lower():
+            return False
+        if "temperature" not in payload or "temperature" in self.extra_body:
+            return False  # not ours to drop
+        with self._metrics_lock:
+            first, self._no_temperature = not self._no_temperature, True
+        if first:
+            logger.info("Model %s does not accept temperature = %s; using its default", self.model, self.temperature)
+        return True
+
     def _headers(self) -> dict[str, str]:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -328,7 +351,7 @@ class LLMClient:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": user_prompt})
         payload: dict[str, Any] = {"model": self.model, "messages": messages, token_param: self.max_tokens}
-        if self.temperature is not None:
+        if self.temperature is not None and not self._no_temperature:
             payload["temperature"] = self.temperature
         if self.json_mode:
             payload["response_format"] = {"type": "json_object"}

@@ -199,32 +199,68 @@ def retrieve_subgraph(index, seeds, hops=2, max_triples=150):
     return chosen[:max_triples]
 
 
+def _fact_line(t, number, quoted):
+    """One fact as the model reads it.
+
+    ``quoted`` maps each passage already shown to the number of the fact that shows it: a sentence
+    often yields several claims, and quoting it for each of them would crowd out other facts.
+    """
+    def passage(text):
+        if text in quoted:
+            return f"same passage as [{quoted[text]}]"
+        quoted[text] = number
+        return f'"{text}"'
+
+    line = f"[{number}] {t['subject']} → {t['predicate']} → {t['object']}"
+    if t.get("inferred"):
+        line += (f"  (inferred: {t.get('method', 'unknown')}" + (f" via {t['via']}" if t.get("via") else "")
+                 + (f"; checked against: {passage(t['source'])}" if t.get("source") else "") + ")")
+    else:
+        line += "  (extracted" + (f": {passage(t['source'])}" if t.get("source") else "") + ")"
+    if t.get("document"):
+        line += f" [document: {t['document']}]"
+    for qualifier in ("time", "polarity", "attribution"):
+        if t.get(qualifier):
+            line += f" [{qualifier}: {t[qualifier]}]"
+    check = t.get("check") or {}
+    if check.get("verdict") in ("partly", "unsupported") and not check.get("confirmed"):
+        line += (f" [doubted: a check found the passage {'only partly supports' if check['verdict'] == 'partly' else 'does not support'} this"
+                 + (f" ({check['reason']})" if check.get("reason") else "") + "]")
+    for evidence in t.get("evidence", [])[1:4]:
+        line += (f"\n    Additional passage ({evidence.get('document', 'source')}, page {evidence.get('page', '?')}): "
+                 + passage(evidence["text"]))
+    return line
+
+
 def format_facts(index, indices):
     """Numbered fact lines for the prompt; returns (text, numbering) with 1-based numbers."""
-    lines = []
-    numbering = {}
-    for n, i in enumerate(indices, start=1):
-        t = index.triples[i]
-        numbering[n] = i
-        line = f"[{n}] {t['subject']} → {t['predicate']} → {t['object']}"
-        if t.get("inferred"):
-            line += (f"  (inferred: {t.get('method', 'unknown')}" + (f" via {t['via']}" if t.get("via") else "")
-                     + (f'; checked against: "{t["source"]}"' if t.get("source") else "") + ")")
-        else:
-            line += "  (extracted" + (f': "{t["source"]}"' if t.get("source") else "") + ")"
-        if t.get("document"):
-            line += f" [document: {t['document']}]"
-        for qualifier in ("time", "polarity", "attribution"):
-            if t.get(qualifier):
-                line += f" [{qualifier}: {t[qualifier]}]"
-        check = t.get("check") or {}
-        if check.get("verdict") in ("partly", "unsupported") and not check.get("confirmed"):
-            line += (f" [doubted: a check found the passage {'only partly supports' if check['verdict'] == 'partly' else 'does not support'} this"
-                     + (f" ({check['reason']})" if check.get("reason") else "") + "]")
-        for evidence in t.get("evidence", [])[1:4]:
-            line += f"\n    Additional passage ({evidence.get('document', 'source')}, page {evidence.get('page', '?')}): {evidence['text']}"
-        lines.append(line)
-    return "\n".join(lines), numbering
+    quoted: dict[str, int] = {}
+    numbering = dict(enumerate(indices, start=1))
+    return "\n".join(_fact_line(index.triples[i], n, quoted) for n, i in numbering.items()), numbering
+
+
+def fit_to_budget(index, indices, max_tokens):
+    """The indices whose fact lines fit in ``max_tokens`` (estimated), in order, and the tokens used."""
+    kept, used, quoted = [], 0, {}
+    for i in indices:
+        trial = dict(quoted)
+        line = _fact_line(index.triples[i], len(kept) + 1, trial)
+        cost = max(len(line.split()) * 2, math.ceil(len(line) / 3))
+        if used + cost <= max_tokens:
+            kept.append(i)
+            used += cost
+            quoted = trial
+    return kept, used
+
+
+def interleave(*rankings):
+    """Merge rankings by taking one from each in turn, so that a cut-off shortens all of them alike."""
+    merged = {}
+    for position in range(max(map(len, rankings), default=0)):
+        for ranking in rankings:
+            if position < len(ranking):
+                merged.setdefault(ranking[position])
+    return list(merged)
 
 
 _FACTS_USED = re.compile(r"facts?\s+used\s*:\s*\[?([0-9,\s]*)\]?", re.IGNORECASE)
@@ -252,11 +288,11 @@ class GraphChat:
         self.last_seeds: list[str] = []
         q = config.get("query", {})
         self.hops = int(q.get("hops", 2))
-        self.max_triples = int(q.get("max_triples", 150))
+        self.max_triples = int(q.get("max_triples", 300))
         self.max_seeds = int(q.get("max_seed_entities", 8))
         self.llm_matching = bool(q.get("use_llm_for_entity_matching", True))
         self.history_turns = int(q.get("history_turns", 3))
-        self.max_context_tokens = int(q.get("max_context_tokens", 6000))
+        self.max_context_tokens = int(q.get("max_context_tokens", 12000))
         self._lock = __import__("threading").Lock()
 
     def seeds_for(self, question):
@@ -322,18 +358,16 @@ class GraphChat:
         if broad:
             indices = community_context(index, self.max_triples)
         else:
-            neighborhood = retrieve_subgraph(index, seeds, self.hops, self.max_triples)
-            source_hits = passage_search(index, question)[:min(20, self.max_triples)]
-            extra = [i for i in source_hits if i not in neighborhood]
-            indices = list(dict.fromkeys(neighborhood[:max(0, self.max_triples - len(extra))] + source_hits))[:self.max_triples]
+            # The words of the question and the entities it names each find things the other misses.
+            indices = interleave(passage_search(index, question),
+                                 retrieve_subgraph(index, seeds, self.hops, self.max_triples))[:self.max_triples]
+            if len(index.triples) <= self.max_triples:
+                # A small graph that fits is sent whole: nothing can be missed, only read later.
+                everything = list(dict.fromkeys(indices + list(range(len(index.triples)))))
+                if len(fit_to_budget(index, everything, self.max_context_tokens)[0]) == len(everything):
+                    indices = everything
         # Budget actual serialized context, not just the number of relationships.
-        kept, used = [], 0
-        for i in indices:
-            line, _ = format_facts(index, [i])
-            cost = max(len(line.split()) * 2, math.ceil(len(line) / 3))
-            if used + cost <= self.max_context_tokens:
-                kept.append(i)
-                used += cost
+        kept, used = fit_to_budget(index, indices, self.max_context_tokens)
         facts_text, numbering = format_facts(index, kept)
         history = self.history[-self.history_turns:] if self.history_turns else []
         history_text = "\n".join(f"Q: {q}\nA: {a}" for q, a in history)

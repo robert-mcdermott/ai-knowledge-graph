@@ -3,8 +3,8 @@ import copy
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 
+from fakes import local_client
 from knowledge_graph import main as pipeline
 from knowledge_graph import server, verification
 from knowledge_graph.config import apply_defaults
@@ -166,7 +166,7 @@ def checker(tmp_path, monkeypatch):
 
 
 def test_the_server_checks_in_steps_until_nothing_remains(checker, tmp_path):
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     assert '"checkEndpoint"' in client.get("/graph/Curie").text
     first = client.post("/api/check/Curie", json={"limit": 2}).json()
     assert first["counts"]["checked"] == 2 and first["remaining"] == 3 and first["summary"]["unchecked"] == 4
@@ -190,10 +190,10 @@ def test_the_server_checks_in_steps_until_nothing_remains(checker, tmp_path):
 
 def test_a_failed_check_is_reported_and_a_read_only_library_refuses(checker, tmp_path):
     checker.reply = "no json"
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     assert client.post("/api/check/Curie", json={}).status_code == 502
     assert "checks" not in load_workspace(tmp_path / "Curie.json")
-    read_only = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
+    read_only = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
     assert read_only.post("/api/check/Curie", json={}).status_code == 403
     assert '"checkEndpoint"' not in read_only.get("/graph/Curie").text
 

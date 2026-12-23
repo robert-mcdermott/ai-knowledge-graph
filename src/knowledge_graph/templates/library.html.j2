@@ -1,56 +1,181 @@
+{% from "icons.html.j2" import icon, tab_icon -%}
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knowledge collections</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your collections · Knowledge Graph</title>
+{{ tab_icon() }}
 <script>/* Same setting as the explorer's Dark/Light button; the configured theme applies until someone chooses. */
 (function(){var t='{{ theme | default("light") }}';try{t=localStorage.getItem('kg-theme')||t}catch(_){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();</script>
 <style>
-:root{--bg:#f7f8fc;--fg:#202238;--muted:#69718a;--panel:#fff;--border:#e0e4ef;--accent:#5b50d6;--soft:#eeecff;--danger:#bc334c}
-:root{color-scheme:light}html[data-theme=dark]{color-scheme:dark;--bg:#10121d;--fg:#ecedf7;--muted:#a3abc4;--panel:#191c2a;--border:#31364d;--accent:#a89bff;--soft:#28243d;--danger:#ff93a5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1160px;margin:auto;padding:32px 28px}.mast{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:46px}.brand{font-weight:750;letter-spacing:-.04em;font-size:20px}.brand span{color:var(--accent)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--accent)}h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.055em;margin:10px 0 16px}.lead{max-width:580px;color:var(--muted);font-size:16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:30px;margin-top:34px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}h2{font-size:17px;letter-spacing:-.02em;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;transition:transform .15s,border-color .15s}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card .icon{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:20px;margin-bottom:14px}.card .name{font-size:17px;font-weight:650;overflow-wrap:anywhere}.card .meta,.muted{font-size:12px;color:var(--muted)}.card .counts{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:12px}.counts strong{display:block;font-size:21px;line-height:1.2}.counts span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.builder{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;align-self:start}.builder h2{font-size:21px}.builder form{display:flex;flex-direction:column;gap:12px;margin-top:18px}label{font-size:12px;color:var(--muted);display:block}input:not([type=checkbox]),textarea,select{font:inherit;width:100%;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 11px;margin-top:5px}textarea{resize:vertical}input[type=file]{font-size:11px;padding:12px;border-style:dashed}.btn{font:inherit;font-size:12px;background:var(--panel);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none}.btn.primary{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:650}.btn:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.err{color:var(--danger);font-size:12px}.notice{border:1px solid var(--border);background:var(--soft);border-radius:10px;padding:13px;margin:12px 0}.hidden{display:none!important}.empty{padding:35px;border:1px dashed var(--border);border-radius:14px;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}a{color:var(--accent)}footer{font-size:11px;color:var(--muted);margin-top:40px}.status{font-size:11px;color:var(--muted)}.chip{display:inline-block;font-size:10px;background:var(--soft);border-radius:10px;padding:2px 8px;color:var(--accent)}.doc-remove{display:flex;gap:6px;align-items:center;padding:5px 0}.doc-remove input{width:auto}details summary{font-size:12px;color:var(--muted);cursor:pointer}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.builder{grid-row:1}.mast{margin-bottom:24px}main{padding:20px}.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
-</style></head><body><main>
-<header class="mast"><div class="brand"><span>◈</span> Knowledge Graph</div><div class="row"><span class="status">{{ model }}</span><button class="btn" id="connection">Check connection</button><button class="btn" id="theme" title="Switch between light and dark">Dark</button></div></header>
-<div class="eyebrow">Your local knowledge workspace</div><h1>Knowledge, connected.</h1><p class="lead">Turn documents into a map you can explore, question, and grow. Follow every claim back to its evidence.</p><div id="connection-status" class="status" role="status"></div>
-{% if active_job %}<div class="notice">A collection is being prepared. <a href="/jobs/{{ active_job.id }}">Follow progress or review changes →</a></div>{% endif %}
-<div class="layout"><section><div class="section-title"><h2>Your collections</h2><span class="muted">{{ graphs|length }} saved</span></div><div class="grid">
-{% for g in graphs %}<a class="card" href="/graph/{{ g.name | urlencode }}"><div class="icon">◈</div><div class="name">{{ g.title }}</div><div class="counts"><div><strong>{{ g.nodes }}</strong><span>Entities</span></div><div><strong>{{ g.triples }}</strong><span>Claims</span></div><div><strong>{{ g.documents }}</strong><span>Sources</span></div></div><div class="meta">{{ g.inferred }} inferred · {{ g.modified }}</div>{% if g.partial %}<span class="chip">Partial · needs retry</span>{% elif g.views %}<span class="chip">{{ g.views }} saved views</span>{% endif %}</a>{% else %}<div class="empty"><h2>Your first connection starts here.</h2><p>Paste a passage or upload a document. Preview the extraction before building a collection.</p><a href="https://robert-mcdermott.github.io/ai-knowledge-graph/" target="_blank" rel="noopener">Explore sample graphs without a model →</a></div>{% endfor %}
-</div><p class="muted">Stored in {{ graphs_dir }}. Your graph exports work offline.</p></section>
-<aside class="builder"><span class="eyebrow">Build & grow</span><h2>A new perspective.</h2>{% if read_only %}<p class="muted" id="read-only-note"><strong>This library is read-only.</strong> You can explore and ask questions, but collections cannot be created or changed. Start <code>graph-serve</code> without <code>--read-only</code>, on a copy of these files, to edit them.</p>{% endif %}<form id="ingest" enctype="multipart/form-data">
-<label>Collection<select name="target" id="target"><option value="">Create a new collection</option>{% for g in graphs %}<option value="{{ g.name }}">{{ g.name }}</option>{% endfor %}</select></label>
-<label id="name-field">Name<input name="name" placeholder="e.g. My research notes" maxlength="80"></label>
-<label>Extraction profile<select name="profile" id="profile">{% for key,p in profiles.items() %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}</select></label>
-<label>Paste a passage<textarea name="text" id="input-text" rows="5" placeholder="An idea, a research abstract, a chapter…"></textarea></label>
-<label>Name this passage <span class="muted">(optional)</span><input name="text_name" maxlength="80" placeholder="pasted text" title="Pasting under a name that is already in the collection replaces that document; a new name adds one"></label>
-<label>Or read a web page<input name="url" type="url" inputmode="url" placeholder="https://…" title="The readable text of the page is fetched and added as a document named after its title. Public pages only."></label>
-<label>Or add documents<input type="file" name="files" multiple accept=".txt,.md,.markdown,.rst,.text,.log,.pdf,.docx"></label>
-<div id="documents" class="hidden"><details><summary>Remove documents from this collection</summary><div id="remove-list"></div></details></div>
-<label><input type="checkbox" name="strict" value="true"> Require source references for every claim</label>
-<div class="row"><button class="btn" type="button" id="trial">Try a short extraction</button><button class="btn primary" type="submit" {% if active_job %}disabled{% endif %}>Preview changes →</button></div>
-<div id="plan" class="notice hidden"></div><button class="btn primary hidden" type="button" id="generate">Build collection</button>
-<div class="err" id="ingest-error" role="alert"></div><div id="trial-results"></div>
-<p class="muted">Previewing changes is free of model calls. Trial extraction and generation use your configured model. Updated files with the same name replace their previous evidence.</p>
-</form></aside></div><footer><a href="https://github.com/robert-mcdermott/ai-knowledge-graph">AI Knowledge Graph</a> · Local by default · Portable by design</footer></main>
+:root{--bg:#f7f6fd;--fg:#1f2030;--muted:#5c6374;--panel:#fff;--drawing:#fcfcff;--border:#e1e3ec;--accent:#5b50d6;--accent-fg:#fff;--soft:#efedfc;--danger:#b32035;--ok:#1f9d61;--shadow:0 12px 40px #25304b2b;color-scheme:light}
+html[data-theme=dark]{--bg:#10121d;--fg:#e8eaf2;--muted:#a3abc4;--panel:#191c2a;--drawing:#141724;--border:#31364d;--accent:#a89bff;--accent-fg:#17132b;--soft:#2a2747;--danger:#ff93a5;--ok:#8fe0ae;--shadow:0 12px 40px #0009;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--accent)}
+.hidden{display:none!important}.icon{display:block;flex:none}.muted{color:var(--muted);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{background:var(--panel);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;gap:8px;height:64px;max-width:1240px;margin:auto;padding:0 24px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:9px;font-weight:650;margin-right:auto}.brand span{color:var(--accent);font-size:20px;line-height:1}
+.model{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:14px;text-align:left}
+.model:hover,.icon-btn:hover{background:var(--soft);color:var(--accent)}
+.model i{width:9px;height:9px;border-radius:50%;background:var(--border);flex:none}.model.ok i{background:var(--ok)}.model.bad i{background:var(--danger)}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:10px;background:none}
+main{max-width:1240px;margin:auto;padding:36px 24px 60px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px}
+h1{margin:0 auto 0 0;font-size:30px;line-height:1.2;letter-spacing:-.025em}
+.search{position:relative;display:flex;align-items:center;flex:0 1 260px}.search .icon{position:absolute;left:13px;color:var(--muted);pointer-events:none}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:44px;padding:9px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel)}
+.head select{width:auto}.search input:not([type=checkbox]){padding-left:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--border);border-radius:11px;background:var(--panel);font-weight:600;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.btn.danger{background:var(--danger);border-color:var(--danger);color:var(--panel)}
+.btn:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:14px;transition:border-color .15s,box-shadow .15s}
+.card:hover,.card:focus-within{border-color:var(--accent);box-shadow:0 6px 24px #25304b14}
+.card .drawing{display:block;width:100%;aspect-ratio:380/170;border-bottom:1px solid var(--border);border-radius:13px 13px 0 0;background:var(--drawing)}
+.card .body{display:flex;flex-direction:column;flex:1;padding:14px 18px 8px}
+.card h2{margin:0 0 6px;font-size:18px;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+.card h2 a{color:inherit;text-decoration:none}.card h2 a::after{content:"";position:absolute;inset:0;border-radius:14px}   /* the whole card opens the collection */
+.card ul{list-style:none;margin:0 0 6px;padding:0;font-size:14px}.card li{display:flex;align-items:center;gap:9px;padding:1px 0}
+.card li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card li i{width:9px;height:9px;border-radius:50%;flex:none}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;min-height:44px;color:var(--muted);font-size:14px}
+.card .icon-btn{position:relative;z-index:1;margin-right:-10px}.chip{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:12px}
+.menu{position:absolute;z-index:5;right:10px;bottom:50px;width:210px;padding:7px;border:1px solid var(--border);border-radius:13px;background:var(--panel);box-shadow:var(--shadow)}
+.menu button,.menu a{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:9px;background:none;color:inherit;text-align:left;text-decoration:none;font-size:15px}
+.menu :is(button,a):is(:hover,:focus-visible){background:var(--soft)}.menu .danger{color:var(--danger)}
+.empty{padding:44px 28px;border:1px dashed var(--border);border-radius:16px;background:var(--panel);text-align:center}.empty h2{margin:0 0 8px;font-size:20px}
+.notice{margin:0 0 20px;padding:13px 17px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}
+footer{margin-top:44px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:26px 30px;border:1px solid var(--border);border-radius:18px;background:var(--panel);color:var(--fg);box-shadow:var(--shadow);overflow:auto}
+dialog.small{width:min(460px,calc(100vw - 24px))}dialog::backdrop{background:#10121d73}
+dialog h2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;font-size:23px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+dialog h2 .icon-btn{margin-right:-10px}dialog h3{font-size:15px;margin:16px 0 6px}
+.field{display:block;margin:0 0 18px;font-weight:600;font-size:14px}.field>input,.field>textarea,.field>select{margin-top:6px;font-weight:400;font-size:15px}textarea{resize:vertical;min-height:96px}
+.field small{font-weight:400;color:var(--muted);font-size:13px}
+.drop{display:grid;justify-items:center;gap:3px;margin-bottom:18px;padding:24px;border:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:13px;background:var(--bg);text-align:center}
+.drop.over{background:var(--soft);border-color:var(--accent)}.drop .icon{color:var(--accent)}.drop .btn{margin-top:9px;color:var(--accent);border-color:var(--accent)}
+.files{list-style:none;margin:0 0 18px;padding:0}.files li{display:flex;align-items:center;gap:11px;min-height:46px;margin-bottom:7px;padding:0 5px 0 14px;border:1px solid var(--border);border-radius:11px;font-size:14px}.files li span{flex:1;overflow-wrap:anywhere}
+.check{display:flex;align-items:center;gap:10px;min-height:36px;font-size:14px}input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+details{margin:0 0 18px;padding-top:12px;border-top:1px solid var(--border)}summary{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary .icon:last-child{margin-left:auto;transition:transform .15s}details[open]>summary .icon:last-child{transform:rotate(180deg)}details[open]>summary{margin-bottom:10px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}.err{color:var(--danger);font-size:14px;margin:10px 0}.err:empty{display:none}
+#plan,#trial-results{margin-top:18px}#plan strong{text-transform:capitalize}.claim{padding:10px 0;border-top:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}.claim p{margin:3px 0 0}
+@media(max-width:700px){.wide{display:none}.bar{padding:0 14px}main{padding:22px 14px 40px}h1{flex-basis:100%;font-size:26px}.search{flex:1 1 150px}.head .primary{flex:1 1 100%}dialog{padding:20px 18px}input:not([type=checkbox]),select,textarea{font-size:16px!important}.buttons .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><span aria-hidden="true">◈</span>Knowledge Graph</div>
+<button class="model" id="connection" title="Send the model one short request to see that it answers"><i></i><span id="connection-status" role="status">{{ model or 'No model configured' }}<span class="wide"> · Check connection</span></span></button>
+<button class="icon-btn" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">{{ icon('theme') }}</button></div></header>
+<main>
+{% if active_job %}<div class="notice">“{{ active_job.name }}” is being prepared. <a href="/jobs/{{ active_job.id }}">Follow its progress or review the changes</a></div>{% endif %}
+{% if read_only %}<p class="notice" id="read-only-note"><strong>This library is read-only.</strong> You can explore and ask questions, but collections cannot be created or changed. Start <code>graph-serve</code> without <code>--read-only</code>, on a copy of these files, to edit them.</p>{% endif %}
+<div class="head"><h1>Your collections</h1>
+{% if graphs|length > 1 %}<label class="search">{{ icon('search') }}<input type="search" id="find" placeholder="Search collections" aria-label="Search collections" autocomplete="off"></label>
+<select id="sort" aria-label="Sort by"><option value="title">Name</option><option value="modified">Last changed</option><option value="nodes">Size</option></select>{% endif %}
+{% if not read_only %}<button class="btn primary" id="new">{{ icon('plus') }}New collection</button>{% endif %}</div>
+{% if graphs %}<div class="grid" id="cards">
+{% for g in graphs %}<article class="card" data-name="{{ g.name }}" data-title="{{ g.title }}" data-modified="{{ g.modified }}" data-nodes="{{ g.nodes }}" data-search="{{ (g.title ~ ' ' ~ g.name ~ ' ' ~ g.themes | map(attribute='name') | join(' ')) | lower }}">
+<img class="drawing" src="/api/thumbnail/{{ g.name | urlencode }}?v={{ g.version }}" alt="" loading="lazy">
+<div class="body"><h2><a href="/graph/{{ g.name | urlencode }}">{{ g.title }}</a></h2>
+<ul aria-label="Main themes">{% for t in g.themes %}<li><i style="background:{{ t.color }}"></i><span>{{ t.name }}</span></li>{% endfor %}</ul>
+{% if g.partial %}<div><span class="chip">Some passages are missing. Update to retry.</span></div>{% endif %}
+<div class="foot"><span title="Changed {{ g.modified }}">{{ g.nodes }} {{ 'entity' if g.nodes == 1 else 'entities' }}, {{ g.triples }} claim{{ '' if g.triples == 1 else 's' }}{% if g.documents %}, {{ g.documents }} source{{ '' if g.documents == 1 else 's' }}{% endif %}</span>
+<button class="icon-btn more" aria-label="More for {{ g.title }}" aria-expanded="false" title="More">{{ icon('more') }}</button></div></div>
+<div class="menu hidden">{% if not read_only %}<button data-do="add">{{ icon('plus') }}Add documents</button><button data-do="rename">{{ icon('edit') }}Rename</button>{% endif %}<a href="/api/download/{{ g.name | urlencode }}" download data-do="download" title="A zip with a page that works offline and the data files">{{ icon('download') }}Download</a>{% if not read_only %}<button class="danger" data-do="delete">{{ icon('trash') }}Delete</button>{% endif %}</div></article>
+{% endfor %}</div><p class="empty hidden" id="none">No collection matches that search.</p>
+{% else %}<div class="empty"><h2>Your first collection starts here</h2><p class="muted">Add a document, paste a passage or give a web link. You can preview what will be read before anything is built.</p><a href="https://robert-mcdermott.github.io/ai-knowledge-graph/" target="_blank" rel="noopener">Explore sample graphs without a model</a></div>{% endif %}
+<footer>Stored in {{ graphs_dir }}. <a href="https://github.com/robert-mcdermott/ai-knowledge-graph">AI Knowledge Graph</a></footer>
+</main>
+{% if not read_only %}
+<dialog id="builder" aria-labelledby="builder-title"><h2><span id="builder-title">New collection</span><button class="icon-btn" type="button" data-cancel aria-label="Close">{{ icon('close') }}</button></h2>
+<form id="ingest"><input type="hidden" name="target" id="target">
+<label class="field" id="name-field">Name<input name="name" id="name" maxlength="80" placeholder="For example: My research notes" autocomplete="off"></label>
+<div class="drop" id="drop">{{ icon('upload', 26) }}<strong>Drop files here</strong><span class="muted">PDF, Word, Markdown or plain text</span><button class="btn" type="button" id="choose">Choose files</button>
+<input class="hidden" type="file" id="files" multiple accept=".txt,.md,.markdown,.rst,.text,.log,.pdf,.docx" aria-label="Choose files"></div>
+<ul class="files hidden" id="file-list" aria-label="Chosen files"></ul>
+<label class="field">Or paste text or a web link<textarea id="input-text" rows="4" placeholder="A passage, or https://…"></textarea></label>
+<details id="documents" class="hidden"><summary>{{ icon('sources') }}Remove documents{{ icon('down') }}</summary><div id="remove-list"></div></details>
+<details id="options"><summary>{{ icon('sliders') }}Options{{ icon('down') }}</summary>
+<label class="field">Extraction profile<select name="profile" id="profile">{% for key,p in profiles.items() %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}</select></label>
+<label class="field">Name of the pasted text <small>Text pasted under a name that is already in the collection replaces that document.</small><input name="text_name" maxlength="80" placeholder="pasted text" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="strict" value="true">Require source references for every claim</label></details>
+<div class="buttons"><button class="btn" type="button" id="trial" title="Extract claims from the first part of the pasted text, without saving anything">Try a short extraction</button><button class="btn primary" type="submit" {% if active_job %}disabled title="Another collection is being prepared"{% endif %}>Preview changes</button></div>
+<div class="err" id="ingest-error" role="alert"></div>
+<div id="plan" class="notice hidden" role="status"></div><div class="buttons"><button class="btn primary hidden" type="button" id="generate">Build collection</button></div>
+<div id="trial-results" role="status"></div></form></dialog>
+<dialog id="rename" class="small" aria-labelledby="rename-title"><form method="dialog"><h2 id="rename-title">Rename collection</h2>
+<label class="field">Name<input id="new-title" maxlength="80" required autocomplete="off"></label><p class="muted">Its file and its links stay the same.</p><div class="err" role="alert"></div>
+<div class="buttons"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn primary">Rename</button></div></form></dialog>
+<dialog id="delete" class="small" aria-labelledby="delete-title"><form method="dialog"><h2 id="delete-title"></h2>
+<p>It moves to the <code>.trash</code> folder beside your other graphs, so you can still put it back by hand.</p><div class="err" role="alert"></div>
+<div class="buttons"><button class="btn" type="button" data-cancel autofocus>Keep it</button><button class="btn danger">Delete collection</button></div></form></dialog>
+{% endif %}
 <script>
-const $=id=>document.getElementById(id),form=$('ingest');let planReady=false;
+const $=id=>document.getElementById(id),root=document.documentElement;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function request(url,options){const res=await fetch(url,options);const data=await res.json();if(!res.ok)throw new Error(data.detail||data.error||res.statusText);return data;}
-function formData(dry){const data=new FormData(form);data.set('dry_run',String(dry));data.set('remove',JSON.stringify([...$('remove-list').querySelectorAll('input:checked')].map(c=>c.value)));return data;}
-form.addEventListener('input',()=>{planReady=false;$('generate').classList.add('hidden');});
-$('target').onchange=async()=>{
- $('name-field').classList.toggle('hidden',!!$('target').value);$('remove-list').innerHTML='';$('documents').classList.add('hidden');
- if(!$('target').value)return;
- try{const ws=await request('/api/workspaces/'+encodeURIComponent($('target').value));$('documents').classList.remove('hidden');
- $('remove-list').innerHTML=(ws.documents||[]).map(d=>`<label class="doc-remove"><input type="checkbox" value="${esc(d.name)}">${esc(d.name)}${d.partial?' · partial':''}</label>`).join('')||'<p class="muted">This legacy graph has no retained documents. Add new sources to begin a collection.</p>';
- }catch(e){$('ingest-error').textContent=e.message;}
-};
+async function request(url,options){const res=await fetch(url,options);let data={};try{data=await res.json();}catch(_){}if(!res.ok)throw new Error(typeof data.detail==='string'?data.detail:data.error||res.statusText);return data;}
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kg-theme',root.dataset.theme);}catch(_){}};
+$('connection').onclick=async()=>{const b=$('connection'),say=$('connection-status');b.disabled=true;b.className='model';say.textContent='Asking the model…';
+ try{const d=await request('/api/connection',{method:'POST'});b.classList.add('ok');say.textContent=d.model+' is connected';}catch(e){b.classList.add('bad');say.textContent=e.message;}finally{b.disabled=false;}};
+// ---------- cards ----------
+const cards=[...document.querySelectorAll('.card')];
+function closeMenus(){document.querySelectorAll('.menu:not(.hidden)').forEach(m=>{m.classList.add('hidden');m.parentNode.style.zIndex='';m.parentNode.querySelector('.more').setAttribute('aria-expanded','false');});}
+cards.forEach(card=>{const menu=card.querySelector('.menu'),more=card.querySelector('.more');
+ more.onclick=e=>{e.stopPropagation();const open=menu.classList.contains('hidden');closeMenus();if(open){menu.classList.remove('hidden');card.style.zIndex=3;more.setAttribute('aria-expanded','true');menu.firstElementChild.focus();}};
+ menu.onkeydown=e=>{const items=[...menu.children],i=items.indexOf(document.activeElement),to={ArrowDown:i+1,ArrowUp:i-1}[e.key];if(to!==undefined){e.preventDefault();items[(to+items.length)%items.length].focus();}if(e.key==='Escape'){closeMenus();more.focus();}};
+ menu.onclick=e=>{const item=e.target.closest('[data-do]');if(!item)return;closeMenus();more.focus();const act={add:openBuilder,rename:openRename,delete:openDelete}[item.dataset.do];if(act)act(card.dataset);};
+});
+document.addEventListener('click',closeMenus);
+if($('find')){
+ const arrange=()=>{const by=$('sort').value,words=$('find').value.toLowerCase().split(/\s+/).filter(Boolean);
+  cards.sort((a,b)=>by==='nodes'?b.dataset.nodes-a.dataset.nodes:by==='modified'?b.dataset.modified.localeCompare(a.dataset.modified):a.dataset.title.localeCompare(b.dataset.title,undefined,{numeric:true,sensitivity:'base'})).forEach(c=>$('cards').appendChild(c));
+  let shown=0;cards.forEach(c=>{const hit=words.every(w=>c.dataset.search.includes(w));c.classList.toggle('hidden',!hit);shown+=hit;});$('none').classList.toggle('hidden',!!shown);};
+ try{const kept=localStorage.getItem('kg-sort');if([...$('sort').options].some(o=>o.value===kept))$('sort').value=kept;}catch(_){}
+ $('sort').onchange=()=>{try{localStorage.setItem('kg-sort',$('sort').value);}catch(_){}arrange();};$('find').oninput=arrange;arrange();
+}
+document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+// ---------- rename and delete ----------
+function ask(dialog,url,body){const form=dialog.querySelector('form'),error=dialog.querySelector('.err');error.textContent='';
+ form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('.buttons button:last-child');b.disabled=true;
+  try{await request(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body())});location.replace(location.pathname);}catch(ex){error.textContent=ex.message;b.disabled=false;}};dialog.showModal();}
+function openRename(c){$('new-title').value=c.title;ask($('rename'),'/api/rename/'+encodeURIComponent(c.name),()=>({title:$('new-title').value}));$('new-title').select();}
+function openDelete(c){$('delete-title').textContent=`Delete ${c.title}?`;ask($('delete'),'/api/delete/'+encodeURIComponent(c.name),()=>({}));}
+{% if not read_only %}
+// ---------- new collection, or more documents for one ----------
+const form=$('ingest');let planReady=false,chosen=[];
+// One field takes a passage or a link: a lone web address is read as a page.
+const link=()=>{const t=$('input-text').value.trim();return /^https?:\/\/\S+$/i.test(t)?t:'';};
+function formData(dry){const data=new FormData(form);chosen.forEach(f=>data.append('files',f));data.set('url',link());data.set('text',link()?'':$('input-text').value);
+ data.set('dry_run',String(dry));data.set('remove',JSON.stringify([...$('remove-list').querySelectorAll('input:checked')].map(c=>c.value)));return data;}
+function stale(){planReady=false;$('generate').classList.add('hidden');$('plan').classList.add('hidden');$('ingest-error').textContent='';}
+form.addEventListener('input',stale);
+function showFiles(){$('file-list').classList.toggle('hidden',!chosen.length);$('file-list').innerHTML=chosen.map((f,i)=>`<li>{{ icon('sources') }}<span>${esc(f.name)}</span><button class="icon-btn" type="button" data-drop="${i}" aria-label="Leave out ${esc(f.name)}">{{ icon('close') }}</button></li>`).join('');
+ $('file-list').querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{chosen.splice(Number(b.dataset.drop),1);showFiles();stale();$('choose').focus();});}
+function addFiles(list){[...list].forEach(f=>{chosen=chosen.filter(c=>c.name!==f.name);chosen.push(f);});showFiles();stale();
+ if(!$('target').value&&!$('name').value&&chosen.length===1)$('name').value=chosen[0].name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').slice(0,80);}
+$('choose').onclick=()=>$('files').click();$('files').onchange=()=>{addFiles($('files').files);$('files').value='';};
+const drop=$('drop');['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over');}));['dragleave','drop'].forEach(n=>drop.addEventListener(n,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files);});
+['dragover','drop'].forEach(n=>$('builder').addEventListener(n,e=>e.preventDefault()));   // a file dropped beside the area must not replace the page
+async function openBuilder(c){const name=c&&c.name||'';form.reset();chosen=[];showFiles();stale();$('trial-results').innerHTML='';$('remove-list').innerHTML='';
+ $('target').value=name;$('name-field').classList.toggle('hidden',!!name);$('documents').classList.add('hidden');$('builder-title').textContent=name?`Add to ${c.title||name}`:'New collection';
+ if(!$('builder').open)$('builder').showModal();(name?$('choose'):$('name')).focus();
+ if(!name)return;
+ try{const ws=await request('/api/workspaces/'+encodeURIComponent(name));if($('target').value!==name)return;const docs=ws.documents||[];$('documents').classList.toggle('hidden',!docs.length);
+  $('remove-list').innerHTML=docs.map(d=>`<label class="check"><input type="checkbox" value="${esc(d.name)}">${esc(d.name)}${d.partial?' (incomplete)':''}</label>`).join('');
+ }catch(e){$('ingest-error').textContent=e.message;}}
+$('new').onclick=()=>openBuilder();
 form.onsubmit=async e=>{e.preventDefault();$('ingest-error').textContent='';const button=form.querySelector('button[type=submit]');button.disabled=true;
  try{const data=await request('/api/ingest',{method:'POST',body:formData(true)});$('plan').classList.remove('hidden');
- $('plan').innerHTML=Object.entries(data.diff).map(([k,v])=>`<div><strong>${esc(k)}:</strong> ${v.length?v.map(esc).join(', '):'—'}</div>`).join('')+`<p class="muted">${data.chunks} ${data.chunks===1?'chunk':'chunks'} to extract with ${esc(data.model)}.</p>`;
- planReady=true;$('generate').textContent=$('target').value?'Prepare update for review':'Build collection';$('generate').classList.remove('hidden');
+  $('plan').innerHTML=Object.entries(data.diff).filter(([k,v])=>v.length).map(([k,v])=>`<div><strong>${esc(k)}:</strong> ${v.map(esc).join(', ')}</div>`).join('')+`<div class="muted">${data.chunks} ${data.chunks===1?'passage':'passages'} to read with ${esc(data.model)}. Nothing has been sent to the model yet.</div>`;
+  planReady=true;$('generate').textContent=$('target').value?'Prepare update for review':'Build collection';$('generate').classList.remove('hidden');$('generate').focus();
  }catch(ex){$('ingest-error').textContent=ex.message;}finally{button.disabled=false;}};
 $('generate').onclick=async()=>{if(!planReady)return;$('generate').disabled=true;try{const data=await request('/api/ingest',{method:'POST',body:formData(false)});location.href=data.page_url;}catch(e){$('ingest-error').textContent=e.message;$('generate').disabled=false;}};
-$('connection').onclick=async()=>{$('connection').disabled=true;$('connection-status').textContent='Checking your model…';try{const d=await request('/api/connection',{method:'POST'});$('connection-status').textContent='Connected · '+d.model;}catch(e){$('connection-status').textContent=e.message;}finally{$('connection').disabled=false;}};
-$('trial').onclick=async()=>{$('trial').disabled=true;$('trial-results').innerHTML='<p class="muted">Extracting a short preview…</p>';try{const d=await request('/api/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('input-text').value,profile:$('profile').value})});$('trial-results').innerHTML='<h3>Preview · '+d.triples.length+' claims</h3>'+d.triples.slice(0,12).map(t=>`<div class="notice">${esc(t.subject)} → ${esc(t.predicate)} → ${esc(t.object)}<p class="muted">${esc(t.source||'No source reference supplied')}</p></div>`).join('');}catch(e){$('trial-results').textContent=e.message;}finally{$('trial').disabled=false;}};
-if(location.hash.startsWith('#collection=')){try{$('target').value=decodeURIComponent(location.hash.slice(12));$('target').onchange();}catch(_){}}
-(function(){var b=document.getElementById('theme'),root=document.documentElement;function show(){b.textContent=root.dataset.theme==='dark'?'Light':'Dark'}
-b.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kg-theme',root.dataset.theme)}catch(_){}show()};show()})();
+$('trial').onclick=async()=>{const say=$('trial-results');if(link()||!$('input-text').value.trim()){say.innerHTML='<p class="muted">Paste a passage first. The short extraction reads pasted text, not files or links.</p>';return;}
+ $('trial').disabled=true;say.innerHTML='<p class="muted">Reading the first part of your text…</p>';
+ try{const d=await request('/api/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('input-text').value,profile:$('profile').value})});
+  say.innerHTML=`<h3>${d.triples.length} claim${d.triples.length===1?'':'s'} found</h3>`+d.triples.slice(0,12).map(t=>`<div class="claim"><strong>${esc(t.subject)}</strong> ${esc(t.predicate)} <strong>${esc(t.object)}</strong><p class="muted">${esc(t.source||'No source reference supplied')}</p></div>`).join('');
+ }catch(e){say.innerHTML=`<p class="err">${esc(e.message)}</p>`;}finally{$('trial').disabled=false;}};
+if(location.hash.startsWith('#collection=')){try{const name=decodeURIComponent(location.hash.slice(12)),card=cards.find(c=>c.dataset.name===name);history.replaceState(null,'',location.pathname);if(card)openBuilder(card.dataset);}catch(_){}}
+{% endif %}
 </script></body></html>

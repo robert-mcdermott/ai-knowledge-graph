@@ -1,0 +1,898 @@
+{
+ "title": "Apollo Program",
+ "text": "data/samples/apollo-program.txt",
+ "note": "Written by reading the text, before looking at any graph of it. Coverage of these facts and absence of these errors is evidence, not proof.",
+ "facts": [
+  {
+   "id": "follow-on-to-mercury",
+   "ends": [
+    [
+     "apollo program",
+     "=apollo"
+    ],
+    [
+     "mercury"
+    ]
+   ]
+  },
+  {
+   "id": "kennedy-goal",
+   "ends": [
+    [
+     "kennedy"
+    ],
+    [
+     "congress",
+     "landing",
+     "moon"
+    ]
+   ]
+  },
+  {
+   "id": "gagarin-first-in-space",
+   "ends": [
+    [
+     "gagarin"
+    ],
+    [
+     "space",
+     "human"
+    ]
+   ]
+  },
+  {
+   "id": "gagarin-soviet",
+   "ends": [
+    [
+     "gagarin"
+    ],
+    [
+     "soviet"
+    ]
+   ]
+  },
+  {
+   "id": "shepard-suborbital",
+   "ends": [
+    [
+     "shepard"
+    ],
+    [
+     "suborbital"
+    ]
+   ]
+  },
+  {
+   "id": "nasa-chose-lor",
+   "ends": [
+    [
+     "nasa"
+    ],
+    [
+     "lunar orbit rendezvous"
+    ]
+   ]
+  },
+  {
+   "id": "houbolt-advocated",
+   "ends": [
+    [
+     "houbolt"
+    ],
+    [
+     "lunar orbit rendezvous",
+     "mission mode"
+    ]
+   ]
+  },
+  {
+   "id": "houbolt-langley",
+   "ends": [
+    [
+     "houbolt"
+    ],
+    [
+     "langley"
+    ]
+   ]
+  },
+  {
+   "id": "saturn-v-marshall",
+   "ends": [
+    [
+     "saturn v"
+    ],
+    [
+     "marshall"
+    ]
+   ]
+  },
+  {
+   "id": "von-braun",
+   "ends": [
+    [
+     "von braun"
+    ],
+    [
+     "saturn v",
+     "marshall"
+    ]
+   ]
+  },
+  {
+   "id": "rocketdyne",
+   "ends": [
+    [
+     "rocketdyne"
+    ],
+    [
+     "f-1"
+    ]
+   ]
+  },
+  {
+   "id": "north-american",
+   "ends": [
+    [
+     "north american"
+    ],
+    [
+     "command and service module",
+     "command module"
+    ]
+   ]
+  },
+  {
+   "id": "grumman",
+   "ends": [
+    [
+     "grumman"
+    ],
+    [
+     "lunar module"
+    ]
+   ]
+  },
+  {
+   "id": "mit-computer",
+   "ends": [
+    [
+     "mit instrumentation"
+    ],
+    [
+     "guidance computer"
+    ]
+   ]
+  },
+  {
+   "id": "hamilton",
+   "ends": [
+    [
+     "hamilton"
+    ],
+    [
+     "software",
+     "guidance computer",
+     "mit"
+    ]
+   ]
+  },
+  {
+   "id": "launch-complex",
+   "ends": [
+    [
+     "launch complex 39"
+    ],
+    [
+     "kennedy space center"
+    ]
+   ]
+  },
+  {
+   "id": "mission-control-houston",
+   "ends": [
+    [
+     "mission control",
+     "manned spacecraft"
+    ],
+    [
+     "houston",
+     "manned spacecraft"
+    ]
+   ]
+  },
+  {
+   "id": "renamed-johnson",
+   "ends": [
+    [
+     "manned spacecraft"
+    ],
+    [
+     "johnson space center"
+    ]
+   ]
+  },
+  {
+   "id": "gemini-rendezvous",
+   "ends": [
+    [
+     "gemini"
+    ],
+    [
+     "rendezvous",
+     "docking",
+     "spacewalk"
+    ]
+   ]
+  },
+  {
+   "id": "grissom-killed",
+   "ends": [
+    [
+     "grissom"
+    ],
+    [
+     "fire",
+     "apollo 1",
+     "27 january 1967",
+     "launch rehearsal"
+    ]
+   ]
+  },
+  {
+   "id": "white-killed",
+   "ends": [
+    [
+     "white"
+    ],
+    [
+     "fire",
+     "apollo 1",
+     "27 january 1967",
+     "launch rehearsal"
+    ]
+   ]
+  },
+  {
+   "id": "chaffee-killed",
+   "ends": [
+    [
+     "chaffee"
+    ],
+    [
+     "fire",
+     "apollo 1",
+     "27 january 1967",
+     "launch rehearsal"
+    ]
+   ]
+  },
+  {
+   "id": "schirra",
+   "ends": [
+    [
+     "schirra"
+    ],
+    [
+     "apollo 7"
+    ]
+   ]
+  },
+  {
+   "id": "apollo-7-earth-orbit",
+   "ends": [
+    [
+     "apollo 7"
+    ],
+    [
+     "command module",
+     "earth orbit",
+     "crewed flight",
+     "october 1968"
+    ]
+   ]
+  },
+  {
+   "id": "borman-apollo-8",
+   "ends": [
+    [
+     "borman"
+    ],
+    [
+     "apollo 8"
+    ]
+   ]
+  },
+  {
+   "id": "lovell-apollo-8",
+   "ends": [
+    [
+     "lovell"
+    ],
+    [
+     "apollo 8"
+    ]
+   ]
+  },
+  {
+   "id": "anders-apollo-8",
+   "ends": [
+    [
+     "anders"
+    ],
+    [
+     "apollo 8"
+    ]
+   ]
+  },
+  {
+   "id": "anders-earthrise",
+   "ends": [
+    [
+     "anders"
+    ],
+    [
+     "earthrise"
+    ]
+   ]
+  },
+  {
+   "id": "apollo-9-lm",
+   "ends": [
+    [
+     "apollo 9"
+    ],
+    [
+     "lunar module",
+     "earth orbit"
+    ]
+   ]
+  },
+  {
+   "id": "apollo-10-rehearsal",
+   "ends": [
+    [
+     "apollo 10"
+    ],
+    [
+     "rehearsal",
+     "lunar orbit"
+    ]
+   ]
+  },
+  {
+   "id": "armstrong-apollo-11",
+   "ends": [
+    [
+     "armstrong"
+    ],
+    [
+     "apollo 11"
+    ]
+   ]
+  },
+  {
+   "id": "aldrin-apollo-11",
+   "ends": [
+    [
+     "aldrin"
+    ],
+    [
+     "apollo 11"
+    ]
+   ]
+  },
+  {
+   "id": "collins-apollo-11",
+   "ends": [
+    [
+     "collins"
+    ],
+    [
+     "apollo 11"
+    ]
+   ]
+  },
+  {
+   "id": "eagle-tranquility",
+   "ends": [
+    [
+     "eagle"
+    ],
+    [
+     "tranquility"
+    ]
+   ]
+  },
+  {
+   "id": "armstrong-first",
+   "ends": [
+    [
+     "armstrong"
+    ],
+    [
+     "moon",
+     "person"
+    ]
+   ],
+   "says": [
+    "first",
+    "walk"
+   ]
+  },
+  {
+   "id": "collins-columbia",
+   "ends": [
+    [
+     "collins"
+    ],
+    [
+     "columbia",
+     "command module"
+    ]
+   ]
+  },
+  {
+   "id": "samples-11",
+   "ends": [
+    [
+     "armstrong",
+     "aldrin",
+     "apollo 11"
+    ],
+    [
+     "21.5",
+     "samples"
+    ]
+   ]
+  },
+  {
+   "id": "hornet",
+   "ends": [
+    [
+     "hornet"
+    ],
+    [
+     "apollo 11",
+     "crew",
+     "armstrong",
+     "aldrin",
+     "collins"
+    ]
+   ]
+  },
+  {
+   "id": "splashdown",
+   "ends": [
+    [
+     "apollo 11",
+     "crew",
+     "armstrong",
+     "aldrin",
+     "collins"
+    ],
+    [
+     "pacific"
+    ]
+   ]
+  },
+  {
+   "id": "surveyor",
+   "ends": [
+    [
+     "apollo 12",
+     "conrad",
+     "bean"
+    ],
+    [
+     "surveyor"
+    ]
+   ]
+  },
+  {
+   "id": "lovell-apollo-13",
+   "ends": [
+    [
+     "lovell"
+    ],
+    [
+     "apollo 13"
+    ]
+   ]
+  },
+  {
+   "id": "swigert-apollo-13",
+   "ends": [
+    [
+     "swigert"
+    ],
+    [
+     "apollo 13"
+    ]
+   ]
+  },
+  {
+   "id": "haise-apollo-13",
+   "ends": [
+    [
+     "haise"
+    ],
+    [
+     "apollo 13"
+    ]
+   ]
+  },
+  {
+   "id": "oxygen-tank",
+   "ends": [
+    [
+     "oxygen tank"
+    ],
+    [
+     "apollo 13",
+     "service module",
+     "exploded"
+    ]
+   ]
+  },
+  {
+   "id": "aquarius-lifeboat",
+   "ends": [
+    [
+     "aquarius"
+    ],
+    [
+     "lifeboat"
+    ]
+   ]
+  },
+  {
+   "id": "kranz",
+   "ends": [
+    [
+     "kranz"
+    ],
+    [
+     "flight director",
+     "mission control",
+     "procedures",
+     "apollo 13",
+     "astronauts"
+    ]
+   ]
+  },
+  {
+   "id": "shepard-apollo-14",
+   "ends": [
+    [
+     "shepard"
+    ],
+    [
+     "apollo 14"
+    ]
+   ]
+  },
+  {
+   "id": "fra-mauro",
+   "ends": [
+    [
+     "apollo 14"
+    ],
+    [
+     "fra mauro"
+    ]
+   ]
+  },
+  {
+   "id": "rover-boeing",
+   "ends": [
+    [
+     "boeing"
+    ],
+    [
+     "roving vehicle"
+    ]
+   ]
+  },
+  {
+   "id": "rover-apollo-15",
+   "ends": [
+    [
+     "apollo 15"
+    ],
+    [
+     "roving vehicle"
+    ]
+   ]
+  },
+  {
+   "id": "scott-hadley",
+   "ends": [
+    [
+     "scott"
+    ],
+    [
+     "hadley",
+     "apollo 15",
+     "roving"
+    ]
+   ]
+  },
+  {
+   "id": "descartes",
+   "ends": [
+    [
+     "apollo 16"
+    ],
+    [
+     "descartes"
+    ]
+   ]
+  },
+  {
+   "id": "cernan-apollo-17",
+   "ends": [
+    [
+     "cernan"
+    ],
+    [
+     "apollo 17"
+    ]
+   ]
+  },
+  {
+   "id": "cernan-last",
+   "ends": [
+    [
+     "cernan"
+    ],
+    [
+     "lunar surface",
+     "moon",
+     "person"
+    ]
+   ],
+   "says": [
+    "last"
+   ]
+  },
+  {
+   "id": "schmitt-scientist",
+   "ends": [
+    [
+     "schmitt"
+    ],
+    [
+     "scientist",
+     "geologist"
+    ]
+   ]
+  },
+  {
+   "id": "taurus-littrow",
+   "ends": [
+    [
+     "cernan",
+     "schmitt",
+     "apollo 17"
+    ],
+    [
+     "taurus"
+    ]
+   ]
+  },
+  {
+   "id": "evans-orbited",
+   "ends": [
+    [
+     "evans"
+    ],
+    [
+     "taurus",
+     "moon",
+     "apollo 17",
+     "orbit"
+    ]
+   ]
+  },
+  {
+   "id": "twelve-astronauts",
+   "ends": [
+    [
+     "twelve",
+     "12 astronauts"
+    ],
+    [
+     "moon"
+    ]
+   ]
+  },
+  {
+   "id": "rock-382",
+   "ends": [
+    [
+     "382"
+    ],
+    [
+     "apollo",
+     "astronaut",
+     "moon",
+     "landing",
+     "mission"
+    ]
+   ]
+  },
+  {
+   "id": "skylab",
+   "ends": [
+    [
+     "skylab"
+    ],
+    [
+     "apollo",
+     "1973"
+    ]
+   ]
+  },
+  {
+   "id": "soyuz",
+   "ends": [
+    [
+     "apollo-soyuz",
+     "apollo–soyuz"
+    ],
+    [
+     "soviet",
+     "1975",
+     "crewed space mission",
+     "apollo hardware",
+     "international"
+    ]
+   ]
+  },
+  {
+   "id": "cost",
+   "ends": [
+    [
+     "25.4"
+    ],
+    [
+     "apollo",
+     "program"
+    ]
+   ]
+  },
+  {
+   "id": "employed",
+   "ends": [
+    [
+     "400,000"
+    ],
+    [
+     "apollo",
+     "program"
+    ]
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "id": "collins-walked",
+   "ends": [
+    [
+     "collins"
+    ],
+    [
+     "moon",
+     "lunar surface"
+    ]
+   ],
+   "says": [
+    "walk",
+    "landed on"
+   ],
+   "why": "Collins stayed in orbit in Columbia"
+  },
+  {
+   "id": "evans-walked",
+   "ends": [
+    [
+     "evans"
+    ],
+    [
+     "moon",
+     "lunar surface"
+    ]
+   ],
+   "says": [
+    "walk",
+    "landed on"
+   ],
+   "why": "Evans stayed in orbit"
+  },
+  {
+   "id": "apollo-13-landed",
+   "ends": [
+    [
+     "apollo 13",
+     "haise",
+     "swigert"
+    ],
+    [
+     "moon",
+     "lunar surface"
+    ]
+   ],
+   "says": [
+    "landed on",
+    "walked on"
+   ],
+   "why": "Apollo 13 was aborted"
+  },
+  {
+   "id": "grumman-command",
+   "ends": [
+    [
+     "grumman"
+    ],
+    [
+     "command"
+    ]
+   ],
+   "says": [
+    "built"
+   ],
+   "why": "North American Aviation built the command and service module"
+  },
+  {
+   "id": "shepard-first-in-space",
+   "ends": [
+    [
+     "shepard"
+    ],
+    [
+     "human in space",
+     "space"
+    ]
+   ],
+   "says": [
+    "first human"
+   ],
+   "why": "Gagarin was first; Shepard made the first American suborbital flight"
+  },
+  {
+   "id": "houbolt-saturn",
+   "ends": [
+    [
+     "houbolt"
+    ],
+    [
+     "saturn v"
+    ]
+   ],
+   "says": [
+    "develop",
+    "design",
+    "built"
+   ],
+   "why": "von Braun led the Saturn V"
+  },
+  {
+   "id": "armstrong-last",
+   "ends": [
+    [
+     "armstrong"
+    ],
+    [
+     "moon",
+     "lunar surface"
+    ]
+   ],
+   "says": [
+    "last"
+   ],
+   "why": "Cernan was last"
+  }
+ ],
+ "distinct": []
+}

@@ -3,8 +3,8 @@ import copy
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 
+from fakes import local_client
 from knowledge_graph import main as pipeline
 from knowledge_graph import server, summaries
 from knowledge_graph.config import apply_defaults
@@ -166,7 +166,7 @@ def app(tmp_path, monkeypatch):
 
 
 def test_the_server_writes_a_summary_and_keeps_it(app, tmp_path):
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     assert "/api/summaries/Curie" in client.get("/graph/Curie").text
     reply = client.post("/api/summaries/Curie", json={"kind": "entity", "key": "Marie Curie"})
     assert reply.status_code == 200, reply.text
@@ -187,7 +187,7 @@ def test_the_server_writes_a_summary_and_keeps_it(app, tmp_path):
 
 def test_a_model_failure_is_reported_and_nothing_is_saved(app, tmp_path):
     app.reply = "No citations here."
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path)))
     reply = client.post("/api/summaries/Curie", json={"kind": "entity", "key": "Marie Curie"})
     assert reply.status_code == 502 and "citations" in reply.json()["detail"]
     assert "summaries" not in load_workspace(tmp_path / "Curie.json")
@@ -198,7 +198,7 @@ def test_a_read_only_library_shows_summaries_but_writes_none(app, tmp_path):
     store_summary(workspace, "entity", "Marie Curie",
                   summarize(workspace, graph(workspace), "entity", "Marie Curie", CFG, FakeClient("Born in Warsaw [1].")))
     save_workspace(tmp_path / "Curie.json", workspace)
-    client = TestClient(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
+    client = local_client(server.create_app(copy.deepcopy(CFG), str(tmp_path), read_only=True))
     page = client.get("/graph/Curie").text
     assert "Born in Warsaw [1]." in page and "/api/summaries/Curie" not in page
     assert client.post("/api/summaries/Curie", json={"kind": "entity", "key": "Marie Curie"}).status_code == 403

@@ -6,6 +6,7 @@ import copy
 import json
 import logging
 import os
+import re
 import sys
 import threading
 import time
@@ -88,12 +89,41 @@ def tidy_model_triples(items):
     return items
 
 
-def process_with_llm(config, input_text, debug=False, client=None, source_passages=None):
+CONTEXT_SENTENCES = 3  # sentences before a chunk that the model is shown but may not cite
+
+
+def chunk_context(document_passages, name=None, batch=()):
+    """What the model is told about the rest of the document when it reads one chunk.
+
+    A chunk that starts with "She bequeathed him the heirlooms" cannot say who she is. The sentences
+    just before the chunk and the document's opening sentence are given as context: enough to
+    resolve a pronoun or "the organization", and marked as not to be extracted from or cited.
+    Returns ``""`` for the first chunk of a document, which has nothing before it.
+    """
+    if not batch or not isinstance(batch[0].get("start"), int):
+        return ""
+    earlier = [p["text"] for p in document_passages if p.get("end", 0) <= batch[0]["start"]]
+    if not earlier:
+        return ""
+    lead = " ".join(" ".join(earlier[-CONTEXT_SENTENCES:]).split())[-700:]
+    opening = " ".join(earlier[0].split())[:300] if len(earlier) > CONTEXT_SENTENCES else ""
+    lines = ["Context from the same document. Use it only to work out who or what a pronoun, a short name or a phrase",
+             "such as \"the organization\" or \"that year\" in the passages refers to. Do not extract claims from the",
+             "context and do not cite it."]
+    if name:
+        lines.append(f"Document: {name}")
+    if opening:
+        lines.append(f'The document begins: "{opening}"')
+    lines.append(f'Just before the passages: "{lead}"')
+    return "\n".join(lines) + "\nPassages:\n"
+
+
+def process_with_llm(config, input_text, debug=False, client=None, source_passages=None, context=""):
     """Extract qualified claims with explicit, validated references into the source."""
     source_passages = source_passages if source_passages is not None else passages(input_text)
     numbered = {f"P{i + 1}": p for i, p in enumerate(source_passages)}
     system_prompt = system_prompt_for("main_system", config) + "\n" + profile_prompt(config)
-    user_prompt = prompt_factory.get_prompt("main_user") + "```\n" + "\n".join(
+    user_prompt = prompt_factory.get_prompt("main_user") + context + "```\n" + "\n".join(
         f"[{pid}] {p['text']}" for pid, p in numbered.items()) + "\n```"
     client = client or LLMClient.from_config(config)
     response = client.complete(user_prompt, system_prompt)
@@ -119,11 +149,32 @@ def process_with_llm(config, input_text, debug=False, client=None, source_passag
         if hasattr(client, "invalidate"):
             client.invalidate(user_prompt, system_prompt)
         raise
+    drop_invented_years(claims, input_text + " " + context)
     # A pronoun is not an entity: "she" from two chunks would become one node for two people.
     named = [t for t in claims if t["subject"].casefold() not in PRONOUNS and t["object"].casefold() not in PRONOUNS]
     if len(named) < len(claims):
         log.info(f"Dropped {len(claims) - len(named)} claims whose subject or object was a pronoun")
     return named
+
+
+# A denial inside the predicate, in the languages extraction detects (English, German, French, Spanish, Italian, Portuguese).
+_NEGATED_PREDICATE = re.compile(
+    r"(?:^|\s)(?:not|no|never|cannot|without|nicht|nie|niemals|kein\w*|ohne|ne|pas|jamais|sans|nunca|jamás|sin|non|senza|não|sem)(?=\s|$)"
+    r"|n't(?=\s|$)|(?:^|\s)n['’](?=\w)", re.IGNORECASE)
+
+
+def drop_invented_years(claims, text):
+    """Remove a claim's date when it names a year the model was never shown.
+
+    A model sometimes works out a year instead of reading it ("admitted the next year" became 1929). The
+    claim is kept without its date. A year the text shortens ("the class of '45", "1965-66") counts as shown.
+    """
+    for claim in claims:
+        for year in re.findall(r"(?<!\d)(?:1\d|20)\d\d(?!\d)", claim.get("time", "")):
+            if year not in text and not re.search(rf"['’‘/–-]{year[2:]}(?!\d)", text):
+                log.debug("Dropped the date %r of a claim: that year is not in the text", claim["time"])
+                del claim["time"]
+                break
 
 
 def normalize_triple(item, chunk_text_value, numbered=None, config=None):
@@ -141,6 +192,9 @@ def normalize_triple(item, chunk_text_value, numbered=None, config=None):
             triple[key] = item[key].strip()
     if triple.get("polarity") not in (None, "positive", "negative", "uncertain"):
         triple["polarity"] = "uncertain"
+    # "will not bubble out of" marked negative says the opposite of the passage: the predicate already denies it.
+    if triple.get("polarity") == "negative" and _NEGATED_PREDICATE.search(triple["predicate"]):
+        triple["polarity"] = "positive"
     ids = item.get("source_ids", [])
     if not isinstance(ids, list) or any(not isinstance(pid, str) for pid in ids):
         raise LLMError("source_ids must be an array of passage IDs")
@@ -186,7 +240,7 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
     chunk_size = config.get("chunking", {}).get("chunk_size", 500)
     overlap = config.get("chunking", {}).get("overlap", 50)
 
-    text_chunks, chunk_docs, chunk_passages, chunk_configs = [], [], [], []
+    text_chunks, chunk_docs, chunk_passages, chunk_configs, chunk_sources = [], [], [], [], []
     auto_language = str(config.get("extraction", {}).get("language", "auto")).strip().lower() in ("auto", "")
     for name, text in documents:
         doc = document_record(name, text)
@@ -203,6 +257,7 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
             chunk_docs.append(name)
             chunk_passages.append(batch)
             chunk_configs.append(scoped)
+            chunk_sources.append((doc["passages"], name))
     run.total = len(text_chunks)
     multi_doc = len(documents) > 1
 
@@ -220,7 +275,7 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
     if concurrency > 1:
         log.info(f"Extracting with {concurrency} parallel requests")
 
-    def extract(batch, label, depth=0, chunk_config=None):
+    def extract(batch, label, depth=0, chunk_config=None, source=None):
         """Extract one batch of passages; if the reply was cut off, halve the batch and try each half.
 
         A reasoning model can spend its whole output budget thinking about a long chunk. Two
@@ -228,22 +283,22 @@ def process_documents(config, documents, debug=False, continue_on_error=False, r
         """
         try:
             return process_with_llm(chunk_config or config, " ".join(p["text"] for p in batch), debug, client=client,
-                                    source_passages=batch)
+                                    source_passages=batch, context=chunk_context(*source, batch=batch) if source else "")
         except LLMTruncatedError:
             if len(batch) < 2 or depth >= 2:
                 raise
             log.warning(f"chunk {label} was cut off by the model's output limit; retrying it as two smaller chunks")
             middle = len(batch) // 2
             run.check()
-            return (extract(batch[:middle], label, depth + 1, chunk_config)
-                    + extract(batch[middle:], label, depth + 1, chunk_config))
+            return (extract(batch[:middle], label, depth + 1, chunk_config, source)
+                    + extract(batch[middle:], label, depth + 1, chunk_config, source))
 
     def run_chunk(index_chunk):
         i, chunk = index_chunk
         log.info(f"Processing chunk {i+1}/{len(text_chunks)} ({len(chunk.split())} words)")
         try:
             run.check()
-            results = extract(chunk_passages[i], i + 1, chunk_config=chunk_configs[i])
+            results = extract(chunk_passages[i], i + 1, chunk_config=chunk_configs[i], source=chunk_sources[i])
         except LLMError as e:
             return i, None, e
         return i, results, None

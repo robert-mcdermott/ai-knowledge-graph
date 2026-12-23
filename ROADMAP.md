@@ -20,7 +20,7 @@ Known gaps, in rough order of how much they limit people:
 - **Very large graphs are slow to open.** Themes are grouped into circles once the layout is done,
   so the first view is readable, but the full layout is still computed first.
 - **Retrieval is keyword-based**, in chat and in the MCP tools. It matches names, aliases and
-  passage terms. Paraphrased questions can miss, and chat detects "overview" questions with a
+  passage terms. A paraphrase that shares no word with the text can miss in a large collection, and chat detects "overview" questions with a
   fixed phrase list.
 - **Communities created by an update are not named.** Corrections and updates keep the names of
   communities that still match, but make no model call to name new ones.
@@ -57,10 +57,36 @@ application shows is right and reads well.
       restore and merge each save in well under a second and keep nearly all theme names
 - [x] Browser flow tested against a live model: paste, preview, build, update, review and apply
 - [x] A hand-written answer key and scorer for the Marie Curie text (`scripts/evaluate.py`)
-- [ ] Answer keys for the other samples, so a prompt or model change is scored on more than one text
+- [x] A second answer key (Apollo Program), so a prompt or model change is scored on more than one text
+- [ ] Answer keys for the remaining samples, one of them not in English
+- [x] A question set that scores chat retrieval without a model (`scripts/evaluate_retrieval.py`)
 - [x] Dates as values, not entities: a date said of an entity is listed on it instead of drawn as a node
 - [x] A way to correct an entity's type in review
 - [ ] Entity types the model gets wrong ("Apollo 11" as technology): fewer wrong in the first place
+
+## Interface, for 0.13
+
+From a walk through the library and graph pages in December 2026. Mocked up first, then built.
+
+Graph page:
+
+- [x] Toolbar with an order of importance: Explore, Ask, Review and Timeline in view with icons, the rest in one menu;
+      one row on a phone
+- [x] Chat as a full-height side panel, with questions suggested from the graph's themes and a copy button
+- [x] No overlapping labels: when two collide the less connected one is hidden and shown on hover
+- [x] A hover card with an entity's type, summary and main connections
+- [x] A table view of the claims that sorts and filters, with their sources; also the base for comparing documents
+
+Library page:
+
+- [x] Rename, delete, download, search and sort collections; deleting asks first and moves the files to a trash folder
+- [x] Cards that differ: a small preview of the graph and its main themes
+- [x] A shorter form: one drop area for files, text or a link, with the other settings under "Options"
+
+Both:
+
+- [x] A tab icon, names for controls that screen readers use, keyboard focus kept in open panels, and less motion
+      for people who ask for it
 
 ## Phase 1: three signature features
 
@@ -120,6 +146,11 @@ Close the cross-document gap without giving up reversible, reviewed merges.
       "is" and "related to" proposals
 - [x] Give the bridging prompt the passages, so its proposals start from the text
 - [ ] Do the same for the hub and within-community prompts, and try a quoted-span requirement for the check
+- [x] Give each chunk the sentences before it and the document's opening sentence as context
+- [ ] Outside material: on five web pages of different kinds the claim check still doubts about 4% of
+      claims (under 1% on the examples). What remains is mostly conditions dropped from technical
+      statements, roles reversed, and lists read as sentences; try a larger model, a repair pass
+      that applies suggested fixes for review in bulk, and answer keys for two of these pages
 - [ ] Carry the entity names seen so far into each chunk's prompt, so naming stays consistent
       at extraction time
 - [ ] Recompute inference only for the part of the graph a document change touched

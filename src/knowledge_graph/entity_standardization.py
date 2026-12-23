@@ -44,7 +44,7 @@ TRANSITIVE_PREDICATE_GROUPS: dict[str, set[str]] = {
                "fueled", "spurred", "triggered"},
 }
 
-INFERENCE_PRIORITY = ("llm_bridge", "llm_hub", "llm_within", "taxonomy", "transitive", "lexical")
+INFERENCE_PRIORITY = ("series", "llm_bridge", "llm_hub", "llm_within", "taxonomy", "transitive", "lexical")
 
 # Words that, when they immediately precede a candidate head noun, mean the phrase is
 # not "<modifier> <head>" ("developments in electronics" is not a kind of electronics).
@@ -681,7 +681,7 @@ def _resolve_entities_with_llm(triples, config):
 def infer_relationships(triples, config):
     """Add inferred triples according to the ``[inference]`` config.
 
-    Methods run in priority order (LLM between communities, LLM within
+    Methods run in priority order (numbered names, LLM between communities, LLM within
     communities, transitive rules, lexical similarity). Candidates that would
     connect an already-connected node pair are dropped, and the total is capped
     at ``max_inferred_ratio`` × the number of extracted triples.
@@ -703,10 +703,17 @@ def infer_relationships(triples, config):
         all_entities.update((t["subject"], t["object"]))
     degree = _degrees(valid_triples)
 
+    candidates: dict[str, list] = {m: [] for m in INFERENCE_PRIORITY}
+    language = config.get("extraction", {}).get("language", "auto")
+    if inf_cfg.get("taxonomy", True):
+        # Certain from the names and free, so it comes first: groups it joins need no model request.
+        candidates["series"] = _infer_series(all_entities, valid_triples, part_of_predicate(language))
+        for t in candidates["series"]:
+            graph[t["subject"]].add(t["object"])
+
     communities = _identify_communities(graph)
     log.info(f"Identified {len(communities)} disconnected components in the graph")
 
-    candidates: dict[str, list] = {m: [] for m in INFERENCE_PRIORITY}
     if inf_cfg.get("use_llm_for_inference", True):
         if inf_cfg.get("llm_bridge", True):
             grounded, unlinked = _infer_grounded_bridges(valid_triples, communities, degree, config)
@@ -717,7 +724,6 @@ def infer_relationships(triples, config):
             candidates["llm_hub"] = _infer_hub_relationships_with_llm(valid_triples, degree, config)
         candidates["llm_within"] = _infer_within_community_relationships(valid_triples, communities, config)
     if inf_cfg.get("taxonomy", True):
-        language = config.get("extraction", {}).get("language", "auto")
         candidates["taxonomy"] = _infer_taxonomy(all_entities, valid_triples, taxonomy_predicates(language),
                                                  head_first=head_first(language))
     if inf_cfg.get("apply_transitive", False):
@@ -1288,6 +1294,52 @@ def _infer_taxonomy(entities, triples, predicates=("is a", "involves"), head_fir
                 connected.add(_pair_key(entity, other))
     log.info(f"Taxonomy rule proposed {len(new_triples)} relationships")
     return new_triples
+
+
+# "Apollo program", "Project Gemini", "programme Apollo", "Apollo-Programm": a name plus a word for the whole it names.
+_SERIES_WORD = (r"(?:programs?|programmes?|projects?|missions|series|programm|projekt|missionen|reihe|projets?|série|"
+                r"programas?|proyectos?|misiones|serie|programma|progetto|missioni|projetos?|missões)")
+_SERIES_FIELD = r"(?:space|spaceflight|lunar|spatial|spatiale|espacial|spaziale)"
+_ARTICLE = r"(?:(?:the|die|das|der|le|la|les|el|los|las|il|lo|i|o|a|os|as) |l['’])"
+_WHOLE_NAME_LAST = re.compile(rf"{_ARTICLE}?(?P<base>.+?)[ -](?:{_SERIES_FIELD} )?{_SERIES_WORD}", re.IGNORECASE)
+_WHOLE_NAME_FIRST = re.compile(rf"{_ARTICLE}?{_SERIES_WORD} (?:{_SERIES_FIELD} )?(?:(?:de|du|del|do|da|di) )?(?P<base>.+)", re.IGNORECASE)
+_NUMBERED_NAME = re.compile(r"(?P<base>.+?)[ -](?:\d{1,4}[A-Za-z]?|[IVXL]+)")
+_PART_OF = {
+    "spanish": "es parte de", "español": "es parte de", "portuguese": "faz parte de", "português": "faz parte de",
+    "italian": "fa parte di", "italiano": "fa parte di", "french": "fait partie de", "français": "fait partie de",
+    "german": "ist Teil von", "deutsch": "ist Teil von",
+}
+
+
+def part_of_predicate(language):
+    return _PART_OF.get((language or "auto").strip().lower(), "is part of")
+
+
+def _infer_series(entities, triples, predicate="is part of"):
+    """Link a numbered name to the program, project or series it is named after.
+
+    A text about the Apollo program seldom says that Apollo 11 belonged to it, because the name does.
+    ``Apollo 11`` is part of the ``Apollo program``; ``Gemini 8`` is part of ``Project Gemini``. Only
+    fires when both names are in the graph and share the same capitalised name, and never for a person,
+    place or date ("Elizabeth II").
+    """
+    degree, types = _degrees(triples), _entity_types(triples)
+    wholes = {}
+    for entity in sorted(entities, key=lambda e: (-degree.get(e, 0), e)):
+        name = entity.strip()
+        match = _WHOLE_NAME_LAST.fullmatch(name) or _WHOLE_NAME_FIRST.fullmatch(name)
+        # The best connected name wins when the text uses two ("Apollo program", "Apollo missions").
+        if match and match["base"][:1].isupper() and types.get(entity) not in ("person", "place", "date"):
+            wholes.setdefault(match["base"], entity)
+    linked = []
+    for entity in sorted(entities):
+        match = _NUMBERED_NAME.fullmatch(entity.strip())
+        whole = wholes.get(match["base"]) if match else None
+        if whole and whole != entity and types.get(entity) not in ("person", "place", "date"):
+            linked.append(_make_inferred(entity, predicate, whole, "taxonomy"))
+    if linked:
+        log.info(f"Series rule proposed {len(linked)} relationships")
+    return linked
 
 
 def _infer_within_community_relationships(triples, communities, config):
